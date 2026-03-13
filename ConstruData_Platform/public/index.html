@@ -14,6 +14,12 @@
 <!-- Task 6: Supabase SDK -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 
+<!-- v2.0: Leaflet (GIS) -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet@1.9/dist/leaflet.js"></script>
+<!-- v2.0: shpjs (Shapefile parser) -->
+<script src="https://unpkg.com/shpjs@latest/dist/shp.js"></script>
+
 <style>
   :root {
     --bg:     #0F172A;
@@ -134,6 +140,59 @@
   /* ── Skeleton pulse ── */
   @keyframes animate-pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
   .animate-pulse { animation: animate-pulse 1.5s ease-in-out infinite; }
+
+  /* ── v2.0: Sub-tabs ── */
+  .sub-tabs { display:flex; gap:4px; border-bottom:1px solid var(--border); margin-bottom:16px; }
+  .sub-tab { padding:7px 14px; font-size:.8rem; cursor:pointer; color:var(--muted); border-bottom:2px solid transparent; transition:all .15s; }
+  .sub-tab.active { color:var(--blue); border-bottom-color:var(--blue); }
+  .sub-panel { display:none; }
+  .sub-panel.active { display:block; }
+
+  /* ── v2.0: NS Status badges ── */
+  .badge-pendente   { background:#64748b18;color:#94a3b8;border:1px solid #64748b40; }
+  .badge-execucao   { background:#f59e0b18;color:#f59e0b;border:1px solid #f59e0b40; }
+  .badge-concluido  { background:#22c55e18;color:#22c55e;border:1px solid #22c55e40; }
+  .badge-validado   { background:#3b82f618;color:#3b82f6;border:1px solid #3b82f640; }
+
+  /* ── v2.0: RDO heatmap ── */
+  .heatmap-grid { display:grid; gap:3px; }
+  .hm-cell { border-radius:4px; display:flex; align-items:center; justify-content:center;
+    font-size:.65rem; font-weight:700; font-family:monospace; min-height:32px; cursor:default; }
+  .hm-ok   { background:#22c55e22;color:#22c55e;border:1px solid #22c55e44; }
+  .hm-warn { background:#f59e0b22;color:#f59e0b;border:1px solid #f59e0b44; }
+  .hm-crit { background:#ef444422;color:#ef4444;border:1px solid #ef444444; }
+  .hm-zero { background:#1e293b;color:#475569;border:1px solid #334155; }
+
+  /* ── v2.0: SuperLog ── */
+  .superlog { background:#020408;border:1px solid var(--border);border-radius:8px;
+    font-family:'Space Mono',monospace;font-size:.72rem;color:#00e87a;
+    max-height:180px;overflow-y:auto;padding:10px; }
+  .log-ok   { color:#00e87a; }
+  .log-warn { color:#f5c842; }
+  .log-err  { color:#e8394a; }
+  .log-info { color:#3daeff; }
+
+  /* ── v2.0: LPS grid ── */
+  .lps-week { background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px; }
+  .lps-task-row { display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid #1e2d4530; }
+  .lps-task-row:last-child { border-bottom:none; }
+  .ppc-badge { font-family:monospace;font-size:1.2rem;font-weight:700; }
+  .ppc-ok   { color:#22c55e; }
+  .ppc-warn { color:#f59e0b; }
+  .ppc-bad  { color:#ef4444; }
+
+  /* ── v2.0: BIM ── */
+  #bim-canvas-wrap { border:1px solid var(--border);border-radius:10px;overflow:hidden; }
+  .ifc-type-row { display:flex;align-items:center;justify-content:space-between;
+    padding:5px 0;border-bottom:1px solid #1e2d4530;font-size:.8rem; }
+
+  /* ── v2.0: Leaflet map ── */
+  #gis-map { height:420px;border-radius:10px;border:1px solid var(--border); }
+  .leaflet-container { background:#0F172A !important; }
+
+  /* ── v2.0: SVG Perfil ── */
+  .perfil-svg { width:100%;height:180px;background:#020408;border-radius:8px;border:1px solid var(--border); }
+  .perfil-svg text { font-size:10px;fill:#94a3b8; }
 </style>
 </head>
 <body>
@@ -175,22 +234,39 @@
     <div class="nav-item" onclick="nav('arquivos')" data-section="arquivos">
       <i class="fa-solid fa-file-code"></i><span class="nav-label">Arquivos / DXF</span>
     </div>
+    <div class="nav-item" onclick="nav('ns')" data-section="ns">
+      <i class="fa-solid fa-file-contract"></i><span class="nav-label">NS — Notas de Serviço</span>
+    </div>
     <div class="nav-item" onclick="nav('hidraulica')" data-section="hidraulica">
-      <i class="fa-solid fa-water"></i><span class="nav-label">Hidráulica</span>
+      <i class="fa-solid fa-water"></i><span class="nav-label">HydroNetwork</span>
+    </div>
+    <div class="nav-item" onclick="nav('bim')" data-section="bim">
+      <i class="fa-solid fa-cubes"></i><span class="nav-label">BIM & IFC</span>
     </div>
     <div class="nav-item" onclick="nav('orcamento')" data-section="orcamento">
       <i class="fa-solid fa-calculator"></i><span class="nav-label">Orçamento / BDI</span>
     </div>
 
+    <p class="sidebar-sub px-4 pt-4 pb-1 text-[10px] text-[#64748b] uppercase tracking-wider">Obra</p>
+    <div class="nav-item" onclick="nav('rdo')" data-section="rdo">
+      <i class="fa-solid fa-clipboard-list"></i><span class="nav-label">RDO — Diário de Obra</span>
+    </div>
+    <div class="nav-item" onclick="nav('lps')" data-section="lps">
+      <i class="fa-solid fa-check-double"></i><span class="nav-label">LPS — Last Planner</span>
+    </div>
+
     <p class="sidebar-sub px-4 pt-4 pb-1 text-[10px] text-[#64748b] uppercase tracking-wider">SABESP</p>
     <div class="nav-item" onclick="nav('nucleos')" data-section="nucleos">
-      <i class="fa-solid fa-map-pin"></i><span class="nav-label">Núcleos Santos</span>
+      <i class="fa-solid fa-map-pin"></i><span class="nav-label">GIS & Núcleos</span>
     </div>
     <div class="nav-item" onclick="nav('equipe')" data-section="equipe">
       <i class="fa-solid fa-hard-hat"></i><span class="nav-label">Equipes</span>
     </div>
     <div class="nav-item" onclick="nav('cronograma')" data-section="cronograma">
       <i class="fa-solid fa-calendar-days"></i><span class="nav-label">Cronograma</span>
+    </div>
+    <div class="nav-item" onclick="nav('prosane')" data-section="prosane">
+      <i class="fa-solid fa-drafting-compass"></i><span class="nav-label">pro_sane — CAD</span>
     </div>
   </nav>
 
@@ -450,51 +526,199 @@
     </div>
   </section>
 
-  <!-- ════════ SECTION: HIDRÁULICA ════════ -->
+  <!-- ════════ SECTION: HYDRONETWORK ════════ -->
   <section id="section-hidraulica" class="section">
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-      <div class="card p-4">
-        <h3 class="text-xs text-[#64748b] uppercase tracking-wide mb-3">Calculadora Manning-Strickler</h3>
-        <div class="grid grid-cols-2 gap-3 text-sm">
-          <div><label class="text-xs text-[#64748b] block mb-1">Diâmetro (mm)</label>
-            <select class="inp w-full text-xs" id="h-diam"><option>100</option><option>150</option><option selected>200</option><option>250</option><option>300</option><option>400</option><option>500</option></select></div>
-          <div><label class="text-xs text-[#64748b] block mb-1">Declividade (%)</label>
-            <input class="inp w-full text-xs" type="number" id="h-dec" value="0.5" step="0.01"></div>
-          <div><label class="text-xs text-[#64748b] block mb-1">Manning (n)</label>
-            <select class="inp w-full text-xs" id="h-n"><option value="0.011">PVC 0.011</option><option value="0.013" selected>Concreto 0.013</option><option value="0.015">Cerâmica 0.015</option><option value="0.010">PEAD 0.010</option></select></div>
-          <div><label class="text-xs text-[#64748b] block mb-1">Lâmina (%Ø)</label>
-            <input class="inp w-full text-xs" type="number" id="h-lam" value="75"></div>
-          <div><label class="text-xs text-[#64748b] block mb-1">Tipo de rede</label>
-            <select class="inp w-full text-xs" id="h-tipo"><option value="ES">Esgoto NBR 9649</option><option value="AG">Água NBR 12212</option><option value="DR">Drenagem NBR 10844</option></select></div>
-        </div>
-        <button onclick="calcManning()" class="btn btn-blue w-full mt-3 text-sm"><i class="fa-solid fa-calculator mr-1"></i>Calcular</button>
-        <div id="h-result" class="hidden mt-3 p-3 rounded-lg border border-[#1e2d45] text-xs" style="background:#020408">
-          <div class="grid grid-cols-2 gap-1">
-            <span class="text-[#64748b]">Velocidade:</span><span id="r-v" class="font-bold text-right">-</span>
-            <span class="text-[#64748b]">Vazão:</span><span id="r-q" class="font-bold text-right">-</span>
-            <span class="text-[#64748b]">Raio Hidr.:</span><span id="r-rh" class="font-bold text-right">-</span>
-            <span class="text-[#64748b]">Regime:</span><span id="r-reg" class="font-bold text-right">-</span>
+    <div class="sub-tabs">
+      <div class="sub-tab active" onclick="hTab('esgoto',this)"><i class="fa-solid fa-water mr-1"></i>Esgoto</div>
+      <div class="sub-tab" onclick="hTab('agua',this)"><i class="fa-solid fa-droplet mr-1"></i>Água</div>
+      <div class="sub-tab" onclick="hTab('drenagem',this)"><i class="fa-solid fa-cloud-rain mr-1"></i>Drenagem</div>
+      <div class="sub-tab" onclick="hTab('epanet',this)"><i class="fa-solid fa-network-wired mr-1"></i>EPANET-lite</div>
+      <div class="sub-tab" onclick="hTab('elevatoria',this)"><i class="fa-solid fa-arrow-up mr-1"></i>Elevatória</div>
+      <div class="sub-tab" onclick="hTab('topografia',this)"><i class="fa-solid fa-mountain mr-1"></i>Topografia</div>
+    </div>
+
+    <!-- Esgoto -->
+    <div id="h-panel-esgoto" class="sub-panel active">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="card p-4">
+          <h3 class="text-xs text-[#64748b] uppercase tracking-wide mb-3">Manning-Strickler + NBR 9649</h3>
+          <div class="grid grid-cols-2 gap-3 text-sm">
+            <div><label class="text-xs text-[#64748b] block mb-1">Diâmetro (mm)</label>
+              <select class="inp w-full text-xs" id="h-diam"><option>100</option><option>150</option><option selected>200</option><option>250</option><option>300</option><option>400</option><option>500</option></select></div>
+            <div><label class="text-xs text-[#64748b] block mb-1">Declividade (%)</label>
+              <input class="inp w-full text-xs" type="number" id="h-dec" value="0.5" step="0.01"></div>
+            <div><label class="text-xs text-[#64748b] block mb-1">Manning (n)</label>
+              <select class="inp w-full text-xs" id="h-n"><option value="0.011">PVC 0.011</option><option value="0.013" selected>Concreto 0.013</option><option value="0.015">Cerâmica 0.015</option><option value="0.010">PEAD 0.010</option></select></div>
+            <div><label class="text-xs text-[#64748b] block mb-1">Lâmina (%Ø)</label>
+              <input class="inp w-full text-xs" type="number" id="h-lam" value="75"></div>
+            <div><label class="text-xs text-[#64748b] block mb-1">Tipo de rede</label>
+              <select class="inp w-full text-xs" id="h-tipo"><option value="ES">Esgoto NBR 9649</option><option value="AG">Água NBR 12212</option><option value="DR">Drenagem NBR 10844</option></select></div>
           </div>
-          <div id="r-nbr" class="mt-2 p-2 rounded text-xs"></div>
+          <button onclick="calcManning()" class="btn btn-blue w-full mt-3 text-sm"><i class="fa-solid fa-calculator mr-1"></i>Calcular</button>
+          <div id="h-result" class="hidden mt-3 p-3 rounded-lg border border-[#1e2d45] text-xs" style="background:#020408">
+            <div class="grid grid-cols-2 gap-1">
+              <span class="text-[#64748b]">Velocidade:</span><span id="r-v" class="font-bold text-right">-</span>
+              <span class="text-[#64748b]">Vazão:</span><span id="r-q" class="font-bold text-right">-</span>
+              <span class="text-[#64748b]">Raio Hidr.:</span><span id="r-rh" class="font-bold text-right">-</span>
+              <span class="text-[#64748b]">Regime:</span><span id="r-reg" class="font-bold text-right">-</span>
+              <span class="text-[#64748b]">Tensão Trativa:</span><span id="r-tau" class="font-bold text-right">-</span>
+            </div>
+            <div id="r-nbr" class="mt-2 p-2 rounded text-xs"></div>
+          </div>
         </div>
-      </div>
-      <div class="card p-4">
-        <h3 class="text-xs text-[#64748b] uppercase tracking-wide mb-3">Limites NBR 9649 — Esgoto Sanitário</h3>
-        <table class="tbl text-xs">
-          <thead><tr><th>Parâmetro</th><th class="text-center">Mín</th><th class="text-center">Máx</th><th>Un</th></tr></thead>
+        <div class="card p-4">
+          <h3 class="text-xs text-[#64748b] uppercase tracking-wide mb-3">Limites NBR 9649</h3>
+          <table class="tbl text-xs"><thead><tr><th>Parâmetro</th><th class="text-center">Mín</th><th class="text-center">Máx</th><th>Un</th></tr></thead>
           <tbody>
             <tr><td>Velocidade</td><td class="text-center">0,65</td><td class="text-center">5,00</td><td>m/s</td></tr>
             <tr><td>Lâmina d'água</td><td class="text-center">—</td><td class="text-center">75</td><td>% Ø</td></tr>
+            <tr><td>Tensão Trativa</td><td class="text-center">1,0</td><td class="text-center">—</td><td>Pa</td></tr>
             <tr><td>Declividade mín</td><td class="text-center">0,50</td><td class="text-center">—</td><td>%</td></tr>
-            <tr><td>Cobertura mín</td><td class="text-center">0,65</td><td class="text-center">—</td><td>m</td></tr>
             <tr><td>Diâmetro mín</td><td class="text-center">150</td><td class="text-center">—</td><td>mm</td></tr>
-          </tbody>
-        </table>
-        <button onclick="calcAllTrechos()" class="btn btn-ghost text-xs w-full mt-4"><i class="fa-solid fa-bolt mr-1"></i>Calcular todos os trechos importados</button>
-        <div class="overflow-x-auto mt-3 max-h-48 overflow-y-auto">
-          <table class="tbl text-xs"><thead><tr><th>ID</th><th class="text-right">V m/s</th><th class="text-right">Q L/s</th><th class="text-center">NBR</th></tr></thead>
-          <tbody id="h-all-tbody"></tbody></table>
+          </tbody></table>
+          <button onclick="calcAllTrechos()" class="btn btn-ghost text-xs w-full mt-4"><i class="fa-solid fa-bolt mr-1"></i>Calcular todos os trechos importados</button>
+          <div class="overflow-x-auto mt-3 max-h-48 overflow-y-auto">
+            <table class="tbl text-xs"><thead><tr><th>ID</th><th class="text-right">V m/s</th><th class="text-right">Q L/s</th><th class="text-right">τ Pa</th><th class="text-center">NBR</th></tr></thead>
+            <tbody id="h-all-tbody"></tbody></table>
+          </div>
         </div>
+      </div>
+    </div>
+
+    <!-- Água -->
+    <div id="h-panel-agua" class="sub-panel">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="card p-4">
+          <h3 class="text-xs text-[#64748b] uppercase tracking-wide mb-3">Rede de Distribuição — Pressão &amp; Velocidade</h3>
+          <div class="grid grid-cols-2 gap-3">
+            <div><label class="text-xs text-[#64748b] block mb-1">Diâmetro (mm)</label>
+              <input class="inp w-full text-xs" type="number" id="ag-diam" value="100"></div>
+            <div><label class="text-xs text-[#64748b] block mb-1">Vazão (L/s)</label>
+              <input class="inp w-full text-xs" type="number" id="ag-q" value="5" step="0.1"></div>
+            <div><label class="text-xs text-[#64748b] block mb-1">Comprimento (m)</label>
+              <input class="inp w-full text-xs" type="number" id="ag-L" value="200"></div>
+            <div><label class="text-xs text-[#64748b] block mb-1">C Hazen-Williams</label>
+              <select class="inp w-full text-xs" id="ag-C"><option value="140">PVC 140</option><option value="130">PEAD 130</option><option value="110" selected>Ferro Dúctil 110</option><option value="100">Aço 100</option></select></div>
+            <div><label class="text-xs text-[#64748b] block mb-1">Pressão entrada (mca)</label>
+              <input class="inp w-full text-xs" type="number" id="ag-pent" value="30"></div>
+            <div><label class="text-xs text-[#64748b] block mb-1">Dif. Cota (m)</label>
+              <input class="inp w-full text-xs" type="number" id="ag-dz" value="0" step="0.5"></div>
+          </div>
+          <button onclick="calcAgua()" class="btn btn-blue w-full mt-3 text-sm"><i class="fa-solid fa-calculator mr-1"></i>Calcular</button>
+          <div id="ag-result" class="hidden mt-3 p-3 rounded-lg border border-[#1e2d45] text-xs space-y-1" style="background:#020408">
+            <div class="flex justify-between"><span class="text-[#64748b]">Velocidade:</span><span id="ag-r-v" class="font-bold">-</span></div>
+            <div class="flex justify-between"><span class="text-[#64748b]">Perda de Carga (hf):</span><span id="ag-r-hf" class="font-bold">-</span></div>
+            <div class="flex justify-between"><span class="text-[#64748b]">Pressão Residual:</span><span id="ag-r-pres" class="font-bold">-</span></div>
+            <div id="ag-r-nbr" class="mt-1 p-2 rounded text-xs"></div>
+          </div>
+        </div>
+        <div class="card p-4">
+          <h3 class="text-xs text-[#64748b] uppercase tracking-wide mb-3">Limites NBR 12218</h3>
+          <table class="tbl text-xs"><thead><tr><th>Parâmetro</th><th>Mín</th><th>Máx</th><th>Un</th></tr></thead>
+          <tbody>
+            <tr><td>Velocidade</td><td>0,6</td><td>3,0</td><td>m/s</td></tr>
+            <tr><td>Pressão Residual</td><td>10</td><td>—</td><td>mca</td></tr>
+            <tr><td>Pressão Estática</td><td>—</td><td>50</td><td>mca</td></tr>
+          </tbody></table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Drenagem -->
+    <div id="h-panel-drenagem" class="sub-panel">
+      <div class="card p-4 max-w-2xl">
+        <h3 class="text-xs text-[#64748b] uppercase tracking-wide mb-3">Método Racional — Drenagem Urbana</h3>
+        <div class="grid grid-cols-2 gap-3">
+          <div><label class="text-xs text-[#64748b] block mb-1">Coef. Escoamento (C)</label>
+            <select class="inp w-full text-xs" id="dr-C"><option value="0.95">Telhado 0,95</option><option value="0.85">Asfalto 0,85</option><option value="0.60" selected>Urbano Misto 0,60</option><option value="0.35">Área Verde 0,35</option></select></div>
+          <div><label class="text-xs text-[#64748b] block mb-1">Área (ha)</label>
+            <input class="inp w-full text-xs" type="number" id="dr-A" value="5" step="0.5"></div>
+          <div><label class="text-xs text-[#64748b] block mb-1">Tempo de Concentração (min)</label>
+            <input class="inp w-full text-xs" type="number" id="dr-tc" value="30"></div>
+          <div><label class="text-xs text-[#64748b] block mb-1">Período de Retorno (anos)</label>
+            <select class="inp w-full text-xs" id="dr-TR"><option value="5">5</option><option value="10" selected>10</option><option value="25">25</option><option value="50">50</option></select></div>
+        </div>
+        <button onclick="calcDrenagem()" class="btn btn-blue w-full mt-3 text-sm"><i class="fa-solid fa-calculator mr-1"></i>Calcular</button>
+        <div id="dr-result" class="hidden mt-3 p-3 rounded-lg border border-[#1e2d45] text-xs space-y-1" style="background:#020408">
+          <div class="flex justify-between"><span class="text-[#64748b]">Intensidade i (mm/h):</span><span id="dr-r-i" class="font-bold">-</span></div>
+          <div class="flex justify-between"><span class="text-[#64748b]">Vazão Q (m³/s):</span><span id="dr-r-q" class="font-bold">-</span></div>
+          <div class="flex justify-between"><span class="text-[#64748b]">Vazão Q (L/s):</span><span id="dr-r-ql" class="font-bold">-</span></div>
+        </div>
+        <p class="text-xs text-[#64748b] mt-3">Fórmula IDF São Paulo: i = 1682 × TR^0,168 / (t + 14,387)^0,885 (mm/h)</p>
+      </div>
+    </div>
+
+    <!-- EPANET-lite -->
+    <div id="h-panel-epanet" class="sub-panel">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="card p-4">
+          <h3 class="text-xs text-[#64748b] uppercase tracking-wide mb-3">Rede Simplificada — Nós</h3>
+          <div class="flex gap-2 mb-2">
+            <input class="inp text-xs w-20" id="ep-nid" placeholder="ID">
+            <input class="inp text-xs w-24" id="ep-nelev" type="number" placeholder="Cota (m)">
+            <input class="inp text-xs w-24" id="ep-ndem" type="number" placeholder="Dem. (L/s)">
+            <button onclick="epAddNode()" class="btn btn-blue text-xs">+ Nó</button>
+          </div>
+          <div id="ep-nodes-list" class="text-xs space-y-1 max-h-40 overflow-y-auto"></div>
+          <h3 class="text-xs text-[#64748b] uppercase tracking-wide mt-4 mb-3">Links (Tubos)</h3>
+          <div class="flex gap-2 mb-2 flex-wrap">
+            <input class="inp text-xs w-16" id="ep-lno1" placeholder="Nó1">
+            <input class="inp text-xs w-16" id="ep-lno2" placeholder="Nó2">
+            <input class="inp text-xs w-20" id="ep-ldiam" type="number" placeholder="Ø (mm)">
+            <input class="inp text-xs w-20" id="ep-llen" type="number" placeholder="Comp (m)">
+            <button onclick="epAddLink()" class="btn btn-blue text-xs">+ Link</button>
+          </div>
+          <div id="ep-links-list" class="text-xs space-y-1 max-h-40 overflow-y-auto"></div>
+          <button onclick="epCalc()" class="btn btn-green w-full mt-3 text-sm"><i class="fa-solid fa-play mr-1"></i>Simular</button>
+        </div>
+        <div class="card p-4">
+          <h3 class="text-xs text-[#64748b] uppercase tracking-wide mb-3">Resultados EPANET-lite</h3>
+          <div id="ep-results" class="text-xs text-[#64748b]">Adicione nós e links, depois clique Simular.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Elevatória -->
+    <div id="h-panel-elevatoria" class="sub-panel">
+      <div class="card p-4 max-w-2xl">
+        <h3 class="text-xs text-[#64748b] uppercase tracking-wide mb-3">Estação Elevatória / Recalque</h3>
+        <div class="grid grid-cols-2 gap-3">
+          <div><label class="text-xs text-[#64748b] block mb-1">Vazão Q (L/s)</label>
+            <input class="inp w-full text-xs" type="number" id="el-q" value="20" step="1"></div>
+          <div><label class="text-xs text-[#64748b] block mb-1">Altura Manométrica HMT (m)</label>
+            <input class="inp w-full text-xs" type="number" id="el-hmt" value="25" step="1"></div>
+          <div><label class="text-xs text-[#64748b] block mb-1">Rendimento η (%)</label>
+            <input class="inp w-full text-xs" type="number" id="el-eta" value="75" step="1"></div>
+          <div><label class="text-xs text-[#64748b] block mb-1">Desnível Geométrico Hg (m)</label>
+            <input class="inp w-full text-xs" type="number" id="el-hg" value="20" step="1"></div>
+          <div><label class="text-xs text-[#64748b] block mb-1">Comprimento Recalque (m)</label>
+            <input class="inp w-full text-xs" type="number" id="el-lr" value="300" step="10"></div>
+          <div><label class="text-xs text-[#64748b] block mb-1">Diâmetro Recalque (mm)</label>
+            <input class="inp w-full text-xs" type="number" id="el-dr" value="100" step="25"></div>
+        </div>
+        <button onclick="calcElevatoria()" class="btn btn-blue w-full mt-3 text-sm"><i class="fa-solid fa-calculator mr-1"></i>Calcular</button>
+        <div id="el-result" class="hidden mt-3 p-3 rounded-lg border border-[#1e2d45] text-xs space-y-1" style="background:#020408">
+          <div class="flex justify-between"><span class="text-[#64748b]">Potência Bomba:</span><span id="el-r-pot" class="font-bold text-[#00e87a]">-</span></div>
+          <div class="flex justify-between"><span class="text-[#64748b]">Velocidade no Recalque:</span><span id="el-r-vel" class="font-bold">-</span></div>
+          <div class="flex justify-between"><span class="text-[#64748b]">Perda de Carga Total:</span><span id="el-r-hf" class="font-bold">-</span></div>
+          <div class="flex justify-between"><span class="text-[#64748b]">HMT Total:</span><span id="el-r-hmt" class="font-bold">-</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Topografia / Perfil -->
+    <div id="h-panel-topografia" class="sub-panel">
+      <div class="card p-4">
+        <h3 class="text-xs text-[#64748b] uppercase tracking-wide mb-3">Perfil Longitudinal — Upload CSV</h3>
+        <p class="text-xs text-[#64748b] mb-3">CSV com colunas: <code>dist,cota_terreno,cota_projeto</code> (cota_projeto opcional)</p>
+        <div class="flex gap-2 mb-4">
+          <input type="file" id="topo-file" accept=".csv" class="inp text-xs flex-1" onchange="loadTopoCSV(event)">
+          <button onclick="demoTopoData()" class="btn btn-ghost text-xs">Demo</button>
+        </div>
+        <svg id="topo-svg" class="perfil-svg" viewBox="0 0 800 180" preserveAspectRatio="none">
+          <text x="400" y="95" text-anchor="middle" fill="#475569">Carregue um CSV para visualizar o perfil</text>
+        </svg>
+        <div id="topo-stats" class="mt-2 text-xs text-[#64748b] flex gap-6"></div>
       </div>
     </div>
   </section>
@@ -543,15 +767,60 @@
     </div>
   </section>
 
-  <!-- ════════ SECTION: NÚCLEOS ════════ -->
+  <!-- ════════ SECTION: GIS & NÚCLEOS ════════ -->
   <section id="section-nucleos" class="section">
+    <!-- Toolbar -->
     <div class="flex items-center gap-2 mb-4 flex-wrap">
+      <input class="inp text-xs w-40" placeholder="Cidade / UE..." id="gis-cidade" value="Santos">
       <input class="inp text-xs w-44" placeholder="Buscar tag/nome..." oninput="filterNucleos(this.value)" id="nf-text">
       <select class="inp text-xs w-32" onchange="filterNucleos(null,this.value)" id="nf-urg">
         <option value="">Todas urgências</option><option>Critico</option><option>Alto</option><option>Medio</option><option>Baixo</option>
       </select>
-      <button onclick="saveNucleosToSupabase()" class="btn btn-blue text-xs ml-auto"><i class="fa-solid fa-cloud-upload-alt mr-1"></i>Salvar no Supabase</button>
+      <div class="flex gap-2 ml-auto">
+        <label class="btn btn-ghost text-xs cursor-pointer">
+          <i class="fa-solid fa-upload mr-1"></i>Shapefile ZIP
+          <input type="file" id="gis-shp-file" class="hidden" accept=".zip" onchange="loadShapefile(event)">
+        </label>
+        <button onclick="exportGeoJSON()" class="btn btn-ghost text-xs"><i class="fa-solid fa-map mr-1"></i>Export GeoJSON</button>
+        <button onclick="saveNucleosToSupabase()" class="btn btn-blue text-xs"><i class="fa-solid fa-cloud-upload-alt mr-1"></i>Salvar</button>
+      </div>
     </div>
+
+    <!-- KPIs GIS -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
+      <div class="metric-card text-center">
+        <p class="text-xs text-[#64748b] mb-1">Núcleos</p>
+        <p class="text-2xl font-bold text-[#3b82f6]" id="gis-kpi-nuc">83</p>
+      </div>
+      <div class="metric-card text-center">
+        <p class="text-xs text-[#64748b] mb-1">Total Ligações</p>
+        <p class="text-2xl font-bold text-[#00e87a]" id="gis-kpi-lig">—</p>
+      </div>
+      <div class="metric-card text-center">
+        <p class="text-xs text-[#64748b] mb-1">Extensão Total</p>
+        <p class="text-2xl font-bold text-[#f59e0b]" id="gis-kpi-ext">—</p>
+      </div>
+      <div class="metric-card text-center">
+        <p class="text-xs text-[#64748b] mb-1">Custo Estimado</p>
+        <p class="text-2xl font-bold" id="gis-kpi-custo">—</p>
+      </div>
+    </div>
+
+    <!-- Mapa Leaflet -->
+    <div class="card p-4 mb-4">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-xs text-[#64748b] uppercase tracking-wide">Mapa Interativo — Núcleos por Urgência</h3>
+        <div class="flex gap-3 text-xs">
+          <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-sm inline-block" style="background:#ef4444"></span>Crítico</span>
+          <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-sm inline-block" style="background:#f59e0b"></span>Alto</span>
+          <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-sm inline-block" style="background:#eab308"></span>Médio</span>
+          <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-sm inline-block" style="background:#22c55e"></span>Baixo</span>
+        </div>
+      </div>
+      <div id="gis-map"></div>
+    </div>
+
+    <!-- Tabela -->
     <div class="card p-4 overflow-x-auto">
       <table class="tbl"><thead><tr>
         <th>TAG</th><th>Nome</th><th class="text-right">Lig</th><th class="text-right">Ext m</th>
@@ -587,6 +856,286 @@
         <th class="text-center">Urgência</th><th class="text-center">Fase</th>
       </tr></thead>
       <tbody id="equipe-tbody"></tbody></table>
+    </div>
+  </section>
+
+  <!-- ════════ SECTION: NS — NOTAS DE SERVIÇO ════════ -->
+  <section id="section-ns" class="section">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+      <div class="card p-4 md:col-span-1">
+        <h3 class="text-xs text-[#64748b] uppercase tracking-wide mb-3"><i class="fa-solid fa-file-contract mr-1"></i>Nova Nota de Serviço</h3>
+        <div class="space-y-2">
+          <div><label class="text-xs text-[#64748b] block mb-1">NS Número *</label>
+            <input class="inp w-full text-xs" id="ns-num" placeholder="NS-001"></div>
+          <div class="grid grid-cols-2 gap-2">
+            <div><label class="text-xs text-[#64748b] block mb-1">PV Inicial</label>
+              <input class="inp w-full text-xs" id="ns-pvi" placeholder="PV-01"></div>
+            <div><label class="text-xs text-[#64748b] block mb-1">PV Final</label>
+              <input class="inp w-full text-xs" id="ns-pvf" placeholder="PV-02"></div>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div><label class="text-xs text-[#64748b] block mb-1">Extensão (m)</label>
+              <input class="inp w-full text-xs" type="number" id="ns-ext" value="50" oninput="renderPerfilNS()"></div>
+            <div><label class="text-xs text-[#64748b] block mb-1">Diâmetro (mm)</label>
+              <select class="inp w-full text-xs" id="ns-diam">
+                <option>100</option><option>150</option><option selected>200</option><option>250</option><option>300</option>
+              </select></div>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div><label class="text-xs text-[#64748b] block mb-1">Material</label>
+              <select class="inp w-full text-xs" id="ns-mat">
+                <option>PVC</option><option>PEAD</option><option>Concreto</option><option>Cerâmica</option>
+              </select></div>
+            <div><label class="text-xs text-[#64748b] block mb-1">Status</label>
+              <select class="inp w-full text-xs" id="ns-status">
+                <option value="pendente">Pendente</option>
+                <option value="em_execucao">Em Execução</option>
+                <option value="concluido">Concluído</option>
+                <option value="validado">Validado</option>
+              </select></div>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div><label class="text-xs text-[#64748b] block mb-1">Cota Ini Terreno (m)</label>
+              <input class="inp w-full text-xs" type="number" id="ns-ct-ini" value="5.0" step="0.1" oninput="renderPerfilNS()"></div>
+            <div><label class="text-xs text-[#64748b] block mb-1">Cota Fin Terreno (m)</label>
+              <input class="inp w-full text-xs" type="number" id="ns-ct-fin" value="3.5" step="0.1" oninput="renderPerfilNS()"></div>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div><label class="text-xs text-[#64748b] block mb-1">Prof. Ini (m)</label>
+              <input class="inp w-full text-xs" type="number" id="ns-prof-ini" value="1.2" step="0.1" oninput="renderPerfilNS()"></div>
+            <div><label class="text-xs text-[#64748b] block mb-1">Prof. Fin (m)</label>
+              <input class="inp w-full text-xs" type="number" id="ns-prof-fin" value="1.5" step="0.1" oninput="renderPerfilNS()"></div>
+          </div>
+        </div>
+        <button onclick="saveNS()" class="btn btn-green w-full mt-3 text-sm"><i class="fa-solid fa-floppy-disk mr-1"></i>Salvar NS</button>
+      </div>
+      <div class="md:col-span-2 space-y-4">
+        <div class="card p-4">
+          <h3 class="text-xs text-[#64748b] uppercase tracking-wide mb-3"><i class="fa-solid fa-chart-line mr-1"></i>Perfil Longitudinal</h3>
+          <svg id="ns-perfil-svg" class="perfil-svg" viewBox="0 0 800 180">
+            <text x="400" y="95" text-anchor="middle" fill="#475569">Preencha os dados para visualizar</text>
+          </svg>
+        </div>
+        <div class="card p-4">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-xs text-[#64748b] uppercase tracking-wide">Notas de Serviço</h3>
+            <div class="flex gap-2">
+              <select class="inp text-xs w-32" id="ns-filter-status" onchange="loadNS()">
+                <option value="">Todos</option><option value="pendente">Pendente</option>
+                <option value="em_execucao">Em Execução</option><option value="concluido">Concluído</option>
+                <option value="validado">Validado</option>
+              </select>
+              <button onclick="loadNS()" class="btn btn-ghost text-xs"><i class="fa-solid fa-rotate-right"></i></button>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="tbl text-xs"><thead><tr>
+              <th>NS Nº</th><th>PV Ini</th><th>PV Fin</th><th class="text-right">Ext (m)</th>
+              <th class="text-right">Ø mm</th><th>Material</th><th>Status</th><th></th>
+            </tr></thead>
+            <tbody id="ns-tbody"><tr><td colspan="8" class="text-center text-[#64748b] py-4">Carregando...</td></tr></tbody>
+            </table>
+          </div>
+          <div class="mt-2 text-xs text-[#64748b]">Total: <span id="ns-total-ext">0</span> m · <span id="ns-count">0</span> notas</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ SECTION: RDO ════════ -->
+  <section id="section-rdo" class="section">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+      <div class="card p-4">
+        <h3 class="text-xs mb-3" style="font-family:'Space Mono',monospace;color:#6e8fae;text-transform:uppercase;letter-spacing:2px">Lançamento Diário</h3>
+        <div class="space-y-2">
+          <div class="grid grid-cols-2 gap-2">
+            <div><label class="text-xs text-[#64748b] block mb-1">Data</label>
+              <input class="inp w-full text-xs" type="date" id="rdo-data"></div>
+            <div><label class="text-xs text-[#64748b] block mb-1">Equipe</label>
+              <select class="inp w-full text-xs" id="rdo-equipe">
+                <option value="1">Equipe 1</option><option value="2">Equipe 2</option>
+                <option value="3">Equipe 3</option><option value="4">Equipe 4</option><option value="5">Equipe 5</option>
+              </select></div>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div><label class="text-xs text-[#64748b] block mb-1">Produção (m)</label>
+              <input class="inp w-full text-xs" type="number" id="rdo-prod" value="0" step="0.5"></div>
+            <div><label class="text-xs text-[#64748b] block mb-1">Ligações</label>
+              <input class="inp w-full text-xs" type="number" id="rdo-lig" value="0"></div>
+          </div>
+          <div><label class="text-xs text-[#64748b] block mb-1">Clima</label>
+            <select class="inp w-full text-xs" id="rdo-clima">
+              <option value="bom">Bom</option><option value="nublado">Nublado</option>
+              <option value="chuva">Chuva</option><option value="parado">Parado</option>
+            </select></div>
+          <div><label class="text-xs text-[#64748b] block mb-1">Meta diária (m)</label>
+            <input class="inp w-full text-xs" type="number" id="rdo-meta" value="6" step="0.5"></div>
+          <div><label class="text-xs text-[#64748b] block mb-1">Observações</label>
+            <textarea class="inp w-full text-xs" id="rdo-obs" rows="2" placeholder="Impedimentos, intercorrências..."></textarea></div>
+        </div>
+        <button onclick="saveRDO()" class="btn btn-green w-full mt-3 text-sm"><i class="fa-solid fa-floppy-disk mr-1"></i>Registrar RDO</button>
+      </div>
+      <div class="md:col-span-2 space-y-4">
+        <div class="grid grid-cols-3 gap-3">
+          <div class="metric-card text-center">
+            <p class="text-xs text-[#64748b] mb-1">Prod. Acumulada</p>
+            <p class="text-2xl font-bold text-[#00e87a] font-mono" id="rdo-kpi-prod">0 m</p>
+          </div>
+          <div class="metric-card text-center">
+            <p class="text-xs text-[#64748b] mb-1">SPI</p>
+            <p class="text-2xl font-bold font-mono" id="rdo-kpi-spi">—</p>
+          </div>
+          <div class="metric-card text-center">
+            <p class="text-xs text-[#64748b] mb-1">Registros</p>
+            <p class="text-2xl font-bold text-[#3b82f6] font-mono" id="rdo-kpi-count">0</p>
+          </div>
+        </div>
+        <div class="card p-4">
+          <h3 class="text-xs text-[#64748b] uppercase tracking-wide mb-2">Curva S — Produção Acumulada</h3>
+          <canvas id="ch-rdo-curva" height="120"></canvas>
+        </div>
+      </div>
+    </div>
+    <div class="card p-4 mb-4">
+      <h3 class="text-xs text-[#64748b] uppercase tracking-wide mb-3">Mapa de Calor — Produção dia × Equipe</h3>
+      <div id="rdo-heatmap" class="overflow-x-auto"></div>
+    </div>
+    <div class="card p-4">
+      <h3 class="text-xs mb-2" style="font-family:'Space Mono',monospace;color:#6e8fae;text-transform:uppercase">SUPERLOG</h3>
+      <div class="superlog" id="rdo-superlog">> Aguardando lançamentos RDO...<br>> Sistema pronto.</div>
+    </div>
+  </section>
+
+  <!-- ════════ SECTION: LPS ════════ -->
+  <section id="section-lps" class="section">
+    <div class="grid grid-cols-3 gap-3 mb-4">
+      <div class="metric-card text-center">
+        <p class="text-xs text-[#64748b] mb-1">PPC Geral</p>
+        <p class="text-3xl font-bold font-mono ppc-badge" id="lps-ppc-geral">—%</p>
+      </div>
+      <div class="metric-card text-center">
+        <p class="text-xs text-[#64748b] mb-1">Comprometidas</p>
+        <p class="text-2xl font-bold text-[#3b82f6] font-mono" id="lps-total-comp">0</p>
+      </div>
+      <div class="metric-card text-center">
+        <p class="text-xs text-[#64748b] mb-1">Concluídas</p>
+        <p class="text-2xl font-bold text-[#22c55e] font-mono" id="lps-total-conc">0</p>
+      </div>
+    </div>
+    <div id="lps-weeks-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4"></div>
+    <div class="card p-4 mb-4">
+      <h3 class="text-xs text-[#64748b] uppercase tracking-wide mb-3">Adicionar Tarefa</h3>
+      <div class="flex flex-wrap gap-2 items-end">
+        <div><label class="text-xs text-[#64748b] block mb-1">Semana ISO</label>
+          <input class="inp text-xs w-28" id="lps-new-semana" placeholder="2026-W12"></div>
+        <div><label class="text-xs text-[#64748b] block mb-1">Tarefa</label>
+          <input class="inp text-xs w-52" id="lps-new-task" placeholder="Instalar PV-05 a PV-06"></div>
+        <div><label class="text-xs text-[#64748b] block mb-1">Responsável</label>
+          <input class="inp text-xs w-32" id="lps-new-resp" placeholder="Equipe 1"></div>
+        <button onclick="lpsAddTask()" class="btn btn-blue text-xs">+ Adicionar</button>
+      </div>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="card p-4">
+        <h3 class="text-xs text-[#64748b] uppercase tracking-wide mb-3">PPC por Semana</h3>
+        <canvas id="ch-lps-ppc" height="160"></canvas>
+      </div>
+      <div class="card p-4">
+        <h3 class="text-xs text-[#64748b] uppercase tracking-wide mb-3">Causas de Não-Conclusão</h3>
+        <canvas id="ch-lps-causas" height="160"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ SECTION: BIM & IFC ════════ -->
+  <section id="section-bim" class="section">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+      <div class="card p-4">
+        <h3 class="text-xs text-[#64748b] uppercase tracking-wide mb-3"><i class="fa-solid fa-cubes mr-1"></i>Upload IFC</h3>
+        <div class="border-2 border-dashed rounded-xl p-6 text-center cursor-pointer mb-3"
+             style="border-color:var(--border)" onclick="document.getElementById('bim-file').click()">
+          <i class="fa-solid fa-file-import text-2xl text-[#64748b] mb-2 block"></i>
+          <p class="text-xs text-[#64748b]">Clique ou arraste um arquivo .IFC</p>
+          <input type="file" id="bim-file" class="hidden" accept=".ifc" onchange="loadIFC(event)">
+        </div>
+        <div id="bim-status" class="text-xs text-[#64748b]">Nenhum arquivo carregado.</div>
+        <button onclick="exportIFCcsv()" class="btn btn-ghost text-xs w-full mt-3"><i class="fa-solid fa-file-csv mr-1"></i>Exportar CSV (LOD 500)</button>
+      </div>
+      <div class="card p-4">
+        <h3 class="text-xs text-[#64748b] uppercase tracking-wide mb-3">Elementos por Tipo</h3>
+        <div id="bim-types-list" class="space-y-1 max-h-72 overflow-y-auto">
+          <p class="text-xs text-[#64748b]">Faça o upload de um arquivo IFC.</p>
+        </div>
+        <div class="mt-3 text-xs text-[#64748b]">Total: <span id="bim-total-el" class="font-bold text-[#e2e8f0]">0</span> elementos</div>
+      </div>
+    </div>
+    <div class="card p-4">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-xs text-[#64748b] uppercase tracking-wide">Lista de Elementos</h3>
+        <input class="inp text-xs w-40" id="bim-filter" placeholder="Filtrar por tipo..." oninput="filterBIM(this.value)">
+      </div>
+      <div class="overflow-x-auto max-h-80 overflow-y-auto">
+        <table class="tbl text-xs"><thead><tr>
+          <th>#</th><th>GUID</th><th>Tipo IFC</th><th>Nome</th><th>LOD</th>
+        </tr></thead>
+        <tbody id="bim-tbody"><tr><td colspan="5" class="text-center text-[#64748b] py-4">Carregue um arquivo IFC</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ SECTION: pro_sane ════════ -->
+  <section id="section-prosane" class="section">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+      <div class="card p-4 flex flex-col items-center text-center">
+        <div class="w-16 h-16 rounded-xl mb-3 flex items-center justify-center text-3xl" style="background:#1e3a5f">🔧</div>
+        <h3 class="font-bold text-sm mb-1">pro_sane</h3>
+        <p class="text-xs text-[#64748b] mb-3">Biblioteca AutoCAD / Civil 3D para saneamento. Scripts LISP compilados, menus CUI/CUIX e DWGs padrão SABESP.</p>
+        <div class="space-y-2 w-full text-xs">
+          <div class="flex justify-between border-b border-[#1e2d45] py-1"><span class="text-[#64748b]">Scripts FAS</span><span class="font-bold">18</span></div>
+          <div class="flex justify-between border-b border-[#1e2d45] py-1"><span class="text-[#64748b]">Menus CUI</span><span class="font-bold">6</span></div>
+          <div class="flex justify-between border-b border-[#1e2d45] py-1"><span class="text-[#64748b]">DWGs Padrão</span><span class="font-bold">8</span></div>
+          <div class="flex justify-between py-1"><span class="text-[#64748b]">Planilhas</span><span class="font-bold">4</span></div>
+        </div>
+      </div>
+      <div class="card p-4 md:col-span-2">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-xs text-[#64748b] uppercase tracking-wide">Scripts FAS — Comandos LISP</h3>
+          <input class="inp text-xs w-36" id="fas-filter" placeholder="Filtrar..." oninput="filterFAS(this.value)">
+        </div>
+        <div class="overflow-x-auto max-h-72 overflow-y-auto">
+          <table class="tbl text-xs"><thead><tr>
+            <th>Arquivo</th><th>Comando</th><th>Descrição</th><th class="text-center">Ação</th>
+          </tr></thead>
+          <tbody id="fas-tbody"></tbody></table>
+        </div>
+      </div>
+    </div>
+    <div class="card p-4 mb-4">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-xs text-[#64748b] uppercase tracking-wide">Tabela de Tubos e Caixas</h3>
+        <div class="flex gap-2">
+          <select class="inp text-xs w-32" id="dat-filter-mat" onchange="filterDAT()">
+            <option value="">Todos Materiais</option>
+            <option>PVC</option><option>PEAD</option><option>Concreto</option><option>Cerâmica</option><option>FoFo</option>
+          </select>
+          <select class="inp text-xs w-28" id="dat-filter-tipo" onchange="filterDAT()">
+            <option value="">Todos Tipos</option>
+            <option>Tubo</option><option>Caixa</option><option>PV</option><option>Conexão</option>
+          </select>
+        </div>
+      </div>
+      <div class="overflow-x-auto max-h-64 overflow-y-auto">
+        <table class="tbl text-xs"><thead><tr>
+          <th>Item</th><th>Material</th><th>Tipo</th><th class="text-right">DN (mm)</th>
+          <th>Norma</th><th class="text-right">Preço Ref (R$)</th>
+        </tr></thead>
+        <tbody id="dat-tbody"></tbody></table>
+      </div>
+    </div>
+    <div class="card p-4">
+      <h3 class="text-xs text-[#64748b] uppercase tracking-wide mb-3">Menus CUI/CUIX — AutoCAD / Civil 3D</h3>
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-3" id="cui-grid"></div>
     </div>
   </section>
 
@@ -1234,19 +1783,24 @@ function calcManning(){
   const V=(1/n)*Math.pow(Rh,2/3)*Math.pow(I,.5);
   const Q=V*A*1000;
   const Re=V*D/1e-6;
+  // Tensão trativa (NBR 9649): τ = γ × Rh × I (Pa), γ_água = 9810 N/m³
+  const tau = 9810 * Rh * I;
   document.getElementById("r-v").textContent=`${V.toFixed(3)} m/s`;
   document.getElementById("r-q").textContent=`${Q.toFixed(2)} L/s`;
   document.getElementById("r-rh").textContent=`${(Rh*100).toFixed(1)} cm`;
   document.getElementById("r-reg").textContent=Re<2300?"Laminar":Re<4000?"Transição":"Turbulento";
+  const tauEl = document.getElementById("r-tau");
+  if(tauEl) tauEl.textContent=`${tau.toFixed(2)} Pa ${tau>=1.0?'✓':'✗ <1.0 Pa'}`;
   let ok=true, msgs=[];
   if(tipo==="ES"){
-    if(V<0.65){msgs.push("⚠ V < 0,65 m/s (auto-limpeza)");ok=false;}
-    if(V>5.0){msgs.push("⚠ V > 5,0 m/s (erosão)");ok=false;}
+    if(V<0.65){msgs.push("⚠ V < 0,65 m/s");ok=false;}
+    if(V>5.0){msgs.push("⚠ V > 5,0 m/s");ok=false;}
     if(lp>0.75){msgs.push("⚠ Lâmina > 75%");ok=false;}
     if(I*100<0.5){msgs.push("⚠ Dec < 0,5%");ok=false;}
+    if(tau<1.0){msgs.push("⚠ τ < 1,0 Pa (insuf. auto-limpeza)");ok=false;}
   }
   const r=document.getElementById("r-nbr");
-  r.innerHTML=ok?'<span class="text-green-400">✓ Dentro dos limites normativos</span>':'<span class="text-red-400">'+msgs.join(" · ")+'</span>';
+  r.innerHTML=ok?'<span class="text-green-400">✓ Dentro dos limites normativos NBR 9649</span>':'<span class="text-red-400">'+msgs.join(" · ")+'</span>';
   r.style.background=ok?"#22c55e15":"#ef444415";
   document.getElementById("h-result").classList.remove("hidden");
 }
@@ -1955,6 +2509,755 @@ const fmtDate = s => {
 // ─────────────────────────────────────────────────
 // INIT
 // ─────────────────────────────────────────────────
+// ═══════════════════════════════════════════════════
+// v2.0 — HYDRONETWORK SUB-TABS
+// ═══════════════════════════════════════════════════
+function hTab(name, el) {
+  document.querySelectorAll('#section-hidraulica .sub-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('#section-hidraulica .sub-panel').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('h-panel-' + name).classList.add('active');
+}
+
+// Água — Hazen-Williams
+function calcAgua() {
+  const D = +document.getElementById('ag-diam').value / 1000; // m
+  const Q = +document.getElementById('ag-q').value / 1000;   // m³/s
+  const L = +document.getElementById('ag-L').value;
+  const C = +document.getElementById('ag-C').value;
+  const Pent = +document.getElementById('ag-pent').value;
+  const dz = +document.getElementById('ag-dz').value;
+  const A = Math.PI * D * D / 4;
+  const V = Q / A;
+  const R = D / 4;
+  // Hazen-Williams: hf = 10.643 * L * Q^1.852 / (C^1.852 * D^4.87)
+  const hf = 10.643 * L * Math.pow(Q, 1.852) / (Math.pow(C, 1.852) * Math.pow(D, 4.87));
+  const Pres = Pent - hf - dz;
+  const el = document.getElementById('ag-result');
+  el.classList.remove('hidden');
+  document.getElementById('ag-r-v').textContent = V.toFixed(3) + ' m/s';
+  document.getElementById('ag-r-hf').textContent = hf.toFixed(2) + ' m';
+  document.getElementById('ag-r-pres').textContent = Pres.toFixed(2) + ' mca';
+  const nbr = document.getElementById('ag-r-nbr');
+  const ok = V >= 0.6 && V <= 3.0 && Pres >= 10;
+  nbr.className = 'mt-1 p-2 rounded text-xs ' + (ok ? 'text-[#22c55e]' : 'text-[#ef4444]');
+  nbr.textContent = ok ? '✓ NBR 12218 — Atende (V e Pressão OK)' :
+    `✗ NBR 12218 — ${V < 0.6 ? 'V muito baixa' : V > 3.0 ? 'V muito alta' : ''}${Pres < 10 ? ' · Pressão residual < 10 mca' : ''}`;
+}
+
+// Drenagem — Método Racional (IDF São Paulo)
+function calcDrenagem() {
+  const C = +document.getElementById('dr-C').value;
+  const A = +document.getElementById('dr-A').value;  // ha
+  const tc = +document.getElementById('dr-tc').value; // min
+  const TR = +document.getElementById('dr-TR').value;
+  // IDF SP: i = 1682 * TR^0.168 / (tc + 14.387)^0.885
+  const i = 1682 * Math.pow(TR, 0.168) / Math.pow(tc + 14.387, 0.885);
+  const Q = C * i * A / 360; // m³/s
+  const el = document.getElementById('dr-result');
+  el.classList.remove('hidden');
+  document.getElementById('dr-r-i').textContent = i.toFixed(2) + ' mm/h';
+  document.getElementById('dr-r-q').textContent = Q.toFixed(4) + ' m³/s';
+  document.getElementById('dr-r-ql').textContent = (Q * 1000).toFixed(2) + ' L/s';
+}
+
+// EPANET-lite
+const epNodes = [], epLinks = [];
+function epAddNode() {
+  const id = document.getElementById('ep-nid').value.trim();
+  const elev = +document.getElementById('ep-nelev').value;
+  const dem = +document.getElementById('ep-ndem').value;
+  if (!id) { notify('Informe ID do nó', 'warn'); return; }
+  epNodes.push({ id, elev, dem });
+  document.getElementById('ep-nodes-list').innerHTML = epNodes.map((n, i) =>
+    `<div class="flex justify-between p-1 rounded text-xs" style="background:var(--card2)">
+      <span class="font-mono text-[#3b82f6]">${n.id}</span>
+      <span>Elev: ${n.elev}m | Dem: ${n.dem} L/s</span>
+      <button onclick="epNodes.splice(${i},1);epAddNode();epAddNode();" class="text-[#ef4444] text-xs ml-2">×</button>
+    </div>`).join('');
+  ['ep-nid','ep-nelev','ep-ndem'].forEach(i => document.getElementById(i).value = '');
+}
+function epAddLink() {
+  const n1 = document.getElementById('ep-lno1').value.trim();
+  const n2 = document.getElementById('ep-lno2').value.trim();
+  const d = +document.getElementById('ep-ldiam').value;
+  const L = +document.getElementById('ep-llen').value;
+  if (!n1 || !n2) { notify('Informe Nó1 e Nó2', 'warn'); return; }
+  epLinks.push({ n1, n2, d, L });
+  document.getElementById('ep-links-list').innerHTML = epLinks.map((l, i) =>
+    `<div class="flex justify-between p-1 rounded text-xs" style="background:var(--card2)">
+      <span class="font-mono text-[#22c55e]">${l.n1} → ${l.n2}</span>
+      <span>Ø${l.d}mm · ${l.L}m</span>
+      <button onclick="epLinks.splice(${i},1);" class="text-[#ef4444] ml-2">×</button>
+    </div>`).join('');
+  ['ep-lno1','ep-lno2','ep-ldiam','ep-llen'].forEach(i => document.getElementById(i).value = '');
+}
+function epCalc() {
+  if (!epNodes.length || !epLinks.length) { notify('Adicione nós e links', 'warn'); return; }
+  // Cálculo simplificado: pressão = elevação do nó de reservatório - hf acumulada
+  const res = document.getElementById('ep-results');
+  let html = '<table class="tbl text-xs"><thead><tr><th>Nó</th><th>Cota (m)</th><th>Dem. (L/s)</th><th>Pressão est. (mca)</th></tr></thead><tbody>';
+  const maxElev = Math.max(...epNodes.map(n => n.elev));
+  epNodes.forEach(n => {
+    const hf = epLinks.filter(l => l.n1 === n.id || l.n2 === n.id).reduce((s, l) => {
+      const Q = n.dem / 1000; const D = l.d / 1000; const C = 130;
+      return s + 10.643 * l.L * Math.pow(Math.max(Q, 0.0001), 1.852) / (Math.pow(C, 1.852) * Math.pow(D, 4.87));
+    }, 0);
+    const p = maxElev - n.elev - hf;
+    html += `<tr><td class="font-mono text-[#3b82f6]">${n.id}</td><td>${n.elev}</td><td>${n.dem}</td>
+      <td class="font-bold ${p >= 10 ? 'text-[#22c55e]' : 'text-[#ef4444]'}">${p.toFixed(1)}</td></tr>`;
+  });
+  res.innerHTML = html + '</tbody></table>';
+}
+
+// Elevatória
+function calcElevatoria() {
+  const Q = +document.getElementById('el-q').value / 1000; // m³/s
+  const Hg = +document.getElementById('el-hg').value;
+  const L = +document.getElementById('el-lr').value;
+  const D = +document.getElementById('el-dr').value / 1000;
+  const eta = +document.getElementById('el-eta').value / 100;
+  const A = Math.PI * D * D / 4;
+  const V = Q / A;
+  const C = 130; // Hazen-Williams ferro dúctil
+  const hf = 10.643 * L * Math.pow(Q, 1.852) / (Math.pow(C, 1.852) * Math.pow(D, 4.87));
+  const HMT = Hg + hf;
+  const P = (1000 * 9.81 * Q * HMT) / (eta * 1000); // kW
+  document.getElementById('el-result').classList.remove('hidden');
+  document.getElementById('el-r-pot').textContent = P.toFixed(2) + ' kW (' + (P * 1.341).toFixed(2) + ' HP)';
+  document.getElementById('el-r-vel').textContent = V.toFixed(3) + ' m/s';
+  document.getElementById('el-r-hf').textContent = hf.toFixed(2) + ' m';
+  document.getElementById('el-r-hmt').textContent = HMT.toFixed(2) + ' m';
+}
+
+// Topografia SVG
+function loadTopoCSV(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    const lines = e.target.result.trim().split('\n').slice(1);
+    const pts = lines.map(l => {
+      const [d, ct, cp] = l.split(/[,;]/);
+      return { d: +d, ct: +ct, cp: cp !== undefined ? +cp : null };
+    }).filter(p => !isNaN(p.d));
+    drawTopoSVG(pts);
+  };
+  reader.readAsText(file);
+}
+function demoTopoData() {
+  const pts = [];
+  for (let i = 0; i <= 20; i++) {
+    const d = i * 10;
+    const ct = 5 - i * 0.07 + Math.sin(i * 0.5) * 0.5;
+    const cp = 5 - i * 0.08;
+    pts.push({ d, ct, cp });
+  }
+  drawTopoSVG(pts);
+}
+function drawTopoSVG(pts) {
+  if (!pts.length) return;
+  const svg = document.getElementById('topo-svg');
+  const W = 800, H = 170, PAD = 40;
+  const maxD = Math.max(...pts.map(p => p.d));
+  const allCotas = pts.flatMap(p => p.cp !== null ? [p.ct, p.cp] : [p.ct]);
+  const minC = Math.min(...allCotas) - 0.5;
+  const maxC = Math.max(...allCotas) + 0.5;
+  const sx = d => PAD + (d / maxD) * (W - PAD * 2);
+  const sy = c => H - PAD - ((c - minC) / (maxC - minC)) * (H - PAD * 2);
+  const ptTer = pts.map(p => `${sx(p.d)},${sy(p.ct)}`).join(' ');
+  const hasPrj = pts.some(p => p.cp !== null);
+  const ptPrj = hasPrj ? pts.filter(p => p.cp !== null).map(p => `${sx(p.d)},${sy(p.cp)}`).join(' ') : '';
+  const dist = maxD.toFixed(0);
+  svg.innerHTML = `
+    <polyline points="${ptTer}" fill="none" stroke="#64748b" stroke-width="2"/>
+    ${hasPrj ? `<polyline points="${ptPrj}" fill="none" stroke="#3b82f6" stroke-width="2" stroke-dasharray="6,3"/>` : ''}
+    ${pts.filter((_, i) => i % 4 === 0).map(p =>
+      `<circle cx="${sx(p.d)}" cy="${sy(p.ct)}" r="3" fill="#64748b"/>
+       <text x="${sx(p.d)}" y="${sy(p.ct) - 6}" text-anchor="middle" font-size="8" fill="#94a3b8">${p.ct.toFixed(1)}</text>`
+    ).join('')}
+    <text x="${PAD}" y="${H - 5}" font-size="9" fill="#475569">0m</text>
+    <text x="${W - PAD - 20}" y="${H - 5}" font-size="9" fill="#475569">${dist}m</text>
+    <text x="10" y="${sy(minC + (maxC - minC) * 0.5)}" font-size="8" fill="#475569" transform="rotate(-90,10,${sy(minC + (maxC - minC) * 0.5)})">Cota (m)</text>
+    <line x1="${PAD}" y1="${H - PAD}" x2="${W - PAD}" y2="${H - PAD}" stroke="#1e2d45" stroke-width="1"/>
+    ${hasPrj ? '<rect x="10" y="10" width="60" height="28" rx="4" fill="#020408" stroke="#1e2d45"/><line x1="14" y1="18" x2="28" y2="18" stroke="#64748b" stroke-width="2"/><text x="30" y="21" font-size="8" fill="#94a3b8">Terreno</text><line x1="14" y1="30" x2="28" y2="30" stroke="#3b82f6" stroke-width="2" stroke-dasharray="4,2"/><text x="30" y="33" font-size="8" fill="#94a3b8">Projeto</text>' : ''}`;
+  document.getElementById('topo-stats').innerHTML = `<span>Extensão: <b>${dist}m</b></span><span>Cota min: <b>${Math.min(...allCotas).toFixed(2)}m</b></span><span>Cota max: <b>${Math.max(...allCotas).toFixed(2)}m</b></span>`;
+}
+
+// ═══════════════════════════════════════════════════
+// v2.0 — NS (NOTAS DE SERVIÇO)
+// ═══════════════════════════════════════════════════
+let nsData = JSON.parse(localStorage.getItem('ns_data') || '[]');
+
+function nsBadge(s) {
+  const map = { pendente: 'badge-pendente', em_execucao: 'badge-execucao', concluido: 'badge-concluido', validado: 'badge-validado' };
+  const lbl = { pendente: 'Pendente', em_execucao: 'Em Execução', concluido: 'Concluído', validado: 'Validado' };
+  return `<span class="badge ${map[s] || ''}">${lbl[s] || s}</span>`;
+}
+
+function renderPerfilNS() {
+  const ext = +document.getElementById('ns-ext').value || 50;
+  const ctIni = +document.getElementById('ns-ct-ini').value || 5;
+  const ctFin = +document.getElementById('ns-ct-fin').value || 3.5;
+  const profIni = +document.getElementById('ns-prof-ini').value || 1.2;
+  const profFin = +document.getElementById('ns-prof-fin').value || 1.5;
+  const cpIni = ctIni - profIni;
+  const cpFin = ctFin - profFin;
+  const svg = document.getElementById('ns-perfil-svg');
+  if (!svg) return;
+  const W = 800, H = 170, PAD = 50;
+  const allC = [ctIni, ctFin, cpIni, cpFin];
+  const minC = Math.min(...allC) - 0.3, maxC = Math.max(...allC) + 0.3;
+  const sy = c => H - PAD - ((c - minC) / (maxC - minC)) * (H - PAD * 2);
+  const x1 = PAD, x2 = W - PAD;
+  svg.innerHTML = `
+    <line x1="${x1}" y1="${sy(ctIni)}" x2="${x2}" y2="${sy(ctFin)}" stroke="#64748b" stroke-width="2"/>
+    <line x1="${x1}" y1="${sy(cpIni)}" x2="${x2}" y2="${sy(cpFin)}" stroke="#3b82f6" stroke-width="2.5" stroke-dasharray="8,4"/>
+    <circle cx="${x1}" cy="${sy(ctIni)}" r="5" fill="#64748b"/>
+    <circle cx="${x2}" cy="${sy(ctFin)}" r="5" fill="#64748b"/>
+    <circle cx="${x1}" cy="${sy(cpIni)}" r="5" fill="#3b82f6"/>
+    <circle cx="${x2}" cy="${sy(cpFin)}" r="5" fill="#3b82f6"/>
+    <text x="${x1}" y="${sy(ctIni) - 8}" font-size="10" fill="#94a3b8">${ctIni.toFixed(2)}</text>
+    <text x="${x2 - 30}" y="${sy(ctFin) - 8}" font-size="10" fill="#94a3b8">${ctFin.toFixed(2)}</text>
+    <text x="${x1}" y="${sy(cpIni) + 16}" font-size="10" fill="#3b82f6">${cpIni.toFixed(2)}</text>
+    <text x="${x2 - 30}" y="${sy(cpFin) + 16}" font-size="10" fill="#3b82f6">${cpFin.toFixed(2)}</text>
+    <text x="${(x1 + x2) / 2}" y="${H - 5}" font-size="9" fill="#475569" text-anchor="middle">${ext}m</text>
+    <line x1="${x1}" y1="${H - PAD}" x2="${x2}" y2="${H - PAD}" stroke="#1e2d45" stroke-width="1"/>
+    <line x1="${x1}" y1="${PAD}" x2="${x1}" y2="${H - PAD}" stroke="#1e2d45" stroke-width="1"/>
+    <rect x="W-120" y="8" width="110" height="40" rx="4" fill="#020408" stroke="#1e2d45"/>
+    <line x1="${W - 108}" y1="20" x2="${W - 90}" y2="20" stroke="#64748b" stroke-width="2"/>
+    <text x="${W - 88}" y="23" font-size="9" fill="#94a3b8">Terreno</text>
+    <line x1="${W - 108}" y1="34" x2="${W - 90}" y2="34" stroke="#3b82f6" stroke-width="2" stroke-dasharray="5,3"/>
+    <text x="${W - 88}" y="37" font-size="9" fill="#94a3b8">Projeto</text>`;
+}
+
+async function saveNS() {
+  const ns = document.getElementById('ns-num').value.trim();
+  if (!ns) { notify('Informe o número da NS', 'warn'); return; }
+  const row = {
+    id: crypto.randomUUID(),
+    ns_numero: ns,
+    pv_inicial: document.getElementById('ns-pvi').value.trim(),
+    pv_final: document.getElementById('ns-pvf').value.trim(),
+    extensao_m: +document.getElementById('ns-ext').value,
+    diametro_mm: +document.getElementById('ns-diam').value,
+    material: document.getElementById('ns-mat').value,
+    status: document.getElementById('ns-status').value,
+    created_at: new Date().toISOString()
+  };
+  if (sbClient) {
+    const { error } = await sbClient.from('notas_servico').insert([row]);
+    if (error) { notify('Erro ao salvar NS: ' + error.message, 'error'); return; }
+  } else {
+    nsData.push(row);
+    localStorage.setItem('ns_data', JSON.stringify(nsData));
+  }
+  notify(`NS ${ns} salva com sucesso!`, 'success');
+  document.getElementById('ns-num').value = '';
+  loadNS();
+}
+
+async function loadNS() {
+  const filter = document.getElementById('ns-filter-status').value;
+  let data = [];
+  if (sbClient) {
+    let q = sbClient.from('notas_servico').select('*').order('created_at', { ascending: false });
+    if (filter) q = q.eq('status', filter);
+    const { data: d } = await q;
+    data = d || [];
+  } else {
+    data = nsData.filter(n => !filter || n.status === filter);
+  }
+  const tbody = document.getElementById('ns-tbody');
+  if (!data.length) {
+    tbody.innerHTML = '<tr><td colspan="8" class="text-center text-[#64748b] py-4">Nenhuma NS encontrada</td></tr>';
+  } else {
+    tbody.innerHTML = data.map(n => `<tr>
+      <td class="font-mono text-[#3b82f6]">${n.ns_numero}</td>
+      <td>${n.pv_inicial || '—'}</td><td>${n.pv_final || '—'}</td>
+      <td class="text-right">${n.extensao_m || '—'}</td>
+      <td class="text-right">${n.diametro_mm || '—'}</td>
+      <td>${n.material || '—'}</td>
+      <td>${nsBadge(n.status)}</td>
+      <td><button onclick="deleteNS('${n.id}')" class="text-[#ef4444] text-xs hover:opacity-70"><i class="fa-solid fa-trash"></i></button></td>
+    </tr>`).join('');
+  }
+  const total = data.reduce((s, n) => s + (n.extensao_m || 0), 0);
+  document.getElementById('ns-total-ext').textContent = total.toFixed(0);
+  document.getElementById('ns-count').textContent = data.length;
+}
+
+async function deleteNS(id) {
+  if (sbClient) {
+    await sbClient.from('notas_servico').delete().eq('id', id);
+  } else {
+    nsData = nsData.filter(n => n.id !== id);
+    localStorage.setItem('ns_data', JSON.stringify(nsData));
+  }
+  loadNS();
+}
+
+// ═══════════════════════════════════════════════════
+// v2.0 — RDO (RELATÓRIO DIÁRIO DE OBRA)
+// ═══════════════════════════════════════════════════
+let rdoData = JSON.parse(localStorage.getItem('rdo_data') || '[]');
+let rdoCurvaChart = null;
+
+function rdoLog(msg, tipo = 'ok') {
+  const log = document.getElementById('rdo-superlog');
+  if (!log) return;
+  const ts = new Date().toLocaleTimeString('pt-BR');
+  const cls = { ok: 'log-ok', warn: 'log-warn', err: 'log-err', info: 'log-info' }[tipo] || 'log-ok';
+  log.innerHTML = `<span class="${cls}">> [${ts}] ${msg}</span>\n` + log.innerHTML;
+}
+
+async function saveRDO() {
+  const data = document.getElementById('rdo-data').value;
+  if (!data) { notify('Informe a data', 'warn'); return; }
+  const prod = +document.getElementById('rdo-prod').value;
+  const meta = +document.getElementById('rdo-meta').value || 6;
+  const row = {
+    id: crypto.randomUUID(),
+    data,
+    equipe_number: +document.getElementById('rdo-equipe').value,
+    producao_m: prod,
+    ligacoes_dia: +document.getElementById('rdo-lig').value,
+    clima: document.getElementById('rdo-clima').value,
+    observacoes: document.getElementById('rdo-obs').value,
+    spi: meta > 0 ? +(prod / meta).toFixed(4) : null,
+    created_at: new Date().toISOString()
+  };
+  if (sbClient) {
+    const { error } = await sbClient.from('rdos').insert([row]);
+    if (error) { notify('Erro RDO: ' + error.message, 'error'); return; }
+  } else {
+    rdoData.push(row);
+    localStorage.setItem('rdo_data', JSON.stringify(rdoData));
+  }
+  const spiStr = row.spi !== null ? row.spi.toFixed(2) : '—';
+  rdoLog(`Equipe ${row.equipe_number} · ${prod}m · SPI ${spiStr} · ${row.clima}`, prod >= meta ? 'ok' : prod >= meta * 0.7 ? 'warn' : 'err');
+  notify(`RDO salvo — ${prod}m produzidos (SPI ${spiStr})`, 'success');
+  renderRDO();
+}
+
+async function renderRDO() {
+  let data = [];
+  if (sbClient) {
+    const { data: d } = await sbClient.from('rdos').select('*').order('data');
+    data = d || [];
+  } else {
+    data = [...rdoData].sort((a, b) => a.data.localeCompare(b.data));
+  }
+  const total = data.reduce((s, r) => s + (r.producao_m || 0), 0);
+  document.getElementById('rdo-kpi-prod').textContent = total.toFixed(0) + ' m';
+  document.getElementById('rdo-kpi-count').textContent = data.length;
+  const lastSpi = data.length ? data[data.length - 1].spi : null;
+  const spiEl = document.getElementById('rdo-kpi-spi');
+  spiEl.textContent = lastSpi !== null ? lastSpi.toFixed(2) : '—';
+  spiEl.className = 'text-2xl font-bold font-mono ' + (lastSpi === null ? '' : lastSpi >= 1 ? 'text-[#22c55e]' : lastSpi >= 0.8 ? 'text-[#f59e0b]' : 'text-[#ef4444]');
+  // Curva S
+  const labels = [...new Set(data.map(r => r.data))].sort();
+  let acc = 0;
+  const acumData = labels.map(d => {
+    acc += data.filter(r => r.data === d).reduce((s, r) => s + (r.producao_m || 0), 0);
+    return acc;
+  });
+  if (rdoCurvaChart) rdoCurvaChart.destroy();
+  const ctx = document.getElementById('ch-rdo-curva');
+  if (ctx) rdoCurvaChart = new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: labels.map(d => d.slice(5)),
+      datasets: [{ label: 'Realizado (m)', data: acumData, borderColor: '#00e87a', backgroundColor: '#00e87a11', fill: true, tension: 0.4, pointRadius: 2 }]
+    },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: '#94a3b8', font: { size: 10 } } } }, scales: { x: { ticks: { color: '#64748b', font: { size: 9 } }, grid: { color: '#1e2d45' } }, y: { ticks: { color: '#64748b' }, grid: { color: '#1e2d45' } } } }
+  });
+  // Mapa de calor
+  const equipes = [1, 2, 3, 4, 5];
+  const dias = labels.slice(-10);
+  const hmap = document.getElementById('rdo-heatmap');
+  if (hmap) {
+    let html = `<div style="display:grid;grid-template-columns:60px repeat(${dias.length},1fr);gap:3px">`;
+    html += `<div class="text-xs text-[#64748b] text-right pr-2 flex items-end pb-1">Eq.</div>`;
+    dias.forEach(d => { html += `<div class="text-[9px] text-[#64748b] text-center">${d.slice(5)}</div>`; });
+    equipes.forEach(eq => {
+      html += `<div class="text-xs text-[#64748b] text-right pr-2 flex items-center justify-end">${eq}</div>`;
+      dias.forEach(d => {
+        const rec = data.find(r => r.data === d && r.equipe_number === eq);
+        const v = rec ? rec.producao_m : null;
+        const cls = v === null ? 'hm-zero' : v >= 6 ? 'hm-ok' : v >= 4 ? 'hm-warn' : 'hm-crit';
+        html += `<div class="hm-cell ${cls}">${v !== null ? v.toFixed(0) + 'm' : '—'}</div>`;
+      });
+    });
+    html += '</div>';
+    hmap.innerHTML = html;
+  }
+}
+
+// ═══════════════════════════════════════════════════
+// v2.0 — LPS (LAST PLANNER SYSTEM)
+// ═══════════════════════════════════════════════════
+let lpsTasks = JSON.parse(localStorage.getItem('lps_tasks') || '[]');
+let lpsChartPPC = null, lpsChartCausas = null;
+
+function getISOWeek(d) {
+  const date = new Date(d);
+  const day = date.getDay() || 7;
+  date.setDate(date.getDate() + 4 - day);
+  const yearStart = new Date(date.getFullYear(), 0, 1);
+  const w = Math.ceil((((date - yearStart) / 86400000) + 1) / 7);
+  return `${date.getFullYear()}-W${String(w).padStart(2, '0')}`;
+}
+
+function lpsAddTask() {
+  const semana = document.getElementById('lps-new-semana').value.trim() || getISOWeek(new Date());
+  const task = document.getElementById('lps-new-task').value.trim();
+  const resp = document.getElementById('lps-new-resp').value.trim();
+  if (!task) { notify('Informe o nome da tarefa', 'warn'); return; }
+  lpsTasks.push({ id: crypto.randomUUID(), semana_iso: semana, task_name: task, responsavel: resp, comprometida: false, concluida: false, motivo_nao_conclusao: '' });
+  localStorage.setItem('lps_tasks', JSON.stringify(lpsTasks));
+  ['lps-new-task', 'lps-new-resp'].forEach(id => document.getElementById(id).value = '');
+  lpsRender();
+}
+
+function lpsToggle(id, field) {
+  const t = lpsTasks.find(t => t.id === id);
+  if (t) { t[field] = !t[field]; localStorage.setItem('lps_tasks', JSON.stringify(lpsTasks)); lpsRender(); }
+}
+
+function lpsSetMotivo(id, val) {
+  const t = lpsTasks.find(t => t.id === id);
+  if (t) { t.motivo_nao_conclusao = val; localStorage.setItem('lps_tasks', JSON.stringify(lpsTasks)); lpsRender(); }
+}
+
+function lpsRender() {
+  const now = new Date();
+  const semanas = [0, 1, 2].map(i => {
+    const d = new Date(now); d.setDate(d.getDate() + i * 7);
+    return getISOWeek(d);
+  });
+  const grid = document.getElementById('lps-weeks-grid');
+  grid.innerHTML = semanas.map(sem => {
+    const tasks = lpsTasks.filter(t => t.semana_iso === sem);
+    const comp = tasks.filter(t => t.comprometida).length;
+    const conc = tasks.filter(t => t.concluida).length;
+    const ppc = comp > 0 ? Math.round(conc / comp * 100) : null;
+    return `<div class="lps-week">
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-xs font-bold text-[#94a3b8]">${sem}</span>
+        ${ppc !== null ? `<span class="ppc-badge ${ppc >= 80 ? 'ppc-ok' : ppc >= 60 ? 'ppc-warn' : 'ppc-bad'}">${ppc}%</span>` : '<span class="text-xs text-[#64748b]">PPC —</span>'}
+      </div>
+      ${tasks.map(t => `
+        <div class="lps-task-row">
+          <input type="checkbox" ${t.comprometida ? 'checked' : ''} onchange="lpsToggle('${t.id}','comprometida')" title="Comprometer">
+          <input type="checkbox" ${t.concluida ? 'checked' : ''} onchange="lpsToggle('${t.id}','concluida')" title="Concluída" ${!t.comprometida ? 'disabled' : ''}>
+          <span class="flex-1 text-xs ${t.concluida ? 'line-through text-[#64748b]' : ''}">${t.task_name}</span>
+          ${t.responsavel ? `<span class="text-[9px] text-[#64748b]">${t.responsavel}</span>` : ''}
+          ${t.comprometida && !t.concluida ? `<select class="inp text-[9px]" onchange="lpsSetMotivo('${t.id}',this.value)" style="padding:2px 4px">
+            <option value="">Motivo?</option>
+            <option>Mão de Obra</option><option>Material</option><option>Equipamento</option><option>Projeto</option><option>Outro</option>
+          </select>` : ''}
+        </div>`).join('')}
+      ${tasks.length === 0 ? '<p class="text-xs text-[#64748b] text-center py-2">Sem tarefas</p>' : ''}
+    </div>`;
+  }).join('');
+
+  const totalComp = lpsTasks.filter(t => t.comprometida).length;
+  const totalConc = lpsTasks.filter(t => t.concluida).length;
+  const ppcGeral = totalComp > 0 ? Math.round(totalConc / totalComp * 100) : null;
+  document.getElementById('lps-total-comp').textContent = totalComp;
+  document.getElementById('lps-total-conc').textContent = totalConc;
+  const ppcEl = document.getElementById('lps-ppc-geral');
+  ppcEl.textContent = ppcGeral !== null ? ppcGeral + '%' : '—%';
+  ppcEl.className = 'text-3xl font-bold font-mono ppc-badge ' + (ppcGeral === null ? '' : ppcGeral >= 80 ? 'ppc-ok' : ppcGeral >= 60 ? 'ppc-warn' : 'ppc-bad');
+
+  // Charts
+  const weekData = semanas.map(sem => {
+    const tasks = lpsTasks.filter(t => t.semana_iso === sem);
+    const comp = tasks.filter(t => t.comprometida).length;
+    const conc = tasks.filter(t => t.concluida).length;
+    return comp > 0 ? Math.round(conc / comp * 100) : 0;
+  });
+  if (lpsChartPPC) lpsChartPPC.destroy();
+  const ctxPPC = document.getElementById('ch-lps-ppc');
+  if (ctxPPC) lpsChartPPC = new Chart(ctxPPC, {
+    type: 'bar',
+    data: { labels: semanas, datasets: [{ label: 'PPC %', data: weekData, backgroundColor: weekData.map(v => v >= 80 ? '#22c55e44' : v >= 60 ? '#f59e0b44' : '#ef444444'), borderColor: weekData.map(v => v >= 80 ? '#22c55e' : v >= 60 ? '#f59e0b' : '#ef4444'), borderWidth: 2, borderRadius: 4 }] },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { ticks: { color: '#64748b', font: { size: 9 } }, grid: { color: '#1e2d45' } }, y: { min: 0, max: 100, ticks: { color: '#64748b', callback: v => v + '%' }, grid: { color: '#1e2d45' } } } }
+  });
+  const causas = {};
+  lpsTasks.filter(t => t.comprometida && !t.concluida && t.motivo_nao_conclusao).forEach(t => { causas[t.motivo_nao_conclusao] = (causas[t.motivo_nao_conclusao] || 0) + 1; });
+  const causaKeys = Object.keys(causas).sort((a, b) => causas[b] - causas[a]);
+  if (lpsChartCausas) lpsChartCausas.destroy();
+  const ctxC = document.getElementById('ch-lps-causas');
+  if (ctxC && causaKeys.length) lpsChartCausas = new Chart(ctxC, {
+    type: 'bar',
+    data: { labels: causaKeys, datasets: [{ label: 'Ocorrências', data: causaKeys.map(k => causas[k]), backgroundColor: '#3b82f644', borderColor: '#3b82f6', borderWidth: 2, borderRadius: 4 }] },
+    options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { ticks: { color: '#64748b' }, grid: { color: '#1e2d45' } }, y: { ticks: { color: '#94a3b8', font: { size: 10 } }, grid: { display: false } } } }
+  });
+}
+
+// ═══════════════════════════════════════════════════
+// v2.0 — BIM & IFC (client-side parse)
+// ═══════════════════════════════════════════════════
+let bimElements = [];
+
+function loadIFC(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  document.getElementById('bim-status').innerHTML = '<i class="fa-solid fa-circle-notch fa-spin mr-1"></i>Parseando IFC...';
+  const reader = new FileReader();
+  reader.onload = e => {
+    const text = e.target.result;
+    const types = {};
+    bimElements = [];
+    // Parse IFC entities (basic regex approach)
+    const lines = text.split('\n');
+    lines.forEach(line => {
+      const m = line.match(/#(\d+)\s*=\s*(IFC\w+)\s*\(/);
+      if (m) {
+        const [, id, type] = m;
+        types[type] = (types[type] || 0) + 1;
+        const nameMatch = line.match(/'([^']{3,60})'/);
+        const name = nameMatch ? nameMatch[1] : '—';
+        bimElements.push({ seq: id, type, name, guid: `${id.slice(0, 4)}-${id.slice(0, 4)}` });
+      }
+    });
+    const total = bimElements.length;
+    document.getElementById('bim-status').innerHTML = `<span class="text-[#22c55e]">✓ ${file.name} — ${total} entidades encontradas</span>`;
+    document.getElementById('bim-total-el').textContent = total.toLocaleString('pt-BR');
+    // Types list
+    const sorted = Object.entries(types).sort((a, b) => b[1] - a[1]).slice(0, 30);
+    document.getElementById('bim-types-list').innerHTML = sorted.map(([t, n]) =>
+      `<div class="ifc-type-row"><span class="text-xs font-mono text-[#3b82f6]">${t}</span><span class="text-xs font-bold">${n.toLocaleString('pt-BR')}</span></div>`
+    ).join('');
+    filterBIM('');
+    if (sbClient) {
+      sbClient.from('ifc_models').insert([{ file_name: file.name, elementos_count: total, parsed_data: { types } }]);
+    }
+  };
+  reader.readAsText(file);
+}
+
+function filterBIM(q) {
+  const filtered = q ? bimElements.filter(e => e.type.toLowerCase().includes(q.toLowerCase()) || e.name.toLowerCase().includes(q.toLowerCase())) : bimElements;
+  const slice = filtered.slice(0, 200);
+  document.getElementById('bim-tbody').innerHTML = slice.map((e, i) =>
+    `<tr><td class="text-[#64748b]">${i + 1}</td><td class="font-mono text-xs text-[#64748b]">#${e.seq}</td>
+     <td class="text-[#3b82f6]">${e.type}</td><td>${e.name.slice(0, 40)}</td><td class="text-[#22c55e]">LOD300</td></tr>`
+  ).join('') || '<tr><td colspan="5" class="text-center text-[#64748b] py-4">Nenhum elemento encontrado</td></tr>';
+}
+
+function exportIFCcsv() {
+  if (!bimElements.length) { notify('Carregue um arquivo IFC primeiro', 'warn'); return; }
+  const rows = [['#', 'Seq', 'Tipo IFC', 'Nome', 'LOD']];
+  bimElements.forEach((e, i) => rows.push([i + 1, e.seq, e.type, e.name, 'LOD300']));
+  const csv = rows.map(r => r.join(',')).join('\n');
+  const blob = new Blob([csv], { type: 'text/csv' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+  a.download = 'ifc_elementos_LOD500.csv'; a.click();
+  notify('CSV exportado!', 'success');
+}
+
+// ═══════════════════════════════════════════════════
+// v2.0 — GIS & LEAFLET
+// ═══════════════════════════════════════════════════
+let gisMap = null;
+let gisLayer = null;
+
+function initGISMap() {
+  if (gisMap) return;
+  const mapEl = document.getElementById('gis-map');
+  if (!mapEl || typeof L === 'undefined') return;
+  gisMap = L.map('gis-map', { zoomControl: true }).setView([-23.95, -46.33], 12);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '© OpenStreetMap', maxZoom: 18
+  }).addTo(gisMap);
+  // Adicionar núcleos como marcadores demo (Santos)
+  const urgColor = { Critico: '#ef4444', Alto: '#f59e0b', Medio: '#eab308', Baixo: '#22c55e' };
+  NUCLEOS.slice(0, 20).forEach(n => {
+    const lat = -23.95 + (Math.random() - 0.5) * 0.2;
+    const lng = -46.33 + (Math.random() - 0.5) * 0.2;
+    const color = urgColor[n.urgencia] || '#64748b';
+    L.circleMarker([lat, lng], { color, fillColor: color, fillOpacity: 0.6, radius: 8 })
+      .bindPopup(`<b>${n.nome}</b><br>${n.tag}<br>Lig: ${n.lig_tot}<br>Urgência: ${n.urgencia}`)
+      .addTo(gisMap);
+  });
+  updateGISKPIs(NUCLEOS);
+}
+
+function updateGISKPIs(lista) {
+  document.getElementById('gis-kpi-nuc').textContent = lista.length;
+  const totalLig = lista.reduce((s, n) => s + n.lig_tot, 0);
+  const totalExt = lista.reduce((s, n) => s + n.lig_tot * 6 * n.coef, 0);
+  const totalCusto = lista.reduce((s, n) => s + n.custo, 0);
+  document.getElementById('gis-kpi-lig').textContent = totalLig.toLocaleString('pt-BR');
+  document.getElementById('gis-kpi-ext').textContent = (totalExt / 1000).toFixed(1) + ' km';
+  document.getElementById('gis-kpi-custo').textContent = 'R$ ' + (totalCusto / 1e6).toFixed(1) + 'M';
+}
+
+async function loadShapefile(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  if (typeof shp === 'undefined') { notify('shpjs não carregado', 'error'); return; }
+  notify('Processando shapefile...', 'info');
+  const arrayBuffer = await file.arrayBuffer();
+  try {
+    const geojson = await shp(arrayBuffer);
+    if (gisLayer) gisMap.removeLayer(gisLayer);
+    gisLayer = L.geoJSON(geojson, {
+      style: f => ({ color: '#3b82f6', fillColor: '#3b82f622', weight: 2 }),
+      onEachFeature: (f, l) => {
+        const props = Object.entries(f.properties || {}).slice(0, 6).map(([k, v]) => `<b>${k}:</b> ${v}`).join('<br>');
+        l.bindPopup(props || 'Sem atributos');
+      }
+    }).addTo(gisMap);
+    gisMap.fitBounds(gisLayer.getBounds());
+    notify('Shapefile carregado!', 'success');
+  } catch (e) { notify('Erro ao ler shapefile: ' + e.message, 'error'); }
+}
+
+function exportGeoJSON() {
+  const features = NUCLEOS.map(n => ({
+    type: 'Feature',
+    properties: { tag: n.tag, nome: n.nome, urgencia: n.urgencia, lig_tot: n.lig_tot, custo: n.custo },
+    geometry: null
+  }));
+  const gj = JSON.stringify({ type: 'FeatureCollection', features }, null, 2);
+  const blob = new Blob([gj], { type: 'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+  a.download = 'nucleos_santos.geojson'; a.click();
+  notify('GeoJSON exportado!', 'success');
+}
+
+// ═══════════════════════════════════════════════════
+// v2.0 — pro_sane BIBLIOTECA CAD
+// ═══════════════════════════════════════════════════
+const FAS_CATALOG = [
+  { file: 'amplia.fas',    cmd: 'AMPLIA',     desc: 'Ampliação e escalonamento de objetos' },
+  { file: 'cad_pcs.fas',   cmd: 'PCS',        desc: 'Peças e conexões de PVC/PEAD' },
+  { file: 'cinema3d.fas',  cmd: 'CINEMA3D',   desc: 'Visualização 3D de redes' },
+  { file: 'ger_perf.fas',  cmd: 'GERPERF',    desc: 'Gerar perfil longitudinal automaticamente' },
+  { file: 'ins_pv.fas',    cmd: 'INSPV',      desc: 'Inserir Poço de Visita com atributos' },
+  { file: 'ins_caixa.fas', cmd: 'INSCAIXA',   desc: 'Inserir Caixa de Inspeção' },
+  { file: 'ins_ramal.fas', cmd: 'ISRAMAL',    desc: 'Inserir ramal predial (água ou esgoto)' },
+  { file: 'dim_es.fas',    cmd: 'DIMES',      desc: 'Dimensionamento rede de esgoto (Manning)' },
+  { file: 'dim_ag.fas',    cmd: 'DIMAG',      desc: 'Dimensionamento rede de água (H-W)' },
+  { file: 'dimen_ph.fas',  cmd: 'DIMEN',      desc: 'Dimensionamento completo rede saneamento' },
+  { file: 'espec_ph.fas',  cmd: 'ESPEC',      desc: 'Especificações técnicas automáticas' },
+  { file: 'lst_mat.fas',   cmd: 'LSTMAT',     desc: 'Listar materiais do desenho' },
+  { file: 'pl_baixa.fas',  cmd: 'PLBAIXA',    desc: 'Planta baixa automática de saneamento' },
+  { file: 'util_ph.fas',   cmd: 'UTIL',       desc: 'Utilitários gerais pro_sane' },
+  { file: 'wz_ph.fas',     cmd: 'WIZARD',     desc: 'Wizard de configuração do projeto' },
+  { file: 'bim_pic.fas',   cmd: 'BIMPIC',     desc: 'Integração BIM — exportar para IFC' },
+  { file: 'ifc_pic.fas',   cmd: 'IFCPIC',     desc: 'Importar/exportar IFC no AutoCAD' },
+  { file: 'conf_ph.fas',   cmd: 'CONFPH',     desc: 'Configurar parâmetros pro_sane' },
+];
+
+const DAT_CATALOG = [
+  { item: 'Tubo PVC Esgoto',  mat: 'PVC',      tipo: 'Tubo',    dn: 100,  norma: 'NBR 7362', preco: 28.50 },
+  { item: 'Tubo PVC Esgoto',  mat: 'PVC',      tipo: 'Tubo',    dn: 150,  norma: 'NBR 7362', preco: 42.80 },
+  { item: 'Tubo PVC Esgoto',  mat: 'PVC',      tipo: 'Tubo',    dn: 200,  norma: 'NBR 7362', preco: 65.20 },
+  { item: 'Tubo PVC Água',    mat: 'PVC',      tipo: 'Tubo',    dn: 50,   norma: 'NBR 5647', preco: 18.90 },
+  { item: 'Tubo PVC Água',    mat: 'PVC',      tipo: 'Tubo',    dn: 75,   norma: 'NBR 5647', preco: 28.40 },
+  { item: 'Tubo PVC Água',    mat: 'PVC',      tipo: 'Tubo',    dn: 100,  norma: 'NBR 5647', preco: 38.90 },
+  { item: 'Tubo PEAD',        mat: 'PEAD',     tipo: 'Tubo',    dn: 100,  norma: 'NBR 15561',preco: 52.00 },
+  { item: 'Tubo PEAD',        mat: 'PEAD',     tipo: 'Tubo',    dn: 200,  norma: 'NBR 15561',preco: 87.30 },
+  { item: 'Tubo Concreto',    mat: 'Concreto', tipo: 'Tubo',    dn: 300,  norma: 'NBR 9794', preco: 95.40 },
+  { item: 'Tubo Concreto',    mat: 'Concreto', tipo: 'Tubo',    dn: 400,  norma: 'NBR 9794', preco: 142.0 },
+  { item: 'PV Concreto h=2m', mat: 'Concreto', tipo: 'PV',      dn: 1000, norma: 'NBR 9649', preco: 3078  },
+  { item: 'PV Concreto h=3m', mat: 'Concreto', tipo: 'PV',      dn: 1000, norma: 'NBR 9649', preco: 4200  },
+  { item: 'Caixa Insp 60×60', mat: 'Concreto', tipo: 'Caixa',   dn: 600,  norma: 'NBR 9649', preco: 1854  },
+  { item: 'Te PVC 45°',       mat: 'PVC',      tipo: 'Conexão', dn: 100,  norma: 'NBR 7362', preco: 45.00 },
+  { item: 'Joelho 90° PVC',   mat: 'PVC',      tipo: 'Conexão', dn: 100,  norma: 'NBR 7362', preco: 22.50 },
+];
+
+const CUI_CATALOG = [
+  { file: 'PRO_SANE_251R.CUI',  desc: 'Menu principal v25.1R — AutoCAD 2025',     icon: 'fa-bars' },
+  { file: 'PRO_SANE_243R.CUI',  desc: 'Menu v24.3R — AutoCAD 2024',               icon: 'fa-bars' },
+  { file: 'PRO_SANE_20ZR.CUI',  desc: 'Menu v20ZR — AutoCAD 2020-2023',           icon: 'fa-bars' },
+  { file: 'PRO_SANE_251R.CUIX', desc: 'Menu principal v25.1R — Civil 3D 2025',    icon: 'fa-layer-group' },
+  { file: 'pro_sanei.MNS',      desc: 'Menu legacy (AutoCAD 2014-2018)',           icon: 'fa-list' },
+  { file: 'acad.lsp',           desc: 'LISP de inicialização automática',          icon: 'fa-code' },
+];
+
+function renderFAS(data) {
+  document.getElementById('fas-tbody').innerHTML = data.map(f => `<tr>
+    <td class="font-mono text-xs text-[#64748b]">${f.file}</td>
+    <td class="font-mono text-[#3b82f6] font-bold text-xs">${f.cmd}</td>
+    <td class="text-xs">${f.desc}</td>
+    <td class="text-center"><button onclick="notify('Download: ${f.file}','info')" class="text-[#22c55e] hover:opacity-70 text-xs"><i class="fa-solid fa-download"></i></button></td>
+  </tr>`).join('');
+}
+
+function filterFAS(q) {
+  renderFAS(FAS_CATALOG.filter(f => !q || f.file.toLowerCase().includes(q.toLowerCase()) || f.cmd.toLowerCase().includes(q.toLowerCase()) || f.desc.toLowerCase().includes(q.toLowerCase())));
+}
+
+function filterDAT() {
+  const mat = document.getElementById('dat-filter-mat').value;
+  const tipo = document.getElementById('dat-filter-tipo').value;
+  const data = DAT_CATALOG.filter(d => (!mat || d.mat === mat) && (!tipo || d.tipo === tipo));
+  document.getElementById('dat-tbody').innerHTML = data.map(d => `<tr>
+    <td>${d.item}</td><td class="text-[#94a3b8]">${d.mat}</td>
+    <td><span class="badge badge-blue">${d.tipo}</span></td>
+    <td class="text-right font-mono">${d.dn}</td>
+    <td class="text-xs text-[#64748b]">${d.norma}</td>
+    <td class="text-right font-bold text-[#22c55e]">R$ ${d.preco.toFixed(2)}</td>
+  </tr>`).join('') || '<tr><td colspan="6" class="text-center text-[#64748b] py-3">Sem resultados</td></tr>';
+}
+
+function renderCUI() {
+  document.getElementById('cui-grid').innerHTML = CUI_CATALOG.map(c => `
+    <div class="card p-3 flex items-start gap-2">
+      <i class="fa-solid ${c.icon} text-[#3b82f6] mt-0.5 flex-shrink-0"></i>
+      <div class="flex-1 min-w-0">
+        <p class="text-xs font-mono font-bold text-[#e2e8f0] truncate">${c.file}</p>
+        <p class="text-[10px] text-[#64748b] mt-0.5">${c.desc}</p>
+      </div>
+      <button onclick="notify('Download: ${c.file}','info')" class="text-[#22c55e] hover:opacity-70 text-xs flex-shrink-0">
+        <i class="fa-solid fa-download"></i>
+      </button>
+    </div>`).join('');
+}
+
+// ═══════════════════════════════════════════════════
+// v2.0 — NAV UPDATE (section titles)
+// ═══════════════════════════════════════════════════
+const V2_SECTIONS = {
+  ns:       { title: 'NS — Notas de Serviço',  sub: 'SABESP · Gestão de NS' },
+  rdo:      { title: 'RDO — Relatório Diário', sub: 'Construplan · Controle de Obra' },
+  lps:      { title: 'LPS — Last Planner',     sub: 'PPC · Lookahead 3 Semanas' },
+  bim:      { title: 'BIM & IFC',              sub: 'IfcOpenShell · LOD 300-500' },
+  prosane:  { title: 'pro_sane — Biblioteca CAD', sub: 'AutoCAD / Civil 3D · SABESP' },
+};
+
+const _origNav = typeof nav !== 'undefined' ? nav : null;
+function nav(name) {
+  document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.section').forEach(el => el.classList.remove('active'));
+  const sec = document.getElementById('section-' + name);
+  if (sec) sec.classList.add('active');
+  const navEl = document.querySelector(`[data-section="${name}"]`);
+  if (navEl) navEl.classList.add('active');
+  const titleEl = document.getElementById('section-title');
+  const subEl = document.getElementById('section-badge');
+  const titles = {
+    dashboard: 'Dashboard', projetos: 'Projetos', arquivos: 'Arquivos / DXF',
+    hidraulica: 'HydroNetwork', orcamento: 'Orçamento / BDI', nucleos: 'GIS & Núcleos',
+    equipe: 'Equipes', cronograma: 'Cronograma',
+    ...Object.fromEntries(Object.entries(V2_SECTIONS).map(([k, v]) => [k, v.title]))
+  };
+  const subs = { ...Object.fromEntries(Object.entries(V2_SECTIONS).map(([k, v]) => [k, v.sub])) };
+  if (titleEl) titleEl.textContent = titles[name] || name;
+  if (subEl) subEl.textContent = subs[name] || 'ConstruData v2.0 · SABESP';
+  // Lazy inits
+  if (name === 'nucleos') setTimeout(initGISMap, 100);
+  if (name === 'ns') { loadNS(); setTimeout(renderPerfilNS, 100); }
+  if (name === 'rdo') { renderRDO(); document.getElementById('rdo-data').value = new Date().toISOString().slice(0,10); }
+  if (name === 'lps') { lpsRender(); document.getElementById('lps-new-semana').value = getISOWeek(new Date()); }
+}
+
 window.addEventListener("DOMContentLoaded", () => {
   // Task 6 — tenta iniciar Supabase com config salva
   const cfg = JSON.parse(localStorage.getItem("sb_config") || "{}");
@@ -1985,6 +3288,15 @@ window.addEventListener("DOMContentLoaded", () => {
   buildCronograma();
   loadDashboard();   // Task 7: popula cards ao vivo
   fetchProjects();   // Task 8: carrega tabela de projetos
+  // v2.0 inits
+  renderPerfilNS();
+  renderFAS(FAS_CATALOG);
+  filterDAT();
+  renderCUI();
+  updateGISKPIs(NUCLEOS);
+  // Manning: ensure tensão trativa field shows
+  const rTauEl = document.getElementById('r-tau');
+  if (rTauEl) rTauEl.textContent = '—';
 });
 </script>
 </body>
