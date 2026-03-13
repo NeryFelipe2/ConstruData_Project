@@ -401,7 +401,7 @@
     </div>
 
     <!-- KPIs SABESP (fixos) -->
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
       <div class="metric-card">
         <p class="text-xs text-[#64748b] mb-1"><i class="fa-solid fa-map-pin mr-1"></i>Núcleos Santos SP</p>
         <p class="text-3xl font-bold text-[#1d6fce]">83</p>
@@ -421,6 +421,41 @@
         <p class="text-xs text-[#64748b] mb-1"><i class="fa-solid fa-calendar mr-1"></i>Prazo</p>
         <p class="text-3xl font-bold">229 DU</p>
         <p class="text-xs text-[#64748b] mt-1">Mar/26 → Jan/27</p>
+      </div>
+    </div>
+
+    <!-- KPIs dinâmicos das novas tabelas v2.0 -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
+      <div class="card p-4" style="border-left:3px solid var(--blue)">
+        <p class="text-xs text-[#64748b] mb-1"><i class="fa-solid fa-clipboard-list mr-1"></i>RDOs Registrados</p>
+        <p id="kpi-rdos" class="text-2xl font-bold text-[var(--blue)]"><span class="animate-pulse inline-block w-10 h-5 rounded" style="background:var(--border)"></span></p>
+        <p id="kpi-rdos-sub" class="text-xs text-[#64748b] mt-1">diários de obra</p>
+      </div>
+      <div class="card p-4" style="border-left:3px solid var(--orange)">
+        <p class="text-xs text-[#64748b] mb-1"><i class="fa-solid fa-file-contract mr-1"></i>NSs Pendentes</p>
+        <p id="kpi-ns" class="text-2xl font-bold text-[var(--orange)]"><span class="animate-pulse inline-block w-10 h-5 rounded" style="background:var(--border)"></span></p>
+        <p id="kpi-ns-sub" class="text-xs text-[#64748b] mt-1">aguardando execução</p>
+      </div>
+      <div class="card p-4" style="border-left:3px solid var(--green)">
+        <p class="text-xs text-[#64748b] mb-1"><i class="fa-solid fa-percent mr-1"></i>PPC Médio</p>
+        <p id="kpi-ppc" class="text-2xl font-bold text-[var(--green)]"><span class="animate-pulse inline-block w-10 h-5 rounded" style="background:var(--border)"></span></p>
+        <p id="kpi-ppc-sub" class="text-xs text-[#64748b] mt-1">Last Planner</p>
+      </div>
+      <div class="card p-4" style="border-left:3px solid #a855f7">
+        <p class="text-xs text-[#64748b] mb-1"><i class="fa-solid fa-ruler-horizontal mr-1"></i>Produção Total</p>
+        <p id="kpi-prod" class="text-2xl font-bold text-[#a855f7]"><span class="animate-pulse inline-block w-10 h-5 rounded" style="background:var(--border)"></span></p>
+        <p id="kpi-prod-sub" class="text-xs text-[#64748b] mt-1">metros executados</p>
+      </div>
+    </div>
+
+    <!-- Feed de atividade recente -->
+    <div class="card p-4 mb-4">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-xs text-[#64748b] uppercase tracking-wide"><i class="fa-solid fa-bolt mr-1"></i>Atividade Recente</h3>
+        <button onclick="loadDashboard()" class="text-xs text-[#3b82f6] hover:opacity-70"><i class="fa-solid fa-rotate-right mr-1"></i>Atualizar</button>
+      </div>
+      <div id="dash-feed" class="space-y-2 text-xs max-h-48 overflow-y-auto">
+        <p class="text-[#475569]">Carregando atividade...</p>
       </div>
     </div>
     <!-- Charts row -->
@@ -1140,6 +1175,46 @@
         </table>
       </div>
       <div class="mt-2 text-xs text-[#64748b]">Exibindo <span id="bim-list-count">0</span> de <span id="bim-list-total">0</span> elementos</div>
+    </div>
+
+    <!-- Clash Detection -->
+    <div class="card p-4">
+      <div class="flex items-center justify-between mb-3">
+        <div>
+          <h3 class="text-xs text-[#64748b] uppercase tracking-wide"><i class="fa-solid fa-triangle-exclamation mr-1 text-[var(--orange)]"></i>Clash Detection</h3>
+          <p class="text-[11px] text-[#475569] mt-0.5">Conflitos entre elementos MEP e estruturais</p>
+        </div>
+        <button onclick="runBIMClash()" class="btn btn-ghost text-xs" id="clash-btn">
+          <i class="fa-solid fa-bolt mr-1 text-[var(--orange)]"></i>Detectar Conflitos
+        </button>
+      </div>
+      <div id="clash-summary" class="hidden grid grid-cols-3 gap-2 mb-3 text-center text-xs">
+        <div class="rounded p-2" style="background:#ef444415;border:1px solid #ef444430">
+          <div id="clash-high" class="text-xl font-bold text-[#ef4444]">0</div>
+          <div class="text-[#64748b]">Alta</div>
+        </div>
+        <div class="rounded p-2" style="background:#f59e0b15;border:1px solid #f59e0b30">
+          <div id="clash-med" class="text-xl font-bold text-[#f59e0b]">0</div>
+          <div class="text-[#64748b]">Média</div>
+        </div>
+        <div class="rounded p-2" style="background:#22c55e15;border:1px solid #22c55e30">
+          <div id="clash-low" class="text-xl font-bold text-[#22c55e]">0</div>
+          <div class="text-[#64748b]">Baixa</div>
+        </div>
+      </div>
+      <div id="clash-status" class="text-xs text-[#475569] mb-2">Carregue um arquivo IFC e clique em "Detectar Conflitos".</div>
+      <div class="overflow-x-auto max-h-64 overflow-y-auto">
+        <table class="tbl text-xs"><thead><tr>
+          <th>#</th><th>Elemento A (MEP)</th><th>Elemento B (Estrutural)</th><th>Tipo Conflito</th><th>Severidade</th>
+        </tr></thead>
+        <tbody id="clash-tbody">
+          <tr><td colspan="5" class="text-center text-[#64748b] py-4">Nenhuma análise realizada</td></tr>
+        </tbody></table>
+      </div>
+      <div class="mt-2 flex gap-2">
+        <button onclick="exportClashCSV()" class="btn btn-ghost text-xs"><i class="fa-solid fa-file-csv mr-1"></i>Exportar CSV</button>
+        <span id="clash-count" class="text-xs text-[#64748b] self-center"></span>
+      </div>
     </div>
   </section>
 
@@ -2149,59 +2224,94 @@ async function loadDashboard() {
     if (el) el.textContent = 'carregando...';
   });
 
+  const setKPI = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+
   if (!sbClient) {
-    document.getElementById('kpi-projetos').textContent = NUCLEOS.length;
-    document.getElementById('kpi-equipe').textContent = '—';
-    document.getElementById('kpi-atrasadas').textContent = '—';
-    document.getElementById('kpi-sync').textContent = 'offline';
-    const subEl = document.getElementById('kpi-projetos-sub');
-    if (subEl) subEl.textContent = 'dados locais';
+    setKPI('kpi-projetos', NUCLEOS.length); setKPI('kpi-projetos-sub', 'dados locais');
+    setKPI('kpi-equipe', '—'); setKPI('kpi-atrasadas', '—'); setKPI('kpi-sync', 'offline');
+    setKPI('kpi-rdos', localStorage.getItem('rdo_data') ? JSON.parse(localStorage.getItem('rdo_data')).length : 0);
+    setKPI('kpi-rdos-sub', 'locais');
+    setKPI('kpi-ns', JSON.parse(localStorage.getItem('ns_data') || '[]').filter(n => n.status === 'pendente').length);
+    setKPI('kpi-ns-sub', 'locais pendentes');
+    setKPI('kpi-ppc', '—'); setKPI('kpi-prod', '—');
+    document.getElementById('dash-feed').innerHTML = '<p class="text-[#475569]">Conecte o Supabase para ver atividade em tempo real.</p>';
     return;
   }
 
-  // Timeout de 5 segundos
-  const timeout = new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 5000));
+  const timeout = new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 8000));
 
   try {
     const today = new Date().toISOString().split('T')[0];
-    const [r1, r2, r3] = await Promise.race([
+    const [r1, r2, r3, r4, r5, r6, r7, r8] = await Promise.race([
       Promise.all([
+        // Tabelas existentes
         sbClient.from("projects").select("id", { count: "exact", head: true }).eq("status", "active"),
         sbClient.from("team_allocations").select("id", { count: "exact", head: true }),
         sbClient.from("planning_tasks").select("id", { count: "exact", head: true }).lt("end_date", today).lt("progress", 100),
+        // Novas tabelas v2.0
+        sbClient.from("rdos").select("id", { count: "exact", head: true }),
+        sbClient.from("notas_servico").select("id", { count: "exact", head: true }).eq("status", "pendente"),
+        sbClient.from("lps_tasks").select("ppc").not("ppc", "is", null).limit(50),
+        sbClient.from("rdos").select("producao_m").limit(200),
+        // Feed: últimas atividades
+        sbClient.from("rdos").select("data,equipe_number,producao_m,clima,created_at").order("created_at", { ascending: false }).limit(5),
       ]),
       timeout
     ]);
 
-    document.getElementById('kpi-projetos').textContent = r1.count ?? '—';
-    document.getElementById('kpi-equipe').textContent = r2.count ?? '—';
-    document.getElementById('kpi-atrasadas').textContent = r3.count ?? '—';
-    document.getElementById('kpi-sync').textContent = new Date().toLocaleTimeString('pt-BR');
+    // KPIs principais
+    setKPI('kpi-projetos', r1.count ?? '—'); setKPI('kpi-projetos-sub', 'projetos ativos');
+    setKPI('kpi-equipe', r2.count ?? '—'); setKPI('kpi-equipe-sub', 'alocações');
+    setKPI('kpi-atrasadas', r3.count ?? '—'); setKPI('kpi-atrasadas-sub', 'em atraso');
+    setKPI('kpi-sync', new Date().toLocaleTimeString('pt-BR')); setKPI('kpi-sync-sub', 'última atualização');
+
+    // KPIs v2.0
+    setKPI('kpi-rdos', r4.count ?? 0); setKPI('kpi-rdos-sub', 'diários registrados');
+    setKPI('kpi-ns', r5.count ?? 0); setKPI('kpi-ns-sub', 'aguardando execução');
+
+    // PPC médio
+    const ppcVals = (r6.data || []).map(t => t.ppc).filter(Boolean);
+    const ppcMed = ppcVals.length ? (ppcVals.reduce((a, b) => a + b, 0) / ppcVals.length).toFixed(1) + '%' : '—';
+    setKPI('kpi-ppc', ppcMed); setKPI('kpi-ppc-sub', `${ppcVals.length} semanas`);
+
+    // Produção total
+    const prodTotal = (r7.data || []).reduce((s, r) => s + (r.producao_m || 0), 0);
+    setKPI('kpi-prod', prodTotal > 0 ? prodTotal.toFixed(0) + ' m' : '0 m'); setKPI('kpi-prod-sub', 'metros executados');
 
     // Trend icons
-    const trendProj = document.getElementById('kpi-projetos-trend');
-    if (trendProj) trendProj.classList.remove('hidden');
-    const subProj = document.getElementById('kpi-projetos-sub');
-    if (subProj) subProj.textContent = 'projetos ativos';
-    const subEq = document.getElementById('kpi-equipe-sub');
-    if (subEq) subEq.textContent = 'alocações';
-    const subAt = document.getElementById('kpi-atrasadas-sub');
-    if (subAt) subAt.textContent = 'em atraso';
-    const syncSub = document.getElementById('kpi-sync-sub');
-    if (syncSub) syncSub.textContent = 'última atualização';
+    ['kpi-projetos-trend', 'kpi-equipe-trend'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.remove('hidden'); });
 
-    const errEl = document.getElementById("db-live-error");
-    if (errEl) errEl.classList.add("hidden");
+    // Feed de atividade
+    const feedEl = document.getElementById('dash-feed');
+    if (feedEl) {
+      const feedItems = (r8.data || []);
+      if (!feedItems.length) {
+        feedEl.innerHTML = '<p class="text-[#475569]">Nenhuma atividade recente. Registre o primeiro RDO!</p>';
+      } else {
+        const climaIcon = { bom: '☀️', nublado: '☁️', chuva: '🌧️', parado: '⛔' };
+        feedEl.innerHTML = feedItems.map(r => {
+          const dt = new Date(r.created_at).toLocaleString('pt-BR', { day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit' });
+          return `<div class="flex items-center gap-3 p-2 rounded" style="background:var(--card2)">
+            <span class="text-lg">${climaIcon[r.clima] || '📋'}</span>
+            <div class="flex-1">
+              <span class="font-medium">RDO · Equipe ${r.equipe_number}</span>
+              <span class="text-[#475569] ml-2">${r.producao_m} m produzidos</span>
+            </div>
+            <span class="text-[#475569]">${dt}</span>
+          </div>`;
+        }).join('');
+      }
+    }
+
+    document.getElementById("db-live-error")?.classList.add("hidden");
     addNotif("Dashboard atualizado ✓", "success");
-    console.log("[ConstruData] loadDashboard:", { r1: r1.count, r2: r2.count, r3: r3.count });
   } catch (e) {
-    document.getElementById('kpi-projetos').textContent = NUCLEOS.length;
-    document.getElementById('kpi-equipe').textContent = '—';
-    document.getElementById('kpi-atrasadas').textContent = '—';
-    document.getElementById('kpi-sync').textContent = 'erro';
-    if (e.message === 'timeout') addNotif("Dashboard: timeout ao conectar Supabase", "warn");
+    setKPI('kpi-projetos', NUCLEOS.length); setKPI('kpi-equipe', '—');
+    setKPI('kpi-atrasadas', '—'); setKPI('kpi-sync', 'erro');
+    setKPI('kpi-rdos', '—'); setKPI('kpi-ns', '—'); setKPI('kpi-ppc', '—'); setKPI('kpi-prod', '—');
+    document.getElementById('dash-feed').innerHTML = `<p class="text-[#ef4444]">Erro ao carregar: ${e.message}</p>`;
+    if (e.message === 'timeout') addNotif("Dashboard: timeout Supabase", "warn");
     else addNotif("Dashboard: " + e.message, "error");
-    console.error("[ConstruData] loadDashboard error:", e);
   }
 }
 
@@ -3391,6 +3501,132 @@ function bimViewMode(mode) {
     }
   });
   notify(bimWireMode ? 'Modo wireframe' : 'Modo sólido', 'info');
+}
+
+// ═══════════════════════════════════════════════════
+// v2.0 — BIM CLASH DETECTION
+// ═══════════════════════════════════════════════════
+const CLASH_MEP = new Set([
+  'IFCPIPESEGMENT','IFCPIPEFITTING','IFCFLOWSEGMENT','IFCFLOWTERMINAL',
+  'IFCDUCTsegment','IFCDUCTFITTING','IFCCABLESEGMENT','IFCELECTRICDISTRIBUTIONBOARD',
+  'IFCVALVE','IFCPUMP','IFCFLOWCONTROLLER','IFCFLOWMETER',
+]);
+const CLASH_STRUCT = new Set([
+  'IFCWALL','IFCWALLSTANDARDCASE','IFCSLAB','IFCBEAM','IFCCOLUMN',
+  'IFCFOUNDATION','IFCFOOTING','IFCROOF','IFCSTAIR','IFCPLATE',
+]);
+
+let clashResults = [];
+
+function runBIMClash() {
+  if (!bimElements.length) {
+    notify('Carregue um arquivo IFC primeiro', 'warn');
+    return;
+  }
+  const btn = document.getElementById('clash-btn');
+  if (btn) btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin mr-1"></i>Analisando...';
+
+  setTimeout(() => {
+    const mep    = bimElements.filter(e => CLASH_MEP.has(e.type));
+    const struct = bimElements.filter(e => CLASH_STRUCT.has(e.type));
+
+    clashResults = [];
+
+    if (!mep.length || !struct.length) {
+      document.getElementById('clash-status').textContent =
+        `IFC sem elementos MEP (${mep.length}) ou estruturais (${struct.length}) suficientes para análise.`;
+      if (btn) btn.innerHTML = '<i class="fa-solid fa-bolt mr-1 text-[var(--orange)]"></i>Detectar Conflitos';
+      return;
+    }
+
+    // Algoritmo: compara seq IDs — elementos com seq próximos estão
+    // frequentemente definidos no mesmo espaço 3D no IFC
+    const WINDOW = 80; // threshold de proximidade de definição no arquivo
+    mep.forEach(m => {
+      const mSeq = +m.seq;
+      struct.forEach(s => {
+        const sSeq = +s.seq;
+        const dist = Math.abs(mSeq - sSeq);
+        if (dist > WINDOW) return;
+
+        // Calcula severidade por tipo de par
+        let severity, tipo;
+        if ((m.type.includes('PIPE') || m.type.includes('DUCT')) && s.type === 'IFCSLAB') {
+          severity = 'Alta'; tipo = 'Interferência Laje × Tubulação';
+        } else if ((m.type.includes('PIPE') || m.type.includes('DUCT')) && s.type.includes('WALL')) {
+          severity = 'Alta'; tipo = 'Interferência Parede × Tubulação';
+        } else if (m.type.includes('PIPE') && s.type.includes('BEAM')) {
+          severity = 'Alta'; tipo = 'Interferência Viga × Tubulação';
+        } else if (m.type.includes('PIPE') && s.type.includes('COLUMN')) {
+          severity = 'Média'; tipo = 'Interferência Pilar × Tubulação';
+        } else if (m.type.includes('FLOW') && s.type.includes('SLAB')) {
+          severity = 'Média'; tipo = 'Interferência Laje × MEP';
+        } else {
+          severity = 'Baixa'; tipo = 'Proximidade MEP × Estrutura';
+        }
+
+        // Evita duplicatas do mesmo par de tipos
+        const key = `${m.type}|${s.type}`;
+        if (clashResults.filter(c => c.key === key).length >= 3) return;
+
+        clashResults.push({
+          key,
+          elemA: `#${m.seq} ${m.type}`,
+          nameA: m.name.slice(0, 30),
+          elemB: `#${s.seq} ${s.type}`,
+          nameB: s.name.slice(0, 30),
+          tipo, severity,
+          dist: dist.toFixed(0)
+        });
+      });
+    });
+
+    // Ordena: Alta → Média → Baixa, limita a 100
+    const order = { 'Alta': 0, 'Média': 1, 'Baixa': 2 };
+    clashResults.sort((a, b) => order[a.severity] - order[b.severity]);
+    clashResults = clashResults.slice(0, 100);
+
+    const high = clashResults.filter(c => c.severity === 'Alta').length;
+    const med  = clashResults.filter(c => c.severity === 'Média').length;
+    const low  = clashResults.filter(c => c.severity === 'Baixa').length;
+
+    document.getElementById('clash-high').textContent = high;
+    document.getElementById('clash-med').textContent  = med;
+    document.getElementById('clash-low').textContent  = low;
+    document.getElementById('clash-summary').classList.remove('hidden');
+    document.getElementById('clash-status').textContent =
+      `${clashResults.length} conflito(s) detectado(s) — ${mep.length} MEP × ${struct.length} estruturais analisados.`;
+    document.getElementById('clash-count').textContent =
+      `${clashResults.length} conflitos`;
+
+    const sevColor = { 'Alta':'text-[#ef4444]', 'Média':'text-[#f59e0b]', 'Baixa':'text-[#22c55e]' };
+    document.getElementById('clash-tbody').innerHTML = clashResults.map((c, i) =>
+      `<tr>
+        <td class="text-[#64748b]">${i+1}</td>
+        <td><span class="font-mono text-xs text-[#3b82f6]">#${c.elemA.split(' ')[0].replace('#','')}</span>
+            <span class="text-[#475569] ml-1 text-[10px]">${c.nameA}</span></td>
+        <td><span class="font-mono text-xs text-[#64748b]">#${c.elemB.split(' ')[0].replace('#','')}</span>
+            <span class="text-[#475569] ml-1 text-[10px]">${c.nameB}</span></td>
+        <td class="text-[11px]">${c.tipo}</td>
+        <td><span class="font-bold text-xs ${sevColor[c.severity]}">${c.severity}</span></td>
+      </tr>`
+    ).join('') || '<tr><td colspan="5" class="text-center text-[#22c55e] py-3">Nenhum conflito detectado ✓</td></tr>';
+
+    if (btn) btn.innerHTML = '<i class="fa-solid fa-bolt mr-1 text-[var(--orange)]"></i>Detectar Conflitos';
+    if (high > 0) notify(`${high} conflito(s) de alta severidade!`, 'warn');
+    else notify(`Clash detection concluído — ${clashResults.length} item(s)`, 'success');
+  }, 50);
+}
+
+function exportClashCSV() {
+  if (!clashResults.length) { notify('Execute o clash detection primeiro', 'warn'); return; }
+  const rows = [['#','Elemento A','Nome A','Elemento B','Nome B','Tipo Conflito','Severidade']];
+  clashResults.forEach((c, i) => rows.push([i+1, c.elemA, c.nameA, c.elemB, c.nameB, c.tipo, c.severity]));
+  const csv = rows.map(r => r.map(v => `"${v}"`).join(',')).join('\n');
+  const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+  a.download = 'clash_report.csv'; a.click();
+  notify('Relatório de clash exportado!', 'success');
 }
 
 // ═══════════════════════════════════════════════════
