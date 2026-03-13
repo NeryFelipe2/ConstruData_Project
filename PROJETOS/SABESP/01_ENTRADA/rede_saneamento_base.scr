@@ -1,0 +1,15 @@
+(defun c:CONVERTER_TUDO ()
+  ; 1. Seleciona as linhas dos tubos e os pontos/blocos das caixas nos layers da imagem
+  (setq ss (ssget "X" '(-4 . "<OR")
+    (8 . "TUBO_PVC")
+    (8 . "PONTOS-Caixas - Esgoto_U")
+    (8 . "PONTOS-CAIXAS_U")
+  -4 . "OR>")))
+
+  ; 2. Inicia o comando de criação de rede do Civil 3D com os objetos selecionados
+  (if ss
+    (command "_AeccCreateNetworkFromObject" ss "")
+    (princ "\nNenhum objeto encontrado nos layers especificados.")
+  )
+  (princ)
+)

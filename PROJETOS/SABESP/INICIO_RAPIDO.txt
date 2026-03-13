@@ -1,0 +1,313 @@
+#!/usr/bin/env bash
+# ============================================================================
+# GUIA DE INÍCIO RÁPIDO
+# Sistema Integrado de Engenharia SABESP
+# ============================================================================
+
+cat << 'EOF'
+
+╔════════════════════════════════════════════════════════════════════════════╗
+║                                                                            ║
+║        🔧 SISTEMA DE ENGENHARIA SABESP - INÍCIO RÁPIDO                   ║
+║                                                                            ║
+║   Processamento de Rede de Esgoto com Controle Total                     ║
+║   ProSaneamento → Python → Excel Editável → HTML Dashboard               ║
+║                                                                            ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+📦 ARQUIVOS INCLUSOS:
+───────────────────────────────────────────────────────────────────────────
+
+✓ sistema_eng_sabesp_html.py       → Script Python principal (50KB)
+✓ config_projeto_saneamento.yaml   → Configuração dos parâmetros
+✓ requirements.txt                 → Dependências do projeto
+✓ dados_rede.csv                   → Dados de exemplo para teste
+✓ README.md                        → Documentação completa
+✓ INICIO_RAPIDO.sh                 → Este arquivo
+
+
+🚀 PASSO 1: INSTALAR DEPENDÊNCIAS
+───────────────────────────────────────────────────────────────────────────
+
+Execute no terminal:
+
+  pip install --break-system-packages -r requirements.txt
+
+Isto instalará:
+  • pandas (manipulação de dados)
+  • openpyxl (criação de Excel)
+  • plotly (gráficos interativos)
+  • PyYAML (leitura de configuração)
+  • ezdxf, ifcopenshell, lxml (CAD - opcional)
+  • Pygments (syntax highlighting)
+
+
+⚙️  PASSO 2: CONFIGURAR SEU PROJETO
+───────────────────────────────────────────────────────────────────────────
+
+Edite o arquivo: config_projeto_saneamento.yaml
+
+Seções importantes:
+
+1. ARQUIVO DE ENTRADA:
+   entrada:
+     csv: "seu_arquivo.csv"    ← Coloque aqui o caminho do seu arquivo
+
+2. PARÂMETROS DE ENGENHARIA:
+   largura_vala: 1.5           ← Largura da trincheira em metros
+   talude: 0.5                 ← Proporção de talude (1:0.5)
+   bdi: 1.25                   ← BDI em percentual (25%)
+   
+   custos_unitarios:
+     escavacao_m3: 50.00       ← Atualize com seus custos!
+     lastro_m3: 80.00
+     assentamento_m: 200.00
+     pavimentacao_asfalto_m2: 150.00
+
+3. ARQUIVOS DE SAÍDA:
+   saida:
+     excel: "saida_planejamento_completo.xlsx"
+     html: "saida_dashboard.html"
+
+
+📋 PASSO 3: PREPARAR SEUS DADOS
+───────────────────────────────────────────────────────────────────────────
+
+Seu arquivo CSV deve ter estas colunas (em QUALQUER ordem):
+
+OBRIGATÓRIAS:
+  montante                    (PV-01, PV-02, etc)
+  jusante                     (PV-02, PV-03, etc)
+  extensao                    (150, 200 - em metros)
+  dn                          (0.3, 0.4 - em metros, use vírgula)
+  material                    (PVC, Concreto, etc)
+  cota_terreno_montante       (100.0)
+  cota_terreno_jusante        (98.5)
+  cota_fundo_montante         (95.0)
+  cota_fundo_jusante          (93.5)
+  profundidade                (5.0)
+  declividade                 (0.01)
+  tipo_acessorio              (PV, Caixa, etc)
+  nome_rua                    (Rua A, Rua B, etc)
+  coord_x                     (1000)
+  coord_y                     (2000)
+
+FORMATO DO CSV:
+───────────────
+Use PONTO-E-VÍRGULA (;) como separador
+Use VÍRGULA (,) para decimais (padrão brasileiro)
+
+Exemplo:
+montante;jusante;extensao;dn;material;cota_terreno_montante;cota_terreno_jusante;...
+PV-01;PV-02;150;0,3;PVC;100,0;98,5;...
+PV-02;PV-03;200;0,4;PVC;98,5;96,0;...
+
+Arquivo de exemplo já incluído: dados_rede.csv
+
+
+▶️  PASSO 4: EXECUTAR O SISTEMA
+───────────────────────────────────────────────────────────────────────────
+
+No terminal, execute:
+
+  python sistema_eng_sabesp_html.py
+
+Você verá algo assim:
+
+  ════════════════════════════════════════════════════════════════
+  INICIANDO SISTEMA DE ENGENHARIA SABESP
+  ════════════════════════════════════════════════════════════════
+  
+  [1/6] Carregando configuração...
+  ✓ Configuração carregada: config_projeto_saneamento.yaml
+  
+  [2/6] Lendo dados de entrada...
+  ✓ CSV lido com sucesso usando encoding: utf-8
+    Dimensões: 7 linhas × 15 colunas
+  
+  [3/6] Validando dados...
+  ✓ Validação concluída com 0 avisos
+  
+  [4/6] Calculando quantitativos...
+  ✓ Volumetria calculada com sucesso
+  ✓ Pavimentação calculada
+  ✓ Prazos calculados
+  ✓ Custos calculados (BDI: 25.00%)
+  
+  [5/6] Gerando Excel...
+  ✓ Excel gerado com sucesso: saida_planejamento_completo.xlsx
+  
+  [6/6] Gerando Dashboard HTML com backup...
+  ✓ HTML Dashboard gerado com sucesso: saida_dashboard.html
+  
+  ════════════════════════════════════════════════════════════════
+  PROCESSAMENTO CONCLUÍDO COM SUCESSO!
+  ════════════════════════════════════════════════════════════════
+  
+  📁 Arquivos gerados:
+    ✓ saida_planejamento_completo.xlsx
+    ✓ saida_dashboard.html
+    ✓ logs/execucao_20250308_145030.log
+  
+  📊 Resumo dos cálculos:
+    • Trechos processados: 7
+    • Extensão total: 1220.00 m
+    • Volume escavação: 24400.00 m³
+    • Custo total: R$ 816,666.67
+    • Prazo total: 5400 dias
+
+
+📊 PASSO 5: VISUALIZAR RESULTADOS
+───────────────────────────────────────────────────────────────────────────
+
+Dois arquivos foram gerados:
+
+1. saida_planejamento_completo.xlsx
+   ├─ Aba "Dados Brutos"       → Todos os dados importados
+   ├─ Aba "Volumetria"         → Volumes calculados
+   ├─ Aba "Prazos e Custos"    → Prazos e custos totalizados
+   └─ Aba "Resumo Executivo"   → Resumo com KPIs
+
+   💡 EDITÁVEL! Você pode mudar custos unitários e prazos recalculam!
+
+2. saida_dashboard.html
+   ├─ Aba "📋 Dados"           → Tabela com todos os dados
+   ├─ Aba "📦 Volumetria"      → Volumes por trecho
+   ├─ Aba "💰 Prazos e Custos" → Resumo de prazos e custos
+   ├─ Aba "📈 Gráficos"        → Visualizações interativas
+   ├─ Aba "💻 Código"          → TODO O CÓDIGO PYTHON AQUI! (BACKUP)
+   └─ Aba "📝 Logs"            → TODOS OS LOGS (auditoria)
+
+   🎯 Abra no navegador (Chrome, Firefox, Edge) para visualizar!
+   ⚡ Salve a página para ter o arquivo completo offline!
+
+
+✏️  PASSO 6: EDITAR E RECALCULAR
+───────────────────────────────────────────────────────────────────────────
+
+No Excel:
+  1. Abra saida_planejamento_completo.xlsx
+  2. Edite os valores de custo, profundidade, dn, etc
+  3. Fórmulas recalculam automaticamente
+  4. Volumes, prazos e custos se atualizam
+
+No HTML:
+  1. Abra saida_dashboard.html
+  2. Visualize os dados em tempo real
+  3. Navegue pelas abas para ver diferentes visualizações
+  4. Veja o código Python completo para entender os cálculos
+  5. Analise os logs para cada etapa
+
+
+🔄 FLUXO DE TRABALHO COMPLETO
+───────────────────────────────────────────────────────────────────────────
+
+1️⃣  Prepare seu CSV com dados de rede:
+    → Coloque em uma pasta acessível
+    → Nomeie de forma clara (ex: rede_bairro_centro.csv)
+
+2️⃣  Configure o projeto:
+    → Edite config_projeto_saneamento.yaml
+    → Atualize caminho do CSV
+    → Ajuste parâmetros de engenharia
+    → Coloque custos unitários reais
+
+3️⃣  Execute o sistema:
+    → python sistema_eng_sabesp_html.py
+    → Aguarde o processamento (geralmente < 10 segundos)
+
+4️⃣  Visualize os resultados:
+    → Abra HTML no navegador
+    → Edite Excel conforme necessário
+    → Exporte para impressão/apresentação
+
+5️⃣  Análise e ajustes:
+    → Edite valores em Excel
+    → Recalcule no Python
+    → Compare resultados
+    → Refine o projeto
+
+
+❌ POSSÍVEIS ERROS E SOLUÇÕES
+───────────────────────────────────────────────────────────────────────────
+
+Erro: "ModuleNotFoundError: No module named 'pandas'"
+Solução: pip install --break-system-packages pandas
+
+Erro: "FileNotFoundError: dados_rede.csv not found"
+Solução: Edite config_projeto_saneamento.yaml com o caminho correto
+
+Erro: "UnicodeDecodeError: 'utf-8' codec can't decode"
+Solução: Salve seu CSV com encoding UTF-8
+         (Abra em Notepad++, Encoding → UTF-8 → Salve)
+
+Erro: "No module named 'plotly'"
+Solução: pip install --break-system-packages plotly
+
+Erro: "YAML mapping values are not allowed here"
+Solução: Verifique indentação em config_projeto_saneamento.yaml
+         YAML é sensível a espaços! Use 2 espaços, não Tab
+
+
+📚 DOCUMENTAÇÃO COMPLETA
+───────────────────────────────────────────────────────────────────────────
+
+Leia README.md para:
+  ✓ Descrição detalhada de cada módulo
+  ✓ Exemplos de cálculos
+  ✓ Normas técnicas referenciadas (ABNT, SABESP)
+  ✓ Todos os parâmetros explicados
+  ✓ Troubleshooting avançado
+
+
+💡 DICAS IMPORTANTES
+───────────────────────────────────────────────────────────────────────────
+
+1. SEMPRE salve a página HTML gerada:
+   → Botão direito → Salvar página completa
+   → Terá todo o projeto documentado offline
+
+2. Mantenha histórico de versões:
+   → Renomeie arquivos com data: saida_dashboard_v1_20250308.html
+   → Excel: saida_planejamento_v1_20250308.xlsx
+
+3. Use CSV como formato intermediário:
+   → Exporte seus dados do ProSaneamento como CSV
+   → Valide antes de processar
+   → Guarde cópia dos dados originais
+
+4. Edite config YAML para cada novo projeto:
+   → Dupl config_projeto_saneamento.yaml
+   → Renomeie para seu projeto
+   → Mantenha templates de configuração
+
+5. Abra os logs se algo der errado:
+   → logs/execucao_YYYYMMDD_HHMMSS.log
+   → Procure por ❌ ou ⚠️
+   → Todos os erros estão documentados lá
+
+
+🎯 OBJETIVO FINAL
+───────────────────────────────────────────────────────────────────────────
+
+✅ Você tem CONTROLE TOTAL dos dados
+✅ Você vê EXATAMENTE o que está sendo calculado
+✅ Todo o código Python está no HTML para auditoria
+✅ Todos os erros de cada etapa são registrados
+✅ Você pode editar e recalcular facilmente
+✅ Tudo funciona OFFLINE sem depender de sites
+
+
+═══════════════════════════════════════════════════════════════════════════
+
+Pronto? Bora começar!
+
+  python sistema_eng_sabesp_html.py
+
+═══════════════════════════════════════════════════════════════════════════
+
+Dúvidas? Veja README.md ou os logs em logs/
+
+Sucesso no seu projeto! 🚀
+
+EOF

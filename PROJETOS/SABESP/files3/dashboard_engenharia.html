@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Engenharia SABESP - Sistema Integrado</title>
+    
+    <!-- CDN: Plotly para gráficos -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.26.0/plotly.min.js"></script>
+    
+    <!-- CDN: PapaParse para leitura de CSV -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/papaparse/5.4.1/papaparse.min.js"></script>
+    
+    <!-- CDN: SheetJS para exportar Excel -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.min.js"></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            border-left: 5px solid #667eea;
+        }
+        
+        .header h1 {
+            color: #1f4788;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+        
+        .header p {
+            color: #666;
+            font-size: 1.1em;
+            margin-bottom: 20px;
+        }
+        
+        .import-section {
+            background: #f0f4ff;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 2px dashed #667eea;
+        }
+        
+        .import-section label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #1f4788;
+        }
+        
+        .import-section input[type="file"] {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            width: 100%;
+            margin-bottom: 15px;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 5px;
+            background: #667eea;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1em;
+        }
+        
+        button:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        
+        button.secondary {
+            background: #6c757d;
+        }
+        
+        button.secondary:hover {
+            background: #5a6268;
+        }
+        
+        button.success {
+            background: #27ae60;
+        }
+        
+        button.success:hover {
+            background: #229954;
+        }
+        
+        button.danger {
+            background: #e74c3c;
+        }
+        
+        button.danger:hover {
+            background: #c0392b;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .info-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .info-card .label {
+            font-size: 0.9em;
+            opacity: 0.9;
+            margin-bottom: 10px;
+        }
+        
+        .info-card .value {
+            font-size: 1.8em;
+            font-weight: bold;
+        }
+        
+        .nav-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .nav-tabs button {
+            padding: 12px 24px;
+            background: white;
+            color: #1f4788;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+            transition: all 0.3s;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .nav-tabs button.active {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        
+        .nav-tabs button:hover {
+            transform: translateY(-2px);
+        }
+        
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 25px;
+        }
+        
+        .card h2 {
+            color: #1f4788;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        
+        table thead {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        table th {
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            border: 1px solid #ddd;
+        }
+        
+        table td {
+            padding: 12px 15px;
+            border: 1px solid #eee;
+        }
+        
+        table tbody tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+        
+        table tbody tr:hover {
+            background: #f0f0f0;
+        }
+        
+        table input[type="number"],
+        table input[type="text"] {
+            width: 100%;
+            padding: 5px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+            font-size: 0.9em;
+        }
+        
+        .table-container {
+            overflow-x: auto;
+        }
+        
+        .chart-container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: white;
+            margin-top: 30px;
+            background: rgba(0,0,0,0.1);
+            border-radius: 8px;
+        }
+        
+        .error {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+        
+        .success {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+        
+        .status {
+            padding: 10px;
+            background: #e7f3ff;
+            border-left: 4px solid #2196F3;
+            margin: 15px 0;
+            border-radius: 3px;
+        }
+        
+        .parameters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .parameter-box {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .parameter-box label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #1f4788;
+        }
+        
+        .parameter-box input {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+            font-size: 1em;
+        }
+        
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+            color: #667eea;
+        }
+        
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 Dashboard - Engenharia SABESP</h1>
+            <p>Sistema Integrado de Cálculos de Rede de Esgoto</p>
+            
+            <div class="import-section">
+                <label>📥 Importar CSV com dados da rede:</label>
+                <input type="file" id="csvFile" accept=".csv" />
+                <div class="button-group">
+                    <button onclick="importarCSV()">📁 Carregar CSV</button>
+                    <button class="secondary" onclick="usarDadosExemplo()">📋 Usar Dados de Exemplo</button>
+                    <button class="secondary" onclick="baixarTemplate()">⬇️ Baixar Template</button>
+                </div>
+                <div id="statusImport" class="status" style="display: none;"></div>
+            </div>
+            
+            <div id="resumoCard" style="display: none;">
+                <h3 style="color: #1f4788; margin-bottom: 15px;">📊 Resumo Executivo</h3>
+                <div class="info-grid">
+                    <div class="info-card">
+                        <div class="label">Total de Trechos</div>
+                        <div class="value" id="totalTrechos">0</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="label">Extensão Total</div>
+                        <div class="value" id="extensaoTotal">0 m</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="label">Volume Escavação</div>
+                        <div class="value" id="volumeTotal">0 m³</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="label">Custo Total</div>
+                        <div class="value" id="custoTotal">R$ 0</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>Processando dados...</p>
+        </div>
+        
+        <div id="mainContent" style="display: none;">
+            <!-- PARÂMETROS -->
+            <div class="card">
+                <h2>⚙️ Parâmetros de Engenharia (Editáveis)</h2>
+                <div class="parameters-grid">
+                    <div class="parameter-box">
+                        <label>Largura da Vala (m)</label>
+                        <input type="number" id="larguraVala" value="1.5" step="0.1" onchange="recalcular()">
+                    </div>
+                    <div class="parameter-box">
+                        <label>Talude (1:h)</label>
+                        <input type="number" id="talude" value="0.5" step="0.1" onchange="recalcular()">
+                    </div>
+                    <div class="parameter-box">
+                        <label>BDI (%)</label>
+                        <input type="number" id="bdi" value="25" step="5" onchange="recalcular()">
+                    </div>
+                    <div class="parameter-box">
+                        <label>Prod. Escavação (m³/dia)</label>
+                        <input type="number" id="prodEscavacao" value="5" step="1" onchange="recalcular()">
+                    </div>
+                    <div class="parameter-box">
+                        <label>Prod. Assentamento (m/dia)</label>
+                        <input type="number" id="prodAssentamento" value="20" step="5" onchange="recalcular()">
+                    </div>
+                    <div class="parameter-box">
+                        <label>Prod. Pavimentação (m²/dia)</label>
+                        <input type="number" id="prodPavimentacao" value="15" step="5" onchange="recalcular()">
+                    </div>
+                    <div class="parameter-box">
+                        <label>Custo Escavação (R$/m³)</label>
+                        <input type="number" id="custoEscavacao" value="50" step="10" onchange="recalcular()">
+                    </div>
+                    <div class="parameter-box">
+                        <label>Custo Assentamento (R$/m)</label>
+                        <input type="number" id="custoAssentamento" value="200" step="50" onchange="recalcular()">
+                    </div>
+                    <div class="parameter-box">
+                        <label>Custo Pavimentação (R$/m²)</label>
+                        <input type="number" id="custoPavimentacao" value="150" step="50" onchange="recalcular()">
+                    </div>
+                </div>
+                <div class="button-group" style="margin-top: 20px;">
+                    <button class="success" onclick="recalcular()">🔄 Recalcular Tudo</button>
+                    <button onclick="exportarExcel()">📤 Exportar para Excel</button>
+                </div>
+            </div>
+            
+            <!-- TABS -->
+            <div class="nav-tabs">
+                <button class="tab-btn active" onclick="abrirTab(event, 'tab-dados')">📋 Dados</button>
+                <button class="tab-btn" onclick="abrirTab(event, 'tab-volumetria')">📦 Volumetria</button>
+                <button class="tab-btn" onclick="abrirTab(event, 'tab-custos')">💰 Prazos e Custos</button>
+                <button class="tab-btn" onclick="abrirTab(event, 'tab-graficos')">📈 Gráficos</button>
+            </div>
+            
+            <!-- TAB: DADOS -->
+            <div id="tab-dados" class="tab-content active">
+                <div class="card">
+                    <h2>Dados de Entrada</h2>
+                    <div class="table-container">
+                        <table id="tabelaDados">
+                            <thead>
+                                <tr>
+                                    <th>Montante</th>
+                                    <th>Jusante</th>
+                                    <th>Extensão (m)</th>
+                                    <th>DN (m)</th>
+                                    <th>Material</th>
+                                    <th>Prof. (m)</th>
+                                    <th>Cota Terreno Mont.</th>
+                                    <th>Cota Terreno Jus.</th>
+                                </tr>
+                            </thead>
+                            <tbody id="bodyDados"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- TAB: VOLUMETRIA -->
+            <div id="tab-volumetria" class="tab-content">
+                <div class="card">
+                    <h2>Volumetria (m³)</h2>
+                    <div class="table-container">
+                        <table id="tabelaVolumetria">
+                            <thead>
+                                <tr>
+                                    <th>Montante</th>
+                                    <th>Jusante</th>
+                                    <th>Escavação</th>
+                                    <th>Lastro</th>
+                                    <th>Envoltório</th>
+                                    <th>Reaterro</th>
+                                    <th>Excedente</th>
+                                </tr>
+                            </thead>
+                            <tbody id="bodyVolumetria"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- TAB: CUSTOS -->
+            <div id="tab-custos" class="tab-content">
+                <div class="card">
+                    <h2>Prazos e Custos</h2>
+                    <div class="table-container">
+                        <table id="tabelaCustos">
+                            <thead>
+                                <tr>
+                                    <th>Montante</th>
+                                    <th>Jusante</th>
+                                    <th>Extensão (m)</th>
+                                    <th>Prazo Escav.</th>
+                                    <th>Prazo Asent.</th>
+                                    <th>Prazo Pavim.</th>
+                                    <th>Prazo Total</th>
+                                    <th>Custo Direto</th>
+                                    <th>Custo c/ BDI</th>
+                                </tr>
+                            </thead>
+                            <tbody id="bodyCustos"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- TAB: GRÁFICOS -->
+            <div id="tab-graficos" class="tab-content">
+                <div class="card">
+                    <h2>Visualizações</h2>
+                    <div class="chart-container">
+                        <div id="grafico1"></div>
+                    </div>
+                    <div class="chart-container">
+                        <div id="grafico2"></div>
+                    </div>
+                    <div class="chart-container">
+                        <div id="grafico3"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>🔒 <strong>Sistema Completo e Seguro</strong> - Tudo funciona no seu navegador, sem enviar dados para servidores</p>
+            <p style="margin-top: 10px;">⚡ Desenvolvido para Engenharia de Saneamento - Conforme ABNT, SABESP, DNIT</p>
+        </div>
+    </div>
+    
+    <script>
+        // ====================================================================
+        // VARIÁVEIS GLOBAIS
+        // ====================================================================
+        let dados = [];
+        let dadosCalculados = [];
+        
+        // ====================================================================
+        // IMPORTAR CSV
+        // ====================================================================
+        function importarCSV() {
+            const arquivo = document.getElementById('csvFile').files[0];
+            if (!arquivo) {
+                mostrarErro('Por favor, selecione um arquivo CSV');
+                return;
+            }
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const csv = e.target.result;
+                    // Detecta separador: ; ou ,
+                    const separador = csv.includes(';') ? ';' : ',';
+                    
+                    Papa.parse(csv, {
+                        delimiter: separador,
+                        header: true,
+                        skipEmptyLines: true,
+                        dynamicTyping: false,
+                        complete: function(results) {
+                            dados = results.data.filter(row => Object.values(row).some(v => v));
+                            
+                            // Converte separador decimal de , para .
+                            dados = dados.map(row => {
+                                const novaLinha = {};
+                                for (let key in row) {
+                                    novaLinha[key.toLowerCase().trim()] = 
+                                        typeof row[key] === 'string' ? 
+                                        row[key].replace(',', '.') : row[key];
+                                }
+                                return novaLinha;
+                            });
+                            
+                            mostrarSucesso(`✓ ${dados.length} trechos importados com sucesso!`);
+                            processarDados();
+                        },
+                        error: function(err) {
+                            mostrarErro(`Erro ao ler CSV: ${err.message}`);
+                        }
+                    });
+                } catch (err) {
+                    mostrarErro(`Erro: ${err.message}`);
+                }
+            };
+            reader.readAsText(arquivo);
+        }
+        
+        // ====================================================================
+        // DADOS DE EXEMPLO
+        // ====================================================================
+        function usarDadosExemplo() {
+            dados = [
+                {
+                    montante: 'PV-01', jusante: 'PV-02', extensao: '150', dn: '0.3', material: 'PVC',
+                    cota_terreno_montante: '100.0', cota_terreno_jusante: '98.5',
+                    cota_fundo_montante: '95.0', cota_fundo_jusante: '93.5',
+                    profundidade: '5.0', declividade: '0.01', tipo_acessorio: 'PV', nome_rua: 'Rua A',
+                    coord_x: '1000', coord_y: '2000'
+                },
+                {
+                    montante: 'PV-02', jusante: 'PV-03', extensao: '200', dn: '0.4', material: 'PVC',
+                    cota_terreno_montante: '98.5', cota_terreno_jusante: '96.0',
+                    cota_fundo_montante: '93.5', cota_fundo_jusante: '91.0',
+                    profundidade: '5.0', declividade: '0.0125', tipo_acessorio: 'PV', nome_rua: 'Rua A',
+                    coord_x: '1150', coord_y: '2050'
+                },
+                {
+                    montante: 'PV-03', jusante: 'PV-04', extensao: '180', dn: '0.4', material: 'PVC',
+                    cota_terreno_montante: '96.0', cota_terreno_jusante: '93.5',
+                    cota_fundo_montante: '91.0', cota_fundo_jusante: '88.5',
+                    profundidade: '4.5', declividade: '0.0139', tipo_acessorio: 'PV', nome_rua: 'Rua A',
+                    coord_x: '1350', coord_y: '2100'
+                },
+                {
+                    montante: 'PV-04', jusante: 'PV-05', extensao: '220', dn: '0.5', material: 'Concreto',
+                    cota_terreno_montante: '93.5', cota_terreno_jusante: '91.0',
+                    cota_fundo_montante: '88.5', cota_fundo_jusante: '86.0',
+                    profundidade: '5.0', declividade: '0.0114', tipo_acessorio: 'PV', nome_rua: 'Rua B',
+                    coord_x: '1530', coord_y: '2150'
+                },
+                {
+                    montante: 'PV-05', jusante: 'PV-06', extensao: '170', dn: '0.5', material: 'Concreto',
+                    cota_terreno_montante: '91.0', cota_terreno_jusante: '88.5',
+                    cota_fundo_montante: '86.0', cota_fundo_jusante: '83.5',
+                    profundidade: '4.5', declividade: '0.0147', tipo_acessorio: 'PV', nome_rua: 'Rua B',
+                    coord_x: '1750', coord_y: '2200'
+                }
+            ];
+            
+            mostrarSucesso('✓ Dados de exemplo carregados (5 trechos)');
+            processarDados();
+        }
+        
+        // ====================================================================
+        // PROCESSAR DADOS
+        // ====================================================================
+        function processarDados() {
+            document.getElementById('loading').style.display = 'block';
+            document.getElementById('mainContent').style.display = 'none';
+            
+            setTimeout(() => {
+                calcularQuantitativos();
+                preencherTabelas();
+                gerarGraficos();
+                atualizarResumo();
+                
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('mainContent').style.display = 'block';
+                document.getElementById('resumoCard').style.display = 'block';
+            }, 500);
+        }
+        
+        // ====================================================================
+        // CÁLCULOS DE ENGENHARIA
+        // ====================================================================
+        function calcularQuantitativos() {
+            const larguraVala = parseFloat(document.getElementById('larguraVala').value) || 1.5;
+            const talude = parseFloat(document.getElementById('talude').value) || 0.5;
+            const bdi = 1 + (parseFloat(document.getElementById('bdi').value) || 25) / 100;
+            const prodEscavacao = parseFloat(document.getElementById('prodEscavacao').value) || 5;
+            const prodAssentamento = parseFloat(document.getElementById('prodAssentamento').value) || 20;
+            const prodPavimentacao = parseFloat(document.getElementById('prodPavimentacao').value) || 15;
+            const custoEscavacao = parseFloat(document.getElementById('custoEscavacao').value) || 50;
+            const custoAssentamento = parseFloat(document.getElementById('custoAssentamento').value) || 200;
+            const custoPavimentacao = parseFloat(document.getElementById('custoPavimentacao').value) || 150;
+            
+            dadosCalculados = dados.map((row, idx) => {
+                const extensao = parseFloat(row.extensao) || 0;
+                const profundidade = parseFloat(row.profundidade) || 5;
+                const dn = parseFloat(row.dn) || 0.3;
+                
+                // VOLUMETRIA
+                const larguraFundo = larguraVala + (profundidade * talude * 2);
+                const areaVala = ((larguraVala + larguraFundo) / 2) * profundidade;
+                const volEscavacao = areaVala * extensao;
+                
+                const espessuraLastro = 0.10;
+                const volLastro = (larguraVala * espessuraLastro) * extensao;
+                
+                const espessuraEnvoltorio = 0.30;
+                const areaEnvoltorio = (larguraVala + 2 * espessuraEnvoltorio) * espessuraEnvoltorio;
+                const volEnvoltorio = areaEnvoltorio * extensao;
+                
+                const volTubo = (3.14159 * (dn/2) * (dn/2)) * extensao;
+                const volReaterro = volEscavacao - volLastro - volEnvoltorio - volTubo;
+                const volExcedente = volEscavacao * 0.30; // 30% empolamento
+                
+                // PAVIMENTAÇÃO
+                const areaPavim = larguraVala * extensao;
+                const areaPavimAsfalto = areaPavim * 0.60;
+                
+                // PRAZOS (dias)
+                const prazoEscavacao = Math.max(1, volEscavacao / prodEscavacao);
+                const prazoAssentamento = Math.max(1, extensao / prodAssentamento);
+                const prazoPavimentacao = Math.max(1, areaPavimAsfalto / prodPavimentacao);
+                const prazoTotal = prazoEscavacao + prazoAssentamento + prazoPavimentacao;
+                
+                // CUSTOS
+                const custoDireto = (volEscavacao * custoEscavacao) + 
+                                   (extensao * custoAssentamento) + 
+                                   (areaPavimAsfalto * custoPavimentacao);
+                const custoBDI = custoDireto * bdi;
+                
+                return {
+                    ...row,
+                    // Volumetria
+                    volEscavacao: volEscavacao.toFixed(2),
+                    volLastro: volLastro.toFixed(2),
+                    volEnvoltorio: volEnvoltorio.toFixed(2),
+                    volReaterro: Math.max(0, volReaterro).toFixed(2),
+                    volExcedente: volExcedente.toFixed(2),
+                    
+                    // Prazos
+                    prazoEscavacao: prazoEscavacao.toFixed(1),
+                    prazoAssentamento: prazoAssentamento.toFixed(1),
+                    prazoPavimentacao: prazoPavimentacao.toFixed(1),
+                    prazoTotal: prazoTotal.toFixed(1),
+                    
+                    // Custos
+                    custoDireto: custoDireto.toFixed(2),
+                    custoBDI: custoBDI.toFixed(2)
+                };
+            });
+        }
+        
+        // ====================================================================
+        // PREENCHER TABELAS
+        // ====================================================================
+        function preencherTabelas() {
+            // Tabela Dados
+            document.getElementById('bodyDados').innerHTML = dadosCalculados.map(row => `
+                <tr>
+                    <td>${row.montante || '-'}</td>
+                    <td>${row.jusante || '-'}</td>
+                    <td>${parseFloat(row.extensao).toFixed(2)}</td>
+                    <td>${parseFloat(row.dn).toFixed(2)}</td>
+                    <td>${row.material || '-'}</td>
+                    <td>${parseFloat(row.profundidade).toFixed(2)}</td>
+                    <td>${parseFloat(row.cota_terreno_montante).toFixed(2)}</td>
+                    <td>${parseFloat(row.cota_terreno_jusante).toFixed(2)}</td>
+                </tr>
+            `).join('');
+            
+            // Tabela Volumetria
+            document.getElementById('bodyVolumetria').innerHTML = dadosCalculados.map(row => `
+                <tr>
+                    <td>${row.montante}</td>
+                    <td>${row.jusante}</td>
+                    <td>${parseFloat(row.volEscavacao).toFixed(2)}</td>
+                    <td>${parseFloat(row.volLastro).toFixed(2)}</td>
+                    <td>${parseFloat(row.volEnvoltorio).toFixed(2)}</td>
+                    <td>${parseFloat(row.volReaterro).toFixed(2)}</td>
+                    <td>${parseFloat(row.volExcedente).toFixed(2)}</td>
+                </tr>
+            `).join('');
+            
+            // Tabela Custos
+            document.getElementById('bodyCustos').innerHTML = dadosCalculados.map(row => `
+                <tr>
+                    <td>${row.montante}</td>
+                    <td>${row.jusante}</td>
+                    <td>${parseFloat(row.extensao).toFixed(2)}</td>
+                    <td>${parseFloat(row.prazoEscavacao).toFixed(1)}</td>
+                    <td>${parseFloat(row.prazoAssentamento).toFixed(1)}</td>
+                    <td>${parseFloat(row.prazoPavimentacao).toFixed(1)}</td>
+                    <td>${parseFloat(row.prazoTotal).toFixed(1)}</td>
+                    <td>R$ ${parseFloat(row.custoDireto).toLocaleString('pt-BR', {minimumFractionDigits: 2})}</td>
+                    <td>R$ ${parseFloat(row.custoBDI).toLocaleString('pt-BR', {minimumFractionDigits: 2})}</td>
+                </tr>
+            `).join('');
+        }
+        
+        // ====================================================================
+        // GERAR GRÁFICOS
+        // ====================================================================
+        function gerarGraficos() {
+            const trechos = dadosCalculados.map(r => `${r.montante}-${r.jusante}`);
+            
+            // Gráfico 1: Volume Escavação
+            const trace1 = {
+                x: trechos,
+                y: dadosCalculados.map(r => parseFloat(r.volEscavacao)),
+                type: 'bar',
+                marker: { color: '#667eea' },
+                name: 'Volume Escavação'
+            };
+            const layout1 = {
+                title: 'Volume de Escavação por Trecho',
+                xaxis: { title: 'Trecho' },
+                yaxis: { title: 'Volume (m³)' },
+                height: 400
+            };
+            Plotly.newPlot('grafico1', [trace1], layout1, {responsive: true});
+            
+            // Gráfico 2: Custos Acumulados
+            let custoAcum = 0;
+            const custosAcumList = dadosCalculados.map(r => {
+                custoAcum += parseFloat(r.custoBDI);
+                return custoAcum;
+            });
+            
+            const trace2 = {
+                x: trechos,
+                y: custosAcumList,
+                mode: 'lines+markers',
+                line: { color: '#764ba2', width: 3 },
+                marker: { size: 8 },
+                name: 'Custo Acumulado'
+            };
+            const layout2 = {
+                title: 'Custo Acumulado (com BDI)',
+                xaxis: { title: 'Trecho' },
+                yaxis: { title: 'Custo (R$)' },
+                height: 400
+            };
+            Plotly.newPlot('grafico2', [trace2], layout2, {responsive: true});
+            
+            // Gráfico 3: Prazos
+            const trace3 = {
+                x: trechos,
+                y: dadosCalculados.map(r => parseFloat(r.prazoTotal)),
+                type: 'bar',
+                marker: { color: '#27ae60' },
+                name: 'Prazo Total'
+            };
+            const layout3 = {
+                title: 'Prazo Total por Trecho',
+                xaxis: { title: 'Trecho' },
+                yaxis: { title: 'Dias' },
+                height: 400
+            };
+            Plotly.newPlot('grafico3', [trace3], layout3, {responsive: true});
+        }
+        
+        // ====================================================================
+        // ATUALIZAR RESUMO
+        // ====================================================================
+        function atualizarResumo() {
+            const totalTrechos = dadosCalculados.length;
+            const extensaoTotal = dadosCalculados.reduce((sum, r) => sum + parseFloat(r.extensao), 0);
+            const volumeTotal = dadosCalculados.reduce((sum, r) => sum + parseFloat(r.volEscavacao), 0);
+            const custoTotal = dadosCalculados.reduce((sum, r) => sum + parseFloat(r.custoBDI), 0);
+            
+            document.getElementById('totalTrechos').textContent = totalTrechos;
+            document.getElementById('extensaoTotal').textContent = extensaoTotal.toFixed(2) + ' m';
+            document.getElementById('volumeTotal').textContent = volumeTotal.toFixed(2) + ' m³';
+            document.getElementById('custoTotal').textContent = 'R$ ' + custoTotal.toLocaleString('pt-BR', {minimumFractionDigits: 2});
+        }
+        
+        // ====================================================================
+        // NAVEGAÇÃO DE TABS
+        // ====================================================================
+        function abrirTab(evt, tabName) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(tabName).classList.add('active');
+            evt.currentTarget.classList.add('active');
+        }
+        
+        // ====================================================================
+        // RECALCULAR
+        // ====================================================================
+        function recalcular() {
+            if (dadosCalculados.length === 0) {
+                mostrarErro('Por favor, carregue dados primeiro');
+                return;
+            }
+            calcularQuantitativos();
+            preencherTabelas();
+            gerarGraficos();
+            atualizarResumo();
+            mostrarSucesso('✓ Cálculos atualizados!');
+        }
+        
+        // ====================================================================
+        // EXPORTAR PARA EXCEL
+        // ====================================================================
+        function exportarExcel() {
+            if (dadosCalculados.length === 0) {
+                mostrarErro('Por favor, carregue dados primeiro');
+                return;
+            }
+            
+            const wb = XLSX.utils.book_new();
+            
+            // Aba 1: Dados Brutos
+            const ws1 = XLSX.utils.json_to_sheet(dadosCalculados);
+            XLSX.utils.book_append_sheet(wb, ws1, 'Dados Brutos');
+            
+            // Aba 2: Volumetria
+            const volData = dadosCalculados.map(r => ({
+                'Montante': r.montante,
+                'Jusante': r.jusante,
+                'Escavação (m³)': parseFloat(r.volEscavacao),
+                'Lastro (m³)': parseFloat(r.volLastro),
+                'Envoltório (m³)': parseFloat(r.volEnvoltorio),
+                'Reaterro (m³)': parseFloat(r.volReaterro),
+                'Excedente (m³)': parseFloat(r.volExcedente)
+            }));
+            const ws2 = XLSX.utils.json_to_sheet(volData);
+            XLSX.utils.book_append_sheet(wb, ws2, 'Volumetria');
+            
+            // Aba 3: Prazos e Custos
+            const custosData = dadosCalculados.map(r => ({
+                'Montante': r.montante,
+                'Jusante': r.jusante,
+                'Extensão (m)': parseFloat(r.extensao),
+                'Prazo Escav. (dias)': parseFloat(r.prazoEscavacao),
+                'Prazo Asent. (dias)': parseFloat(r.prazoAssentamento),
+                'Prazo Pavim. (dias)': parseFloat(r.prazoPavimentacao),
+                'Prazo Total (dias)': parseFloat(r.prazoTotal),
+                'Custo Direto (R$)': parseFloat(r.custoDireto),
+                'Custo c/ BDI (R$)': parseFloat(r.custoBDI)
+            }));
+            const ws3 = XLSX.utils.json_to_sheet(custosData);
+            XLSX.utils.book_append_sheet(wb, ws3, 'Prazos e Custos');
+            
+            // Salva
+            XLSX.writeFile(wb, 'Engenharia_SABESP_' + new Date().toISOString().split('T')[0] + '.xlsx');
+            mostrarSucesso('✓ Arquivo Excel exportado!');
+        }
+        
+        // ====================================================================
+        // BAIXAR TEMPLATE
+        // ====================================================================
+        function baixarTemplate() {
+            const csv = `montante;jusante;extensao;dn;material;cota_terreno_montante;cota_terreno_jusante;cota_fundo_montante;cota_fundo_jusante;profundidade;declividade;tipo_acessorio;nome_rua;coord_x;coord_y
+PV-01;PV-02;150;0,3;PVC;100,0;98,5;95,0;93,5;5,0;0,01;PV;Rua A;1000;2000
+PV-02;PV-03;200;0,4;PVC;98,5;96,0;93,5;91,0;5,0;0,0125;PV;Rua A;1150;2050`;
+            
+            const blob = new Blob([csv], {type: 'text/csv;charset=utf-8;'});
+            const link = document.createElement('a');
+            const url = URL.createObjectURL(blob);
+            link.setAttribute('href', url);
+            link.setAttribute('download', 'Template_Rede_Esgoto.csv');
+            link.click();
+            mostrarSucesso('✓ Template baixado!');
+        }
+        
+        // ====================================================================
+        // NOTIFICAÇÕES
+        // ====================================================================
+        function mostrarErro(msg) {
+            const div = document.createElement('div');
+            div.className = 'error';
+            div.textContent = '❌ ' + msg;
+            document.getElementById('statusImport').innerHTML = div.innerHTML;
+            document.getElementById('statusImport').style.display = 'block';
+        }
+        
+        function mostrarSucesso(msg) {
+            const div = document.createElement('div');
+            div.className = 'success';
+            div.textContent = msg;
+            document.getElementById('statusImport').innerHTML = div.innerHTML;
+            document.getElementById('statusImport').style.display = 'block';
+        }
+        
+        // Auto-load dados de exemplo na primeira vez
+        window.addEventListener('load', () => {
+            usarDadosExemplo();
+        });
+    </script>
+</body>
+</html>

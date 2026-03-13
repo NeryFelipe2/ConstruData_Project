@@ -1,0 +1,5638 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Dashboard SABESP v5 - Rede de Esgoto - Bairro Centro</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', sans-serif; background: #0f172a; color: #e2e8f0; padding: 20px; }
+  h1 { color: #38bdf8; margin-bottom: 10px; }
+  h2 { color: #7dd3fc; margin: 20px 0 10px; border-bottom: 1px solid #334155; padding-bottom: 5px; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0 20px; font-size: 13px; }
+  th { background: #1e3a5f; color: #7dd3fc; padding: 8px; text-align: left; }
+  td { padding: 6px 8px; border-bottom: 1px solid #1e293b; }
+  tr:hover td { background: #1e293b; }
+  .card { background: #1e293b; border-radius: 8px; padding: 16px; margin: 10px 0; }
+  .log-entry { font-family: monospace; font-size: 11px; line-height: 1.6; }
+  .log-INFO { color: #38bdf8; } .log-SUCCESS { color: #4ade80; }
+  .log-WARNING { color: #fbbf24; } .log-ERROR { color: #f87171; }
+  .log-DEBUG { color: #94a3b8; }
+  .status-ok { color: #4ade80; } .status-alerta { color: #fbbf24; } .status-erro { color: #f87171; }
+  .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+  .summary-item { background: #0f172a; border: 1px solid #334155; border-radius: 6px; padding: 12px; }
+  .summary-value { font-size: 24px; font-weight: bold; color: #38bdf8; }
+  .summary-label { font-size: 12px; color: #94a3b8; }
+  details { margin: 10px 0; }
+  summary { cursor: pointer; color: #38bdf8; font-weight: bold; }
+  pre { background: #0f172a; padding: 12px; border-radius: 6px; overflow-x: auto; font-size: 11px; }
+</style>
+</head>
+<body>
+<h1>🔧 Dashboard SABESP v5 — Rede de Esgoto - Bairro Centro</h1>
+<p>Gerado em: 09/03/2026, 00:19:39 | Engenheiro: Felipe Silva | Contrato: CT-XXXX/2025</p>
+
+<h2>📊 Resumo Geral</h2>
+<div class="summary-grid">
+  <div class="summary-item"><div class="summary-value">455</div><div class="summary-label">Trechos</div></div>
+  <div class="summary-item"><div class="summary-value">7483m</div><div class="summary-label">Extensão Total</div></div>
+  <div class="summary-item"><div class="summary-value">7597m³</div><div class="summary-label">Vol. Escavação</div></div>
+  <div class="summary-item"><div class="summary-value">R$ 3.697.518,262</div><div class="summary-label">Custo Total (c/ BDI 25%)</div></div>
+  <div class="summary-item"><div class="summary-value">243 dias</div><div class="summary-label">Prazo Estimado</div></div>
+  <div class="summary-item"><div class="summary-value">357</div><div class="summary-label">Alertas</div></div>
+</div>
+
+<h2>📋 Dados Calculados</h2>
+<table>
+<tr><th>Trecho</th><th>Rua</th><th>Ext.</th><th>DN</th><th>Prof.</th><th>Esc.(m³)</th><th>Reat.(m³)</th><th>Custo BDI</th><th>Dias</th><th>Status</th></tr>
+<tr>
+<td>PI-31→PI-32</td>
+<td>Bacia rua caraguatatuba</td>
+<td>17.81m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>11.8</td>
+<td>1.4</td>
+<td>R$ 8.087,896</td>
+<td>0.5</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>PI-32→PI-33</td>
+<td>Bacia rua caraguatatuba</td>
+<td>2.05m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>1.4</td>
+<td>0.2</td>
+<td>R$ 930,948</td>
+<td>0.1</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>PI-33→PI-34</td>
+<td>Bacia rua caraguatatuba</td>
+<td>9.29m</td>
+<td>200mm</td>
+<td>0.9451m</td>
+<td>9.7</td>
+<td>4.3</td>
+<td>R$ 4.593,483</td>
+<td>0.3</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>PI-46→PI-36</td>
+<td>Bacia rua caraguatatuba</td>
+<td>23.81m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>15.7</td>
+<td>1.9</td>
+<td>R$ 10.812,622</td>
+<td>0.7</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>PI-47→PI-41</td>
+<td>Bacia rua caraguatatuba</td>
+<td>22.06m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>14.6</td>
+<td>1.7</td>
+<td>R$ 10.017,91</td>
+<td>0.6</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-47→PI-48</td>
+<td>Bacia rua caraguatatuba</td>
+<td>18.69m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>12.3</td>
+<td>1.5</td>
+<td>R$ 8.487,522</td>
+<td>0.5</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-48→PI-49</td>
+<td>Bacia rua caraguatatuba</td>
+<td>11.61m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>7.7</td>
+<td>0.9</td>
+<td>R$ 5.272,345</td>
+<td>0.3</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>PI-49→PI-43</td>
+<td>Bacia rua caraguatatuba</td>
+<td>21.7m</td>
+<td>200mm</td>
+<td>0.8m</td>
+<td>19.1</td>
+<td>6.5</td>
+<td>R$ 10.361,664</td>
+<td>0.7</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-50→PI-51</td>
+<td>Bacia rua caraguatatuba</td>
+<td>9.94m</td>
+<td>200mm</td>
+<td>0.7567000000000002m</td>
+<td>8.3</td>
+<td>2.5</td>
+<td>R$ 4.696,007</td>
+<td>0.3</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-51→PI-52</td>
+<td>Bacia rua caraguatatuba</td>
+<td>19.71m</td>
+<td>200mm</td>
+<td>0.65m</td>
+<td>14.1</td>
+<td>2.6</td>
+<td>R$ 9.065,906</td>
+<td>0.6</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-52→PI-53</td>
+<td>Bacia rua caraguatatuba</td>
+<td>14.05m</td>
+<td>200mm</td>
+<td>0.65m</td>
+<td>10.0</td>
+<td>1.9</td>
+<td>R$ 6.462,505</td>
+<td>0.4</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-53→PI-54</td>
+<td>-</td>
+<td>1.66m</td>
+<td>200mm</td>
+<td>0.65m</td>
+<td>1.2</td>
+<td>0.2</td>
+<td>R$ 763,542</td>
+<td>0.0</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-54→PT-7839B</td>
+<td>-</td>
+<td>10.06m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>6.6</td>
+<td>0.8</td>
+<td>R$ 4.568,458</td>
+<td>0.3</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-50→PI-49</td>
+<td>Bacia rua caraguatatuba</td>
+<td>16.7m</td>
+<td>200mm</td>
+<td>0.7567000000000002m</td>
+<td>13.9</td>
+<td>4.2</td>
+<td>R$ 7.889,67</td>
+<td>0.5</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>PI-55→PI-50</td>
+<td>Bacia rua caraguatatuba</td>
+<td>9.14m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>6.0</td>
+<td>0.7</td>
+<td>R$ 4.150,666</td>
+<td>0.3</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>PI-56→PI-57</td>
+<td>Bacia rua caraguatatuba</td>
+<td>34.76m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>22.9</td>
+<td>2.7</td>
+<td>R$ 15.785,247</td>
+<td>1.0</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-57→PI-58</td>
+<td>-</td>
+<td>3.73m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>2.5</td>
+<td>0.3</td>
+<td>R$ 1.693,871</td>
+<td>0.1</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-56→PI-51</td>
+<td>Bacia rua caraguatatuba</td>
+<td>14.8m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>9.8</td>
+<td>1.2</td>
+<td>R$ 6.720,991</td>
+<td>0.4</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>PI-74→PI-75</td>
+<td>Bacia rua caraguatatuba</td>
+<td>2.17m</td>
+<td>200mm</td>
+<td>0.85m</td>
+<td>2.0</td>
+<td>0.8</td>
+<td>R$ 1.048,847</td>
+<td>0.1</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-75→PI-76</td>
+<td>Bacia rua caraguatatuba</td>
+<td>9.46m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>6.2</td>
+<td>0.7</td>
+<td>R$ 4.295,985</td>
+<td>0.3</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-76→PI-77</td>
+<td>Bacia rua caraguatatuba</td>
+<td>19.73m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>13.0</td>
+<td>1.6</td>
+<td>R$ 8.959,808</td>
+<td>0.6</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-78→PI-76</td>
+<td>Bacia rua caraguatatuba</td>
+<td>6.45m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>4.3</td>
+<td>0.5</td>
+<td>R$ 2.929,081</td>
+<td>0.2</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>PI-77→PI-79</td>
+<td>-</td>
+<td>1.34m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>0.9</td>
+<td>0.1</td>
+<td>R$ 608,522</td>
+<td>0.0</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-58→PI-79</td>
+<td>-</td>
+<td>22.39m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>14.8</td>
+<td>1.8</td>
+<td>R$ 10.167,77</td>
+<td>0.6</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-57→PI-122</td>
+<td>-</td>
+<td>16.3m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>10.8</td>
+<td>1.3</td>
+<td>R$ 7.402,173</td>
+<td>0.5</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>PI-122→PT-78C7B</td>
+<td>-</td>
+<td>1.19m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>0.8</td>
+<td>0.1</td>
+<td>R$ 540,404</td>
+<td>0.0</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-137→PI-138</td>
+<td>Bacia rua caraguatatuba</td>
+<td>11.4m</td>
+<td>200mm</td>
+<td>0.3m</td>
+<td>3.8</td>
+<td>-2.9</td>
+<td>R$ 4.777,267</td>
+<td>0.3</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-140→PI-141</td>
+<td>Bacia rua caraguatatuba</td>
+<td>8.95m</td>
+<td>200mm</td>
+<td>0.3558m</td>
+<td>3.5</td>
+<td>-1.7</td>
+<td>R$ 3.808,942</td>
+<td>0.2</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-141→PI-142</td>
+<td>Bacia rua caraguatatuba</td>
+<td>20.39m</td>
+<td>200mm</td>
+<td>0.3m</td>
+<td>6.7</td>
+<td>-5.1</td>
+<td>R$ 8.544,604</td>
+<td>0.5</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-142→PI-143</td>
+<td>Bacia rua caraguatatuba</td>
+<td>9.67m</td>
+<td>200mm</td>
+<td>0.55m</td>
+<td>5.9</td>
+<td>0.2</td>
+<td>R$ 4.334,841</td>
+<td>0.3</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-143→PI-144</td>
+<td>Bacia rua caraguatatuba</td>
+<td>7.17m</td>
+<td>200mm</td>
+<td>0.7700000000000001m</td>
+<td>6.1</td>
+<td>1.9</td>
+<td>R$ 3.398,507</td>
+<td>0.2</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-144→PI-145</td>
+<td>Bacia rua caraguatatuba</td>
+<td>8.64m</td>
+<td>200mm</td>
+<td>0.85m</td>
+<td>8.1</td>
+<td>3.1</td>
+<td>R$ 4.176,056</td>
+<td>0.3</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-145→PI-146</td>
+<td>Bacia rua caraguatatuba</td>
+<td>27.66m</td>
+<td>200mm</td>
+<td>1m</td>
+<td>30.4</td>
+<td>14.3</td>
+<td>R$ 13.854,093</td>
+<td>0.9</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-146→PT-7903B</td>
+<td>Bacia rua caraguatatuba</td>
+<td>38.15m</td>
+<td>200mm</td>
+<td>1.199999999999999m</td>
+<td>50.4</td>
+<td>28.2</td>
+<td>R$ 19.999,987</td>
+<td>1.4</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-1→PI-147</td>
+<td>Bacia rua caraguatatuba</td>
+<td>11.43m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>7.5</td>
+<td>0.9</td>
+<td>R$ 5.190,604</td>
+<td>0.3</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>PI-147→PI-148</td>
+<td>Bacia rua caraguatatuba</td>
+<td>4.24m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>2.8</td>
+<td>0.3</td>
+<td>R$ 1.925,473</td>
+<td>0.1</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>PI-148→PI-149</td>
+<td>Bacia rua caraguatatuba</td>
+<td>25.1m</td>
+<td>200mm</td>
+<td>0.6104m</td>
+<td>16.9</td>
+<td>2.3</td>
+<td>R$ 11.428,947</td>
+<td>0.7</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>PI-150→PI-151</td>
+<td>Bacia rua caraguatatuba</td>
+<td>11.93m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>7.9</td>
+<td>0.9</td>
+<td>R$ 5.417,664</td>
+<td>0.3</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>PI-151→PI-152</td>
+<td>Bacia rua caraguatatuba</td>
+<td>1.81m</td>
+<td>200mm</td>
+<td>1.1021m</td>
+<td>2.2</td>
+<td>1.1</td>
+<td>R$ 928,175</td>
+<td>0.1</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>PI-144→PI-153</td>
+<td>Bacia rua caraguatatuba</td>
+<td>8.9m</td>
+<td>200mm</td>
+<td>0.85m</td>
+<td>8.3</td>
+<td>3.1</td>
+<td>R$ 4.301,724</td>
+<td>0.3</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-154→PI-155</td>
+<td>Bacia rua caraguatatuba</td>
+<td>8.06m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>5.3</td>
+<td>0.6</td>
+<td>R$ 3.660,216</td>
+<td>0.2</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>PI-155→PI-143</td>
+<td>Bacia rua caraguatatuba</td>
+<td>9.38m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>6.2</td>
+<td>0.7</td>
+<td>R$ 4.259,655</td>
+<td>0.3</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>PI-142→PI-156</td>
+<td>Bacia rua caraguatatuba</td>
+<td>5.25m</td>
+<td>200mm</td>
+<td>0.55m</td>
+<td>3.2</td>
+<td>0.1</td>
+<td>R$ 2.353,456</td>
+<td>0.1</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-156→PI-157</td>
+<td>Bacia rua caraguatatuba</td>
+<td>2.57m</td>
+<td>200mm</td>
+<td>0.5408m</td>
+<td>1.5</td>
+<td>0.0</td>
+<td>R$ 1.149,309</td>
+<td>0.1</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-157→PI-158</td>
+<td>Bacia rua caraguatatuba</td>
+<td>7.44m</td>
+<td>200mm</td>
+<td>0.5667m</td>
+<td>4.6</td>
+<td>0.3</td>
+<td>R$ 3.349,705</td>
+<td>0.2</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-158→PI-159</td>
+<td>Bacia rua caraguatatuba</td>
+<td>0.19m</td>
+<td>200mm</td>
+<td>0.4404m</td>
+<td>0.1</td>
+<td>-0.0</td>
+<td>R$ 82,739</td>
+<td>0.0</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-159→PI-160</td>
+<td>Bacia rua caraguatatuba</td>
+<td>5.77m</td>
+<td>200mm</td>
+<td>0.5118000000000001m</td>
+<td>3.2</td>
+<td>-0.1</td>
+<td>R$ 2.560,799</td>
+<td>0.2</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-46→PI-161</td>
+<td>Bacia rua caraguatatuba</td>
+<td>17.74m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>11.7</td>
+<td>1.4</td>
+<td>R$ 8.056,107</td>
+<td>0.5</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-161→PI-162</td>
+<td>Bacia rua caraguatatuba</td>
+<td>22.6m</td>
+<td>200mm</td>
+<td>0.2947m</td>
+<td>7.3</td>
+<td>-5.8</td>
+<td>R$ 9.456,724</td>
+<td>0.5</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-160→PI-161</td>
+<td>Bacia rua caraguatatuba</td>
+<td>7.43m</td>
+<td>200mm</td>
+<td>0.371m</td>
+<td>3.0</td>
+<td>-1.3</td>
+<td>R$ 3.175,26</td>
+<td>0.2</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-139→PI-163</td>
+<td>Bacia rua caraguatatuba</td>
+<td>18.96m</td>
+<td>200mm</td>
+<td>0.8699999999999999m</td>
+<td>18.1</td>
+<td>7.1</td>
+<td>R$ 9.208,441</td>
+<td>0.6</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-163→PI-77</td>
+<td>-</td>
+<td>11.4m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>7.5</td>
+<td>0.9</td>
+<td>R$ 5.176,98</td>
+<td>0.3</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>PI-35→PI-34</td>
+<td>Bacia rua caraguatatuba</td>
+<td>3.7m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>2.4</td>
+<td>0.3</td>
+<td>R$ 1.680,248</td>
+<td>0.1</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-34→PI-36</td>
+<td>Bacia rua caraguatatuba</td>
+<td>12.86m</td>
+<td>200mm</td>
+<td>0.8167999999999999m</td>
+<td>11.6</td>
+<td>4.1</td>
+<td>R$ 6.165,85</td>
+<td>0.4</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>PI-36→PI-37</td>
+<td>Bacia rua caraguatatuba</td>
+<td>9.92m</td>
+<td>200mm</td>
+<td>0.9080999999999999m</td>
+<td>9.9</td>
+<td>4.1</td>
+<td>R$ 4.862,092</td>
+<td>0.3</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>PI-37→PI-38</td>
+<td>Bacia rua caraguatatuba</td>
+<td>0.29m</td>
+<td>200mm</td>
+<td>1.1669m</td>
+<td>0.4</td>
+<td>0.2</td>
+<td>R$ 150,909</td>
+<td>0.0</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>PI-38→PI-39</td>
+<td>Bacia rua caraguatatuba</td>
+<td>9.84m</td>
+<td>200mm</td>
+<td>1.155799999999999m</td>
+<td>12.5</td>
+<td>6.8</td>
+<td>R$ 5.107,749</td>
+<td>0.4</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>PI-45→PT-7933B</td>
+<td>-</td>
+<td>17.07m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>11.3</td>
+<td>1.3</td>
+<td>R$ 7.751,846</td>
+<td>0.5</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-45→PI-44</td>
+<td>Bacia rua caraguatatuba</td>
+<td>19.01m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>12.5</td>
+<td>1.5</td>
+<td>R$ 8.632,841</td>
+<td>0.5</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>PI-44→PI-43</td>
+<td>Bacia rua caraguatatuba</td>
+<td>16.68m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>11.0</td>
+<td>1.3</td>
+<td>R$ 7.574,739</td>
+<td>0.5</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>PI-43→PI-42</td>
+<td>Bacia rua caraguatatuba</td>
+<td>16.47m</td>
+<td>200mm</td>
+<td>1.149999999999999m</td>
+<td>20.8</td>
+<td>11.3</td>
+<td>R$ 8.538,086</td>
+<td>0.6</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>PI-42→PI-41</td>
+<td>Bacia rua caraguatatuba</td>
+<td>11.08m</td>
+<td>200mm</td>
+<td>1.1m</td>
+<td>13.4</td>
+<td>7.0</td>
+<td>R$ 5.679,149</td>
+<td>0.4</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>PI-41→PI-40</td>
+<td>Bacia rua caraguatatuba</td>
+<td>5.19m</td>
+<td>200mm</td>
+<td>1.12m</td>
+<td>6.4</td>
+<td>3.4</td>
+<td>R$ 2.672,31</td>
+<td>0.2</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-40→PI-39</td>
+<td>Bacia rua caraguatatuba</td>
+<td>2.25m</td>
+<td>200mm</td>
+<td>1.185599999999999m</td>
+<td>2.9</td>
+<td>1.6</td>
+<td>R$ 1.175,767</td>
+<td>0.1</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>PI-74→PI-50</td>
+<td>Bacia rua caraguatatuba</td>
+<td>5.05m</td>
+<td>200mm</td>
+<td>0.85m</td>
+<td>4.7</td>
+<td>1.8</td>
+<td>R$ 2.440,866</td>
+<td>0.2</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PT-7942A→Poço de Visita-7941</td>
+<td>Bacia rua caraguatatuba</td>
+<td>34.15m</td>
+<td>200mm</td>
+<td>0m</td>
+<td>0.0</td>
+<td>-19.8</td>
+<td>R$ 13.113,465</td>
+<td>0.7</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>Poço de Visita-7941→Poço de Visita-7943</td>
+<td>Bacia rua caraguatatuba</td>
+<td>11.18m</td>
+<td>200mm</td>
+<td>2.468499999999999m</td>
+<td>30.4</td>
+<td>23.9</td>
+<td>R$ 7.518,572</td>
+<td>0.6</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>Poço de Visita-7943→PT-7945B</td>
+<td>Bacia rua caraguatatuba</td>
+<td>23.93m</td>
+<td>200mm</td>
+<td>2.607699999999999m</td>
+<td>68.6</td>
+<td>54.7</td>
+<td>R$ 16.482,29</td>
+<td>1.3</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-149→Poço de Visita-7943</td>
+<td>Bacia rua caraguatatuba</td>
+<td>19.79m</td>
+<td>200mm</td>
+<td>1.2923m</td>
+<td>28.1</td>
+<td>16.6</td>
+<td>R$ 10.588,315</td>
+<td>0.7</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>PT-7947A→PT-7947B</td>
+<td>Bacia rua caraguatatuba</td>
+<td>31.52m</td>
+<td>200mm</td>
+<td>0m</td>
+<td>0.0</td>
+<td>-18.3</td>
+<td>R$ 12.103,555</td>
+<td>0.6</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PT-7949A→Poço de Visita-7948</td>
+<td>Bacia rua caraguatatuba</td>
+<td>35.75m</td>
+<td>200mm</td>
+<td>0m</td>
+<td>0.0</td>
+<td>-20.8</td>
+<td>R$ 13.727,859</td>
+<td>0.7</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>Poço de Visita-7948→PT-794AB</td>
+<td>Bacia rua caraguatatuba</td>
+<td>27.17m</td>
+<td>200mm</td>
+<td>2.987499999999999m</td>
+<td>89.3</td>
+<td>73.5</td>
+<td>R$ 19.919,96</td>
+<td>1.7</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PT-794BA→PT-794BB</td>
+<td>Bacia rua caraguatatuba</td>
+<td>37.59m</td>
+<td>200mm</td>
+<td>0m</td>
+<td>0.0</td>
+<td>-21.8</td>
+<td>R$ 14.434,411</td>
+<td>0.7</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PT-794CA→PT-794CB</td>
+<td>Bacia rua caraguatatuba</td>
+<td>55.1m</td>
+<td>200mm</td>
+<td>0m</td>
+<td>0.0</td>
+<td>-32.0</td>
+<td>R$ 21.158,182</td>
+<td>1.1</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PT-794DA→Poço de Visita-793E</td>
+<td>Bacia rua caraguatatuba</td>
+<td>44.72m</td>
+<td>200mm</td>
+<td>0m</td>
+<td>0.0</td>
+<td>-26.0</td>
+<td>R$ 17.172,303</td>
+<td>0.9</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>Poço de Visita-793E→Poço de Visita-793F</td>
+<td>Bacia rua caraguatatuba</td>
+<td>36.82m</td>
+<td>300mm</td>
+<td>1.920799999999999m</td>
+<td>77.8</td>
+<td>52.9</td>
+<td>R$ 22.664,85</td>
+<td>1.7</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>Poço de Visita-793F→Poço de Visita-7940</td>
+<td>Bacia rua caraguatatuba</td>
+<td>36.23m</td>
+<td>300mm</td>
+<td>1.9221999999999988m</td>
+<td>76.6</td>
+<td>52.1</td>
+<td>R$ 22.307,599</td>
+<td>1.7</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>Poço de Visita-7940→PT-7950B</td>
+<td>-</td>
+<td>14.78m</td>
+<td>300mm</td>
+<td>2.3442m</td>
+<td>38.1</td>
+<td>28.1</td>
+<td>R$ 9.829,336</td>
+<td>0.8</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-152→Poço de Visita-7941</td>
+<td>Bacia rua caraguatatuba</td>
+<td>40.61m</td>
+<td>200mm</td>
+<td>0.6894000000000001m</td>
+<td>30.8</td>
+<td>7.2</td>
+<td>R$ 18.866,174</td>
+<td>1.2</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>PI-39→Poço de Visita-793C</td>
+<td>-</td>
+<td>33.6m</td>
+<td>300mm</td>
+<td>1.199999999999999m</td>
+<td>44.4</td>
+<td>21.7</td>
+<td>R$ 17.852,171</td>
+<td>1.2</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>Poço de Visita-793C→Poço de Visita-7934</td>
+<td>-</td>
+<td>42.92m</td>
+<td>300mm</td>
+<td>1.6m</td>
+<td>75.5</td>
+<td>46.5</td>
+<td>R$ 24.810,534</td>
+<td>1.8</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>Poço de Visita-7934→Poço de Visita-7935</td>
+<td>-</td>
+<td>33.08m</td>
+<td>300mm</td>
+<td>1.569999999999999m</td>
+<td>57.1</td>
+<td>34.8</td>
+<td>R$ 19.006,391</td>
+<td>1.4</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>Poço de Visita-7935→Poço de Visita-793E</td>
+<td>-</td>
+<td>30.24m</td>
+<td>300mm</td>
+<td>1.700000000000001m</td>
+<td>56.5</td>
+<td>36.1</td>
+<td>R$ 17.834,104</td>
+<td>1.3</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-138→PI-139</td>
+<td>-</td>
+<td>11.1m</td>
+<td>200mm</td>
+<td>0.8m</td>
+<td>9.8</td>
+<td>3.3</td>
+<td>R$ 5.300,206</td>
+<td>0.3</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-139→PI-140</td>
+<td>-</td>
+<td>17.42m</td>
+<td>200mm</td>
+<td>0.8699999999999999m</td>
+<td>16.7</td>
+<td>6.5</td>
+<td>R$ 8.460,498</td>
+<td>0.6</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-1→PI-8289</td>
+<td>-</td>
+<td>28.92m</td>
+<td>300mm</td>
+<td>0.6m</td>
+<td>19.1</td>
+<td>-0.4</td>
+<td>R$ 13.337,604</td>
+<td>0.8</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>PI-2→PI-3</td>
+<td>-</td>
+<td>16.43m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>10.8</td>
+<td>1.3</td>
+<td>R$ 7.461,209</td>
+<td>0.5</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-3→PI-4</td>
+<td>-</td>
+<td>17.73m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>11.7</td>
+<td>1.4</td>
+<td>R$ 8.051,566</td>
+<td>0.5</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-4→PI-5</td>
+<td>-</td>
+<td>29.96m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>19.8</td>
+<td>2.4</td>
+<td>R$ 13.605,466</td>
+<td>0.8</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-5→PI-6</td>
+<td>-</td>
+<td>34.01m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>22.4</td>
+<td>2.7</td>
+<td>R$ 15.444,657</td>
+<td>1.0</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-6→PI-7</td>
+<td>-</td>
+<td>24.15m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>15.9</td>
+<td>1.9</td>
+<td>R$ 10.967,023</td>
+<td>0.7</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-7→PT-8149B</td>
+<td>-</td>
+<td>3.92m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>2.6</td>
+<td>0.3</td>
+<td>R$ 1.780,154</td>
+<td>0.1</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-9→PI-10</td>
+<td>-</td>
+<td>17.76m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>11.7</td>
+<td>1.4</td>
+<td>R$ 8.065,19</td>
+<td>0.5</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-10→PI-11</td>
+<td>-</td>
+<td>16.94m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>11.2</td>
+<td>1.3</td>
+<td>R$ 7.692,81</td>
+<td>0.5</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-11→PI-12</td>
+<td>-</td>
+<td>14.24m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>9.4</td>
+<td>1.1</td>
+<td>R$ 6.466,684</td>
+<td>0.4</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-12→PI-13</td>
+<td>-</td>
+<td>16.12m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>10.6</td>
+<td>1.3</td>
+<td>R$ 7.320,431</td>
+<td>0.5</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-13→PI-14</td>
+<td>-</td>
+<td>8.87m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>5.9</td>
+<td>0.7</td>
+<td>R$ 4.028,054</td>
+<td>0.2</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-14→PI-15</td>
+<td>-</td>
+<td>15.68m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>10.3</td>
+<td>1.2</td>
+<td>R$ 7.120,618</td>
+<td>0.4</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-15→PI-16</td>
+<td>-</td>
+<td>6.33m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>4.2</td>
+<td>0.5</td>
+<td>R$ 2.874,586</td>
+<td>0.2</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-16→PI-17</td>
+<td>-</td>
+<td>22.33m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>14.7</td>
+<td>1.8</td>
+<td>R$ 10.140,523</td>
+<td>0.6</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-17→PI-18</td>
+<td>-</td>
+<td>15.22m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>10.0</td>
+<td>1.2</td>
+<td>R$ 6.911,722</td>
+<td>0.4</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-18→PI-19</td>
+<td>-</td>
+<td>21.77m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>14.4</td>
+<td>1.7</td>
+<td>R$ 9.886,215</td>
+<td>0.6</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-19→PI-20</td>
+<td>-</td>
+<td>12.91m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>8.5</td>
+<td>1.0</td>
+<td>R$ 5.862,703</td>
+<td>0.4</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-20→PI-21</td>
+<td>-</td>
+<td>8.27m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>5.5</td>
+<td>0.7</td>
+<td>R$ 3.755,581</td>
+<td>0.2</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-21→PI-22</td>
+<td>-</td>
+<td>16.65m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>11.0</td>
+<td>1.3</td>
+<td>R$ 7.561,115</td>
+<td>0.5</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-22→PI-23</td>
+<td>-</td>
+<td>4.46m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>2.9</td>
+<td>0.4</td>
+<td>R$ 2.025,38</td>
+<td>0.1</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-23→PI-24</td>
+<td>-</td>
+<td>7.25m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>4.8</td>
+<td>0.6</td>
+<td>R$ 3.292,378</td>
+<td>0.2</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-24→PI-25</td>
+<td>-</td>
+<td>11.93m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>7.9</td>
+<td>0.9</td>
+<td>R$ 5.417,664</td>
+<td>0.3</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-25→PI-26</td>
+<td>-</td>
+<td>7.4m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>4.9</td>
+<td>0.6</td>
+<td>R$ 3.360,496</td>
+<td>0.2</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-26→PI-27</td>
+<td>-</td>
+<td>17.11m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>11.3</td>
+<td>1.3</td>
+<td>R$ 7.770,011</td>
+<td>0.5</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-27→PI-28</td>
+<td>-</td>
+<td>9.57m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>6.3</td>
+<td>0.8</td>
+<td>R$ 4.345,938</td>
+<td>0.3</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-28→PI-29</td>
+<td>-</td>
+<td>10.6m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>7.0</td>
+<td>0.8</td>
+<td>R$ 4.813,683</td>
+<td>0.3</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-29→PI-30</td>
+<td>-</td>
+<td>10.62m</td>
+<td>200mm</td>
+<td>0.65m</td>
+<td>7.6</td>
+<td>1.4</td>
+<td>R$ 4.884,826</td>
+<td>0.3</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-31→PI-30</td>
+<td>-</td>
+<td>32.27m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>21.3</td>
+<td>2.5</td>
+<td>R$ 14.654,486</td>
+<td>0.9</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-31→PI-82A8</td>
+<td>-</td>
+<td>6.69m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>4.4</td>
+<td>0.5</td>
+<td>R$ 3.038,07</td>
+<td>0.2</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-33→PI-34</td>
+<td>-</td>
+<td>9.33m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>6.2</td>
+<td>0.7</td>
+<td>R$ 4.236,949</td>
+<td>0.3</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-34→PI-35</td>
+<td>-</td>
+<td>16.14m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>10.7</td>
+<td>1.3</td>
+<td>R$ 7.329,514</td>
+<td>0.5</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-35→PI-36</td>
+<td>-</td>
+<td>6.06m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>4.0</td>
+<td>0.5</td>
+<td>R$ 2.751,974</td>
+<td>0.2</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-36→PI-37</td>
+<td>-</td>
+<td>10.29m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>6.8</td>
+<td>0.8</td>
+<td>R$ 4.672,906</td>
+<td>0.3</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-37→PI-38</td>
+<td>-</td>
+<td>13.12m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>8.7</td>
+<td>1.0</td>
+<td>R$ 5.958,068</td>
+<td>0.4</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-37→PI-39</td>
+<td>-</td>
+<td>6.73m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>4.4</td>
+<td>0.5</td>
+<td>R$ 3.056,235</td>
+<td>0.2</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-36→PI-40</td>
+<td>-</td>
+<td>9.49m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>6.3</td>
+<td>0.7</td>
+<td>R$ 4.309,609</td>
+<td>0.3</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-34→PI-41</td>
+<td>-</td>
+<td>3.97m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>2.6</td>
+<td>0.3</td>
+<td>R$ 1.802,861</td>
+<td>0.1</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-41→PI-42</td>
+<td>-</td>
+<td>7.34m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>4.8</td>
+<td>0.6</td>
+<td>R$ 3.333,248</td>
+<td>0.2</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-42→PI-43</td>
+<td>-</td>
+<td>8.08m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>5.3</td>
+<td>0.6</td>
+<td>R$ 3.669,298</td>
+<td>0.2</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-43→PI-44</td>
+<td>-</td>
+<td>4.65m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>3.1</td>
+<td>0.4</td>
+<td>R$ 2.111,663</td>
+<td>0.1</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-44→PI-45</td>
+<td>-</td>
+<td>5.76m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>3.8</td>
+<td>0.5</td>
+<td>R$ 2.615,737</td>
+<td>0.2</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-45→PI-272</td>
+<td>-</td>
+<td>5.98m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>3.9</td>
+<td>0.5</td>
+<td>R$ 2.715,644</td>
+<td>0.2</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-272→PI-47</td>
+<td>-</td>
+<td>6.62m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>4.4</td>
+<td>0.5</td>
+<td>R$ 3.006,281</td>
+<td>0.2</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-47→PI-48</td>
+<td>-</td>
+<td>4.42m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>2.9</td>
+<td>0.3</td>
+<td>R$ 2.007,215</td>
+<td>0.1</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-48→PI-49</td>
+<td>-</td>
+<td>3.47m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>2.3</td>
+<td>0.3</td>
+<td>R$ 1.575,80</td>
+<td>0.1</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-49→PT-8172B</td>
+<td>-</td>
+<td>24m</td>
+<td>200mm</td>
+<td>1.5m</td>
+<td>39.6</td>
+<td>25.7</td>
+<td>R$ 13.423,405</td>
+<td>1.0</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PT-817FA→PI-62</td>
+<td>-</td>
+<td>4.28m</td>
+<td>200mm</td>
+<td>0m</td>
+<td>0.0</td>
+<td>-2.5</td>
+<td>R$ 1.643,503</td>
+<td>0.1</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-62→PI-11</td>
+<td>-</td>
+<td>5.75m</td>
+<td>200mm</td>
+<td>1.227m</td>
+<td>7.8</td>
+<td>4.4</td>
+<td>R$ 3.032,56</td>
+<td>0.2</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-67→PI-68</td>
+<td>-</td>
+<td>16.24m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>10.7</td>
+<td>1.3</td>
+<td>R$ 7.374,926</td>
+<td>0.5</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-68→PI-69</td>
+<td>-</td>
+<td>5.46m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>3.6</td>
+<td>0.4</td>
+<td>R$ 2.479,501</td>
+<td>0.2</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-69→PI-70</td>
+<td>-</td>
+<td>5.77m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>3.8</td>
+<td>0.5</td>
+<td>R$ 2.620,278</td>
+<td>0.2</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-70→PI-71</td>
+<td>-</td>
+<td>9.17m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>6.1</td>
+<td>0.7</td>
+<td>R$ 4.164,29</td>
+<td>0.3</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-71→PI-72</td>
+<td>-</td>
+<td>22.17m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>14.6</td>
+<td>1.7</td>
+<td>R$ 10.067,864</td>
+<td>0.6</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-72→PI-73</td>
+<td>-</td>
+<td>12.64m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>8.3</td>
+<td>1.0</td>
+<td>R$ 5.740,09</td>
+<td>0.4</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-49→PI-67</td>
+<td>-</td>
+<td>7.13m</td>
+<td>200mm</td>
+<td>1.5m</td>
+<td>11.8</td>
+<td>7.6</td>
+<td>R$ 3.987,87</td>
+<td>0.3</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-2→PI-79</td>
+<td>-</td>
+<td>7.94m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>5.2</td>
+<td>0.6</td>
+<td>R$ 3.605,721</td>
+<td>0.2</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>PI-79→PI-32</td>
+<td>-</td>
+<td>26.48m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>17.5</td>
+<td>2.1</td>
+<td>R$ 12.025,125</td>
+<td>0.7</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-41→PI-80</td>
+<td>-</td>
+<td>10.68m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>7.0</td>
+<td>0.8</td>
+<td>R$ 4.850,013</td>
+<td>0.3</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-80→PI-81</td>
+<td>-</td>
+<td>5.56m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>3.7</td>
+<td>0.4</td>
+<td>R$ 2.524,913</td>
+<td>0.2</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-81→PI-82</td>
+<td>-</td>
+<td>13.61m</td>
+<td>300mm</td>
+<td>0.6m</td>
+<td>9.0</td>
+<td>-0.2</td>
+<td>R$ 6.276,791</td>
+<td>0.4</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-82→PI-83</td>
+<td>-</td>
+<td>13.78m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>9.1</td>
+<td>1.1</td>
+<td>R$ 6.257,788</td>
+<td>0.4</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>PI-85→PT-819AB</td>
+<td>Rua R</td>
+<td>3.71m</td>
+<td>200mm</td>
+<td>1m</td>
+<td>4.1</td>
+<td>1.9</td>
+<td>R$ 1.858,232</td>
+<td>0.1</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PT-819BA→PI-87</td>
+<td>Rua R</td>
+<td>17.97m</td>
+<td>200mm</td>
+<td>0m</td>
+<td>0.0</td>
+<td>-10.4</td>
+<td>R$ 6.900,409</td>
+<td>0.4</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-87→PI-88</td>
+<td>Rua R</td>
+<td>6.04m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>4.0</td>
+<td>0.5</td>
+<td>R$ 2.742,891</td>
+<td>0.2</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-88→PI-89</td>
+<td>Rua R</td>
+<td>5.69m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>3.8</td>
+<td>0.4</td>
+<td>R$ 2.583,949</td>
+<td>0.2</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-89→PI-90</td>
+<td>Rua R</td>
+<td>4.77m</td>
+<td>200mm</td>
+<td>1.8m</td>
+<td>9.4</td>
+<td>6.7</td>
+<td>R$ 2.835,15</td>
+<td>0.2</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-90→PI-91</td>
+<td>Rua R</td>
+<td>7.74m</td>
+<td>200mm</td>
+<td>0.4m</td>
+<td>3.4</td>
+<td>-1.1</td>
+<td>R$ 3.333,974</td>
+<td>0.2</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-82→PI-92</td>
+<td>-</td>
+<td>23.58m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>15.6</td>
+<td>1.9</td>
+<td>R$ 10.708,174</td>
+<td>0.7</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-92→PI-93</td>
+<td>-</td>
+<td>10.05m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>6.6</td>
+<td>0.8</td>
+<td>R$ 4.563,916</td>
+<td>0.3</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-93→PI-73</td>
+<td>-</td>
+<td>9.98m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>6.6</td>
+<td>0.8</td>
+<td>R$ 4.532,128</td>
+<td>0.3</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-33→PI-94</td>
+<td>-</td>
+<td>31.45m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>20.8</td>
+<td>2.5</td>
+<td>R$ 14.282,107</td>
+<td>0.9</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-94→PI-32</td>
+<td>-</td>
+<td>2.15m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>1.4</td>
+<td>0.2</td>
+<td>R$ 976,36</td>
+<td>0.1</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>PI-94→PI-83</td>
+<td>-</td>
+<td>30.36m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>20.0</td>
+<td>2.4</td>
+<td>R$ 13.787,115</td>
+<td>0.9</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>PI-6→PI-95</td>
+<td>-</td>
+<td>15.51m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>10.2</td>
+<td>1.2</td>
+<td>R$ 7.043,417</td>
+<td>0.4</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-95→PI-96</td>
+<td>-</td>
+<td>8.62m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>5.7</td>
+<td>0.7</td>
+<td>R$ 3.914,523</td>
+<td>0.2</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-96→PI-97</td>
+<td>-</td>
+<td>12.53m</td>
+<td>200mm</td>
+<td>0.8m</td>
+<td>11.0</td>
+<td>3.7</td>
+<td>R$ 5.983,025</td>
+<td>0.4</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-91→PI-98</td>
+<td>-</td>
+<td>2.25m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>1.5</td>
+<td>0.2</td>
+<td>R$ 1.021,772</td>
+<td>0.1</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-98→PI-99</td>
+<td>-</td>
+<td>2.26m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>1.5</td>
+<td>0.2</td>
+<td>R$ 1.026,314</td>
+<td>0.1</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-99→PI-100</td>
+<td>-</td>
+<td>6.76m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>4.5</td>
+<td>0.5</td>
+<td>R$ 3.069,858</td>
+<td>0.2</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-70→PI-100</td>
+<td>-</td>
+<td>3.71m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>2.4</td>
+<td>0.3</td>
+<td>R$ 1.684,789</td>
+<td>0.1</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-131→PI-130</td>
+<td>-</td>
+<td>10.92m</td>
+<td>200mm</td>
+<td>2.799999999999999m</td>
+<td>33.6</td>
+<td>27.3</td>
+<td>R$ 7.766,807</td>
+<td>0.6</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-131→PI-132</td>
+<td>-</td>
+<td>13.77m</td>
+<td>200mm</td>
+<td>2.799999999999999m</td>
+<td>42.4</td>
+<td>34.4</td>
+<td>R$ 9.793,858</td>
+<td>0.8</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-132→PI-133</td>
+<td>-</td>
+<td>7.92m</td>
+<td>200mm</td>
+<td>0.3814m</td>
+<td>3.3</td>
+<td>-1.3</td>
+<td>R$ 3.394,292</td>
+<td>0.2</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-133→PI-134</td>
+<td>-</td>
+<td>7.5m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>5.0</td>
+<td>0.6</td>
+<td>R$ 3.405,908</td>
+<td>0.2</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-134→PI-135</td>
+<td>-</td>
+<td>0.73m</td>
+<td>200mm</td>
+<td>0.8m</td>
+<td>0.6</td>
+<td>0.2</td>
+<td>R$ 348,572</td>
+<td>0.0</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-135→PI-136</td>
+<td>-</td>
+<td>4.06m</td>
+<td>200mm</td>
+<td>0.4m</td>
+<td>1.8</td>
+<td>-0.6</td>
+<td>R$ 1.748,829</td>
+<td>0.1</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-136→PI-137</td>
+<td>-</td>
+<td>5.67m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>3.7</td>
+<td>0.4</td>
+<td>R$ 2.574,866</td>
+<td>0.2</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-137→PI-138</td>
+<td>-</td>
+<td>15.79m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>10.4</td>
+<td>1.2</td>
+<td>R$ 7.170,571</td>
+<td>0.4</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-138→PI-139</td>
+<td>-</td>
+<td>15.6m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>10.3</td>
+<td>1.2</td>
+<td>R$ 7.084,288</td>
+<td>0.4</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>PI-139→PI-140</td>
+<td>-</td>
+<td>4.66m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>3.1</td>
+<td>0.4</td>
+<td>R$ 2.116,204</td>
+<td>0.1</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-140→PI-141</td>
+<td>-</td>
+<td>5.58m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>3.7</td>
+<td>0.4</td>
+<td>R$ 2.533,995</td>
+<td>0.2</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-141→PI-142</td>
+<td>-</td>
+<td>5.67m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>3.7</td>
+<td>0.4</td>
+<td>R$ 2.574,866</td>
+<td>0.2</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-142→PI-22</td>
+<td>-</td>
+<td>1.44m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>1.0</td>
+<td>0.1</td>
+<td>R$ 653,934</td>
+<td>0.0</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-139→PI-143</td>
+<td>-</td>
+<td>12.41m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>8.2</td>
+<td>1.0</td>
+<td>R$ 5.635,642</td>
+<td>0.3</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-143→PI-144</td>
+<td>-</td>
+<td>25.04m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>16.5</td>
+<td>2.0</td>
+<td>R$ 11.371,191</td>
+<td>0.7</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-144→PI-145</td>
+<td>-</td>
+<td>27.92m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>18.4</td>
+<td>2.2</td>
+<td>R$ 12.679,06</td>
+<td>0.8</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-145→PI-146</td>
+<td>-</td>
+<td>38.54m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>25.4</td>
+<td>3.0</td>
+<td>R$ 17.501,825</td>
+<td>1.1</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-146→PI-147</td>
+<td>-</td>
+<td>6.34m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>4.2</td>
+<td>0.5</td>
+<td>R$ 2.879,127</td>
+<td>0.2</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>PI-147→PI-148</td>
+<td>-</td>
+<td>41.9m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>27.7</td>
+<td>3.3</td>
+<td>R$ 19.027,672</td>
+<td>1.2</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-148→PI-149</td>
+<td>-</td>
+<td>6.82m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>4.5</td>
+<td>0.5</td>
+<td>R$ 3.097,106</td>
+<td>0.2</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-149→PI-150</td>
+<td>-</td>
+<td>21.21m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>14.0</td>
+<td>1.7</td>
+<td>R$ 9.631,907</td>
+<td>0.6</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-150→PI-151</td>
+<td>-</td>
+<td>55.54m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>36.7</td>
+<td>4.4</td>
+<td>R$ 25.221,883</td>
+<td>1.6</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-151→PI-152</td>
+<td>-</td>
+<td>8.5m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>5.6</td>
+<td>0.7</td>
+<td>R$ 3.860,029</td>
+<td>0.2</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-152→PI-153</td>
+<td>-</td>
+<td>18.54m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>12.2</td>
+<td>1.5</td>
+<td>R$ 8.419,404</td>
+<td>0.5</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-145→PI-154</td>
+<td>-</td>
+<td>14.44m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>9.5</td>
+<td>1.1</td>
+<td>R$ 6.557,508</td>
+<td>0.4</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-154→PI-155</td>
+<td>-</td>
+<td>23.15m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>15.3</td>
+<td>1.8</td>
+<td>R$ 10.512,902</td>
+<td>0.7</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-149→PI-156</td>
+<td>-</td>
+<td>25.95m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>17.1</td>
+<td>2.0</td>
+<td>R$ 11.784,441</td>
+<td>0.7</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-155→PI-149</td>
+<td>-</td>
+<td>13.03m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>8.6</td>
+<td>1.0</td>
+<td>R$ 5.917,197</td>
+<td>0.4</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-30→PI-150</td>
+<td>-</td>
+<td>17.36m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>11.5</td>
+<td>1.4</td>
+<td>R$ 7.883,541</td>
+<td>0.5</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-144→PI-157</td>
+<td>-</td>
+<td>4.27m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>2.8</td>
+<td>0.3</td>
+<td>R$ 1.939,097</td>
+<td>0.1</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-157→PI-158</td>
+<td>-</td>
+<td>5.78m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>3.8</td>
+<td>0.5</td>
+<td>R$ 2.624,82</td>
+<td>0.2</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-158→PI-159</td>
+<td>-</td>
+<td>7.03m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>4.6</td>
+<td>0.6</td>
+<td>R$ 3.192,471</td>
+<td>0.2</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-159→PI-160</td>
+<td>-</td>
+<td>6.64m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>4.4</td>
+<td>0.5</td>
+<td>R$ 3.015,364</td>
+<td>0.2</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-160→PI-161</td>
+<td>-</td>
+<td>15.1m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>10.0</td>
+<td>1.2</td>
+<td>R$ 6.857,228</td>
+<td>0.4</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-137→PI-161</td>
+<td>-</td>
+<td>14.37m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>9.5</td>
+<td>1.1</td>
+<td>R$ 6.525,719</td>
+<td>0.4</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-170→PI-171</td>
+<td>-</td>
+<td>18.71m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>12.3</td>
+<td>1.5</td>
+<td>R$ 8.496,605</td>
+<td>0.5</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-171→PI-172</td>
+<td>-</td>
+<td>3.89m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>2.6</td>
+<td>0.3</td>
+<td>R$ 1.766,531</td>
+<td>0.1</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-172→PI-173</td>
+<td>-</td>
+<td>4.59m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>3.0</td>
+<td>0.4</td>
+<td>R$ 2.084,416</td>
+<td>0.1</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-174→PI-173</td>
+<td>-</td>
+<td>23.37m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>15.4</td>
+<td>1.8</td>
+<td>R$ 10.612,809</td>
+<td>0.7</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>PI-174→PI-175</td>
+<td>-</td>
+<td>24.89m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>16.4</td>
+<td>2.0</td>
+<td>R$ 11.303,073</td>
+<td>0.7</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-175→PI-176</td>
+<td>-</td>
+<td>10.73m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>7.1</td>
+<td>0.8</td>
+<td>R$ 4.872,719</td>
+<td>0.3</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-176→PI-177</td>
+<td>-</td>
+<td>7.26m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>4.8</td>
+<td>0.6</td>
+<td>R$ 3.296,919</td>
+<td>0.2</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-177→PI-178</td>
+<td>-</td>
+<td>12.59m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>8.3</td>
+<td>1.0</td>
+<td>R$ 5.717,384</td>
+<td>0.4</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-178→PI-179</td>
+<td>-</td>
+<td>20.25m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>13.4</td>
+<td>1.6</td>
+<td>R$ 9.195,951</td>
+<td>0.6</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-179→PI-180</td>
+<td>-</td>
+<td>14.87m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>9.8</td>
+<td>1.2</td>
+<td>R$ 6.752,78</td>
+<td>0.4</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-180→PI-181</td>
+<td>-</td>
+<td>13.21m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>8.7</td>
+<td>1.0</td>
+<td>R$ 5.998,939</td>
+<td>0.4</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-181→PI-182</td>
+<td>-</td>
+<td>37.81m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>25.0</td>
+<td>3.0</td>
+<td>R$ 17.170,317</td>
+<td>1.1</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PT-8206A→PI-188</td>
+<td>-</td>
+<td>3.27m</td>
+<td>200mm</td>
+<td>0m</td>
+<td>0.0</td>
+<td>-1.9</td>
+<td>R$ 1.255,667</td>
+<td>0.1</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-188→PI-189</td>
+<td>-</td>
+<td>5.01m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>3.3</td>
+<td>0.4</td>
+<td>R$ 2.275,146</td>
+<td>0.1</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-189→PI-190</td>
+<td>-</td>
+<td>10.95m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>7.2</td>
+<td>0.9</td>
+<td>R$ 4.972,625</td>
+<td>0.3</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-190→PI-191</td>
+<td>-</td>
+<td>7.9m</td>
+<td>200mm</td>
+<td>1.5m</td>
+<td>13.0</td>
+<td>8.4</td>
+<td>R$ 4.418,537</td>
+<td>0.3</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-193→PI-194</td>
+<td>-</td>
+<td>12.82m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>8.5</td>
+<td>1.0</td>
+<td>R$ 5.821,832</td>
+<td>0.4</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-194→PI-195</td>
+<td>-</td>
+<td>6.9m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>4.6</td>
+<td>0.5</td>
+<td>R$ 3.133,435</td>
+<td>0.2</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-195→PI-196</td>
+<td>-</td>
+<td>7.37m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>4.9</td>
+<td>0.6</td>
+<td>R$ 3.346,872</td>
+<td>0.2</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-196→PI-197</td>
+<td>-</td>
+<td>5.41m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>3.6</td>
+<td>0.4</td>
+<td>R$ 2.456,795</td>
+<td>0.2</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-197→PI-198</td>
+<td>-</td>
+<td>4.25m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>2.8</td>
+<td>0.3</td>
+<td>R$ 1.930,014</td>
+<td>0.1</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-198→PI-176</td>
+<td>-</td>
+<td>25.76m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>17.0</td>
+<td>2.0</td>
+<td>R$ 11.698,158</td>
+<td>0.7</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-198→PI-199</td>
+<td>-</td>
+<td>7.97m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>5.3</td>
+<td>0.6</td>
+<td>R$ 3.619,345</td>
+<td>0.2</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-199→PI-200</td>
+<td>-</td>
+<td>6.79m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>4.5</td>
+<td>0.5</td>
+<td>R$ 3.083,482</td>
+<td>0.2</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-200→PI-201</td>
+<td>-</td>
+<td>4.74m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>3.1</td>
+<td>0.4</td>
+<td>R$ 2.152,534</td>
+<td>0.1</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-201→PI-202</td>
+<td>-</td>
+<td>11.84m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>7.8</td>
+<td>0.9</td>
+<td>R$ 5.376,793</td>
+<td>0.3</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-202→PI-203</td>
+<td>-</td>
+<td>7.35m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>4.9</td>
+<td>0.6</td>
+<td>R$ 3.337,79</td>
+<td>0.2</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-203→PI-204</td>
+<td>-</td>
+<td>10.64m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>7.0</td>
+<td>0.8</td>
+<td>R$ 4.831,848</td>
+<td>0.3</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-204→PI-205</td>
+<td>-</td>
+<td>3.28m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>2.2</td>
+<td>0.3</td>
+<td>R$ 1.489,517</td>
+<td>0.1</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-205→PI-210</td>
+<td>-</td>
+<td>13.5m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>8.9</td>
+<td>1.1</td>
+<td>R$ 6.130,634</td>
+<td>0.4</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>PI-210→PI-206</td>
+<td>-</td>
+<td>4.75m</td>
+<td>200mm</td>
+<td>1.399999999999999m</td>
+<td>7.3</td>
+<td>4.6</td>
+<td>R$ 2.601,20</td>
+<td>0.2</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-195→PI-208</td>
+<td>-</td>
+<td>4.99m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>3.3</td>
+<td>0.4</td>
+<td>R$ 2.266,064</td>
+<td>0.1</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-208→PI-209</td>
+<td>-</td>
+<td>16.94m</td>
+<td>200mm</td>
+<td>0.5629m</td>
+<td>10.5</td>
+<td>0.6</td>
+<td>R$ 7.619,358</td>
+<td>0.5</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-209→PI-211</td>
+<td>-</td>
+<td>3.32m</td>
+<td>200mm</td>
+<td>1.8m</td>
+<td>6.6</td>
+<td>4.6</td>
+<td>R$ 1.973,312</td>
+<td>0.1</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-209→PI-212</td>
+<td>-</td>
+<td>28.64m</td>
+<td>200mm</td>
+<td>1.8m</td>
+<td>56.7</td>
+<td>40.1</td>
+<td>R$ 17.022,787</td>
+<td>1.3</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-212→PI-213</td>
+<td>-</td>
+<td>22.87m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>15.1</td>
+<td>1.8</td>
+<td>R$ 10.385,748</td>
+<td>0.6</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-213→PI-214</td>
+<td>-</td>
+<td>15.9m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>10.5</td>
+<td>1.3</td>
+<td>R$ 7.220,525</td>
+<td>0.4</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-214→PI-215</td>
+<td>-</td>
+<td>13.68m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>9.0</td>
+<td>1.1</td>
+<td>R$ 6.212,376</td>
+<td>0.4</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-208→PI-216</td>
+<td>-</td>
+<td>3.78m</td>
+<td>200mm</td>
+<td>0.5629m</td>
+<td>2.3</td>
+<td>0.1</td>
+<td>R$ 1.700,187</td>
+<td>0.1</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-216→PI-217</td>
+<td>-</td>
+<td>5.06m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>3.3</td>
+<td>0.4</td>
+<td>R$ 2.297,852</td>
+<td>0.1</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-217→PI-218</td>
+<td>-</td>
+<td>3.18m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>2.1</td>
+<td>0.3</td>
+<td>R$ 1.444,105</td>
+<td>0.1</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-218→PI-219</td>
+<td>-</td>
+<td>6.17m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>4.1</td>
+<td>0.5</td>
+<td>R$ 2.801,927</td>
+<td>0.2</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-219→PI-220</td>
+<td>-</td>
+<td>6.38m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>4.2</td>
+<td>0.5</td>
+<td>R$ 2.897,292</td>
+<td>0.2</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-220→PI-221</td>
+<td>-</td>
+<td>12.41m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>8.2</td>
+<td>1.0</td>
+<td>R$ 5.635,642</td>
+<td>0.3</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-211→PI-222</td>
+<td>-</td>
+<td>26.2m</td>
+<td>200mm</td>
+<td>1.95m</td>
+<td>56.2</td>
+<td>41.0</td>
+<td>R$ 16.031,84</td>
+<td>1.2</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-222→PI-223</td>
+<td>-</td>
+<td>17.41m</td>
+<td>200mm</td>
+<td>0.4m</td>
+<td>7.7</td>
+<td>-2.5</td>
+<td>R$ 7.499,289</td>
+<td>0.4</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-223→PI-224</td>
+<td>-</td>
+<td>19.94m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>13.2</td>
+<td>1.6</td>
+<td>R$ 9.055,174</td>
+<td>0.6</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-232→PI-223</td>
+<td>-</td>
+<td>13.41m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>8.9</td>
+<td>1.1</td>
+<td>R$ 6.089,763</td>
+<td>0.4</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-232→PI-233</td>
+<td>-</td>
+<td>6.41m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>4.2</td>
+<td>0.5</td>
+<td>R$ 2.910,916</td>
+<td>0.2</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-233→PI-234</td>
+<td>-</td>
+<td>1.64m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>1.1</td>
+<td>0.1</td>
+<td>R$ 744,759</td>
+<td>0.0</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-234→PI-235</td>
+<td>-</td>
+<td>12.3m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>8.1</td>
+<td>1.0</td>
+<td>R$ 5.585,689</td>
+<td>0.3</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-235→PI-236</td>
+<td>-</td>
+<td>8.4m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>5.5</td>
+<td>0.7</td>
+<td>R$ 3.814,617</td>
+<td>0.2</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-236→PI-237</td>
+<td>-</td>
+<td>15.43m</td>
+<td>200mm</td>
+<td>0.4857000000000001m</td>
+<td>8.2</td>
+<td>-0.7</td>
+<td>R$ 6.800,961</td>
+<td>0.4</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-237→PI-238</td>
+<td>-</td>
+<td>6.74m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>4.4</td>
+<td>0.5</td>
+<td>R$ 3.060,776</td>
+<td>0.2</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-224→PI-239</td>
+<td>-</td>
+<td>7.84m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>5.2</td>
+<td>0.6</td>
+<td>R$ 3.560,309</td>
+<td>0.2</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-239→PI-240</td>
+<td>-</td>
+<td>6.49m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>4.3</td>
+<td>0.5</td>
+<td>R$ 2.947,246</td>
+<td>0.2</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-240→PI-241</td>
+<td>-</td>
+<td>7.23m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>4.8</td>
+<td>0.6</td>
+<td>R$ 3.283,295</td>
+<td>0.2</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-241→PI-242</td>
+<td>-</td>
+<td>4.6m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>3.0</td>
+<td>0.4</td>
+<td>R$ 2.088,957</td>
+<td>0.1</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-242→PI-243</td>
+<td>-</td>
+<td>3.44m</td>
+<td>200mm</td>
+<td>0.5331000000000001m</td>
+<td>2.0</td>
+<td>0.0</td>
+<td>R$ 1.535,279</td>
+<td>0.1</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-243→PI-244</td>
+<td>-</td>
+<td>4.52m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>3.0</td>
+<td>0.4</td>
+<td>R$ 2.052,627</td>
+<td>0.1</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-244→PI-245</td>
+<td>-</td>
+<td>4.49m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>3.0</td>
+<td>0.4</td>
+<td>R$ 2.039,003</td>
+<td>0.1</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-245→PI-246</td>
+<td>-</td>
+<td>8.06m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>5.3</td>
+<td>0.6</td>
+<td>R$ 3.660,216</td>
+<td>0.2</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-246→PI-247</td>
+<td>-</td>
+<td>11.23m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>7.4</td>
+<td>0.9</td>
+<td>R$ 5.099,779</td>
+<td>0.3</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>Poço de Visita-83AD→Poço de Visita-83AE</td>
+<td>-</td>
+<td>16.69m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>11.0</td>
+<td>1.3</td>
+<td>R$ 7.579,28</td>
+<td>0.5</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>Poço de Visita-83AE→Poço de Visita-83AF</td>
+<td>-</td>
+<td>34.43m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>22.7</td>
+<td>2.7</td>
+<td>R$ 15.635,387</td>
+<td>1.0</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>Poço de Visita-83AF→Poço de Visita-83B0</td>
+<td>-</td>
+<td>37.02m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>24.4</td>
+<td>2.9</td>
+<td>R$ 16.811,561</td>
+<td>1.0</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>Poço de Visita-83B0→Poço de Visita-83B1</td>
+<td>-</td>
+<td>10.56m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>7.0</td>
+<td>0.8</td>
+<td>R$ 4.795,518</td>
+<td>0.3</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>Poço de Visita-83B1→Poço de Visita-83B2</td>
+<td>-</td>
+<td>23.84m</td>
+<td>200mm</td>
+<td>0.3529m</td>
+<td>9.3</td>
+<td>-4.6</td>
+<td>R$ 10.137,751</td>
+<td>0.6</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>Poço de Visita-83B2→Poço de Visita-83B3</td>
+<td>-</td>
+<td>33.53m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>22.1</td>
+<td>2.6</td>
+<td>R$ 15.226,679</td>
+<td>0.9</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>Poço de Visita-83B3→Poço de Visita-83B4</td>
+<td>-</td>
+<td>56.28m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>37.1</td>
+<td>4.4</td>
+<td>R$ 25.557,932</td>
+<td>1.6</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-193→PI-191</td>
+<td>-</td>
+<td>34.05m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>22.5</td>
+<td>2.7</td>
+<td>R$ 15.462,821</td>
+<td>1.0</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>PI-189→PI-192</td>
+<td>-</td>
+<td>15.13m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>10.0</td>
+<td>1.2</td>
+<td>R$ 6.870,851</td>
+<td>0.4</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>PI-192→Poço de Visita-83BA</td>
+<td>-</td>
+<td>7.13m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>4.7</td>
+<td>0.6</td>
+<td>R$ 3.237,883</td>
+<td>0.2</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>Poço de Visita-83AD→Poço de Visita-83BA</td>
+<td>-</td>
+<td>7.39m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>4.9</td>
+<td>0.6</td>
+<td>R$ 3.355,955</td>
+<td>0.2</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>Poço de Visita-83BA→Poço de Visita-83AC</td>
+<td>-</td>
+<td>3.92m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>2.6</td>
+<td>0.3</td>
+<td>R$ 1.780,154</td>
+<td>0.1</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-205→Poço de Visita-83BA</td>
+<td>-</td>
+<td>17.6m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>11.6</td>
+<td>1.4</td>
+<td>R$ 7.992,53</td>
+<td>0.5</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-2→PI-1</td>
+<td>-</td>
+<td>35.49m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>23.4</td>
+<td>2.8</td>
+<td>R$ 16.116,756</td>
+<td>1.0</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-194→PI-195</td>
+<td>-</td>
+<td>6.9m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>4.6</td>
+<td>0.5</td>
+<td>R$ 3.133,435</td>
+<td>0.2</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-195→PI-196</td>
+<td>-</td>
+<td>7.37m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>4.9</td>
+<td>0.6</td>
+<td>R$ 3.346,872</td>
+<td>0.2</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-196→PI-197</td>
+<td>-</td>
+<td>5.41m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>3.6</td>
+<td>0.4</td>
+<td>R$ 2.456,795</td>
+<td>0.2</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-197→PT-83C4B</td>
+<td>-</td>
+<td>4.25m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>2.8</td>
+<td>0.3</td>
+<td>R$ 1.930,014</td>
+<td>0.1</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-195→PI-208</td>
+<td>-</td>
+<td>4.99m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>3.3</td>
+<td>0.4</td>
+<td>R$ 2.266,064</td>
+<td>0.1</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-208→PI-209</td>
+<td>-</td>
+<td>16.94m</td>
+<td>200mm</td>
+<td>0.5629m</td>
+<td>10.5</td>
+<td>0.6</td>
+<td>R$ 7.619,358</td>
+<td>0.5</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-209→PI-211</td>
+<td>-</td>
+<td>3.32m</td>
+<td>200mm</td>
+<td>1.8m</td>
+<td>6.6</td>
+<td>4.6</td>
+<td>R$ 1.973,312</td>
+<td>0.1</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-209→PI-212</td>
+<td>-</td>
+<td>28.64m</td>
+<td>200mm</td>
+<td>1.8m</td>
+<td>56.7</td>
+<td>40.1</td>
+<td>R$ 17.022,787</td>
+<td>1.3</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-212→PI-213</td>
+<td>-</td>
+<td>22.87m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>15.1</td>
+<td>1.8</td>
+<td>R$ 10.385,748</td>
+<td>0.6</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-213→PI-214</td>
+<td>-</td>
+<td>15.9m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>10.5</td>
+<td>1.3</td>
+<td>R$ 7.220,525</td>
+<td>0.4</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-214→PI-215</td>
+<td>-</td>
+<td>13.68m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>9.0</td>
+<td>1.1</td>
+<td>R$ 6.212,376</td>
+<td>0.4</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-208→PI-216</td>
+<td>-</td>
+<td>3.78m</td>
+<td>200mm</td>
+<td>0.5629m</td>
+<td>2.3</td>
+<td>0.1</td>
+<td>R$ 1.700,187</td>
+<td>0.1</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-216→PI-217</td>
+<td>-</td>
+<td>5.06m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>3.3</td>
+<td>0.4</td>
+<td>R$ 2.297,852</td>
+<td>0.1</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-217→PI-218</td>
+<td>-</td>
+<td>3.18m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>2.1</td>
+<td>0.3</td>
+<td>R$ 1.444,105</td>
+<td>0.1</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-218→PI-219</td>
+<td>-</td>
+<td>6.17m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>4.1</td>
+<td>0.5</td>
+<td>R$ 2.801,927</td>
+<td>0.2</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-219→PI-220</td>
+<td>-</td>
+<td>6.38m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>4.2</td>
+<td>0.5</td>
+<td>R$ 2.897,292</td>
+<td>0.2</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-220→PI-221</td>
+<td>-</td>
+<td>12.41m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>8.2</td>
+<td>1.0</td>
+<td>R$ 5.635,642</td>
+<td>0.3</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-211→PI-222</td>
+<td>-</td>
+<td>26.2m</td>
+<td>200mm</td>
+<td>1.95m</td>
+<td>56.2</td>
+<td>41.0</td>
+<td>R$ 16.031,84</td>
+<td>1.2</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-222→PI-223</td>
+<td>-</td>
+<td>17.41m</td>
+<td>200mm</td>
+<td>0.4m</td>
+<td>7.7</td>
+<td>-2.5</td>
+<td>R$ 7.499,289</td>
+<td>0.4</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-223→PI-224</td>
+<td>-</td>
+<td>19.94m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>13.2</td>
+<td>1.6</td>
+<td>R$ 9.055,174</td>
+<td>0.6</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-232→PI-223</td>
+<td>-</td>
+<td>13.41m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>8.9</td>
+<td>1.1</td>
+<td>R$ 6.089,763</td>
+<td>0.4</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-232→PI-233</td>
+<td>-</td>
+<td>6.41m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>4.2</td>
+<td>0.5</td>
+<td>R$ 2.910,916</td>
+<td>0.2</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-233→PI-234</td>
+<td>-</td>
+<td>1.64m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>1.1</td>
+<td>0.1</td>
+<td>R$ 744,759</td>
+<td>0.0</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-234→PI-235</td>
+<td>-</td>
+<td>12.3m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>8.1</td>
+<td>1.0</td>
+<td>R$ 5.585,689</td>
+<td>0.3</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-235→PI-236</td>
+<td>-</td>
+<td>8.4m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>5.5</td>
+<td>0.7</td>
+<td>R$ 3.814,617</td>
+<td>0.2</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-224→PI-239</td>
+<td>-</td>
+<td>7.84m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>5.2</td>
+<td>0.6</td>
+<td>R$ 3.560,309</td>
+<td>0.2</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-239→PI-240</td>
+<td>-</td>
+<td>6.49m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>4.3</td>
+<td>0.5</td>
+<td>R$ 2.947,246</td>
+<td>0.2</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-240→PI-241</td>
+<td>-</td>
+<td>7.23m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>4.8</td>
+<td>0.6</td>
+<td>R$ 3.283,295</td>
+<td>0.2</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-241→PI-242</td>
+<td>-</td>
+<td>4.6m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>3.0</td>
+<td>0.4</td>
+<td>R$ 2.088,957</td>
+<td>0.1</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PT-83F8A→Poço de Visita-83F7</td>
+<td>-</td>
+<td>34.43m</td>
+<td>300mm</td>
+<td>0m</td>
+<td>0.0</td>
+<td>-23.3</td>
+<td>R$ 13.464,355</td>
+<td>0.7</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>Poço de Visita-83F7→Poço de Visita-83F9</td>
+<td>-</td>
+<td>37.02m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>24.4</td>
+<td>2.9</td>
+<td>R$ 16.811,561</td>
+<td>1.0</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>Poço de Visita-83F9→Poço de Visita-83FB</td>
+<td>-</td>
+<td>10.56m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>7.0</td>
+<td>0.8</td>
+<td>R$ 4.795,518</td>
+<td>0.3</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>Poço de Visita-83FB→Poço de Visita-83FD</td>
+<td>-</td>
+<td>23.84m</td>
+<td>200mm</td>
+<td>0.3529m</td>
+<td>9.3</td>
+<td>-4.6</td>
+<td>R$ 10.137,751</td>
+<td>0.6</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>Poço de Visita-83FD→Poço de Visita-83FF</td>
+<td>-</td>
+<td>33.53m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>22.1</td>
+<td>2.6</td>
+<td>R$ 15.226,679</td>
+<td>0.9</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>Poço de Visita-83FF→Poço de Visita-8401</td>
+<td>-</td>
+<td>56.28m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>37.1</td>
+<td>4.4</td>
+<td>R$ 25.557,932</td>
+<td>1.6</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-48→PI-49</td>
+<td>-</td>
+<td>9.07m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>6.0</td>
+<td>0.7</td>
+<td>R$ 4.118,878</td>
+<td>0.3</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-49→PI-50</td>
+<td>-</td>
+<td>7.09m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>4.7</td>
+<td>0.6</td>
+<td>R$ 3.219,718</td>
+<td>0.2</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-50→PT-8473B</td>
+<td>-</td>
+<td>10.93m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>7.2</td>
+<td>0.9</td>
+<td>R$ 4.963,543</td>
+<td>0.3</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PT-847DA→PI-56</td>
+<td>-</td>
+<td>13.03m</td>
+<td>200mm</td>
+<td>0m</td>
+<td>0.0</td>
+<td>-7.6</td>
+<td>R$ 5.003,468</td>
+<td>0.3</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-56→PI-57</td>
+<td>-</td>
+<td>14.04m</td>
+<td>200mm</td>
+<td>0.6178m</td>
+<td>9.5</td>
+<td>1.4</td>
+<td>R$ 6.405,068</td>
+<td>0.4</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-57→PI-58</td>
+<td>-</td>
+<td>13.42m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>8.9</td>
+<td>1.1</td>
+<td>R$ 6.094,304</td>
+<td>0.4</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-58→PI-59</td>
+<td>-</td>
+<td>3.39m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>2.2</td>
+<td>0.3</td>
+<td>R$ 1.539,47</td>
+<td>0.1</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-59→PI-60</td>
+<td>-</td>
+<td>4.08m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>2.7</td>
+<td>0.3</td>
+<td>R$ 1.852,814</td>
+<td>0.1</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-60→PI-61</td>
+<td>-</td>
+<td>3.33m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>2.2</td>
+<td>0.3</td>
+<td>R$ 1.512,223</td>
+<td>0.1</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-61→PI-62</td>
+<td>-</td>
+<td>8.94m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>5.9</td>
+<td>0.7</td>
+<td>R$ 4.059,842</td>
+<td>0.3</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-62→PI-63</td>
+<td>-</td>
+<td>19.5m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>12.9</td>
+<td>1.5</td>
+<td>R$ 8.855,36</td>
+<td>0.5</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-63→PI-64</td>
+<td>-</td>
+<td>1.5m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>1.0</td>
+<td>0.1</td>
+<td>R$ 681,182</td>
+<td>0.0</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-59→PI-50</td>
+<td>-</td>
+<td>18.81m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>12.4</td>
+<td>1.5</td>
+<td>R$ 8.542,017</td>
+<td>0.5</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PT-8490A→PI-68</td>
+<td>-</td>
+<td>18.61m</td>
+<td>200mm</td>
+<td>0m</td>
+<td>0.0</td>
+<td>-10.8</td>
+<td>R$ 7.146,166</td>
+<td>0.4</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-68→PI-62</td>
+<td>-</td>
+<td>7.81m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>5.2</td>
+<td>0.6</td>
+<td>R$ 3.546,685</td>
+<td>0.2</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>PI-56→PI-69</td>
+<td>-</td>
+<td>10.66m</td>
+<td>200mm</td>
+<td>0.6178m</td>
+<td>7.2</td>
+<td>1.0</td>
+<td>R$ 4.863,107</td>
+<td>0.3</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-69→PI-70</td>
+<td>-</td>
+<td>9.8m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>6.5</td>
+<td>0.8</td>
+<td>R$ 4.450,386</td>
+<td>0.3</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-70→PI-71</td>
+<td>-</td>
+<td>3.59m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>2.4</td>
+<td>0.3</td>
+<td>R$ 1.630,295</td>
+<td>0.1</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-71→PI-72</td>
+<td>-</td>
+<td>5.89m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>3.9</td>
+<td>0.5</td>
+<td>R$ 2.674,773</td>
+<td>0.2</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-72→PI-73</td>
+<td>-</td>
+<td>0.64m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>0.4</td>
+<td>0.1</td>
+<td>R$ 290,637</td>
+<td>0.0</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-73→PI-74</td>
+<td>-</td>
+<td>12.09m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>8.0</td>
+<td>1.0</td>
+<td>R$ 5.490,323</td>
+<td>0.3</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-74→PI-75</td>
+<td>-</td>
+<td>0.53m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>0.3</td>
+<td>0.0</td>
+<td>R$ 240,684</td>
+<td>0.0</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-75→PI-76</td>
+<td>-</td>
+<td>7.88m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>5.2</td>
+<td>0.6</td>
+<td>R$ 3.578,474</td>
+<td>0.2</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-76→PI-77</td>
+<td>-</td>
+<td>5.6m</td>
+<td>200mm</td>
+<td>1.85m</td>
+<td>11.4</td>
+<td>8.1</td>
+<td>R$ 3.361,203</td>
+<td>0.3</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>PI-77→PI-78</td>
+<td>-</td>
+<td>8.09m</td>
+<td>200mm</td>
+<td>1m</td>
+<td>8.9</td>
+<td>4.2</td>
+<td>R$ 4.052,047</td>
+<td>0.3</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-78→PI-79</td>
+<td>-</td>
+<td>8.76m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>5.8</td>
+<td>0.7</td>
+<td>R$ 3.978,10</td>
+<td>0.2</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-79→PI-80</td>
+<td>-</td>
+<td>12.07m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>8.0</td>
+<td>1.0</td>
+<td>R$ 5.481,241</td>
+<td>0.3</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-80→PI-81</td>
+<td>-</td>
+<td>12.34m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>8.1</td>
+<td>1.0</td>
+<td>R$ 5.603,854</td>
+<td>0.3</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-81→PI-82</td>
+<td>-</td>
+<td>9.23m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>6.1</td>
+<td>0.7</td>
+<td>R$ 4.191,537</td>
+<td>0.3</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-82→PI-83</td>
+<td>-</td>
+<td>16.27m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>10.7</td>
+<td>1.3</td>
+<td>R$ 7.388,549</td>
+<td>0.5</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-83→PI-84</td>
+<td>-</td>
+<td>15.74m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>10.4</td>
+<td>1.2</td>
+<td>R$ 7.147,865</td>
+<td>0.4</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-84→PI-85</td>
+<td>-</td>
+<td>12.09m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>8.0</td>
+<td>1.0</td>
+<td>R$ 5.490,323</td>
+<td>0.3</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-85→PI-212</td>
+<td>-</td>
+<td>1.14m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>0.8</td>
+<td>0.1</td>
+<td>R$ 517,698</td>
+<td>0.0</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-63→PI-80</td>
+<td>-</td>
+<td>6.74m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>4.4</td>
+<td>0.5</td>
+<td>R$ 3.060,776</td>
+<td>0.2</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-78→PI-81</td>
+<td>-</td>
+<td>12.42m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>8.2</td>
+<td>1.0</td>
+<td>R$ 5.640,183</td>
+<td>0.3</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-77→PI-82</td>
+<td>-</td>
+<td>12.51m</td>
+<td>200mm</td>
+<td>1m</td>
+<td>13.8</td>
+<td>6.5</td>
+<td>R$ 6.265,897</td>
+<td>0.4</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-65→PI-66</td>
+<td>-</td>
+<td>11.32m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>7.5</td>
+<td>0.9</td>
+<td>R$ 5.140,65</td>
+<td>0.3</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>PI-66→PI-67</td>
+<td>-</td>
+<td>6.69m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>4.4</td>
+<td>0.5</td>
+<td>R$ 3.038,07</td>
+<td>0.2</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>PI-67→PI-64</td>
+<td>-</td>
+<td>6.41m</td>
+<td>200mm</td>
+<td>1.056599999999999m</td>
+<td>7.5</td>
+<td>3.7</td>
+<td>R$ 3.252,986</td>
+<td>0.2</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>PI-57→PI-88</td>
+<td>-</td>
+<td>4.69m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>3.1</td>
+<td>0.4</td>
+<td>R$ 2.129,828</td>
+<td>0.1</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-88→PI-89</td>
+<td>-</td>
+<td>5.15m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>3.4</td>
+<td>0.4</td>
+<td>R$ 2.338,723</td>
+<td>0.1</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-89→PI-90</td>
+<td>-</td>
+<td>9.1m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>6.0</td>
+<td>0.7</td>
+<td>R$ 4.132,501</td>
+<td>0.3</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-90→PI-91</td>
+<td>-</td>
+<td>4.75m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>3.1</td>
+<td>0.4</td>
+<td>R$ 2.157,075</td>
+<td>0.1</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-91→PI-92</td>
+<td>-</td>
+<td>2.95m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>1.9</td>
+<td>0.2</td>
+<td>R$ 1.339,657</td>
+<td>0.1</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-92→PI-93</td>
+<td>-</td>
+<td>9.08m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>6.0</td>
+<td>0.7</td>
+<td>R$ 4.123,419</td>
+<td>0.3</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-92→PI-61</td>
+<td>-</td>
+<td>7.38m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>4.9</td>
+<td>0.6</td>
+<td>R$ 3.351,413</td>
+<td>0.2</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>PI-91→PI-60</td>
+<td>-</td>
+<td>6.41m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>4.2</td>
+<td>0.5</td>
+<td>R$ 2.910,916</td>
+<td>0.2</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-90→PI-59</td>
+<td>-</td>
+<td>7.85m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>5.2</td>
+<td>0.6</td>
+<td>R$ 3.564,85</td>
+<td>0.2</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-93→PI-78</td>
+<td>-</td>
+<td>2.41m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>1.6</td>
+<td>0.2</td>
+<td>R$ 1.094,432</td>
+<td>0.1</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-92→PI-75</td>
+<td>-</td>
+<td>14.32m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>9.5</td>
+<td>1.1</td>
+<td>R$ 6.503,013</td>
+<td>0.4</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-94→PI-95</td>
+<td>-</td>
+<td>24.49m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>16.2</td>
+<td>1.9</td>
+<td>R$ 11.121,424</td>
+<td>0.7</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>PI-95→PI-96</td>
+<td>-</td>
+<td>13.43m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>8.9</td>
+<td>1.1</td>
+<td>R$ 6.098,846</td>
+<td>0.4</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>PI-96→PI-97</td>
+<td>-</td>
+<td>19.87m</td>
+<td>200mm</td>
+<td>0.7567000000000002m</td>
+<td>16.5</td>
+<td>5.0</td>
+<td>R$ 9.387,291</td>
+<td>0.6</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-95→PI-98</td>
+<td>-</td>
+<td>16.61m</td>
+<td>200mm</td>
+<td>0.6m</td>
+<td>11.0</td>
+<td>1.3</td>
+<td>R$ 7.542,951</td>
+<td>0.5</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-76→PI-96</td>
+<td>-</td>
+<td>9.01m</td>
+<td>200mm</td>
+<td>1.85m</td>
+<td>18.3</td>
+<td>13.1</td>
+<td>R$ 5.407,935</td>
+<td>0.4</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-8289→Poço de Visita-84EC</td>
+<td>-</td>
+<td>26.2m</td>
+<td>300mm</td>
+<td>1.219999999999999m</td>
+<td>35.2</td>
+<td>17.5</td>
+<td>R$ 13.981,686</td>
+<td>1.0</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>Poço de Visita-84EC→PI-82A9</td>
+<td>-</td>
+<td>22.99m</td>
+<td>300mm</td>
+<td>1m</td>
+<td>25.3</td>
+<td>9.8</td>
+<td>R$ 11.677,532</td>
+<td>0.8</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>Poço de Visita-84EF→Poço de Visita-84F0</td>
+<td>-</td>
+<td>22.24m</td>
+<td>300mm</td>
+<td>0.609700000000001m</td>
+<td>14.9</td>
+<td>-0.1</td>
+<td>R$ 10.282,07</td>
+<td>0.6</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>Poço de Visita-84F0→Poço de Visita-84F2</td>
+<td>-</td>
+<td>19.12m</td>
+<td>300mm</td>
+<td>0.7000000000000011m</td>
+<td>14.7</td>
+<td>1.8</td>
+<td>R$ 9.041,411</td>
+<td>0.6</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>PI-32→Poço de Visita-84F5</td>
+<td>-</td>
+<td>33.15m</td>
+<td>300mm</td>
+<td>0.6m</td>
+<td>21.9</td>
+<td>-0.5</td>
+<td>R$ 15.288,436</td>
+<td>0.9</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>PI-82A9→Poço de Visita-84F5</td>
+<td>-</td>
+<td>1.81m</td>
+<td>300mm</td>
+<td>1m</td>
+<td>2.0</td>
+<td>0.8</td>
+<td>R$ 919,371</td>
+<td>0.1</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>Poço de Visita-84F5→Poço de Visita-84EF</td>
+<td>-</td>
+<td>18.86m</td>
+<td>300mm</td>
+<td>1m</td>
+<td>20.7</td>
+<td>8.0</td>
+<td>R$ 9.579,741</td>
+<td>0.6</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>PI-83→PI-84</td>
+<td>-</td>
+<td>26.5m</td>
+<td>300mm</td>
+<td>0.6m</td>
+<td>17.5</td>
+<td>-0.4</td>
+<td>R$ 12.221,525</td>
+<td>0.7</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>PI-84→Poço de Visita-84F0</td>
+<td>-</td>
+<td>3.79m</td>
+<td>300mm</td>
+<td>0.6m</td>
+<td>2.5</td>
+<td>-0.1</td>
+<td>R$ 1.747,909</td>
+<td>0.1</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>Poço de Visita-88BC→Poço de Visita-88A2</td>
+<td>-</td>
+<td>42.22m</td>
+<td>200mm</td>
+<td>1.200000000000001m</td>
+<td>55.7</td>
+<td>31.2</td>
+<td>R$ 22.133,668</td>
+<td>1.5</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>Poço de Visita-88BE→Poço de Visita-88BD</td>
+<td>-</td>
+<td>40.78m</td>
+<td>200mm</td>
+<td>1.2000000000000002m</td>
+<td>53.8</td>
+<td>30.1</td>
+<td>R$ 21.378,754</td>
+<td>1.5</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>Poço de Visita-88BD→Poço de Visita-88BC</td>
+<td>-</td>
+<td>11.85m</td>
+<td>200mm</td>
+<td>1.2m</td>
+<td>15.6</td>
+<td>8.8</td>
+<td>R$ 6.212,316</td>
+<td>0.4</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>Poço de Visita-88B2→Tubo de Queda-88B3</td>
+<td>-</td>
+<td>37.53m</td>
+<td>200mm</td>
+<td>1.2000000000000002m</td>
+<td>49.5</td>
+<td>27.7</td>
+<td>R$ 19.674,954</td>
+<td>1.4</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>Poço de Visita-88B5→Poço de Visita-88B4</td>
+<td>-</td>
+<td>38.38m</td>
+<td>200mm</td>
+<td>1.0844m</td>
+<td>45.8</td>
+<td>23.5</td>
+<td>R$ 19.602,021</td>
+<td>1.3</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>Poço de Visita-88B4→Poço de Visita-88B2</td>
+<td>-</td>
+<td>4.72m</td>
+<td>200mm</td>
+<td>1.2000000000000002m</td>
+<td>6.2</td>
+<td>3.5</td>
+<td>R$ 2.474,441</td>
+<td>0.2</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>Poço de Visita-88B0→Poço de Visita-88BA</td>
+<td>-</td>
+<td>29.04m</td>
+<td>200mm</td>
+<td>0.6000000000000001m</td>
+<td>19.2</td>
+<td>2.3</td>
+<td>R$ 13.187,675</td>
+<td>0.8</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>Poço de Visita-88BA→Poço de Visita-88A0</td>
+<td>-</td>
+<td>35.51m</td>
+<td>200mm</td>
+<td>1.2000000000000002m</td>
+<td>46.9</td>
+<td>26.2</td>
+<td>R$ 18.615,977</td>
+<td>1.3</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>Poço de Visita-88BB→Poço de Visita-88DB</td>
+<td>-</td>
+<td>45.74m</td>
+<td>200mm</td>
+<td>1.2m</td>
+<td>60.4</td>
+<td>33.8</td>
+<td>R$ 23.979,014</td>
+<td>1.7</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>Poço de Visita-88DB→Poço de Visita-88B9</td>
+<td>-</td>
+<td>46.95m</td>
+<td>200mm</td>
+<td>1m</td>
+<td>51.6</td>
+<td>24.4</td>
+<td>R$ 23.515,895</td>
+<td>1.6</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>Poço de Visita-88BB→Poço de Visita-88BA</td>
+<td>-</td>
+<td>2.38m</td>
+<td>200mm</td>
+<td>1.2m</td>
+<td>3.1</td>
+<td>1.8</td>
+<td>R$ 1.247,706</td>
+<td>0.1</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>Poço de Visita-88AE→Poço de Visita-88B9</td>
+<td>-</td>
+<td>29.38m</td>
+<td>200mm</td>
+<td>1.199999999999999m</td>
+<td>38.8</td>
+<td>21.7</td>
+<td>R$ 15.402,349</td>
+<td>1.1</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>Poço de Visita-88B9→Poço de Visita-88B8</td>
+<td>-</td>
+<td>43.29m</td>
+<td>200mm</td>
+<td>1.2000000000000002m</td>
+<td>57.1</td>
+<td>32.0</td>
+<td>R$ 22.694,611</td>
+<td>1.6</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>Poço de Visita-88B8→Poço de Visita-889D</td>
+<td>-</td>
+<td>29.12m</td>
+<td>200mm</td>
+<td>1.199999999999999m</td>
+<td>38.4</td>
+<td>21.5</td>
+<td>R$ 15.266,045</td>
+<td>1.1</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>Tubo de Queda-88B3→Poço de Visita-88A1</td>
+<td>-</td>
+<td>0.3m</td>
+<td>200mm</td>
+<td>0.20500000000000096m</td>
+<td>0.1</td>
+<td>-0.1</td>
+<td>R$ 122,387</td>
+<td>0.0</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>Poço de Visita-88C3→Poço de Visita-88C2</td>
+<td>-</td>
+<td>17.67m</td>
+<td>300mm</td>
+<td>1.5m</td>
+<td>29.2</td>
+<td>17.2</td>
+<td>R$ 10.007,884</td>
+<td>0.7</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>Poço de Visita-88C2→Poço de Visita-88C1</td>
+<td>-</td>
+<td>34.78m</td>
+<td>300mm</td>
+<td>1.2000000000000002m</td>
+<td>45.9</td>
+<td>22.4</td>
+<td>R$ 18.479,123</td>
+<td>1.3</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>Poço de Visita-88C1→Poço de Visita-88B7</td>
+<td>-</td>
+<td>25.31m</td>
+<td>300mm</td>
+<td>1.2000000000000002m</td>
+<td>33.4</td>
+<td>16.3</td>
+<td>R$ 13.447,573</td>
+<td>0.9</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>Poço de Visita-88B7→Poço de Visita-88B6</td>
+<td>-</td>
+<td>16.54m</td>
+<td>300mm</td>
+<td>1.206899999999999m</td>
+<td>22.0</td>
+<td>10.8</td>
+<td>R$ 8.801,282</td>
+<td>0.6</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>Poço de Visita-88BE→Poço de Visita-88B6</td>
+<td>-</td>
+<td>27.55m</td>
+<td>300mm</td>
+<td>1.2000000000000002m</td>
+<td>36.4</td>
+<td>17.8</td>
+<td>R$ 14.637,718</td>
+<td>1.0</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>Poço de Visita-88B5→Poço de Visita-88BE</td>
+<td>-</td>
+<td>12.05m</td>
+<td>300mm</td>
+<td>1.0844m</td>
+<td>14.4</td>
+<td>6.2</td>
+<td>R$ 6.239,537</td>
+<td>0.4</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>Poço de Visita-88B1→Poço de Visita-88B5</td>
+<td>-</td>
+<td>28.89m</td>
+<td>300mm</td>
+<td>0.8200000000000001m</td>
+<td>26.1</td>
+<td>6.5</td>
+<td>R$ 14.066,602</td>
+<td>0.9</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>Poço de Visita-88B0→Poço de Visita-88B1</td>
+<td>-</td>
+<td>15.23m</td>
+<td>300mm</td>
+<td>0.6000000000000001m</td>
+<td>10.1</td>
+<td>-0.2</td>
+<td>R$ 7.023,918</td>
+<td>0.4</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>Poço de Visita-88B0→Poço de Visita-88AF</td>
+<td>-</td>
+<td>48.28m</td>
+<td>300mm</td>
+<td>0.6000000000000001m</td>
+<td>31.9</td>
+<td>-0.7</td>
+<td>R$ 22.266,235</td>
+<td>1.4</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>Poço de Visita-88AF→Poço de Visita-88AE</td>
+<td>-</td>
+<td>44.89m</td>
+<td>300mm</td>
+<td>0.9912999999999991m</td>
+<td>48.9</td>
+<td>18.6</td>
+<td>R$ 22.755,765</td>
+<td>1.5</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>Poço de Visita-88AE→Poço de Visita-88AD</td>
+<td>-</td>
+<td>34.48m</td>
+<td>300mm</td>
+<td>1.199999999999999m</td>
+<td>45.5</td>
+<td>22.2</td>
+<td>R$ 18.319,728</td>
+<td>1.3</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>Poço de Visita-88AD→Poço de Visita-895A</td>
+<td>-</td>
+<td>18.03m</td>
+<td>300mm</td>
+<td>1.2000000000000002m</td>
+<td>23.8</td>
+<td>11.6</td>
+<td>R$ 9.579,603</td>
+<td>0.7</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>Poço de Visita-895A→Poço de Visita-8959</td>
+<td>-</td>
+<td>60.88m</td>
+<td>300mm</td>
+<td>1.1599m</td>
+<td>77.7</td>
+<td>36.6</td>
+<td>R$ 32.061,109</td>
+<td>2.2</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>Poço de Visita-8959→Poço de Visita-8958</td>
+<td>-</td>
+<td>11.79m</td>
+<td>300mm</td>
+<td>1.0161999999999989m</td>
+<td>13.2</td>
+<td>5.2</td>
+<td>R$ 6.010,931</td>
+<td>0.4</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>Poço de Visita-8958→Poço de Visita-8957</td>
+<td>-</td>
+<td>34.51m</td>
+<td>300mm</td>
+<td>1.0218m</td>
+<td>38.8</td>
+<td>15.5</td>
+<td>R$ 17.616,924</td>
+<td>1.2</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>Poço de Visita-88C0→Poço de Visita-88BF</td>
+<td>-</td>
+<td>33.63m</td>
+<td>200mm</td>
+<td>1.2m</td>
+<td>44.4</td>
+<td>24.8</td>
+<td>R$ 17.630,394</td>
+<td>1.2</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>Poço de Visita-88BF→Poço de Visita-88B6</td>
+<td>-</td>
+<td>11.5m</td>
+<td>200mm</td>
+<td>1.2m</td>
+<td>15.2</td>
+<td>8.5</td>
+<td>R$ 6.028,829</td>
+<td>0.4</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>Poço de Visita-88CB→Poço de Visita-88CA</td>
+<td>-</td>
+<td>69.47m</td>
+<td>300mm</td>
+<td>1.200000000000002m</td>
+<td>91.7</td>
+<td>44.8</td>
+<td>R$ 36.910,427</td>
+<td>2.5</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>Poço de Visita-88CA→Poço de Visita-88C9</td>
+<td>-</td>
+<td>54.07m</td>
+<td>300mm</td>
+<td>1.2000000000000002m</td>
+<td>71.4</td>
+<td>34.8</td>
+<td>R$ 28.728,182</td>
+<td>2.0</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>Poço de Visita-88C9→Poço de Visita-88C8</td>
+<td>-</td>
+<td>34.46m</td>
+<td>300mm</td>
+<td>1.2000000000000002m</td>
+<td>45.5</td>
+<td>22.2</td>
+<td>R$ 18.309,102</td>
+<td>1.3</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>Poço de Visita-88C8→Poço de Visita-88C7</td>
+<td>-</td>
+<td>17.54m</td>
+<td>300mm</td>
+<td>0.9491m</td>
+<td>18.3</td>
+<td>6.5</td>
+<td>R$ 8.804,917</td>
+<td>0.6</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>Poço de Visita-88C7→Poço de Visita-88C6</td>
+<td>-</td>
+<td>55.61m</td>
+<td>300mm</td>
+<td>1.1999999999999988m</td>
+<td>73.4</td>
+<td>35.8</td>
+<td>R$ 29.546,406</td>
+<td>2.0</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>Poço de Visita-88C6→Poço de Visita-88B1</td>
+<td>-</td>
+<td>23.06m</td>
+<td>300mm</td>
+<td>0.9000000000000001m</td>
+<td>22.8</td>
+<td>7.3</td>
+<td>R$ 11.443,574</td>
+<td>0.7</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>Poço de Visita-88CC→Poço de Visita-88C6</td>
+<td>-</td>
+<td>5.51m</td>
+<td>300mm</td>
+<td>1.109499999999999m</td>
+<td>6.7</td>
+<td>3.0</td>
+<td>R$ 2.869,263</td>
+<td>0.2</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>Poço de Visita-88CD→Poço de Visita-88CE</td>
+<td>-</td>
+<td>12.09m</td>
+<td>300mm</td>
+<td>1.199999999999999m</td>
+<td>16.0</td>
+<td>7.8</td>
+<td>R$ 6.423,594</td>
+<td>0.4</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>Poço de Visita-88CD→Poço de Visita-88CC</td>
+<td>-</td>
+<td>25.19m</td>
+<td>300mm</td>
+<td>1.199999999999999m</td>
+<td>33.3</td>
+<td>16.2</td>
+<td>R$ 13.383,815</td>
+<td>0.9</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>Poço de Visita-88CE→Poço de Visita-88CF</td>
+<td>-</td>
+<td>20.9m</td>
+<td>300mm</td>
+<td>0.5m</td>
+<td>11.5</td>
+<td>-2.6</td>
+<td>R$ 9.394,594</td>
+<td>0.6</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>Poço de Visita-88CF→Poço de Visita-88D0</td>
+<td>-</td>
+<td>17.29m</td>
+<td>300mm</td>
+<td>0.6840999999999999m</td>
+<td>13.0</td>
+<td>1.3</td>
+<td>R$ 8.143,915</td>
+<td>0.5</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>Poço de Visita-88DC→Poço de Visita-88D0</td>
+<td>-</td>
+<td>9.35m</td>
+<td>300mm</td>
+<td>0.399999999999999m</td>
+<td>4.1</td>
+<td>-2.2</td>
+<td>R$ 4.093,567</td>
+<td>0.2</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>Poço de Visita-88DC→Poço de Visita-88DD</td>
+<td>-</td>
+<td>16.53m</td>
+<td>300mm</td>
+<td>0.399999999999999m</td>
+<td>7.3</td>
+<td>-3.9</td>
+<td>R$ 7.237,076</td>
+<td>0.4</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>Poço de Visita-88DE→Poço de Visita-88DD</td>
+<td>-</td>
+<td>7.01m</td>
+<td>300mm</td>
+<td>0.599999999999999m</td>
+<td>4.6</td>
+<td>-0.1</td>
+<td>R$ 3.232,939</td>
+<td>0.2</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>Poço de Visita-88DE→Poço de Visita-88DF</td>
+<td>-</td>
+<td>21.47m</td>
+<td>300mm</td>
+<td>0.599999999999999m</td>
+<td>14.2</td>
+<td>-0.3</td>
+<td>R$ 9.901,741</td>
+<td>0.6</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>Poço de Visita-88DF→Poço de Visita-88E0</td>
+<td>-</td>
+<td>20.57m</td>
+<td>300mm</td>
+<td>0.3999999999999999m</td>
+<td>9.1</td>
+<td>-4.8</td>
+<td>R$ 9.005,847</td>
+<td>0.5</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>Poço de Visita-88E0→Poço de Visita-88E1</td>
+<td>-</td>
+<td>17.89m</td>
+<td>300mm</td>
+<td>0.4m</td>
+<td>7.9</td>
+<td>-4.2</td>
+<td>R$ 7.832,504</td>
+<td>0.5</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>Poço de Visita-88E1→Poço de Visita-88E2</td>
+<td>-</td>
+<td>17.68m</td>
+<td>300mm</td>
+<td>0.4m</td>
+<td>7.8</td>
+<td>-4.2</td>
+<td>R$ 7.740,563</td>
+<td>0.4</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>Poço de Visita-88E2→Poço de Visita-88E3</td>
+<td>-</td>
+<td>15.24m</td>
+<td>300mm</td>
+<td>0.3999999999999999m</td>
+<td>6.7</td>
+<td>-3.6</td>
+<td>R$ 6.672,295</td>
+<td>0.4</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>Poço de Visita-88E3→Poço de Visita-88E4</td>
+<td>-</td>
+<td>11.94m</td>
+<td>300mm</td>
+<td>0.5499999999999989m</td>
+<td>7.2</td>
+<td>-0.8</td>
+<td>R$ 5.436,83</td>
+<td>0.3</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>Poço de Visita-88E4→Poço de Visita-88E5</td>
+<td>-</td>
+<td>20.81m</td>
+<td>300mm</td>
+<td>0.5m</td>
+<td>11.4</td>
+<td>-2.6</td>
+<td>R$ 9.354,139</td>
+<td>0.6</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>Poço de Visita-88E5→Poço de Visita-88E6</td>
+<td>-</td>
+<td>27.77m</td>
+<td>300mm</td>
+<td>0.3999999999999999m</td>
+<td>12.2</td>
+<td>-6.5</td>
+<td>R$ 12.158,112</td>
+<td>0.7</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>Poço de Visita-88E6→Poço de Visita-88E7</td>
+<td>-</td>
+<td>47.45m</td>
+<td>300mm</td>
+<td>0.6999999999999988m</td>
+<td>36.5</td>
+<td>4.5</td>
+<td>R$ 22.438,02</td>
+<td>1.4</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>Poço de Visita-88E7→Poço de Visita-88E8</td>
+<td>-</td>
+<td>13.42m</td>
+<td>300mm</td>
+<td>0.75m</td>
+<td>11.1</td>
+<td>2.0</td>
+<td>R$ 6.424,434</td>
+<td>0.4</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>Poço de Visita-88E8→Poço de Visita-88C3</td>
+<td>-</td>
+<td>19.59m</td>
+<td>300mm</td>
+<td>1.35m</td>
+<td>29.1</td>
+<td>15.9</td>
+<td>R$ 10.751,891</td>
+<td>0.8</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>Poço de Visita-88D2→Poço de Visita-88D1</td>
+<td>-</td>
+<td>28.03m</td>
+<td>300mm</td>
+<td>1.0606m</td>
+<td>32.7</td>
+<td>13.8</td>
+<td>R$ 14.436,074</td>
+<td>1.0</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>Poço de Visita-88D1→Poço de Visita-88C2</td>
+<td>-</td>
+<td>22.35m</td>
+<td>300mm</td>
+<td>0.8431999999999991m</td>
+<td>20.7</td>
+<td>5.6</td>
+<td>R$ 10.942,865</td>
+<td>0.7</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>Poço de Visita-88EC→Poço de Visita-88ED</td>
+<td>-</td>
+<td>58.85m</td>
+<td>300mm</td>
+<td>1.406m</td>
+<td>91.0</td>
+<td>51.3</td>
+<td>R$ 32.684,753</td>
+<td>2.3</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>Poço de Visita-88EB→Poço de Visita-88EC</td>
+<td>-</td>
+<td>47.26m</td>
+<td>300mm</td>
+<td>1m</td>
+<td>52.0</td>
+<td>20.1</td>
+<td>R$ 24.005,227</td>
+<td>1.6</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>Poço de Visita-88EA→Poço de Visita-88EB</td>
+<td>-</td>
+<td>23.15m</td>
+<td>300mm</td>
+<td>1m</td>
+<td>25.5</td>
+<td>9.8</td>
+<td>R$ 11.758,802</td>
+<td>0.8</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>Poço de Visita-88E9→Poço de Visita-88EA</td>
+<td>-</td>
+<td>19.64m</td>
+<td>300mm</td>
+<td>0.9999999999999989m</td>
+<td>21.6</td>
+<td>8.3</td>
+<td>R$ 9.975,934</td>
+<td>0.7</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>Poço de Visita-88D4→Poço de Visita-88E9</td>
+<td>-</td>
+<td>20.17m</td>
+<td>300mm</td>
+<td>0.6942999999999989m</td>
+<td>15.4</td>
+<td>1.8</td>
+<td>R$ 9.524,495</td>
+<td>0.6</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>Poço de Visita-88DA→Poço de Visita-88D9</td>
+<td>-</td>
+<td>19.72m</td>
+<td>300mm</td>
+<td>0.6191999999999989m</td>
+<td>13.4</td>
+<td>0.1</td>
+<td>R$ 9.138,911</td>
+<td>0.6</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>Poço de Visita-88D9→Poço de Visita-88D8</td>
+<td>-</td>
+<td>42.29m</td>
+<td>300mm</td>
+<td>0.6432000000000011m</td>
+<td>29.9</td>
+<td>1.4</td>
+<td>R$ 19.717,231</td>
+<td>1.2</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>Poço de Visita-88D8→Poço de Visita-88D7</td>
+<td>-</td>
+<td>30.67m</td>
+<td>300mm</td>
+<td>0.6115999999999988m</td>
+<td>20.6</td>
+<td>-0.1</td>
+<td>R$ 14.186,267</td>
+<td>0.9</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>Poço de Visita-88D7→Poço de Visita-88D6</td>
+<td>-</td>
+<td>19.17m</td>
+<td>300mm</td>
+<td>1.200000000000001m</td>
+<td>25.3</td>
+<td>12.4</td>
+<td>R$ 10.185,301</td>
+<td>0.7</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>Poço de Visita-88D6→Poço de Visita-88D5</td>
+<td>-</td>
+<td>12.33m</td>
+<td>300mm</td>
+<td>1.2m</td>
+<td>16.3</td>
+<td>7.9</td>
+<td>R$ 6.551,109</td>
+<td>0.4</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>Poço de Visita-88D5→Poço de Visita-88D4</td>
+<td>-</td>
+<td>32.05m</td>
+<td>300mm</td>
+<td>1.2m</td>
+<td>42.3</td>
+<td>20.7</td>
+<td>R$ 17.028,634</td>
+<td>1.2</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>Poço de Visita-88D4→Poço de Visita-88D3</td>
+<td>-</td>
+<td>40.67m</td>
+<td>300mm</td>
+<td>0.6942999999999989m</td>
+<td>31.1</td>
+<td>3.6</td>
+<td>R$ 19.204,819</td>
+<td>1.2</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>Poço de Visita-88D3→Poço de Visita-8959</td>
+<td>-</td>
+<td>32.83m</td>
+<td>300mm</td>
+<td>1.199999999999999m</td>
+<td>43.3</td>
+<td>21.2</td>
+<td>R$ 17.443,059</td>
+<td>1.2</td>
+<td class="status-ok">OK</td>
+</tr>
+<tr>
+<td>Poço de Visita-88A1→Poço de Visita-88A0</td>
+<td>-</td>
+<td>85.58m</td>
+<td>300mm</td>
+<td>2.415m</td>
+<td>227.3</td>
+<td>169.5</td>
+<td>R$ 57.622,533</td>
+<td>4.5</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>Poço de Visita-88A0→Poço de Visita-889F</td>
+<td>-</td>
+<td>66.8m</td>
+<td>300mm</td>
+<td>3.2500000000000004m</td>
+<td>238.8</td>
+<td>193.7</td>
+<td>R$ 51.496,68</td>
+<td>4.3</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>Poço de Visita-889F→Poço de Visita-889E</td>
+<td>-</td>
+<td>69.71m</td>
+<td>300mm</td>
+<td>3.6739999999999986m</td>
+<td>281.7</td>
+<td>234.6</td>
+<td>R$ 57.194,502</td>
+<td>4.9</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>Poço de Visita-889E→Poço de Visita-889D</td>
+<td>-</td>
+<td>60.41m</td>
+<td>300mm</td>
+<td>3.558m</td>
+<td>236.4</td>
+<td>195.6</td>
+<td>R$ 48.745,184</td>
+<td>4.2</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>Poço de Visita-889D→Poço de Visita-8957</td>
+<td>-</td>
+<td>70.51m</td>
+<td>300mm</td>
+<td>3.679999999999999m</td>
+<td>285.4</td>
+<td>237.8</td>
+<td>R$ 57.900,318</td>
+<td>5.0</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+<tr>
+<td>Poço de Visita-88A2→Poço de Visita-88A1</td>
+<td>-</td>
+<td>69.48m</td>
+<td>300mm</td>
+<td>2.3070000000000013m</td>
+<td>176.3</td>
+<td>129.4</td>
+<td>R$ 45.905,106</td>
+<td>3.6</td>
+<td class="status-alerta">ALERTA</td>
+</tr>
+</table>
+
+<h2>📝 Logs de Processamento</h2>
+<div class="card">
+
+</div>
+
+<h2>⚙️ Configuração v5</h2>
+<details open><summary>Parâmetros Completos</summary>
+<pre>{
+  "projeto": {
+    "nome": "Rede de Esgoto - Bairro Centro",
+    "contrato": "CT-XXXX/2025",
+    "cidade": "São Paulo",
+    "estado": "SP",
+    "dataInicio": "2025-03-15",
+    "dataFimContratual": "2026-06-30",
+    "engenheiroResponsavel": "Felipe Silva",
+    "construtora": "Construtora XYZ",
+    "versaoSistema": "5.0"
+  },
+  "vala": {
+    "larguraMinima": 0.8,
+    "folgaLateral": 0.15,
+    "taludeHV": 0,
+    "lastroAreia": 0.1,
+    "envoltorioAreia": 0.3,
+    "drenoAtivo": true,
+    "drenoBrita": 0.2,
+    "reaterroCamadas": 0.2,
+    "fatorEmpolamento": 1.3,
+    "aterroCompactFator": 0.95
+  },
+  "pavimentacao": {
+    "percAsfalto": 0.55,
+    "percPasseio": 0.3,
+    "percTerra": 0.15,
+    "bgsEspessura": 0.15,
+    "cbuqEspessura": 0.05,
+    "bgsFckMpa": 10,
+    "cbuqCargaEixoKn": 80
+  },
+  "pv": {
+    "diamInterno": 1.2,
+    "espessuraParede": 0.12,
+    "lajeEspessura": 0.12,
+    "folgaExcavacao": 0.3,
+    "baseConcreto": 0.15
+  },
+  "produtividades": {
+    "nEquipesEscavacao": 1,
+    "prodEscavacaoM3d": 80,
+    "nEquipesAssentamento": 1,
+    "prodAssentamentoMd": 80,
+    "nEquipesReaterro": 1,
+    "prodReaterroM3d": 100,
+    "nEquipesRevestimento": 1,
+    "prodRevestimentoM2d": 150,
+    "nEquipesPV": 1,
+    "prodPVUnDia": 3,
+    "horasDia": 8,
+    "diasUteisSemana": 5,
+    "eficienciaCampo": 0.85
+  },
+  "custos": {
+    "mobilizacaoPerc": 0.02,
+    "escavacaoM3": 50,
+    "reaterroM3": 35,
+    "asfaltoM2": 85,
+    "passeioM2": 45,
+    "bgsM3": 95,
+    "cbuqM3": 380,
+    "pvUn": 3000,
+    "tubo150M": 1648.38,
+    "tubo200M": 1888.49,
+    "tubo250M": 2100,
+    "tubo300M": 2350,
+    "ramalM": 302.64,
+    "sinalizM": 8,
+    "desvioM": 12,
+    "bombeamentoM3": 3.5
+  },
+  "bdi": {
+    "percentual": 25,
+    "administracao": 8,
+    "risco": 2,
+    "lucro": 10,
+    "financeiro": 1.5,
+    "tributos": 3.5,
+    "encargosTrabalhistas": 68
+  },
+  "hidraulica": {
+    "coefManning": 0.013,
+    "vMinMs": 0.6,
+    "tauMinPa": 1,
+    "declMin": 0.005,
+    "liqMaxFrac": 0.8,
+    "contribPerCapLsKm": 0.2,
+    "k1Hora": 1.2,
+    "k2Minuto": 1.5
+  },
+  "validacao": {
+    "profMinM": 0.6,
+    "profMaxM": 6,
+    "extMinM": 5,
+    "extMaxM": 200,
+    "declMax": 0.1,
+    "validarConectividade": true,
+    "toleranciaMedicaoPerc": 5
+  },
+  "saidas": {
+    "gerarShp": true,
+    "gerarGms": true,
+    "gerarLisp": true,
+    "gerarDashboardHtml": true,
+    "corTemaHex": "1B3A6B",
+    "corAlertaHex": "D94F00",
+    "corOkHex": "00695C",
+    "coresGantt": [
+      "4472C4",
+      "ED7D31",
+      "A9D18E",
+      "FF0000"
+    ]
+  }
+}</pre>
+</details>
+
+<hr style="margin:20px 0;border-color:#334155">
+<p style="color:#64748b;font-size:11px">Sistema Integrado SABESP v5.0 | ABNT NBR 9649 | NBR 9814 | NBR 12207 | SINAPI/SABESP | Gerado automaticamente</p>
+</body>
+</html>

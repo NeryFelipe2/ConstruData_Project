@@ -1,0 +1,8 @@
+montante;jusante;extensao;dn;material;cota_terreno_montante;cota_terreno_jusante;cota_fundo_montante;cota_fundo_jusante;profundidade;declividade;tipo_acessorio;nome_rua;coord_x;coord_y;vazao_m3_s;diametro_calculado
+PV-01;PV-02;150;0,3;PVC;100,0;98,5;95,0;93,5;5,0;0,0100;PV;Rua A;1000;2000;0,0050;0,25
+PV-02;PV-03;200;0,4;PVC;98,5;96,0;93,5;91,0;5,0;0,0125;PV;Rua A;1150;2050;0,0075;0,30
+PV-03;PV-04;180;0,4;PVC;96,0;93,5;91,0;88,5;4,5;0,0139;PV;Rua A;1350;2100;0,0085;0,32
+PV-04;PV-05;220;0,5;Concreto;93,5;91,0;88,5;86,0;5,0;0,0114;PV;Rua B;1530;2150;0,0110;0,38
+PV-05;PV-06;170;0,5;Concreto;91,0;88,5;86,0;83,5;4,5;0,0147;PV;Rua B;1750;2200;0,0125;0,40
+PV-06;PV-07;210;0,6;Concreto;88,5;86,0;83,5;81,0;5,0;0,0119;PV;Rua C;1920;2250;0,0145;0,42
+PV-07;PE-01;190;0,6;Concreto;86,0;84,0;81,0;79,0;5,0;0,0105;PV;Rua C;2110;2300;0,0160;0,45

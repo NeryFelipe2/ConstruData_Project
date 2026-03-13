@@ -48,3 +48,4 @@ Codex
 # Output temporário
 output_os_test/
 .claude/
+*.gmw

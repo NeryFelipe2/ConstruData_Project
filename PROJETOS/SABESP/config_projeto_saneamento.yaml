@@ -1,0 +1,116 @@
+# ============================================================================
+# CONFIGURAÇÃO DO SISTEMA DE ENGENHARIA SABESP
+# Rede de Esgoto | ProSaneamento → Python → Excel → Dashboard
+# ============================================================================
+
+# INFORMAÇÕES DO PROJETO
+projeto:
+  nome: "Rede de Esgoto - Bairro Centro"
+  descricao: "Projeto de ampliação e otimização de rede coletora de esgoto"
+  cidade: "São Paulo"
+  estado: "SP"
+  data_inicio: "2025-03-15"
+  engenheiro_responsavel: "Felipe Silva"
+  construtora: "Construtora XYZ"
+
+# ARQUIVOS DE ENTRADA
+entrada:
+  # CSV exportado do ProSaneamento ou com dados estruturados
+  csv: "dados_rede.csv"
+  
+  # Arquivos CAD opcionais
+  dxf: null  # "projeto_rede.dxf"
+  ifc: null  # "projeto_rede.ifc"
+  xml_landxml: null  # "projeto_rede.xml"
+  
+  # Arquivo de coordenadas UTM (se separado)
+  coordenadas: null  # "coordenadas_utm.csv"
+
+# PARÂMETROS DE ENGENHARIA
+parametros_engenharia:
+  
+  # GEOMETRIA DA VALA
+  largura_vala: 1.5  # metros (padrão SABESP)
+  talude: 0.5  # 1:0.5 (vertical : horizontal)
+  
+  # ESPESSURAS
+  espessura_lastro: 0.10  # metros de areia de lastro
+  espessura_envoltorio: 0.30  # metros de areia ao redor do tubo
+  
+  # FATORES DE AJUSTE
+  fator_empolamento: 1.30  # Volume final / volume escavado
+  
+  # PRODUTIVIDADES (para cálculo de prazos)
+  produtividade_escavacao_m3_dia: 5  # m³/dia
+  produtividade_assentamento_m_dia: 20  # metros/dia
+  produtividade_pavimentacao_m2_dia: 15  # m²/dia
+  
+  # PARÂMETROS ECONÔMICOS
+  bdi: 1.25  # 25% (BDI padrão SABESP)
+  perc_pavimentacao_asfalto: 0.60  # 60% do piso é asfalto
+  perc_pavimentacao_passeio: 0.20  # 20% é passeio
+  
+  # CUSTOS UNITÁRIOS (R$)
+  custos_unitarios:
+    escavacao_m3: 50.00  # Escavação mecanizada
+    lastro_m3: 80.00  # Areia de lastro
+    envoltorio_m3: 100.00  # Areia de envoltório
+    reaterro_m3: 40.00  # Reaterro compactado
+    assentamento_m: 200.00  # Assentamento da tubulação
+    pavimentacao_asfalto_m2: 150.00  # Pavimentação em CBUQ
+    pavimentacao_passeio_m2: 120.00  # Pavimentação em passeio
+  
+  # VALIDAÇÕES / CRITÉRIOS DE ACEITAÇÃO
+  validacao:
+    profundidade_minima: 0.5  # metros
+    profundidade_maxima: 20.0  # metros
+    declividade_minima: 0.004  # 0,4% (ABNT 9649)
+    declividade_maxima: 0.10  # 10%
+    dn_minimo: 0.10  # metros (100 mm)
+    dn_maximo: 2.0  # metros (2000 mm)
+
+# PARÂMETROS DE PLANEJAMENTO
+planejamento:
+  data_inicio_obra: "2025-04-01"
+  num_equipes_padrao: 2
+  turnos_por_dia: 1
+  dias_uteis_por_semana: 5
+  feriados_inclusos: false
+  
+  # Logística
+  distancia_deposito_excedente: 50  # km
+  custo_transporte_m3: 15.00  # R$/m³
+
+# ARQUIVOS DE SAÍDA
+saida:
+  excel: "saida_planejamento_completo.xlsx"
+  html: "saida_dashboard.html"
+  shapefile: "saida_rede_geodata.shp"
+  script_global_mapper: "importar_rede.gms"
+  log_arquivo: "logs/execucao.log"
+
+# SISTEMA DE LOGS
+logs:
+  nivel_verbosidade: "DEBUG"  # DEBUG, INFO, WARNING, ERROR
+  incluir_timestamps: true
+  arquivo_log: true
+  console_output: true
+  salvar_buffer_html: true
+
+# VALIDAÇÕES E VERIFICAÇÕES
+verificacoes:
+  verificar_conformidade_normas: true
+  verificar_sequenciamento: true  # Montante antes de jusante
+  alertar_profundidades_extremas: true
+  alertar_declividades: true
+  gerar_relatorio_desvios: true
+
+# ============================================================================
+# INSTRUÇÕES DE USO:
+# ============================================================================
+# 1. Edite os caminhos dos arquivos de entrada se necessário
+# 2. Ajuste os parâmetros de engenharia conforme seu projeto
+# 3. Atualize os custos unitários com base em orçamentos reais
+# 4. Configure datas e equipes de acordo com o cronograma
+# 5. Execute: python sistema_eng_sabesp_html.py
+# ============================================================================

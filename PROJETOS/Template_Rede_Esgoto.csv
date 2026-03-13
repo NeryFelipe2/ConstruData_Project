@@ -1,0 +1,3 @@
+montante;jusante;extensao;dn;material;cota_terreno_montante;cota_terreno_jusante;cota_fundo_montante;cota_fundo_jusante;profundidade;declividade;tipo_acessorio;nome_rua;coord_x;coord_y
+PV-01;PV-02;150;0,3;PVC;100,0;98,5;95,0;93,5;5,0;0,01;PV;Rua A;1000;2000
+PV-02;PV-03;200;0,4;PVC;98,5;96,0;93,5;91,0;5,0;0,0125;PV;Rua A;1150;2050

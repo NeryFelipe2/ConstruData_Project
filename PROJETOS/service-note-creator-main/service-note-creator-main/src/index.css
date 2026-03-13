@@ -1,0 +1,228 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 6%;
+    --bg2: 0 0% 8%;
+    --foreground: 0 0% 93%;
+
+    --card: 0 0% 10%;
+    --card-foreground: 0 0% 93%;
+
+    --popover: 0 0% 10%;
+    --popover-foreground: 0 0% 93%;
+
+    --primary: 220 70% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 0 0% 12%;
+    --secondary-foreground: 0 0% 93%;
+
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 33%;
+
+    --accent: 239 84% 67%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 15%;
+    --input: 0 0% 13%;
+    --ring: 239 84% 67%;
+    --radius: 0px;
+
+    --blue: 214 80% 46%;
+    --cyan: 189 94% 37%;
+    --green: 160 84% 39%;
+    --orange: 38 92% 50%;
+    --red: 0 72% 51%;
+    --yellow: 46 97% 38%;
+    --rose: 347 77% 50%;
+    --rose-light: 350 90% 72%;
+
+    --sidebar-background: 0 0% 4%;
+    --sidebar-foreground: 0 0% 40%;
+    --sidebar-primary: 0 0% 93%;
+    --sidebar-primary-foreground: 0 0% 4%;
+    --sidebar-accent: 0 0% 8%;
+    --sidebar-accent-foreground: 0 0% 93%;
+    --sidebar-border: 0 0% 9%;
+    --sidebar-ring: 239 84% 67%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-mono;
+  }
+}
+
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: hsl(var(--background)); }
+::-webkit-scrollbar-thumb { background: hsl(0 0% 17%); }
+
+@layer components {
+  .fi {
+    @apply bg-[hsl(0_0%_4%)] border border-[hsl(0_0%_13%)] text-foreground font-mono text-[9px] px-2 py-1.5 w-full transition-colors focus:outline-none focus:border-accent;
+  }
+  .fl {
+    @apply text-[7px] text-muted-foreground tracking-[.1em] uppercase;
+  }
+  .badge-green {
+    @apply text-[7px] px-2 py-0.5 tracking-wider uppercase inline-flex items-center gap-1;
+    background: hsla(160,84%,39%,.12);
+    color: hsl(160 60% 65%);
+    border: 1px solid hsla(160,84%,39%,.3);
+  }
+  .badge-blue {
+    @apply text-[7px] px-2 py-0.5 tracking-wider uppercase inline-flex items-center gap-1;
+    background: hsla(214,80%,46%,.12);
+    color: hsl(217 90% 72%);
+    border: 1px solid hsla(214,80%,46%,.3);
+  }
+  .badge-orange {
+    @apply text-[7px] px-2 py-0.5 tracking-wider uppercase inline-flex items-center gap-1;
+    background: hsla(38,92%,50%,.12);
+    color: hsl(43 96% 56%);
+    border: 1px solid hsla(38,92%,50%,.3);
+  }
+  .badge-red {
+    @apply text-[7px] px-2 py-0.5 tracking-wider uppercase inline-flex items-center gap-1;
+    background: hsla(0,72%,51%,.12);
+    color: hsl(0 86% 71%);
+    border: 1px solid hsla(0,72%,51%,.3);
+  }
+  .badge-acc {
+    @apply text-[7px] px-2 py-0.5 tracking-wider uppercase inline-flex items-center gap-1;
+    background: hsla(239,84%,67%,.12);
+    color: hsl(232 92% 79%);
+    border: 1px solid hsla(239,84%,67%,.3);
+  }
+  .btn-cd {
+    @apply inline-flex items-center gap-1.5 font-mono text-[8px] font-bold tracking-[.08em] uppercase px-3 py-1.5 cursor-pointer border-none transition-all whitespace-nowrap disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+  .btn-pri {
+    @apply btn-cd bg-foreground text-background hover:opacity-80;
+  }
+  .btn-acc-cd {
+    @apply btn-cd text-primary-foreground;
+    background: hsl(var(--accent));
+  }
+  .btn-acc-cd:hover:not(:disabled) {
+    background: hsl(239 84% 55%);
+  }
+  .btn-out-cd {
+    @apply btn-cd text-muted-foreground;
+    background: hsla(0,0%,100%,.06);
+    border: 1px solid hsl(0 0% 18%);
+  }
+  .btn-out-cd:hover:not(:disabled) {
+    background: hsla(0,0%,100%,.12);
+    color: hsl(var(--foreground));
+  }
+  .btn-blue-cd {
+    @apply btn-cd;
+    background: hsl(224 47% 33%);
+    color: hsl(213 94% 79%);
+    border: 1px solid hsl(224 76% 48%);
+  }
+  .btn-red-cd {
+    @apply btn-cd;
+    background: hsl(0 56% 25%);
+    color: hsl(0 93% 82%);
+    border: 1px solid hsl(0 62% 30%);
+  }
+  .btn-rdo-cd {
+    @apply btn-cd text-primary-foreground;
+    background: hsl(var(--rose));
+  }
+  .sc-card {
+    @apply bg-card border border-border p-3 text-center;
+  }
+  .sc-value {
+    @apply text-lg font-bold mb-1;
+  }
+  .sc-label {
+    @apply text-[7px] text-muted-foreground uppercase tracking-[.1em];
+  }
+  .cd-card {
+    @apply bg-card border border-border p-3.5;
+  }
+  .cd-card-title {
+    @apply text-[8px] font-bold tracking-[.1em] uppercase text-muted-foreground mb-2.5;
+  }
+  .section-header {
+    @apply text-[7px] text-muted-foreground tracking-[.18em] uppercase mb-2.5 flex items-center gap-2.5;
+  }
+  .section-header::after {
+    content: '';
+    @apply flex-1 h-px bg-border;
+  }
+  .ot-table {
+    @apply w-full text-[9px];
+    border-collapse: collapse;
+  }
+  .ot-table th {
+    @apply px-1.5 py-1 border-b border-border text-muted-foreground text-[7px] tracking-[.08em] uppercase text-right whitespace-nowrap font-normal;
+    background: hsl(var(--background));
+  }
+  .ot-table th:first-child {
+    @apply text-left sticky left-0 z-[3];
+    background: hsl(var(--background));
+  }
+  .ot-table td {
+    @apply px-1.5 py-1 border-b text-right whitespace-nowrap;
+    border-color: hsl(0 0% 9%);
+  }
+  .ot-table td:first-child {
+    @apply text-left font-bold sticky left-0 z-[1];
+    background: hsl(var(--card));
+  }
+  .ot-table tr:hover td {
+    background: hsla(0,0%,100%,.015);
+  }
+  .hero-section {
+    @apply p-6 mb-4 overflow-hidden relative;
+    background: linear-gradient(135deg, hsl(214 80% 20%), hsl(245 50% 15%), hsl(264 56% 25%));
+  }
+  .hero-section::after {
+    content: '';
+    @apply absolute -right-8 -top-8 w-40 h-40 rounded-full;
+    background: hsla(0,0%,100%,.04);
+  }
+  .dot-pulse {
+    @apply inline-block w-1.5 h-1.5 rounded-full;
+    animation: pulse 1.8s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: .15; }
+  }
+  .fade-in {
+    animation: fi .3s ease forwards;
+  }
+  @keyframes fi {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .np-ok {
+    @apply inline-flex items-center gap-1 text-[7px] px-2 py-0.5;
+    border: 1px solid hsl(142 72% 15%);
+    background: hsla(142,72%,15%,.18);
+    color: hsl(142 70% 65%);
+  }
+  .np-fail {
+    @apply inline-flex items-center gap-1 text-[7px] px-2 py-0.5;
+    border: 1px solid hsl(0 56% 25%);
+    background: hsla(0,56%,25%,.18);
+    color: hsl(0 86% 71%);
+  }
+}

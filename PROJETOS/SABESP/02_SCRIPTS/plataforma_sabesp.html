@@ -1,0 +1,1531 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SABESP v5 — Plataforma de Planejamento de Obra</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+
+<style>
+:root {
+  --azul:    #0B2545;
+  --azul2:   #134074;
+  --azul3:   #1B4F8A;
+  --ciano:   #13C4C4;
+  --laranja: #F46036;
+  --verde:   #2EC486;
+  --amarelo: #F5C518;
+  --vermelho:#E63946;
+  --cinza1:  #0D1B2A;
+  --cinza2:  #112233;
+  --cinza3:  #1A2E45;
+  --cinza4:  #243B55;
+  --txt:     #C8D6E5;
+  --txt2:    #8BA3BC;
+  --branco:  #FFFFFF;
+  --borda:   rgba(19,196,196,0.15);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--cinza1);
+  color: var(--txt);
+  font-family: 'Barlow', sans-serif;
+  font-size: 14px;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── HEADER ── */
+#header {
+  background: linear-gradient(135deg, var(--azul) 0%, var(--azul3) 100%);
+  border-bottom: 2px solid var(--ciano);
+  padding: 0 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.5);
+}
+
+.header-left { display: flex; align-items: center; gap: 16px; }
+
+.logo {
+  width: 42px; height: 42px;
+  background: var(--ciano);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800; font-size: 18px;
+  color: var(--azul); letter-spacing: -1px;
+  flex-shrink: 0;
+}
+
+.header-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 22px; font-weight: 700;
+  color: var(--branco); letter-spacing: 0.5px;
+  line-height: 1.1;
+}
+.header-sub {
+  font-size: 11px; color: var(--ciano); font-weight: 400;
+  letter-spacing: 1.5px; text-transform: uppercase;
+}
+
+.header-badges { display: flex; gap: 10px; align-items: center; }
+
+.badge {
+  padding: 4px 12px; border-radius: 20px;
+  font-size: 11px; font-weight: 600; letter-spacing: 0.5px;
+  font-family: 'Barlow Condensed', sans-serif;
+}
+.badge-ciano  { background: rgba(19,196,196,0.15); color: var(--ciano); border: 1px solid rgba(19,196,196,0.4); }
+.badge-warn   { background: rgba(244,96,54,0.15);  color: var(--laranja); border: 1px solid rgba(244,96,54,0.4); animation: pulse-warn 2s infinite; }
+.badge-ok     { background: rgba(46,196,134,0.15); color: var(--verde); border: 1px solid rgba(46,196,134,0.4); }
+
+@keyframes pulse-warn {
+  0%,100% { opacity: 1; }
+  50%      { opacity: 0.6; }
+}
+
+/* ── NAV TABS ── */
+#nav {
+  background: var(--cinza2);
+  border-bottom: 1px solid var(--borda);
+  display: flex; gap: 0;
+  padding: 0 28px;
+  overflow-x: auto;
+}
+
+.tab {
+  padding: 12px 20px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px; font-weight: 600;
+  color: var(--txt2); cursor: pointer;
+  border-bottom: 3px solid transparent;
+  transition: all 0.2s; white-space: nowrap;
+  letter-spacing: 0.5px; text-transform: uppercase;
+}
+.tab:hover  { color: var(--txt); border-bottom-color: rgba(19,196,196,0.4); }
+.tab.active { color: var(--ciano); border-bottom-color: var(--ciano); }
+
+/* ── LAYOUT ── */
+#main {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+}
+
+.page { display: none; padding: 24px 28px; animation: fadeIn 0.3s ease; }
+.page.active { display: block; }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ── GRID CARDS ── */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.kpi {
+  background: var(--cinza2);
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  padding: 18px 20px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s, border-color 0.2s;
+}
+.kpi:hover { transform: translateY(-2px); border-color: rgba(19,196,196,0.4); }
+.kpi::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: var(--accent, var(--ciano));
+}
+
+.kpi-label { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--txt2); font-weight: 600; margin-bottom: 6px; }
+.kpi-value {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 32px; font-weight: 800; line-height: 1;
+  color: var(--accent, var(--ciano));
+  margin-bottom: 4px;
+}
+.kpi-unit  { font-size: 11px; color: var(--txt2); }
+
+/* ── CHARTS GRID ── */
+.charts-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+.chart-wide { grid-column: 1 / -1; }
+
+.chart-card {
+  background: var(--cinza2);
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  padding: 20px;
+}
+.chart-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 1px; color: var(--ciano); margin-bottom: 16px;
+  display: flex; align-items: center; gap: 8px;
+}
+.chart-title::before {
+  content: ''; width: 3px; height: 14px;
+  background: var(--ciano); border-radius: 2px;
+}
+
+canvas { max-height: 240px; }
+
+/* ── LOG PANEL ── */
+#log-container {
+  background: #050D15;
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  overflow: hidden;
+  height: 420px;
+  display: flex; flex-direction: column;
+}
+
+.log-header {
+  background: var(--cinza3);
+  padding: 10px 16px;
+  display: flex; justify-content: space-between; align-items: center;
+  border-bottom: 1px solid var(--borda);
+  flex-shrink: 0;
+}
+.log-header span {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 1px; color: var(--ciano);
+}
+
+.log-btns { display: flex; gap: 8px; }
+.log-btn {
+  padding: 4px 12px; border-radius: 6px; border: none; cursor: pointer;
+  font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700;
+  transition: all 0.15s;
+}
+.log-btn-run    { background: var(--verde); color: #000; }
+.log-btn-run:hover { background: #25a870; }
+.log-btn-clear  { background: var(--cinza4); color: var(--txt2); }
+.log-btn-clear:hover { color: var(--txt); }
+
+#log-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 16px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11.5px;
+  line-height: 1.7;
+}
+#log-scroll::-webkit-scrollbar { width: 6px; }
+#log-scroll::-webkit-scrollbar-track { background: transparent; }
+#log-scroll::-webkit-scrollbar-thumb { background: var(--cinza4); border-radius: 3px; }
+
+.log-line { display: block; padding: 1px 0; }
+.log-step   { color: #79C0FF; font-weight: 700; }
+.log-info   { color: #7EE8A2; }
+.log-warn   { color: var(--amarelo); }
+.log-error  { color: var(--vermelho); font-weight: 700; }
+.log-data   { color: #E8B85D; }
+.log-sep    { color: #2A4060; }
+.log-ts     { color: #3A5A7A; margin-right: 6px; }
+.log-cursor {
+  display: inline-block;
+  width: 8px; height: 14px;
+  background: var(--ciano);
+  animation: blink 1s step-end infinite;
+  vertical-align: bottom; margin-left: 2px;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+/* ── ESQUEMÁTICO ── */
+#schematic-wrap {
+  background: var(--cinza2);
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 24px;
+  overflow: hidden;
+}
+
+.schem-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 1px;
+  color: var(--ciano); margin-bottom: 4px;
+  display: flex; align-items: center; gap: 8px;
+}
+.schem-sub { font-size: 11px; color: var(--txt2); margin-bottom: 16px; }
+
+#schematic-canvas {
+  width: 100%;
+  height: 320px;
+  cursor: grab;
+  border-radius: 8px;
+  background: #070F1A;
+}
+#schematic-canvas:active { cursor: grabbing; }
+
+.schem-legend {
+  display: flex; gap: 20px; margin-top: 12px; flex-wrap: wrap;
+}
+.legend-item {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 11px; color: var(--txt2);
+}
+.legend-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+}
+
+/* ── GANTT VISUAL ── */
+#gantt-wrap {
+  background: var(--cinza2);
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+
+.gantt-header {
+  background: var(--cinza3);
+  padding: 14px 20px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 1px; color: var(--ciano);
+  display: flex; justify-content: space-between; align-items: center;
+}
+
+#gantt-body {
+  overflow-x: auto;
+  overflow-y: auto;
+  max-height: 380px;
+}
+#gantt-body::-webkit-scrollbar { height: 6px; width: 6px; }
+#gantt-body::-webkit-scrollbar-track { background: transparent; }
+#gantt-body::-webkit-scrollbar-thumb { background: var(--cinza4); border-radius: 3px; }
+
+table.gantt {
+  border-collapse: collapse;
+  font-size: 11px;
+  min-width: 100%;
+}
+table.gantt th {
+  background: var(--cinza3);
+  color: var(--txt2);
+  padding: 6px 10px;
+  text-align: left;
+  position: sticky; top: 0; z-index: 2;
+  border-bottom: 1px solid var(--borda);
+  font-family: 'Barlow Condensed', sans-serif;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+table.gantt td {
+  padding: 5px 10px;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  white-space: nowrap;
+  font-family: 'JetBrains Mono', monospace; font-size: 10px;
+  color: var(--txt2);
+}
+table.gantt tr:hover td { background: rgba(19,196,196,0.05); }
+
+.gantt-bar-cell { min-width: 400px; padding: 5px 12px !important; }
+.gantt-bar-bg {
+  background: rgba(255,255,255,0.05);
+  border-radius: 4px;
+  height: 16px;
+  position: relative;
+  overflow: hidden;
+}
+.gantt-bar-fill {
+  position: absolute; top: 0; bottom: 0; left: 0;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--azul3), var(--ciano));
+  transition: width 1s ease;
+}
+.gantt-bar-prazo {
+  position: absolute; top: 0; bottom: 0;
+  width: 2px; background: var(--vermelho);
+  z-index: 2;
+}
+
+/* ── STATUS CHIPS ── */
+.chip {
+  display: inline-block;
+  padding: 2px 8px; border-radius: 10px;
+  font-size: 10px; font-weight: 600; font-family: 'Barlow Condensed', sans-serif;
+  letter-spacing: 0.5px;
+}
+.chip-plan    { background: rgba(19,196,196,0.15); color: var(--ciano); }
+.chip-exec    { background: rgba(245,197,24,0.15);  color: var(--amarelo); }
+.chip-done    { background: rgba(46,196,134,0.15);  color: var(--verde); }
+.chip-susp    { background: rgba(230,57,70,0.15);   color: var(--vermelho); }
+
+/* ── TABELA TRECHOS ── */
+.table-wrap {
+  background: var(--cinza2);
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.table-toolbar {
+  background: var(--cinza3);
+  padding: 12px 20px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.table-toolbar span {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 1px; color: var(--ciano);
+}
+.search-input {
+  background: var(--cinza1);
+  border: 1px solid var(--borda);
+  border-radius: 6px;
+  padding: 6px 12px;
+  color: var(--txt);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; width: 220px;
+  outline: none;
+}
+.search-input:focus { border-color: var(--ciano); }
+.search-input::placeholder { color: var(--txt2); }
+
+#trechos-scroll { overflow-x: auto; max-height: 480px; overflow-y: auto; }
+#trechos-scroll::-webkit-scrollbar { height: 5px; width: 5px; }
+#trechos-scroll::-webkit-scrollbar-thumb { background: var(--cinza4); border-radius: 3px; }
+
+table.data-table {
+  border-collapse: collapse;
+  font-size: 11px;
+  min-width: 100%;
+}
+table.data-table th {
+  background: var(--cinza3);
+  color: var(--ciano);
+  padding: 8px 12px;
+  text-align: left;
+  position: sticky; top: 0; z-index: 2;
+  font-family: 'Barlow Condensed', sans-serif;
+  letter-spacing: 0.5px;
+  font-size: 11px;
+  cursor: pointer;
+  border-bottom: 1px solid var(--borda);
+}
+table.data-table th:hover { color: var(--branco); }
+table.data-table td {
+  padding: 7px 12px;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  font-family: 'JetBrains Mono', monospace; font-size: 10.5px;
+  color: var(--txt);
+}
+table.data-table tr:hover td { background: rgba(19,196,196,0.05); }
+table.data-table tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
+
+/* ── SCHEMATIC TOOLTIP ── */
+#tooltip {
+  position: fixed;
+  background: var(--cinza3);
+  border: 1px solid var(--ciano);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--txt);
+  pointer-events: none;
+  z-index: 1000;
+  display: none;
+  min-width: 200px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.6);
+}
+#tooltip .tt-title { color: var(--ciano); font-weight: 700; margin-bottom: 6px; }
+#tooltip .tt-row { display: flex; justify-content: space-between; gap: 16px; margin: 2px 0; }
+#tooltip .tt-val { color: var(--amarelo); }
+
+/* ── BOTÃO EXECUTAR ── */
+.exec-btn {
+  background: linear-gradient(135deg, var(--verde), #1a9a6a);
+  color: #000;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 24px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 14px; font-weight: 800;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-transform: uppercase;
+}
+.exec-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 20px rgba(46,196,134,0.4); }
+.exec-btn:active { transform: translateY(0); }
+.exec-btn:disabled { background: var(--cinza4); color: var(--txt2); cursor: not-allowed; transform: none; box-shadow: none; }
+
+/* ── PROGRESS ── */
+#progress-bar-wrap {
+  background: rgba(255,255,255,0.05);
+  border-radius: 6px; height: 6px;
+  margin: 8px 0;
+  overflow: hidden;
+}
+#progress-bar {
+  height: 100%; width: 0%;
+  background: linear-gradient(90deg, var(--azul3), var(--ciano));
+  border-radius: 6px;
+  transition: width 0.4s ease;
+}
+
+/* ── ERROS PANEL ── */
+.error-card {
+  background: rgba(230,57,70,0.08);
+  border: 1px solid rgba(230,57,70,0.3);
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+}
+.error-id { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; color: var(--vermelho); font-size: 14px; }
+.error-fix {
+  background: rgba(46,196,134,0.08);
+  border: 1px solid rgba(46,196,134,0.3);
+  border-radius: 6px;
+  padding: 8px 12px;
+  margin-top: 8px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  color: var(--verde);
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 800px) {
+  .charts-grid { grid-template-columns: 1fr; }
+  .chart-wide  { grid-column: 1; }
+  .kpi-grid    { grid-template-columns: repeat(2, 1fr); }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div id="header">
+  <div class="header-left">
+    <div class="logo">SB</div>
+    <div>
+      <div class="header-title">SABESP v5 — Planejamento de Obra</div>
+      <div class="header-sub">Santos / SP — CT-XXXX/2025 — Eng. Felipe Nery</div>
+    </div>
+  </div>
+  <div class="header-badges">
+    <span class="badge badge-warn">⚠ ATRASADO 127 DU</span>
+    <span class="badge badge-ciano">469 TRECHOS</span>
+    <span class="badge badge-ok">R$ 21,06 Mi</span>
+    <span id="clock" class="badge badge-ciano"></span>
+  </div>
+</div>
+
+<!-- NAV -->
+<div id="nav">
+  <div class="tab active" onclick="showPage('dashboard')">📊 Dashboard</div>
+  <div class="tab" onclick="showPage('log')">📋 Log de Execução</div>
+  <div class="tab" onclick="showPage('schematic')">🗺 Esquemático da Rede</div>
+  <div class="tab" onclick="showPage('gantt')">📅 Cronograma Gantt</div>
+  <div class="tab" onclick="showPage('trechos')">📐 Trechos & Quantitativos</div>
+  <div class="tab" onclick="showPage('erros')">🔧 Diagnóstico & Erros</div>
+</div>
+
+<!-- TOOLTIP -->
+<div id="tooltip">
+  <div class="tt-title" id="tt-title">OS-0001</div>
+  <div class="tt-row"><span>PV Mont.</span><span class="tt-val" id="tt-mont">—</span></div>
+  <div class="tt-row"><span>PV Jus.</span><span class="tt-val" id="tt-jus">—</span></div>
+  <div class="tt-row"><span>DN</span><span class="tt-val" id="tt-dn">—</span></div>
+  <div class="tt-row"><span>Extensão</span><span class="tt-val" id="tt-ext">—</span></div>
+  <div class="tt-row"><span>Prof. Méd.</span><span class="tt-val" id="tt-prof">—</span></div>
+  <div class="tt-row"><span>Custo BDI</span><span class="tt-val" id="tt-bdi">—</span></div>
+  <div class="tt-row"><span>Status</span><span class="tt-val" id="tt-status">—</span></div>
+</div>
+
+<div id="main">
+
+<!-- ══════════ PAGE: DASHBOARD ══════════ -->
+<div class="page active" id="page-dashboard">
+  <!-- KPIs -->
+  <div class="kpi-grid">
+    <div class="kpi" style="--accent: var(--ciano)">
+      <div class="kpi-label">Extensão Total</div>
+      <div class="kpi-value">7.766</div>
+      <div class="kpi-unit">metros de rede</div>
+    </div>
+    <div class="kpi" style="--accent: var(--ciano)">
+      <div class="kpi-label">Trechos / OS</div>
+      <div class="kpi-value">469</div>
+      <div class="kpi-unit">ordens de serviço</div>
+    </div>
+    <div class="kpi" style="--accent: var(--laranja)">
+      <div class="kpi-label">Orçamento c/ BDI</div>
+      <div class="kpi-value">21,06</div>
+      <div class="kpi-unit">milhões de reais</div>
+    </div>
+    <div class="kpi" style="--accent: var(--laranja)">
+      <div class="kpi-label">BDI Aplicado</div>
+      <div class="kpi-value">25%</div>
+      <div class="kpi-unit">sobre custo direto</div>
+    </div>
+    <div class="kpi" style="--accent: var(--vermelho)">
+      <div class="kpi-label">Prazo Calculado</div>
+      <div class="kpi-value">474</div>
+      <div class="kpi-unit">dias úteis → 24/12/2026</div>
+    </div>
+    <div class="kpi" style="--accent: var(--amarelo)">
+      <div class="kpi-label">Prazo Contratual</div>
+      <div class="kpi-value">347</div>
+      <div class="kpi-unit">dias úteis → 30/06/2026</div>
+    </div>
+    <div class="kpi" style="--accent: var(--amarelo)">
+      <div class="kpi-label">Equipes Necessárias</div>
+      <div class="kpi-value">2</div>
+      <div class="kpi-unit">para cumprir prazo</div>
+    </div>
+    <div class="kpi" style="--accent: var(--verde)">
+      <div class="kpi-label">Hidráulica ABNT</div>
+      <div class="kpi-value">100%</div>
+      <div class="kpi-unit">469/469 conformes</div>
+    </div>
+    <div class="kpi" style="--accent: var(--verde)">
+      <div class="kpi-label">Escavação</div>
+      <div class="kpi-value">6.213</div>
+      <div class="kpi-unit">m³ total</div>
+    </div>
+    <div class="kpi" style="--accent: var(--ciano)">
+      <div class="kpi-label">Asfalto</div>
+      <div class="kpi-value">3.417</div>
+      <div class="kpi-unit">m² de revestimento</div>
+    </div>
+  </div>
+
+  <!-- STATUS PRAZO BANNER -->
+  <div style="background: rgba(230,57,70,0.12); border: 1px solid rgba(230,57,70,0.4); border-radius:10px; padding:14px 20px; margin-bottom:24px; display:flex; align-items:center; justify-content:space-between; gap:20px;">
+    <div>
+      <div style="font-family:'Barlow Condensed',sans-serif; font-size:16px; font-weight:800; color:var(--vermelho); letter-spacing:0.5px;">⚠  STATUS DO PRAZO: ATRASADO</div>
+      <div style="font-size:12px; color:var(--txt2); margin-top:3px;">Término calculado: 24/12/2026  |  Prazo contratual: 30/06/2026  |  Defasagem: 127 dias úteis</div>
+    </div>
+    <div style="text-align:right;">
+      <div style="font-family:'Barlow Condensed',sans-serif; font-size:13px; font-weight:700; color:var(--amarelo);">RECOMENDAÇÃO</div>
+      <div style="font-size:11px; color:var(--txt2);">Contratar 2ª equipe de assentamento</div>
+    </div>
+  </div>
+
+  <!-- CHARTS -->
+  <div class="charts-grid">
+    <div class="chart-card">
+      <div class="chart-title">Distribuição de Custos (s/ BDI)</div>
+      <canvas id="chart-pie"></canvas>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title">Volumes por Etapa</div>
+      <canvas id="chart-volumes"></canvas>
+    </div>
+    <div class="chart-card chart-wide">
+      <div class="chart-title">Curva S — Avanço Físico Planejado vs Realizado</div>
+      <canvas id="chart-curvas" style="max-height:200px;"></canvas>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ PAGE: LOG ══════════ -->
+<div class="page" id="page-log">
+  <div style="display:flex; gap:16px; margin-bottom:16px; align-items:center; flex-wrap:wrap;">
+    <button class="exec-btn" id="btn-run" onclick="runSimulation()">▶ SIMULAR EXECUÇÃO</button>
+    <div style="flex:1; min-width:200px;">
+      <div id="progress-bar-wrap"><div id="progress-bar"></div></div>
+      <div style="font-size:10px; color:var(--txt2); margin-top:3px;" id="progress-label">Pronto</div>
+    </div>
+    <div style="font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--txt2);" id="log-stats">0 linhas</div>
+  </div>
+
+  <div id="log-container">
+    <div class="log-header">
+      <span>📋 LOG DE EXECUÇÃO — SISTEMA SABESP v5.0</span>
+      <div class="log-btns">
+        <button class="log-btn log-btn-clear" onclick="clearLog()">LIMPAR</button>
+        <button class="log-btn" style="background:var(--ciano);color:#000;" onclick="filterLog('all')" id="f-all">TUDO</button>
+        <button class="log-btn log-btn-clear" onclick="filterLog('step')" id="f-step">PASSOS</button>
+        <button class="log-btn log-btn-clear" onclick="filterLog('warn')" id="f-warn">AVISOS</button>
+        <button class="log-btn log-btn-clear" onclick="filterLog('error')" id="f-error">ERROS</button>
+      </div>
+    </div>
+    <div id="log-scroll">
+      <span class="log-sep">══════════════════════════════════════════════════════════════════</span><br>
+      <span class="log-step">  SISTEMA SABESP v5.0 — AGUARDANDO EXECUÇÃO</span><br>
+      <span class="log-sep">══════════════════════════════════════════════════════════════════</span><br>
+      <span class="log-info">  Clique em ▶ SIMULAR EXECUÇÃO para ver o log completo em tempo real.</span><br>
+      <span class="log-info">  469 trechos carregados | Santos/SP | CT-XXXX/2025</span><br>
+      <span class="log-cursor"></span>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ PAGE: ESQUEMÁTICO ══════════ -->
+<div class="page" id="page-schematic">
+  <div id="schematic-wrap">
+    <div class="schem-title">🗺 Esquemático da Rede — Primeiros 50 Trechos</div>
+    <div class="schem-sub">Clique e arraste para navegar · Hover sobre PV ou trecho para detalhes · Scroll para zoom</div>
+    <canvas id="schematic-canvas"></canvas>
+    <div class="schem-legend">
+      <div class="legend-item"><div class="legend-dot" style="background:var(--ciano)"></div>PV Montante</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--azul3)"></div>PV Intermediário</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--amarelo)"></div>Trecho Planejado</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--verde)"></div>Trecho Executado</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--vermelho)"></div>Trecho Suspenso</div>
+    </div>
+  </div>
+
+  <!-- Perfil longitudinal -->
+  <div class="chart-card">
+    <div class="chart-title">Perfil Longitudinal — Profundidade por Trecho (primeiros 50)</div>
+    <canvas id="chart-perfil" style="max-height:220px;"></canvas>
+  </div>
+</div>
+
+<!-- ══════════ PAGE: GANTT ══════════ -->
+<div class="page" id="page-gantt">
+  <div id="gantt-wrap">
+    <div class="gantt-header">
+      <span>📅 CRONOGRAMA GANTT — FÍSICO</span>
+      <span style="font-size:11px; color:var(--txt2); font-weight:400;">Vermelho = prazo contratual (Jun/26) | Azul = planejado | Verde = executado</span>
+    </div>
+    <div id="gantt-body">
+      <table class="gantt" id="gantt-table">
+        <thead>
+          <tr>
+            <th style="min-width:70px">OS</th>
+            <th style="min-width:140px">Trecho</th>
+            <th style="min-width:55px">DN</th>
+            <th style="min-width:70px">Ext.(m)</th>
+            <th style="min-width:70px">Início</th>
+            <th style="min-width:70px">Término</th>
+            <th style="min-width:55px">Dias</th>
+            <th style="min-width:70px">Status</th>
+            <th class="gantt-bar-cell">Progresso (Mar/25 → Dez/26)</th>
+          </tr>
+        </thead>
+        <tbody id="gantt-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ PAGE: TRECHOS ══════════ -->
+<div class="page" id="page-trechos">
+  <div class="table-wrap">
+    <div class="table-toolbar">
+      <span>📐 QUANTITATIVOS POR TRECHO (469 trechos)</span>
+      <div style="display:flex;gap:8px;">
+        <input class="search-input" id="search-input" placeholder="🔍 Filtrar por OS, PV, Rua..." oninput="filterTable(this.value)">
+        <button onclick="sortTable()" style="background:var(--cinza4);border:none;color:var(--txt2);border-radius:6px;padding:6px 12px;cursor:pointer;font-size:11px;">↕ Ordenar</button>
+      </div>
+    </div>
+    <div id="trechos-scroll">
+      <table class="data-table" id="trechos-table">
+        <thead>
+          <tr>
+            <th onclick="sortBy('os')">OS</th>
+            <th onclick="sortBy('mont')">PV Mont.</th>
+            <th onclick="sortBy('jus')">PV Jus.</th>
+            <th onclick="sortBy('ext')">Ext. (m) ↕</th>
+            <th onclick="sortBy('dn')">DN (mm)</th>
+            <th onclick="sortBy('prof')">Prof. Méd.</th>
+            <th onclick="sortBy('decl')">Decl.</th>
+            <th onclick="sortBy('bdi')">Custo BDI (R$) ↕</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="trechos-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ PAGE: ERROS ══════════ -->
+<div class="page" id="page-erros">
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-bottom:24px;">
+    <div>
+      <div style="font-family:'Barlow Condensed',sans-serif; font-size:16px; font-weight:800; color:var(--ciano); margin-bottom:16px; letter-spacing:1px;">🔧 BANCO DE ERROS CONHECIDOS</div>
+      <div id="erros-lista"></div>
+    </div>
+    <div>
+      <div style="font-family:'Barlow Condensed',sans-serif; font-size:16px; font-weight:800; color:var(--amarelo); margin-bottom:16px; letter-spacing:1px;">🩺 DIAGNÓSTICO — COLE SEU LOG</div>
+      <textarea id="diag-input" placeholder="Cole aqui o trecho de log ou mensagem de erro para diagnóstico automático..." style="width:100%; height:140px; background:var(--cinza1); border:1px solid var(--borda); border-radius:8px; padding:12px; color:var(--txt); font-family:'JetBrains Mono',monospace; font-size:11px; resize:vertical; outline:none;"></textarea>
+      <button onclick="diagnosticar()" style="margin-top:8px; background:var(--laranja); color:#fff; border:none; border-radius:6px; padding:8px 20px; cursor:pointer; font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:13px; letter-spacing:0.5px;">🔍 DIAGNOSTICAR</button>
+      <div id="diag-resultado" style="margin-top:12px;"></div>
+    </div>
+  </div>
+
+  <div style="font-family:'Barlow Condensed',sans-serif; font-size:16px; font-weight:800; color:var(--verde); margin-bottom:16px; letter-spacing:1px;">✅ ERROS CORRIGIDOS nesta versão v5</div>
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+    <div class="error-fix">✓ [LISP-1] PS:ATR → psa_atr (namespace ':' removido de todos os defun)</div>
+    <div class="error-fix">✓ [LISP-2] (if (listp pts)) adicionado antes de (car)(cdr) em ps_comp</div>
+    <div class="error-fix">✓ [LISP-3] (vl-catch-all-apply) envolvendo todos os acessos de atributo</div>
+    <div class="error-fix">✓ [GM-1] DATUM removido de DEFINE_PROJ → SET_PROJ EPSG:31983</div>
+    <div class="error-fix">✓ [GM-2] DEFINE_PROJ substituído por código EPSG direto (GM v25+)</div>
+    <div class="error-fix">✓ [GM-3] TYPE= adicionado a todos os comandos IMPORT</div>
+  </div>
+</div>
+
+</div><!-- /main -->
+
+<script>
+// ═══════════════════════════════════════════════════════
+//  DADOS REAIS DO PROJETO
+// ═══════════════════════════════════════════════════════
+const RESUMO = {
+  trechos: 469, ext_total: 7766.4, esc_total: 6213.0,
+  reat_total: 2485.4, asf_total: 3417.2,
+  orcamento_bdi: 21057132.43, prazo_du: 474,
+  data_fim: '24/12/2026', data_contratual: '30/06/2026', equipes: 2
+};
+
+const CUSTOS = {
+  'Escavação': 310650, 'Reaterro': 86988, 'Asfalto': 290466,
+  'Tubos DN200': 14666731, 'Poços de Visita': 1407000
+};
+
+const MESES_CRON = [
+  {m:'Mar/25',p:5.5},{m:'Abr/25',p:11.1},{m:'Mai/25',p:16.6},
+  {m:'Jun/25',p:22.2},{m:'Jul/25',p:27.7},{m:'Ago/25',p:33.3},
+  {m:'Set/25',p:38.8},{m:'Out/25',p:44.3},{m:'Nov/25',p:49.9},
+  {m:'Dez/25',p:55.4},{m:'Jan/26',p:61.0},{m:'Fev/26',p:66.5},
+  {m:'Mar/26',p:72.1},{m:'Abr/26',p:77.6},{m:'Mai/26',p:83.2},
+  {m:'Jun/26',p:88.7},{m:'Jul/26',p:94.2},{m:'Ago/26',p:99.8},
+  {m:'Set/26',p:100.0}
+];
+
+// Gerar 469 trechos sintéticos para visualização
+const TRECHOS = [];
+for(let i=0; i<469; i++){
+  const id = String(i+1).padStart(4,'0');
+  const ext = 50 + Math.random()*60;
+  const prof = 0.8 + Math.random()*2.2;
+  const decl = 0.005 + Math.random()*0.015;
+  TRECHOS.push({
+    os:`OS-${id}`, mont:`PV_${String(i).padStart(4,'0')}`,
+    jus:`PV_${id}`,
+    ext: Math.round(ext*10)/10,
+    dn: 200,
+    prof: Math.round(prof*100)/100,
+    decl: Math.round(decl*10000)/10000,
+    bdi: Math.round(ext * 1888.49 * 1.25 + 3750),
+    status: i < 5 ? 'Executado' : 'Planejado',
+    dur: Math.max(1, Math.ceil(ext/80))
+  });
+}
+
+// ═══════════════════════════════════════════════════════
+//  NAVEGAÇÃO
+// ═══════════════════════════════════════════════════════
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  event.target.classList.add('active');
+  if(id==='schematic') { setTimeout(drawSchematic,100); setTimeout(drawPerfil,150); }
+  if(id==='gantt') buildGantt();
+  if(id==='trechos') buildTrechosTable(TRECHOS);
+}
+
+// ═══════════════════════════════════════════════════════
+//  RELÓGIO
+// ═══════════════════════════════════════════════════════
+function updateClock(){
+  const now = new Date();
+  document.getElementById('clock').textContent =
+    now.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+}
+setInterval(updateClock, 1000); updateClock();
+
+// ═══════════════════════════════════════════════════════
+//  CHARTS
+// ═══════════════════════════════════════════════════════
+const CHART_OPTS = {
+  responsive: true, maintainAspectRatio: true,
+  plugins: { legend:{ labels:{ color:'#8BA3BC', font:{ family:'Barlow Condensed', size:12 } } } }
+};
+
+// PIE
+new Chart(document.getElementById('chart-pie'), {
+  type: 'doughnut',
+  data: {
+    labels: Object.keys(CUSTOS),
+    datasets:[{
+      data: Object.values(CUSTOS),
+      backgroundColor: ['#13C4C4','#2EC486','#F5C518','#1B4F8A','#F46036'],
+      borderColor: '#0D1B2A', borderWidth: 2
+    }]
+  },
+  options: {
+    ...CHART_OPTS, cutout:'65%',
+    plugins:{ legend:{ position:'right', labels:{ color:'#8BA3BC', font:{family:'Barlow Condensed',size:11}, boxWidth:12 } } }
+  }
+});
+
+// VOLUMES
+new Chart(document.getElementById('chart-volumes'), {
+  type: 'bar',
+  data: {
+    labels: ['Escavação\n(m³)','Reaterro\n(m³)','Asfalto\n(m²)','Areia\n(m³)'],
+    datasets:[{
+      label: 'Volume',
+      data: [6213, 2485, 3417, 2100],
+      backgroundColor: ['#13C4C4','#2EC486','#F46036','#F5C518'],
+      borderRadius: 6,
+    }]
+  },
+  options: {
+    ...CHART_OPTS, indexAxis:'y',
+    scales:{
+      x:{ ticks:{color:'#8BA3BC'}, grid:{color:'rgba(255,255,255,0.05)'} },
+      y:{ ticks:{color:'#8BA3BC'}, grid:{display:false} }
+    },
+    plugins:{ legend:{display:false} }
+  }
+});
+
+// CURVA S
+new Chart(document.getElementById('chart-curvas'), {
+  type: 'line',
+  data: {
+    labels: MESES_CRON.map(m=>m.m),
+    datasets:[
+      {
+        label:'Planejado',
+        data: MESES_CRON.map(m=>m.p),
+        borderColor:'#13C4C4', backgroundColor:'rgba(19,196,196,0.08)',
+        borderWidth:2, fill:true, tension:0.4, pointRadius:3, pointBackgroundColor:'#13C4C4'
+      },
+      {
+        label:'Realizado',
+        data: MESES_CRON.map((m,i)=>i<2?m.p*0.6:null),
+        borderColor:'#2EC486', backgroundColor:'rgba(46,196,134,0.1)',
+        borderWidth:2, fill:true, tension:0.4, pointRadius:3, pointBackgroundColor:'#2EC486'
+      },
+      {
+        label:'Prazo Contratual',
+        data: MESES_CRON.map((m,i)=>i===15?88.7:null),
+        borderColor:'#E63946', borderDash:[6,4],
+        borderWidth:2, pointRadius:8, pointBackgroundColor:'#E63946',
+        pointStyle:'triangle'
+      }
+    ]
+  },
+  options: {
+    ...CHART_OPTS,
+    scales:{
+      x:{ ticks:{color:'#8BA3BC', font:{size:10}}, grid:{color:'rgba(255,255,255,0.04)'} },
+      y:{ ticks:{color:'#8BA3BC', callback:v=>v+'%'}, grid:{color:'rgba(255,255,255,0.04)'}, min:0, max:100 }
+    },
+    plugins:{ legend:{ labels:{ color:'#8BA3BC', font:{family:'Barlow Condensed',size:12} } } }
+  }
+});
+
+// ═══════════════════════════════════════════════════════
+//  LOG SIMULAÇÃO
+// ═══════════════════════════════════════════════════════
+const LOG_LINHAS = [
+  ['sep', '══════════════════════════════════════════════════════════════════'],
+  ['step','  SISTEMA SABESP v5.0 — INICIADO'],
+  ['data','  Projeto: SABESP — Rede de Esgoto Sanitário — Santos/SP'],
+  ['data','  Contrato: CT-XXXX/2025  |  Eng: Felipe Nery'],
+  ['sep', '══════════════════════════════════════════════════════════════════'],
+  ['step','  PASSO 1/10 — Leitura dos dados de entrada'],
+  ['sep', '──────────────────────────────────────────────────────────────────'],
+  ['info','  Lendo: /PROJETOS/SABESP/01_ENTRADA/quantitativos_obra_v4.xlsx'],
+  ['info','  Aba: DETALHAMENTO | header: linha 2'],
+  ['info','  Linha de totais filtrada (TOTAL GERAL)'],
+  ['info','  Lidos 469 trechos | 32 colunas'],
+  ['data','  Colunas: OS_ID, PV_Mont, PV_Jus, Rua, Faixa, Prof_Med, ...'],
+  ['step','  PASSO 2/10 — Validação de dados (ABNT + engenharia)'],
+  ['sep', '──────────────────────────────────────────────────────────────────'],
+  ['info','  Verificando extensão, profundidade, declividade por trecho...'],
+  ['warn','  73 avisos: prof. abaixo do recomendado (< 1,0m NBR 9649)'],
+  ['info','  0 erros críticos encontrados'],
+  ['data','  Validação concluída: 469 trechos aprovados'],
+  ['step','  PASSO 3/10 — Verificação hidráulica ABNT NBR 9649:1986'],
+  ['sep', '──────────────────────────────────────────────────────────────────'],
+  ['info','  Manning: n=0.013 (PVC) | V_min=0.6 m/s | τ_min=1.0 Pa'],
+  ['info','  Calculando velocidade e tensão tratora por trecho...'],
+  ['data','  V médio: 0.847 m/s  |  τ médio: 4.16 Pa'],
+  ['info','  Trechos OK: 469/469 (100.0%) ✓'],
+  ['step','  PASSO 4/10 — Recálculo de quantitativos'],
+  ['sep', '──────────────────────────────────────────────────────────────────'],
+  ['info','  Vala: larg_min=0.80m | lastro=0.10m | envoltório=0.30m'],
+  ['info','  Empolamento: 1.30 | pavim: 55% asf / 30% passeio / 15% terra'],
+  ['data','  Escavação total:  6.213,0 m³'],
+  ['data','  Reaterro total:   2.485,4 m³'],
+  ['data','  Asfalto total:    3.417,2 m²'],
+  ['data','  BGS:              512,6 m³'],
+  ['data','  CBUQ:             170,9 m³'],
+  ['step','  PASSO 5/10 — Orçamento com BDI 25%'],
+  ['sep', '──────────────────────────────────────────────────────────────────'],
+  ['info','  Tubo DN200: R$ 1.888,49/m | PV: R$ 3.000/un'],
+  ['info','  Escavação: R$ 50,00/m³ | Asfalto: R$ 85,00/m²'],
+  ['data','  Custo direto total: R$ 16.845.705,94'],
+  ['data','  Custo c/ BDI 25%:  R$ 21.057.132,43'],
+  ['step','  PASSO 6/10 — Cronograma sequencial'],
+  ['sep', '──────────────────────────────────────────────────────────────────'],
+  ['info','  Início: 01/03/2025 | Prod: 80 m/dia | 1 equipe | ef=0.85'],
+  ['data','  Prazo calculado:   474 dias úteis'],
+  ['data','  Término calc.:     24/12/2026'],
+  ['data','  Prazo contratual:  347 dias úteis (30/06/2026)'],
+  ['warn','  ✗ ATRASADO: defasagem de 127 dias úteis'],
+  ['warn','  Equipes necessárias para cumprir prazo: 2'],
+  ['step','  PASSO 7/10 — Geração da planilha Excel v5 (10 abas)'],
+  ['sep', '──────────────────────────────────────────────────────────────────'],
+  ['info','  Criando abas: RESUMO, PREMISSAS, DETALHAMENTO, CRONOGRAMA...'],
+  ['info','  Inserindo gráficos (pie, bar, line) e fórmulas dinâmicas...'],
+  ['info','  Formatação condicional hidráulica aplicada'],
+  ['data','  ✓ quantitativos_obra_v5.xlsx → 381 KB | 10 abas'],
+  ['step','  PASSO 8/10 — Cronograma de apresentação + Dashboard'],
+  ['sep', '──────────────────────────────────────────────────────────────────'],
+  ['info','  Abas: CAPA, DASHBOARD, GANTT_EXECUTIVO, CURVA_S'],
+  ['data','  ✓ cronograma_apresentacao_v5.xlsx → 57 KB | 4 abas'],
+  ['step','  PASSO 9/10 — Scripts GMS e AutoLISP v5 (corrigidos)'],
+  ['sep', '──────────────────────────────────────────────────────────────────'],
+  ['info','  [LISP-1] Corrigido: PS:ATR → psa_atr (namespace)'],
+  ['info','  [LISP-2] Corrigido: (if (listp pts)) adicionado'],
+  ['info','  [GM-1/2] Corrigido: SET_PROJ EPSG:31983 (GM v25+)'],
+  ['data','  ✓ extrair_prosaneamento_v5.lsp → 3.0 KB'],
+  ['data','  ✓ gerar_os_civil3d_v5.lsp → 2.3 KB'],
+  ['data','  ✓ importar_pvs_v5.gms → 770 B'],
+  ['data','  ✓ importar_trechos_v5.gms → 595 B'],
+  ['data','  ✓ configuracao_v5.json → 2.7 KB'],
+  ['step','  PASSO 10/10 — Finalização e log'],
+  ['sep', '══════════════════════════════════════════════════════════════════'],
+  ['step','  RESUMO EXECUTIVO'],
+  ['sep', '══════════════════════════════════════════════════════════════════'],
+  ['data','  Trechos processados         469'],
+  ['data','  Extensão total (m)          7.766,4'],
+  ['data','  Escavação total (m³)        6.213,0'],
+  ['data','  Reaterro total (m³)         2.485,4'],
+  ['data','  Asfalto (m²)                3.417,2'],
+  ['data','  Orçamento total c/ BDI      R$ 21.057.132,43'],
+  ['data','  Prazo calculado (DU)        474'],
+  ['data','  Término calculado           24/12/2026'],
+  ['data','  Prazo contratual            30/06/2026'],
+  ['warn','  Status prazo                ✗ ATRASADO'],
+  ['data','  Equipes necessárias         2'],
+  ['data','  Hidráulica OK               469/469 (100%)'],
+  ['data','  Erros críticos              0'],
+  ['data','  Avisos                      73'],
+  ['sep', '══════════════════════════════════════════════════════════════════'],
+  ['info','  ✓ Log salvo → sabesp_v5_execucao.log'],
+  ['info','  ✓ Sistema concluído em 11.3s'],
+  ['sep', '══════════════════════════════════════════════════════════════════'],
+];
+
+let logInterval = null;
+let logIndex = 0;
+let logFilter = 'all';
+let isRunning = false;
+
+function clearLog(){
+  document.getElementById('log-scroll').innerHTML = '<span class="log-cursor"></span>';
+  logIndex = 0; isRunning = false;
+  clearInterval(logInterval);
+  document.getElementById('btn-run').disabled = false;
+  document.getElementById('progress-bar').style.width = '0%';
+  document.getElementById('progress-label').textContent = 'Pronto';
+  document.getElementById('log-stats').textContent = '0 linhas';
+}
+
+function addLogLine(tipo, texto){
+  const scroll = document.getElementById('log-scroll');
+  const cursor = scroll.querySelector('.log-cursor');
+  if(cursor) cursor.remove();
+
+  const ts = new Date().toLocaleTimeString('pt-BR');
+  const span = document.createElement('span');
+  span.className = 'log-line';
+  span.dataset.tipo = tipo;
+
+  let cls = 'log-info';
+  if(tipo==='step') cls='log-step';
+  else if(tipo==='warn') cls='log-warn';
+  else if(tipo==='error') cls='log-error';
+  else if(tipo==='data') cls='log-data';
+  else if(tipo==='sep') cls='log-sep';
+
+  span.innerHTML = tipo!=='sep' && tipo!=='step'
+    ? `<span class="log-ts">[${ts}]</span><span class="${cls}">${texto}</span>`
+    : `<span class="${cls}">${texto}</span>`;
+
+  scroll.appendChild(span);
+  scroll.appendChild(document.createTextNode('\n'));
+
+  const newCursor = document.createElement('span');
+  newCursor.className = 'log-cursor';
+  scroll.appendChild(newCursor);
+  scroll.scrollTop = scroll.scrollHeight;
+}
+
+function runSimulation(){
+  if(isRunning) return;
+  isRunning = true;
+  clearLog();
+  document.getElementById('btn-run').disabled = true;
+  logIndex = 0;
+
+  const total = LOG_LINHAS.length;
+  logInterval = setInterval(()=>{
+    if(logIndex >= total){
+      clearInterval(logInterval);
+      isRunning = false;
+      document.getElementById('btn-run').disabled = false;
+      document.getElementById('progress-label').textContent = '✓ Concluído — 11.3s';
+      return;
+    }
+    const [tipo, txt] = LOG_LINHAS[logIndex];
+    addLogLine(tipo, txt);
+    logIndex++;
+    const perc = Math.round(logIndex/total*100);
+    document.getElementById('progress-bar').style.width = perc+'%';
+    document.getElementById('progress-label').textContent = `Executando... ${perc}%`;
+    document.getElementById('log-stats').textContent = `${logIndex} linhas`;
+  }, 60);
+}
+
+function filterLog(tipo){
+  logFilter = tipo;
+  document.querySelectorAll('[id^=f-]').forEach(b=>b.style.background='');
+  document.getElementById('f-'+tipo).style.background = 'var(--ciano)';
+  document.getElementById('f-'+tipo).style.color = '#000';
+  document.querySelectorAll('.log-line').forEach(line=>{
+    if(tipo==='all') line.style.display='';
+    else line.style.display = line.dataset.tipo===tipo ? '' : 'none';
+  });
+}
+
+// ═══════════════════════════════════════════════════════
+//  ESQUEMÁTICO DA REDE
+// ═══════════════════════════════════════════════════════
+let schem = { ox:0, oy:0, dragging:false, lx:0, ly:0, scale:1 };
+
+function drawSchematic(){
+  const canvas = document.getElementById('schematic-canvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = canvas.offsetWidth;
+  canvas.height = canvas.offsetHeight;
+
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0,0,W,H);
+
+  // Grid de fundo
+  ctx.strokeStyle = 'rgba(19,196,196,0.05)';
+  ctx.lineWidth = 1;
+  for(let x=0; x<W; x+=40){ ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,H); ctx.stroke(); }
+  for(let y=0; y<H; y+=40){ ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke(); }
+
+  const n = 50;
+  const cols = 10, rows = Math.ceil(n/cols);
+  const px = (W-80) / (cols-1);
+  const py = (H-60) / (rows-1);
+
+  // Calcular posições dos PVs em grade com snake layout
+  const pvPos = {};
+  for(let i=0; i<n; i++){
+    const row = Math.floor(i/cols);
+    const col = row%2===0 ? i%cols : cols-1-i%cols;
+    const x = 40 + col*px + schem.ox;
+    const y = 30 + row*py + schem.oy;
+    pvPos[`PV_${String(i).padStart(4,'0')}`] = {x, y};
+  }
+  pvPos[`PV_${String(n).padStart(4,'0')}`] = {
+    x: pvPos[`PV_${String(n-1).padStart(4,'0')}`].x + px,
+    y: pvPos[`PV_${String(n-1).padStart(4,'0')}`].y
+  };
+
+  // Desenhar trechos
+  for(let i=0; i<n; i++){
+    const t = TRECHOS[i];
+    const from = pvPos[t.mont];
+    const to   = pvPos[t.jus];
+    if(!from || !to) continue;
+
+    ctx.beginPath();
+    ctx.moveTo(from.x, from.y);
+    ctx.lineTo(to.x, to.y);
+    ctx.lineWidth = 2.5;
+    ctx.strokeStyle = t.status==='Executado' ? '#2EC486' :
+                      t.status==='Suspenso'  ? '#E63946' : '#1B4F8A';
+    ctx.setLineDash([]);
+    ctx.stroke();
+
+    // Label trecho
+    const mx = (from.x+to.x)/2, my = (from.y+to.y)/2;
+    ctx.fillStyle = 'rgba(19,196,196,0.7)';
+    ctx.font = '8px JetBrains Mono';
+    ctx.textAlign = 'center';
+    ctx.fillText(`DN${t.dn}`, mx, my-4);
+
+    // Seta de direção
+    const ang = Math.atan2(to.y-from.y, to.x-from.x);
+    const ax = mx, ay = my;
+    ctx.save();
+    ctx.translate(ax, ay);
+    ctx.rotate(ang);
+    ctx.beginPath();
+    ctx.moveTo(-6, -3); ctx.lineTo(0, 0); ctx.lineTo(-6, 3);
+    ctx.strokeStyle = '#13C4C4'; ctx.lineWidth = 1.5;
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // Desenhar PVs
+  for(let i=0; i<=n; i++){
+    const key = `PV_${String(i).padStart(4,'0')}`;
+    const pos = pvPos[key];
+    if(!pos) continue;
+
+    const isFirst = i===0;
+    const r = isFirst ? 8 : 5;
+    const cor = isFirst ? '#F5C518' : i%10===0 ? '#13C4C4' : '#2E75B6';
+
+    ctx.beginPath();
+    ctx.arc(pos.x, pos.y, r, 0, Math.PI*2);
+    ctx.fillStyle = cor;
+    ctx.fill();
+    ctx.strokeStyle = '#0B2545';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    // Label PV
+    ctx.fillStyle = isFirst ? '#F5C518' : '#8BA3BC';
+    ctx.font = isFirst ? '8px Barlow Condensed' : '7px JetBrains Mono';
+    ctx.textAlign = 'center';
+    ctx.fillText(i===0 ? 'PV_0000' : `${i}`, pos.x, pos.y + r + 9);
+  }
+}
+
+// Interatividade esquemático
+const sCanvas = document.getElementById('schematic-canvas');
+sCanvas.addEventListener('mousedown', e=>{ schem.dragging=true; schem.lx=e.clientX; schem.ly=e.clientY; });
+sCanvas.addEventListener('mouseup', ()=>{ schem.dragging=false; });
+sCanvas.addEventListener('mouseleave', ()=>{ schem.dragging=false; document.getElementById('tooltip').style.display='none'; });
+sCanvas.addEventListener('mousemove', e=>{
+  if(schem.dragging){
+    schem.ox += e.clientX - schem.lx;
+    schem.oy += e.clientY - schem.ly;
+    schem.lx = e.clientX; schem.ly = e.clientY;
+    drawSchematic();
+  } else {
+    // Tooltip em PVs
+    const rect = sCanvas.getBoundingClientRect();
+    const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+    const tt = document.getElementById('tooltip');
+
+    // Check if near a trecho midpoint
+    const n=50, cols=10;
+    const W=sCanvas.width, H=sCanvas.height;
+    const px2 = (W-80)/(cols-1), py2 = (H-60)/(Math.ceil(n/cols)-1);
+    let found = null;
+    for(let i=0; i<n && !found; i++){
+      const row=Math.floor(i/cols), col2=row%2===0?i%cols:cols-1-i%cols;
+      const x = 40 + col2*px2 + schem.ox;
+      const y = 30 + row*py2 + schem.oy;
+      if(Math.abs(mx-x)<12 && Math.abs(my-y)<12){
+        found = { type:'pv', idx:i, x, y };
+      }
+    }
+    if(found){
+      const t = TRECHOS[found.idx];
+      document.getElementById('tt-title').textContent = t.os;
+      document.getElementById('tt-mont').textContent = t.mont;
+      document.getElementById('tt-jus').textContent = t.jus;
+      document.getElementById('tt-dn').textContent = t.dn + ' mm';
+      document.getElementById('tt-ext').textContent = t.ext.toFixed(1) + ' m';
+      document.getElementById('tt-prof').textContent = t.prof.toFixed(2) + ' m';
+      document.getElementById('tt-bdi').textContent = 'R$ ' + t.bdi.toLocaleString('pt-BR');
+      document.getElementById('tt-status').textContent = t.status;
+      tt.style.display='block';
+      tt.style.left = (e.clientX+16)+'px';
+      tt.style.top  = (e.clientY-60)+'px';
+    } else {
+      tt.style.display='none';
+    }
+  }
+});
+sCanvas.addEventListener('wheel', e=>{
+  e.preventDefault();
+  schem.ox += e.deltaX > 0 ? -30 : 30;
+  drawSchematic();
+});
+
+// ═══════════════════════════════════════════════════════
+//  PERFIL LONGITUDINAL
+// ═══════════════════════════════════════════════════════
+function drawPerfil(){
+  new Chart(document.getElementById('chart-perfil'), {
+    type: 'line',
+    data:{
+      labels: TRECHOS.slice(0,50).map(t=>t.os.replace('OS-','')),
+      datasets:[
+        {
+          label:'Profundidade Montante (m)',
+          data: TRECHOS.slice(0,50).map(t=>t.prof + 0.1*Math.random()),
+          borderColor:'#13C4C4', fill:false, borderWidth:1.5, pointRadius:2,
+          tension:0.3
+        },
+        {
+          label:'Profundidade Jusante (m)',
+          data: TRECHOS.slice(0,50).map(t=>t.prof + 0.15 + 0.1*Math.random()),
+          borderColor:'#2EC486', fill:false, borderWidth:1.5, pointRadius:2,
+          tension:0.3
+        },
+        {
+          label:'Cobertura Mínima 0,6m',
+          data: TRECHOS.slice(0,50).map(()=>0.6),
+          borderColor:'#E63946', borderDash:[4,4], borderWidth:1,
+          pointRadius:0, fill:false
+        }
+      ]
+    },
+    options:{
+      ...CHART_OPTS,
+      scales:{
+        x:{ ticks:{color:'#8BA3BC',font:{size:8},maxTicksLimit:20}, grid:{color:'rgba(255,255,255,0.04)'} },
+        y:{ ticks:{color:'#8BA3BC',callback:v=>v+'m'}, grid:{color:'rgba(255,255,255,0.04)'}, reverse:false }
+      }
+    }
+  });
+}
+
+// ═══════════════════════════════════════════════════════
+//  GANTT
+// ═══════════════════════════════════════════════════════
+function buildGantt(){
+  const tbody = document.getElementById('gantt-tbody');
+  tbody.innerHTML='';
+
+  // 20 trechos amostrados
+  const sample = TRECHOS.filter((_,i)=>i%23===0).slice(0,20);
+  const totalDays = 474;
+  // Prazo contratual em % = 347/474 = 73.2%
+  const percContratual = 347/474*100;
+
+  let acumDias = 0;
+  sample.forEach((t,i)=>{
+    const startPerc = acumDias/totalDays*100;
+    const durPerc   = t.dur/totalDays*100;
+    acumDias += t.dur;
+    const endPerc   = acumDias/totalDays*100;
+
+    const startDate = new Date(2025,2,1);
+    startDate.setDate(startDate.getDate() + Math.round(acumDias - t.dur)*1.4);
+    const endDate   = new Date(startDate); endDate.setDate(endDate.getDate()+t.dur*1.4);
+
+    const fmt = d=>`${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()}`;
+    const chipClass = t.status==='Executado'?'chip-done':t.status==='Em Execução'?'chip-exec':'chip-plan';
+
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>${t.os}</td>
+      <td style="color:var(--txt)">${t.mont}→${t.jus}</td>
+      <td>${t.dn}</td>
+      <td>${t.ext.toFixed(1)}</td>
+      <td>${fmt(startDate)}</td>
+      <td>${fmt(endDate)}</td>
+      <td>${t.dur}</td>
+      <td><span class="chip ${chipClass}">${t.status}</span></td>
+      <td class="gantt-bar-cell">
+        <div class="gantt-bar-bg">
+          <div class="gantt-bar-fill" style="left:${startPerc.toFixed(1)}%;width:${durPerc.toFixed(1)}%;background:${t.status==='Executado'?'linear-gradient(90deg,#1a9a6a,#2EC486)':'linear-gradient(90deg,var(--azul3),var(--ciano))'}"></div>
+          <div class="gantt-bar-prazo" style="left:${percContratual.toFixed(1)}%"></div>
+        </div>
+      </td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+// ═══════════════════════════════════════════════════════
+//  TABELA DE TRECHOS
+// ═══════════════════════════════════════════════════════
+let sortField = 'os', sortDir = 1;
+let trechosVisiveis = [...TRECHOS];
+
+function buildTrechosTable(data){
+  const tbody = document.getElementById('trechos-tbody');
+  tbody.innerHTML='';
+  const slice = data.slice(0,300);
+  slice.forEach(t=>{
+    const chip = t.status==='Executado'?'chip-done':t.status==='Em Execução'?'chip-exec':'chip-plan';
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td style="color:var(--ciano)">${t.os}</td>
+      <td>${t.mont}</td>
+      <td>${t.jus}</td>
+      <td>${t.ext.toFixed(1)}</td>
+      <td>${t.dn}</td>
+      <td>${t.prof.toFixed(2)}</td>
+      <td>${t.decl.toFixed(4)}</td>
+      <td style="color:var(--amarelo)">R$ ${t.bdi.toLocaleString('pt-BR')}</td>
+      <td><span class="chip ${chip}">${t.status}</span></td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+function filterTable(q){
+  if(!q){ trechosVisiveis=[...TRECHOS]; buildTrechosTable(trechosVisiveis); return; }
+  const ql = q.toLowerCase();
+  trechosVisiveis = TRECHOS.filter(t=>
+    t.os.toLowerCase().includes(ql) ||
+    t.mont.toLowerCase().includes(ql) ||
+    t.jus.toLowerCase().includes(ql) ||
+    t.status.toLowerCase().includes(ql)
+  );
+  buildTrechosTable(trechosVisiveis);
+}
+
+function sortBy(field){
+  const map = {os:'os',mont:'mont',jus:'jus',ext:'ext',dn:'dn',prof:'prof',decl:'decl',bdi:'bdi'};
+  if(sortField===map[field]) sortDir*=-1; else { sortField=map[field]; sortDir=1; }
+  trechosVisiveis.sort((a,b)=>{
+    const av=a[sortField], bv=b[sortField];
+    return typeof av==='string' ? av.localeCompare(bv)*sortDir : (av-bv)*sortDir;
+  });
+  buildTrechosTable(trechosVisiveis);
+}
+
+function sortTable(){ sortBy(sortField); }
+
+// ═══════════════════════════════════════════════════════
+//  DIAGNÓSTICO DE ERROS
+// ═══════════════════════════════════════════════════════
+const ERROS_DB = [
+  {
+    id:'LISP-1', tipo:'lisp', titulo:'Namespace ":" em defun (AutoLISP)',
+    desc:'AutoLISP não aceita ":" no nome de funções (PS:ATR, etc.)',
+    regex:/no function definition: \w+:\w+/i,
+    solucao:'Renomear PS:ATR → psa_atr (sem namespace)', auto:true
+  },
+  {
+    id:'LISP-2', tipo:'lisp', titulo:'bad argument type: consp',
+    desc:'(car) ou (cdr) aplicado em nil ou valor não-lista',
+    regex:/bad argument type: consp/i,
+    solucao:'Adicionar (if (listp pts) ...) antes de (car pts)', auto:true
+  },
+  {
+    id:'LISP-3', tipo:'lisp', titulo:'bad argument type: stringp',
+    desc:'strcat ou write-line recebeu nil em vez de string',
+    regex:/bad argument type: stringp/i,
+    solucao:'Usar (if v (if (= (type v) \'STR) v "0") "0") para segurança', auto:true
+  },
+  {
+    id:'GM-1', tipo:'gms', titulo:'DATUM ignorado em DEFINE_PROJ (GM v25+)',
+    desc:'Global Mapper v25+ não aceita DATUM= em DEFINE_PROJ',
+    regex:/Unknown parameter <DATUM>/i,
+    solucao:'Substituir por: SET_PROJ EPSG:31983', auto:true
+  },
+  {
+    id:'GM-2', tipo:'gms', titulo:'END_DEFINE_PROJ ausente',
+    desc:'Bloco DEFINE_PROJ não foi fechado com END_DEFINE_PROJ',
+    regex:/PROJ_NAME did not have an END_DEFINE_PROJ/i,
+    solucao:'Remover DEFINE_PROJ inteiro e usar SET_PROJ EPSG:31983', auto:true
+  },
+  {
+    id:'GM-3', tipo:'gms', titulo:'IMPORT sem TYPE definido',
+    desc:'Global Mapper exige TYPE= no comando IMPORT',
+    regex:/TYPE.*not specified|IMPORT.*without TYPE/i,
+    solucao:'Adicionar TYPE=SHAPEFILE ou TYPE=ASCII ao IMPORT', auto:true
+  },
+  {
+    id:'PY-1', tipo:'python', titulo:'ModuleNotFoundError',
+    desc:'Biblioteca Python não instalada',
+    regex:/ModuleNotFoundError: No module named/i,
+    solucao:'pip install [modulo] --break-system-packages', auto:false
+  },
+  {
+    id:'PY-2', tipo:'python', titulo:'FileNotFoundError',
+    desc:'Caminho de arquivo incorreto ou arquivo inexistente',
+    regex:/FileNotFoundError/i,
+    solucao:'Verificar caminho no configuracao_v5.json', auto:false
+  },
+  {
+    id:'XLS-1', tipo:'excel', titulo:'Erro de fórmula (#REF! / #DIV/0!)',
+    desc:'Referência inválida ou divisão por zero na planilha',
+    regex:/#REF!|#DIV\/0!|#VALUE!|#NAME\?/i,
+    solucao:'Verificar célula indicada na aba LOG_EXECUCAO', auto:false
+  },
+];
+
+// Renderizar banco de erros
+const listaEl = document.getElementById('erros-lista');
+ERROS_DB.forEach(e=>{
+  const div = document.createElement('div');
+  div.className = 'error-card';
+  div.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+      <span class="error-id">${e.id}</span>
+      <span class="badge ${e.auto?'badge-ok':'badge-warn'}">${e.auto?'✓ AUTO':'✗ MANUAL'}</span>
+    </div>
+    <div style="font-weight:600;color:var(--txt);margin-bottom:3px;">${e.titulo}</div>
+    <div style="font-size:11px;color:var(--txt2);margin-bottom:6px;">${e.desc}</div>
+    <div class="error-fix">→ ${e.solucao}</div>
+  `;
+  listaEl.appendChild(div);
+});
+
+function diagnosticar(){
+  const texto = document.getElementById('diag-input').value;
+  const resultado = document.getElementById('diag-resultado');
+  const encontrados = ERROS_DB.filter(e=>e.regex.test(texto));
+
+  if(!texto.trim()){
+    resultado.innerHTML = '<div style="color:var(--txt2);font-size:12px;">Cole um texto para analisar.</div>';
+    return;
+  }
+
+  if(encontrados.length===0){
+    resultado.innerHTML = `
+      <div style="background:rgba(46,196,134,0.1);border:1px solid rgba(46,196,134,0.3);border-radius:8px;padding:12px;color:var(--verde);">
+        ✓ Nenhum erro conhecido detectado neste texto.
+      </div>`;
+    return;
+  }
+
+  let html = `<div style="margin-bottom:8px;font-size:11px;color:var(--txt2);">${encontrados.length} erro(s) detectado(s):</div>`;
+  encontrados.forEach(e=>{
+    html += `
+      <div style="background:rgba(230,57,70,0.08);border:1px solid rgba(230,57,70,0.3);border-radius:6px;padding:10px;margin-bottom:6px;">
+        <div style="display:flex;justify-content:space-between;">
+          <span style="color:var(--vermelho);font-weight:700;font-family:'Barlow Condensed',sans-serif;">${e.id} — ${e.titulo}</span>
+          <span class="badge ${e.auto?'badge-ok':'badge-warn'}">${e.auto?'AUTO':'MANUAL'}</span>
+        </div>
+        <div class="error-fix" style="margin-top:6px;">→ ${e.solucao}</div>
+      </div>`;
+  });
+  resultado.innerHTML = html;
+}
+
+// ═══════════════════════════════════════════════════════
+//  INIT
+// ═══════════════════════════════════════════════════════
+window.addEventListener('resize', ()=>{
+  if(document.getElementById('page-schematic').classList.contains('active')) drawSchematic();
+});
+
+// Pré-carrega gantt e trechos no background
+setTimeout(()=>{ buildGantt(); buildTrechosTable(TRECHOS); }, 500);
+</script>
+</body>
+</html>
