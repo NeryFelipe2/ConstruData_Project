@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_2772347713465779789bdd70b3d0969a {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_2772347713465779789bdd70b3d0969a" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_2772347713465779789bdd70b3d0969a = L.map(
+                "map_2772347713465779789bdd70b3d0969a",
+                {
+                    center: [-23.93952539100431, -46.35244578019849],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 13,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_ad678a0c40bf7aa721629efd527f26f0 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_ad678a0c40bf7aa721629efd527f26f0.addTo(map_2772347713465779789bdd70b3d0969a);
+        
+    
+        function geo_json_91a15da03dab72d5e23db9e2e5e9deeb_styler(feature) {
+            switch(feature.id) {
+                case "0": case "1": case "4": case "5": case "11": case "16": case "28": case "29": case "31": case "39": case "48": case "49": 
+                    return {"color": "#555555", "fillColor": "#fef0d9", "fillOpacity": 0.65, "weight": 0.6};
+                case "2": case "3": case "6": case "7": case "8": case "9": case "10": case "12": case "14": case "15": case "17": case "19": case "20": case "21": case "22": case "23": case "24": case "26": case "27": case "30": case "32": case "33": case "34": case "35": case "36": case "37": case "38": case "40": case "44": case "46": case "47": 
+                    return {"color": "#555555", "fillColor": "#fdcc8a", "fillOpacity": 0.65, "weight": 0.6};
+                case "13": case "18": case "25": case "41": case "42": case "45": 
+                    return {"color": "#555555", "fillColor": "#fc8d59", "fillOpacity": 0.65, "weight": 0.6};
+                default:
+                    return {"color": "#555555", "fillColor": "#e34a33", "fillOpacity": 0.65, "weight": 0.6};
+            }
+        }
+
+        function geo_json_91a15da03dab72d5e23db9e2e5e9deeb_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_91a15da03dab72d5e23db9e2e5e9deeb = L.geoJson(null, {
+                onEachFeature: geo_json_91a15da03dab72d5e23db9e2e5e9deeb_onEachFeature,
+            
+                style: geo_json_91a15da03dab72d5e23db9e2e5e9deeb_styler,
+            ...{
+}
+        });
+
+        function geo_json_91a15da03dab72d5e23db9e2e5e9deeb_add (data) {
+            geo_json_91a15da03dab72d5e23db9e2e5e9deeb
+                .addData(data);
+        }
+            geo_json_91a15da03dab72d5e23db9e2e5e9deeb_add({"features": [{"geometry": {"coordinates": [[[-46.39053549805523, -23.926379114991256], [-46.394403192692344, -23.933393667395293], [-46.39682832001315, -23.922240061242313], [-46.3968459509676, -23.922144101147925], [-46.39686971389637, -23.921986092520306], [-46.39688501395253, -23.92182720238531], [-46.39689181430804, -23.921667813524245], [-46.39689009861166, -23.921508309918497], [-46.396879871027956, -23.921349075824487], [-46.396861156227025, -23.921190494847984], [-46.39683399932476, -23.921032949019978], [-46.39683333895154, -23.921030047404948], [-46.39053549805523, -23.926379114991256]]], "type": "Polygon"}, "id": "0", "properties": {"area_ha": 38.23768606342011, "avg_declivity_pct": 1.3364333333333334, "avg_depth_m": 1.2, "avg_pressure_mca": 33.333333333333336, "bairro_setor": "ST-ALEMOA", "cluster_id": 45, "connection_count": 18, "density_conn_ha": 0.47073978195609517, "heat_class": "Muito Baixo", "node_depth_m": 1.2, "node_pressure_mca": 60.0, "priority_score": 0.13056755170716394, "total_flow_ls": 0.4472, "vor_id": 1}, "type": "Feature"}, {"geometry": {"coordinates": [[[-46.38445488119033, -23.9334103290392], [-46.38348689389338, -23.93372588788227], [-46.37661222073056, -23.942097920963576], [-46.37527734197595, -23.945327494195055], [-46.378295876722675, -23.95271362770838], [-46.391358547517406, -23.94351292194708], [-46.39148323484582, -23.94341638498561], [-46.391610673984744, -23.94330810385314], [-46.39173217858731, -23.943194205845987], [-46.39184745594053, -23.943074965368577], [-46.39195622833642, -23.942950669695563], [-46.392058233740975, -23.942821618279712], [-46.39215322642546, -23.94268812203025], [-46.392240977558245, -23.942550502563698], [-46.39232127575588, -23.94240909142908], [-46.39239392759222, -23.942264229309064], [-46.392458758064194, -23.942116265198994], [-46.39251561101327, -23.94196555556619], [-46.39256434950134, -23.941812463490994], [-46.392604856140416, -23.94165735779204], [-46.392619397436164, -23.941596571780426], [-46.39392385829965, -23.935598010801574], [-46.38445488119033, -23.9334103290392]]], "type": "Polygon"}, "id": "1", "properties": {"area_ha": 228.34547717949152, "avg_declivity_pct": 1.9501454545454544, "avg_depth_m": 2.408740909090909, "avg_pressure_mca": 35.45454545454545, "bairro_setor": "ST-ZONA NOROESTE", "cluster_id": 13, "connection_count": 22, "density_conn_ha": 0.09634524086810288, "heat_class": "Muito Baixo", "node_depth_m": 4.154688506788977, "node_pressure_mca": 60.0, "priority_score": 0.07158240433787554, "total_flow_ls": 0.3504, "vor_id": 2}, "type": "Feature"}, {"geometry": {"coordinates": [[[-46.38897889836239, -23.924306715126633], [-46.396159780424476, -23.919641043047783], [-46.39612229534626, -23.919595527899133], [-46.39601089486543, -23.919473229731928], [-46.39589310085702, -23.919356103623468], [-46.39576919709799, -23.919244431726568], [-46.39563948208111, -23.919138483054436], [-46.395504268295966, -23.9190385128328], [-46.395363881476165, -23.91894476188516], [-46.39521865981459, -23.918857456052713], [-46.39506895314902, -23.918776805650495], [-46.3949151221192, -23.918703004960715], [-46.39475753729828, -23.918636231764893], [-46.39459657830039, -23.91857664691569], [-46.39443263286607, -23.918524393949415], [-46.39426609592865, -23.91847959874043], [-46.394097368663, -23.918442369197916], [-46.39392685751918, -23.91841279500595], [-46.393754973243745, -23.918390947407556], [-46.39364895637601, -23.918380455598044], [-46.38052293291222, -23.917447907551125], [-46.38897889836239, -23.924306715126633]]], "type": "Polygon"}, "id": "2", "properties": {"area_ha": 58.60711022807897, "avg_declivity_pct": 0.6907772727272726, "avg_depth_m": 1.2, "avg_pressure_mca": 31.818181818181817, "bairro_setor": "ST-ALEMOA", "cluster_id": 22, "connection_count": 66, "density_conn_ha": 1.1261432229494068, "heat_class": "Alto", "node_depth_m": 1.2, "node_pressure_mca": 60.0, "priority_score": 0.37128217540369535, "total_flow_ls": 1.426, "vor_id": 3}, "type": "Feature"}, {"geometry": {"coordinates": [[[-46.39683333895154, -23.921030047404948], [-46.39679846577385, -23.920876817876415], [-46.39675464120582, -23.92072247754387], [-46.396702631224464, -23.920570299833535], [-46.39664256115121, -23.92042065134552], [-46.39657457572293, -23.920273892585836], [-46.39649883874307, -23.920130377097973], [-46.3964155326868, -23.91999045061125], [-46.396324858261295, -23.919854450208145], [-46.39622703392202, -23.919722703512264], [-46.396159780424476, -23.919641043047783], [-46.38897889836239, -23.924306715126633], [-46.39053549805523, -23.926379114991256], [-46.39683333895154, -23.921030047404948]]], "type": "Polygon"}, "id": "3", "properties": {"area_ha": 19.555173215399073, "avg_declivity_pct": 0.944356, "avg_depth_m": 1.2, "avg_pressure_mca": 24.0, "bairro_setor": "ST-ALEMOA", "cluster_id": 3, "connection_count": 25, "density_conn_ha": 1.2784340861943018, "heat_class": "Medio", "node_depth_m": 1.2, "node_pressure_mca": 60.0, "priority_score": 0.2886732865774078, "total_flow_ls": 0.6338, "vor_id": 4}, "type": "Feature"}, {"geometry": {"coordinates": [[[-46.39053549805523, -23.926379114991256], [-46.38897889836239, -23.924306715126633], [-46.38052293291222, -23.917447907551125], [-46.37623572608538, -23.91714307297319], [-46.38445488119033, -23.9334103290392], [-46.39392385829965, -23.935598010801574], [-46.394403192692344, -23.933393667395293], [-46.39053549805523, -23.926379114991256]]], "type": "Polygon"}, "id": "4", "properties": {"area_ha": 163.7715027557116, "avg_declivity_pct": 5.51478, "avg_depth_m": 4.42, "avg_pressure_mca": 18.0, "bairro_setor": "ST-CANELEIRA", "cluster_id": 6, "connection_count": 10, "density_conn_ha": 0.0610606841345067, "heat_class": "Muito Baixo", "node_depth_m": 5.8, "node_pressure_mca": 60.0, "priority_score": 0.1447417744138362, "total_flow_ls": 0.1908, "vor_id": 5}, "type": "Feature"}, {"geometry": {"coordinates": [[[-46.36448990445059, -23.928613524884085], [-46.36661953210856, -23.930938564754456], [-46.373118512819865, -23.92920293507679], [-46.374199864432555, -23.9169982739242], [-46.36084581492059, -23.91604779833188], [-46.36448990445059, -23.928613524884085]]], "type": "Polygon"}, "id": "5", "properties": {"area_ha": 162.94463227280565, "avg_declivity_pct": 2.725936842105263, "avg_depth_m": 2.1590736842105263, "avg_pressure_mca": 15.789473684210526, "bairro_setor": "ST-ZONA NOROESTE", "cluster_id": 1, "connection_count": 19, "density_conn_ha": 0.11660402515248101, "heat_class": "Muito Baixo", "node_depth_m": 2.5015513945773735, "node_pressure_mca": 60.0, "priority_score": 0.17559435687631986, "total_flow_ls": 0.3054, "vor_id": 6}, "type": "Feature"}, {"geometry": {"coordinates": [[[-46.38445488119033, -23.9334103290392], [-46.37623572608538, -23.91714307297319], [-46.374199864432555, -23.9169982739242], [-46.373118512819865, -23.92920293507679], [-46.37330546439741, -23.93048340771643], [-46.37679615885877, -23.933018873637884], [-46.38348689389338, -23.93372588788227], [-46.38445488119033, -23.9334103290392]]], "type": "Polygon"}, "id": "6", "properties": {"area_ha": 118.02622358758715, "avg_declivity_pct": 6.5154, "avg_depth_m": 5.381818181818182, "avg_pressure_mca": 5.454545454545454, "bairro_setor": "ST-REGULARIZADO_AG", "cluster_id": 23, "connection_count": 11, "density_conn_ha": 0.09319962687645351, "heat_class": "Medio", "node_depth_m": 5.8, "node_pressure_mca": 60.0, "priority_score": 0.23245392437053514, "total_flow_ls": 0.2536, "vor_id": 7}, "type": "Feature"}, {"geometry": {"coordinates": [[[-46.36302711480545, -23.953084047468526], [-46.35280147597226, -23.95867659481635], [-46.352120952523116, -23.9601848473619], [-46.36441752930736, -23.962486269597726], [-46.37239413642332, -23.95686975042256], [-46.36302711480545, -23.953084047468526]]], "type": "Polygon"}, "id": "7", "properties": {"area_ha": 116.55162360485377, "avg_declivity_pct": 2.907195454545455, "avg_depth_m": 2.4235363636363636, "avg_pressure_mca": 13.490363636363638, "bairro_setor": "ST-MORRO J MENINO (ZM)", "cluster_id": 35, "connection_count": 22, "density_conn_ha": 0.18875755926478413, "heat_class": "Medio", "node_depth_m": 3.1227120313636476, "node_pressure_mca": 37.0985, "priority_score": 0.2545198040902729, "total_flow_ls": 0.6365999999999999, "vor_id": 8}, "type": "Feature"}, {"geometry": {"coordinates": [[[-46.373118512819865, -23.92920293507679], [-46.36661953210856, -23.930938564754456], [-46.363700901300476, -23.935570921855685], [-46.36858984240149, -23.938001101530155], [-46.37330546439741, -23.93048340771643], [-46.373118512819865, -23.92920293507679]]], "type": "Polygon"}, "id": "8", "properties": {"area_ha": 48.75288923403808, "avg_declivity_pct": 1.9368055555555554, "avg_depth_m": 1.8286, "avg_pressure_mca": 13.333333333333334, "bairro_setor": "ST-ZONA NOROESTE", "cluster_id": 30, "connection_count": 18, "density_conn_ha": 0.369208887571587, "heat_class": "Baixo", "node_depth_m": 2.008177155689001, "node_pressure_mca": 60.0, "priority_score": 0.22773702038170354, "total_flow_ls": 0.3994, "vor_id": 9}, "type": "Feature"}, {"geometry": {"coordinates": [[[-46.37661222073056, -23.942097920963576], [-46.37679615885877, -23.933018873637884], [-46.37330546439741, -23.93048340771643], [-46.36858984240149, -23.938001101530155], [-46.36933382794501, -23.939701522323258], [-46.37527734197595, -23.945327494195055], [-46.37661222073056, -23.942097920963576]]], "type": "Polygon"}, "id": "9", "properties": {"area_ha": 84.02169038619323, "avg_declivity_pct": 8.604099999999999, "avg_depth_m": 8.7218, "avg_pressure_mca": 0.0, "bairro_setor": "ST-ZONA NOROESTE", "cluster_id": 9, "connection_count": 18, "density_conn_ha": 0.21423039595211274, "heat_class": "Alto", "node_depth_m": 8.721771244409858, "node_pressure_mca": 60.0, "priority_score": 0.30648298007711805, "total_flow_ls": 0.379, "vor_id": 10}, "type": "Feature"}, {"geometry": {"coordinates": [[[-46.37679615885877, -23.933018873637884], [-46.37661222073056, -23.942097920963576], [-46.38348689389338, -23.93372588788227], [-46.37679615885877, -23.933018873637884]]], "type": "Polygon"}, "id": "10", "properties": {"area_ha": 34.309409933598715, "avg_declivity_pct": 1.7004666666666666, "avg_depth_m": 1.2, "avg_pressure_mca": 0.0, "bairro_setor": "ST-ZONA NOROESTE", "cluster_id": 33, "connection_count": 12, "density_conn_ha": 0.34975827399026677, "heat_class": "Medio", "node_depth_m": 1.2, "node_pressure_mca": 60.0, "priority_score": 0.27249935608091225, "total_flow_ls": 0.24819999999999998, "vor_id": 11}, "type": "Feature"}, {"geometry": {"coordinates": [[[-46.37527734197595, -23.945327494195055], [-46.36933382794501, -23.939701522323258], [-46.35988618185322, -23.9444724483329], [-46.35964823597994, -23.949667910222736], [-46.36302711480545, -23.953084047468526], [-46.37239413642332, -23.95686975042256], [-46.378295876722675, -23.95271362770838], [-46.37527734197595, -23.945327494195055]]], "type": "Polygon"}, "id": "11", "properties": {"area_ha": 228.1738638039887, "avg_declivity_pct": 9.633, "avg_depth_m": 4.65, "avg_pressure_mca": 15.0, "bairro_setor": "ST-CANELEIRA", "cluster_id": 26, "connection_count": 4, "density_conn_ha": 0.01753049158792426, "heat_class": "Muito Baixo", "node_depth_m": 5.8, "node_pressure_mca": 60.0, "priority_score": 0.13529008660836234, "total_flow_ls": 0.06, "vor_id": 12}, "type": "Feature"}, {"geometry": {"coordinates": [[[-46.36329503742999, -23.935476843477204], [-46.363269418363714, -23.93547560884184], [-46.358798172715574, -23.942578826328784], [-46.35988618185322, -23.9444724483329], [-46.36933382794501, -23.939701522323258], [-46.36858984240149, -23.938001101530155], [-46.363700901300476, -23.935570921855685], [-46.36329503742999, -23.935476843477204]]], "type": "Polygon"}, "id": "12", "properties": {"area_ha": 52.30244105639771, "avg_declivity_pct": 1.32375, "avg_depth_m": 1.2, "avg_pressure_mca": 0.0, "bairro_setor": "ST-CRUZEIRO", "cluster_id": 37, "connection_count": 4, "density_conn_ha": 0.07647826600840295, "heat_class": "Baixo", "node_depth_m": 1.2, "node_pressure_mca": 60.0, "priority_score": 0.21465983157316834, "total_flow_ls": 0.06, "vor_id": 13}, "type": "Feature"}, {"geometry": {"coordinates": [[[-46.363700901300476, -23.935570921855685], [-46.36661953210856, -23.930938564754456], [-46.36448990445059, -23.928613524884085], [-46.36329503742999, -23.935476843477204], [-46.363700901300476, -23.935570921855685]]], "type": "Polygon"}, "id": "13", "properties": {"area_ha": 11.017905952737804, "avg_declivity_pct": 1.3105425, "avg_depth_m": 1.3158299999999998, "avg_pressure_mca": 19.5, "bairro_setor": "ST-ZONA NOROESTE", "cluster_id": 49, "connection_count": 40, "density_conn_ha": 3.630453933041653, "heat_class": "Critico", "node_depth_m": 1.3715885410361377, "node_pressure_mca": 60.0, "priority_score": 0.5964869776978571, "total_flow_ls": 1.036, "vor_id": 14}, "type": "Feature"}, {"geometry": {"coordinates": [[[-46.357426584732934, -23.93274422223027], [-46.35817041701649, -23.933264238232976], [-46.363269418363714, -23.93547560884184], [-46.36329503742999, -23.935476843477204], [-46.36448990445059, -23.928613524884085], [-46.36084581492059, -23.91604779833188], [-46.353825058360556, -23.91554762253175], [-46.357426584732934, -23.93274422223027]]], "type": "Polygon"}, "id": "14", "properties": {"area_ha": 150.68791024585653, "avg_declivity_pct": 0.9259724137931035, "avg_depth_m": 1.2, "avg_pressure_mca": 20.689655172413794, "bairro_setor": "ST-ZONA NOROESTE", "cluster_id": 28, "connection_count": 29, "density_conn_ha": 0.19245074108921364, "heat_class": "Baixo", "node_depth_m": 1.2, "node_pressure_mca": 60.0, "priority_score": 0.2013273926484021, "total_flow_ls": 0.5848, "vor_id": 15}, "type": "Feature"}, {"geometry": {"coordinates": [[[-46.32390343943324, -23.92117873172447], [-46.33801282590205, -23.93148519280277], [-46.34163208284954, -23.932649615691993], [-46.34645764754985, -23.926852429675133], [-46.34788267174057, -23.915124017798103], [-46.320533810485244, -23.9131714368598], [-46.32390343943324, -23.92117873172447]]], "type": "Polygon"}, "id": "15", "properties": {"area_ha": 374.2593215904306, "avg_declivity_pct": 2.2646965517241378, "avg_depth_m": 2.2077241379310344, "avg_pressure_mca": 10.710775862068965, "bairro_setor": "ST-CRUZEIRO", "cluster_id": 48, "connection_count": 29, "density_conn_ha": 0.07748637996981154, "heat_class": "Medio", "node_depth_m": 2.6612472429823724, "node_pressure_mca": 34.5125, "priority_score": 0.24914938621763674, "total_flow_ls": 0.5778, "vor_id": 16}, "type": "Feature"}, {"geometry": {"coordinates": [[[-46.358798172715574, -23.942578826328784], [-46.35752321314201, -23.94177639165483], [-46.356102190044346, -23.94139970830739], [-46.35183671246589, -23.942813632737206], [-46.34927089707562, -23.94561529271863], [-46.35132391314628, -23.94786346969045], [-46.356596154380455, -23.949379124000803], [-46.35964823597994, -23.949667910222736], [-46.35988618185322, -23.9444724483329], [-46.358798172715574, -23.942578826328784]]], "type": "Polygon"}, "id": "16", "properties": {"area_ha": 69.1688649208488, "avg_declivity_pct": 0.5873714285714285, "avg_depth_m": 1.2, "avg_pressure_mca": 25.714285714285715, "bairro_setor": "ST-CRUZEIRO", "cluster_id": 20, "connection_count": 14, "density_conn_ha": 0.20240320577792414, "heat_class": "Muito Baixo", "node_depth_m": 1.2, "node_pressure_mca": 60.0, "priority_score": 0.12316665575129737, "total_flow_ls": 0.2986, "vor_id": 17}, "type": "Feature"}, {"geometry": {"coordinates": [[[-46.34645764754985, -23.926852429675133], [-46.34706595079348, -23.931781487659578], [-46.35458897453889, -23.93495307743543], [-46.357426584732934, -23.93274422223027], [-46.353825058360556, -23.91554762253175], [-46.34788267174057, -23.915124017798103], [-46.34645764754985, -23.926852429675133]]], "type": "Polygon"}, "id": "17", "properties": {"area_ha": 176.86747441926764, "avg_declivity_pct": 2.4096675000000003, "avg_depth_m": 2.5924899999999997, "avg_pressure_mca": 27.0, "bairro_setor": "ST-ZONA LESTE", "cluster_id": 8, "connection_count": 40, "density_conn_ha": 0.22615803234222284, "heat_class": "Medio", "node_depth_m": 3.731754575502543, "node_pressure_mca": 60.0, "priority_score": 0.23600655263506992, "total_flow_ls": 0.9404, "vor_id": 18}, "type": "Feature"}, {"geometry": {"coordinates": [[[-46.357426584732934, -23.93274422223027], [-46.35458897453889, -23.93495307743543], [-46.35331461294433, -23.93652090918803], [-46.356102190044346, -23.94139970830739], [-46.35752321314201, -23.94177639165483], [-46.35817041701649, -23.933264238232976], [-46.357426584732934, -23.93274422223027]]], "type": "Polygon"}, "id": "18", "properties": {"area_ha": 29.131333526694117, "avg_declivity_pct": 54.00072, "avg_depth_m": 50.349072, "avg_pressure_mca": 16.8, "bairro_setor": "ST-CRUZEIRO", "cluster_id": 31, "connection_count": 25, "density_conn_ha": 0.8581824782271493, "heat_class": "Critico", "node_depth_m": 69.46257600958481, "node_pressure_mca": 60.0, "priority_score": 0.4199343233814933, "total_flow_ls": 0.5114, "vor_id": 19}, "type": "Feature"}, {"geometry": {"coordinates": [[[-46.358798172715574, -23.942578826328784], [-46.363269418363714, -23.93547560884184], [-46.35817041701649, -23.933264238232976], [-46.35752321314201, -23.94177639165483], [-46.358798172715574, -23.942578826328784]]], "type": "Polygon"}, "id": "19", "properties": {"area_ha": 32.39387062690905, "avg_declivity_pct": 38.50324411764706, "avg_depth_m": 30.604385294117645, "avg_pressure_mca": 22.941176470588236, "bairro_setor": "ST-CRUZEIRO", "cluster_id": 14, "connection_count": 34, "density_conn_ha": 1.0495812739264558, "heat_class": "Critico", "node_depth_m": 48.80710709485877, "node_pressure_mca": 60.0, "priority_score": 0.38293871674934526, "total_flow_ls": 0.7414, "vor_id": 20}, "type": "Feature"}, {"geometry": {"coordinates": [[[-46.35556516887656, -23.9646017603301], [-46.35934764859894, -23.966055635697728], [-46.36198627265543, -23.964198000242163], [-46.354251553832704, -23.962389279232998], [-46.35556516887656, -23.9646017603301]]], "type": "Polygon"}, "id": "20", "properties": {"area_ha": 14.424141702442878, "avg_declivity_pct": 1.450196, "avg_depth_m": 1.6629759999999998, "avg_pressure_mca": 12.523067999999999, "bairro_setor": "ST-MORRO J MENINO (ZM)", "cluster_id": 39, "connection_count": 25, "density_conn_ha": 1.7332053799614289, "heat_class": "Alto", "node_depth_m": 1.9233943993795233, "node_pressure_mca": 34.7863, "priority_score": 0.36780785112961256, "total_flow_ls": 0.477, "vor_id": 21}, "type": "Feature"}, {"geometry": {"coordinates": [[[-46.354251553832704, -23.962389279232998], [-46.35191666943951, -23.96046207539043], [-46.33737526338853, -23.969257247514978], [-46.335472760002915, -23.973857185769877], [-46.353001329721025, -23.968633250840238], [-46.35556516887656, -23.9646017603301], [-46.354251553832704, -23.962389279232998]]], "type": "Polygon"}, "id": "21", "properties": {"area_ha": 127.9067950293402, "avg_declivity_pct": 1.8563533333333335, "avg_depth_m": 1.5895833333333333, "avg_pressure_mca": 5.728483333333333, "bairro_setor": "ST-MORRO J MENINO (ZM)", "cluster_id": 15, "connection_count": 30, "density_conn_ha": 0.23454578775989485, "heat_class": "Alto", "node_depth_m": 1.6675416080659407, "node_pressure_mca": 34.3709, "priority_score": 0.29334344503153736, "total_flow_ls": 0.5998, "vor_id": 22}, "type": "Feature"}, {"geometry": {"coordinates": [[[-46.352120952523116, -23.9601848473619], [-46.35191666943951, -23.96046207539043], [-46.354251553832704, -23.962389279232998], [-46.36198627265543, -23.964198000242163], [-46.36441752930736, -23.962486269597726], [-46.352120952523116, -23.9601848473619]]], "type": "Polygon"}, "id": "22", "properties": {"area_ha": 23.034716355297643, "avg_declivity_pct": 2.1500371428571428, "avg_depth_m": 2.1878828571428572, "avg_pressure_mca": 12.24696, "bairro_setor": "ST-MORRO J MENINO (ZM)", "cluster_id": 2, "connection_count": 35, "density_conn_ha": 1.5194456688827653, "heat_class": "Critico", "node_depth_m": 2.7033366805328924, "node_pressure_mca": 35.7203, "priority_score": 0.3904683805320185, "total_flow_ls": 0.6952, "vor_id": 23}, "type": "Feature"}, {"geometry": {"coordinates": [[[-46.356102190044346, -23.94139970830739], [-46.35331461294433, -23.93652090918803], [-46.3511048596928, -23.937367140612658], [-46.35183671246589, -23.942813632737206], [-46.356102190044346, -23.94139970830739]]], "type": "Polygon"}, "id": "23", "properties": {"area_ha": 21.080914480334172, "avg_declivity_pct": 3.7036238095238097, "avg_depth_m": 3.8285714285714287, "avg_pressure_mca": 25.714285714285715, "bairro_setor": "ST-VILA PROGRESSO", "cluster_id": 4, "connection_count": 21, "density_conn_ha": 0.9961617186764049, "heat_class": "Baixo", "node_depth_m": 5.8, "node_pressure_mca": 60.0, "priority_score": 0.21608343508386113, "total_flow_ls": 0.3762, "vor_id": 24}, "type": "Feature"}, {"geometry": {"coordinates": [[[-46.35964823597994, -23.949667910222736], [-46.356596154380455, -23.949379124000803], [-46.350918769133536, -23.955303372533248], [-46.35280147597226, -23.95867659481635], [-46.36302711480545, -23.953084047468526], [-46.35964823597994, -23.949667910222736]]], "type": "Polygon"}, "id": "24", "properties": {"area_ha": 64.01813072371408, "avg_declivity_pct": 31.9432, "avg_depth_m": 34.04684999999999, "avg_pressure_mca": 21.7103, "bairro_setor": "ST-MORRO MARAPE", "cluster_id": 11, "connection_count": 10, "density_conn_ha": 0.15620574807404872, "heat_class": "Baixo", "node_depth_m": 66.89374304148706, "node_pressure_mca": 43.4206, "priority_score": 0.2312283588155939, "total_flow_ls": 0.23859999999999998, "vor_id": 25}, "type": "Feature"}, {"geometry": {"coordinates": [[[-46.35556516887656, -23.9646017603301], [-46.353001329721025, -23.968633250840238], [-46.357068933215174, -23.967420665208024], [-46.35713498173402, -23.96739964031596], [-46.35729785148135, -23.967344459210892], [-46.357457578372696, -23.96728200074173], [-46.35761377759137, -23.967212415387557], [-46.357766072821455, -23.967135870797676], [-46.35791409715479, -23.967052551387383], [-46.35805749397488, -23.966962657893742], [-46.35819591781614, -23.96686640689185], [-46.358204300200605, -23.966860542159047], [-46.35934764859894, -23.966055635697728], [-46.35556516887656, -23.9646017603301]]], "type": "Polygon"}, "id": "25", "properties": {"area_ha": 12.468959776612092, "avg_declivity_pct": 1.4690407407407406, "avg_depth_m": 1.6885111111111113, "avg_pressure_mca": 10.1792, "bairro_setor": "ST-MORRO J MENINO (ZM)", "cluster_id": 32, "connection_count": 27, "density_conn_ha": 2.1653771031199924, "heat_class": "Critico", "node_depth_m": 1.8941895548181291, "node_pressure_mca": 34.3548, "priority_score": 0.4469520494581721, "total_flow_ls": 0.63, "vor_id": 26}, "type": "Feature"}, {"geometry": {"coordinates": [[[-46.288685510285376, -23.965440151168277], [-46.29124680169122, -23.98295509586383], [-46.29125264037718, -23.982991832763624], [-46.29127968687686, -23.983149401141226], [-46.29131511562878, -23.983305560351607], [-46.29135884131023, -23.983459934186623], [-46.29141075860896, -23.983612150738082], [-46.29147074247668, -23.983761843293788], [-46.29153864843, -23.983908651220993], [-46.2916143128983, -23.98405222083537], [-46.29169755361763, -23.984192206253176], [-46.291788170069566, -23.984328270224555], [-46.29188594396412, -23.984460084946186], [-46.291990639765636, -23.984587332851202], [-46.29210200525991, -23.984709707374204], [-46.29221977216182, -23.98482691368995], [-46.292343656761616, -23.9849386694239], [-46.292473360608454, -23.98504470533254], [-46.29260857122929, -23.985144765952093], [-46.29274896288172, -23.98523861021415], [-46.292894197338946, -23.985326012026576], [-46.29304392470444, -23.9854067608182], [-46.29319778425525, -23.985480662046374], [-46.29335540531113, -23.985547537665663], [-46.29351640812758, -23.985607226556887], [-46.29368040481109, -23.985659584915396], [-46.29384700025372, -23.985704486597562], [-46.294015793085066, -23.985741823424714], [-46.29418637663978, -23.98577150544392], [-46.294358339937304, -23.985793461144635], [-46.29453126867228, -23.98580763763108], [-46.29470474621308, -23.985814000749674], [-46.2948783546056, -23.985812535171306], [-46.29505167558055, -23.9858032444283], [-46.29522429156141, -23.985786150905867], [-46.2953957866708, -23.98576129578814], [-46.295565747732475, -23.985728738958933], [-46.29573376526705, -23.985688558857422], [-46.29583336550032, -23.98566185160438], [-46.314195696764365, -23.9801950462034], [-46.288685510285376, -23.965440151168277]]], "type": "Polygon"}, "id": "26", "properties": {"area_ha": 277.56866252841905, "avg_declivity_pct": 5.500299999999999, "avg_depth_m": 1.2, "avg_pressure_mca": 0.0, "bairro_setor": "ST-ZONA LESTE", "cluster_id": 5, "connection_count": 2, "density_conn_ha": 0.0072054243507954675, "heat_class": "Baixo", "node_depth_m": 1.2, "node_pressure_mca": 60.0, "priority_score": 0.20313545356688115, "total_flow_ls": 0.03, "vor_id": 27}, "type": "Feature"}, {"geometry": {"coordinates": [[[-46.35132391314628, -23.94786346969045], [-46.34833257261995, -23.953325531067893], [-46.350918769133536, -23.955303372533248], [-46.356596154380455, -23.949379124000803], [-46.35132391314628, -23.94786346969045]]], "type": "Polygon"}, "id": "27", "properties": {"area_ha": 33.74411730068035, "avg_declivity_pct": 0.8368400000000001, "avg_depth_m": 1.2, "avg_pressure_mca": 9.2833, "bairro_setor": "ST-ZONA LESTE", "cluster_id": 41, "connection_count": 10, "density_conn_ha": 0.2963479503966275, "heat_class": "Baixo", "node_depth_m": 1.2, "node_pressure_mca": 46.4165, "priority_score": 0.208789164052396, "total_flow_ls": 0.2112, "vor_id": 28}, "type": "Feature"}, {"geometry": {"coordinates": [[[-46.352120952523116, -23.9601848473619], [-46.35280147597226, -23.95867659481635], [-46.350918769133536, -23.955303372533248], [-46.34833257261995, -23.953325531067893], [-46.33806186470509, -23.955355023401964], [-46.33737526338853, -23.969257247514978], [-46.35191666943951, -23.96046207539043], [-46.352120952523116, -23.9601848473619]]], "type": "Polygon"}, "id": "28", "properties": {"area_ha": 165.95874888474137, "avg_declivity_pct": 2.5229666666666666, "avg_depth_m": 3.755555555555555, "avg_pressure_mca": 26.666666666666668, "bairro_setor": "ST-ZONA LESTE", "cluster_id": 19, "connection_count": 9, "density_conn_ha": 0.054230343747954594, "heat_class": "Muito Baixo", "node_depth_m": 5.8, "node_pressure_mca": 60.0, "priority_score": 0.08694068307843454, "total_flow_ls": 0.15539999999999998, "vor_id": 29}, "type": "Feature"}, {"geometry": {"coordinates": [[[-46.314195696764365, -23.9801950462034], [-46.32540451473101, -23.97685668270287], [-46.314539431238885, -23.951240512062874], [-46.28490490481027, -23.939576810512406], [-46.288685510285376, -23.965440151168277], [-46.314195696764365, -23.9801950462034]]], "type": "Polygon"}, "id": "29", "properties": {"area_ha": 1008.2671886704501, "avg_declivity_pct": 6.105742857142857, "avg_depth_m": 4.485714285714286, "avg_pressure_mca": 17.142857142857142, "bairro_setor": "ST-ZONA LESTE", "cluster_id": 10, "connection_count": 7, "density_conn_ha": 0.006942604181368372, "heat_class": "Muito Baixo", "node_depth_m": 5.8, "node_pressure_mca": 60.0, "priority_score": 0.14180847815268016, "total_flow_ls": 0.1732, "vor_id": 30}, "type": "Feature"}, {"geometry": {"coordinates": [[[-46.35331461294433, -23.93652090918803], [-46.35458897453889, -23.93495307743543], [-46.34706595079348, -23.931781487659578], [-46.34678326128849, -23.934122679684172], [-46.3471164941957, -23.93575481762255], [-46.347978314305585, -23.936557259485678], [-46.34962163581321, -23.93724660562486], [-46.3511048596928, -23.937367140612658], [-46.35331461294433, -23.93652090918803]]], "type": "Polygon"}, "id": "30", "properties": {"area_ha": 28.877477562014466, "avg_declivity_pct": 3.263192, "avg_depth_m": 3.6839999999999997, "avg_pressure_mca": 27.6, "bairro_setor": "ST-ZONA LESTE", "cluster_id": 38, "connection_count": 50, "density_conn_ha": 1.7314531677022293, "heat_class": "Critico", "node_depth_m": 5.8, "node_pressure_mca": 60.0, "priority_score": 0.3721500628335382, "total_flow_ls": 0.9476, "vor_id": 31}, "type": "Feature"}, {"geometry": {"coordinates": [[[-46.34777701097502, -23.945226087672047], [-46.33733066812937, -23.948425105039988], [-46.33614827901598, -23.949712779737254], [-46.33806186470509, -23.955355023401964], [-46.34833257261995, -23.953325531067893], [-46.35132391314628, -23.94786346969045], [-46.34927089707562, -23.94561529271863], [-46.34777701097502, -23.945226087672047]]], "type": "Polygon"}, "id": "31", "properties": {"area_ha": 111.57790992060453, "avg_declivity_pct": 0.20918, "avg_depth_m": 1.2, "avg_pressure_mca": 27.46998, "bairro_setor": "ST-ZONA LESTE", "cluster_id": 27, "connection_count": 5, "density_conn_ha": 0.0448117374089356, "heat_class": "Muito Baixo", "node_depth_m": 1.2, "node_pressure_mca": 45.7833, "priority_score": 0.06313481264159518, "total_flow_ls": 0.0954, "vor_id": 32}, "type": "Feature"}, {"geometry": {"coordinates": [[[-46.34927089707562, -23.94561529271863], [-46.35183671246589, -23.942813632737206], [-46.3511048596928, -23.937367140612658], [-46.34962163581321, -23.93724660562486], [-46.34752268127204, -23.944179684160115], [-46.34777701097502, -23.945226087672047], [-46.34927089707562, -23.94561529271863]]], "type": "Polygon"}, "id": "32", "properties": {"area_ha": 25.403740712720136, "avg_declivity_pct": 3.1155482758620687, "avg_depth_m": 5.16551724137931, "avg_pressure_mca": 8.275862068965518, "bairro_setor": "ST-VILA PROGRESSO", "cluster_id": 46, "connection_count": 29, "density_conn_ha": 1.141564162850991, "heat_class": "Alto", "node_depth_m": 5.8, "node_pressure_mca": 60.0, "priority_score": 0.3721409453384873, "total_flow_ls": 0.6052, "vor_id": 33}, "type": "Feature"}, {"geometry": {"coordinates": [[[-46.34678326128849, -23.934122679684172], [-46.341811150032434, -23.93452969196845], [-46.34196380832102, -23.93583105782951], [-46.34336411948933, -23.937166498723222], [-46.34405910232392, -23.937246540104955], [-46.3471164941957, -23.93575481762255], [-46.34678326128849, -23.934122679684172]]], "type": "Polygon"}, "id": "33", "properties": {"area_ha": 13.095966225753314, "avg_declivity_pct": 0.624748, "avg_depth_m": 1.5049439999999998, "avg_pressure_mca": 28.847616, "bairro_setor": "ST-CRUZEIRO", "cluster_id": 21, "connection_count": 25, "density_conn_ha": 1.908984764395415, "heat_class": "Alto", "node_depth_m": 3.105908891332749, "node_pressure_mca": 34.3424, "priority_score": 0.294608105108173, "total_flow_ls": 0.4974, "vor_id": 34}, "type": "Feature"}, {"geometry": {"coordinates": [[[-46.3471164941957, -23.93575481762255], [-46.34405910232392, -23.937246540104955], [-46.344174105763024, -23.940079793518905], [-46.3456885916169, -23.940828859887517], [-46.347978314305585, -23.936557259485678], [-46.3471164941957, -23.93575481762255]]], "type": "Polygon"}, "id": "34", "properties": {"area_ha": 13.022269727260063, "avg_declivity_pct": 5.92381875, "avg_depth_m": 1.2, "avg_pressure_mca": 15.0, "bairro_setor": "ST-VILA PROGRESSO", "cluster_id": 36, "connection_count": 16, "density_conn_ha": 1.2286644598142924, "heat_class": "Alto", "node_depth_m": 1.2, "node_pressure_mca": 60.0, "priority_score": 0.29660457497410603, "total_flow_ls": 0.4172, "vor_id": 35}, "type": "Feature"}, {"geometry": {"coordinates": [[[-46.33806186470509, -23.955355023401964], [-46.33614827901598, -23.949712779737254], [-46.330545150745344, -23.947914589645595], [-46.326091995545575, -23.948002120027347], [-46.31519633851599, -23.950958439717187], [-46.314539431238885, -23.951240512062874], [-46.32540451473101, -23.97685668270287], [-46.335472760002915, -23.973857185769877], [-46.33737526338853, -23.969257247514978], [-46.33806186470509, -23.955355023401964]]], "type": "Polygon"}, "id": "35", "properties": {"area_ha": 533.3090661672602, "avg_declivity_pct": 38.6667, "avg_depth_m": 5.8, "avg_pressure_mca": 0.0, "bairro_setor": "ST-ZONA LESTE", "cluster_id": 24, "connection_count": 1, "density_conn_ha": 0.001875085318137781, "heat_class": "Baixo", "node_depth_m": 5.8, "node_pressure_mca": 60.0, "priority_score": 0.21403892224048504, "total_flow_ls": 0.015, "vor_id": 36}, "type": "Feature"}, {"geometry": {"coordinates": [[[-46.34752268127204, -23.944179684160115], [-46.34962163581321, -23.93724660562486], [-46.347978314305585, -23.936557259485678], [-46.3456885916169, -23.940828859887517], [-46.34752268127204, -23.944179684160115]]], "type": "Polygon"}, "id": "36", "properties": {"area_ha": 15.97541597120359, "avg_declivity_pct": 0.25, "avg_depth_m": 1.27475, "avg_pressure_mca": 10.0, "bairro_setor": "ST-VILA PROGRESSO", "cluster_id": 17, "connection_count": 18, "density_conn_ha": 1.1267312245543912, "heat_class": "Alto", "node_depth_m": 1.289693125004173, "node_pressure_mca": 60.0, "priority_score": 0.29704957273360494, "total_flow_ls": 0.31079999999999997, "vor_id": 37}, "type": "Feature"}, {"geometry": {"coordinates": [[[-46.3456885916169, -23.940828859887517], [-46.344174105763024, -23.940079793518905], [-46.342459320513136, -23.940476521408005], [-46.33795682036063, -23.944946594300802], [-46.33733066812937, -23.948425105039988], [-46.34777701097502, -23.945226087672047], [-46.34752268127204, -23.944179684160115], [-46.3456885916169, -23.940828859887517]]], "type": "Polygon"}, "id": "37", "properties": {"area_ha": 54.04763937208052, "avg_declivity_pct": 1.0011806451612904, "avg_depth_m": 1.2, "avg_pressure_mca": 15.540464516129033, "bairro_setor": "ST-CRUZEIRO", "cluster_id": 25, "connection_count": 31, "density_conn_ha": 0.5735680662496005, "heat_class": "Medio", "node_depth_m": 1.2, "node_pressure_mca": 40.1462, "priority_score": 0.2758381020844707, "total_flow_ls": 0.6486, "vor_id": 38}, "type": "Feature"}, {"geometry": {"coordinates": [[[-46.342459320513136, -23.940476521408005], [-46.34167145097248, -23.938346114410706], [-46.34034862058307, -23.938167940000938], [-46.33752083398037, -23.94108424570153], [-46.33795682036063, -23.944946594300802], [-46.342459320513136, -23.940476521408005]]], "type": "Polygon"}, "id": "38", "properties": {"area_ha": 19.55568975234415, "avg_declivity_pct": 1.2746250000000001, "avg_depth_m": 1.2, "avg_pressure_mca": 7.61805, "bairro_setor": "ST-CRUZEIRO", "cluster_id": 0, "connection_count": 16, "density_conn_ha": 0.8181762035819816, "heat_class": "Alto", "node_depth_m": 1.2, "node_pressure_mca": 40.6296, "priority_score": 0.2929846722325858, "total_flow_ls": 0.3694, "vor_id": 39}, "type": "Feature"}, {"geometry": {"coordinates": [[[-46.34706595079348, -23.931781487659578], [-46.34645764754985, -23.926852429675133], [-46.34163208284954, -23.932649615691993], [-46.34134918689496, -23.934060580691515], [-46.341811150032434, -23.93452969196845], [-46.34678326128849, -23.934122679684172], [-46.34706595079348, -23.931781487659578]]], "type": "Polygon"}, "id": "39", "properties": {"area_ha": 28.17585569968436, "avg_declivity_pct": 0.9961599999999999, "avg_depth_m": 1.8639999999999999, "avg_pressure_mca": 25.79008666666667, "bairro_setor": "ST-CRUZEIRO", "cluster_id": 43, "connection_count": 15, "density_conn_ha": 0.5323706992213209, "heat_class": "Muito Baixo", "node_depth_m": 3.6899848429175393, "node_pressure_mca": 35.1683, "priority_score": 0.16422749292094355, "total_flow_ls": 0.3544, "vor_id": 40}, "type": "Feature"}, {"geometry": {"coordinates": [[[-46.33795682036063, -23.944946594300802], [-46.33752083398037, -23.94108424570153], [-46.33457153495038, -23.935929979286566], [-46.33055233684961, -23.93341181281562], [-46.330545150745344, -23.947914589645595], [-46.33614827901598, -23.949712779737254], [-46.33733066812937, -23.948425105039988], [-46.33795682036063, -23.944946594300802]]], "type": "Polygon"}, "id": "40", "properties": {"area_ha": 100.08076865496942, "avg_declivity_pct": 5.997966666666667, "avg_depth_m": 5.8, "avg_pressure_mca": 0.0, "bairro_setor": "ST-SAO BENTO", "cluster_id": 40, "connection_count": 3, "density_conn_ha": 0.029975788958441794, "heat_class": "Medio", "node_depth_m": 5.8, "node_pressure_mca": 60.0, "priority_score": 0.23395662614011642, "total_flow_ls": 0.1132, "vor_id": 41}, "type": "Feature"}, {"geometry": {"coordinates": [[[-46.34405910232392, -23.937246540104955], [-46.34336411948933, -23.937166498723222], [-46.34167145097248, -23.938346114410706], [-46.342459320513136, -23.940476521408005], [-46.344174105763024, -23.940079793518905], [-46.34405910232392, -23.937246540104955]]], "type": "Polygon"}, "id": "41", "properties": {"area_ha": 6.656993760224471, "avg_declivity_pct": 4.5753466666666665, "avg_depth_m": 4.186533333333333, "avg_pressure_mca": 13.705866666666669, "bairro_setor": "ST-CRUZEIRO", "cluster_id": 16, "connection_count": 15, "density_conn_ha": 2.253269349541077, "heat_class": "Critico", "node_depth_m": 5.679805623446537, "node_pressure_mca": 41.1176, "priority_score": 0.4021982755599633, "total_flow_ls": 0.4022, "vor_id": 42}, "type": "Feature"}, {"geometry": {"coordinates": [[[-46.34134918689496, -23.934060580691515], [-46.33993439999249, -23.93431713529418], [-46.338229363220314, -23.93568292227683], [-46.340027715155124, -23.93691639514864], [-46.34196380832102, -23.93583105782951], [-46.341811150032434, -23.93452969196845], [-46.34134918689496, -23.934060580691515]]], "type": "Polygon"}, "id": "42", "properties": {"area_ha": 7.261727587885345, "avg_declivity_pct": 4.098217391304348, "avg_depth_m": 4.2, "avg_pressure_mca": 11.5976, "bairro_setor": "ST-CRUZEIRO", "cluster_id": 34, "connection_count": 23, "density_conn_ha": 3.167290389461955, "heat_class": "Critico", "node_depth_m": 5.8, "node_pressure_mca": 33.3431, "priority_score": 0.5281617342799134, "total_flow_ls": 0.5834, "vor_id": 43}, "type": "Feature"}, {"geometry": {"coordinates": [[[-46.34196380832102, -23.93583105782951], [-46.340027715155124, -23.93691639514864], [-46.34034862058307, -23.938167940000938], [-46.34167145097248, -23.938346114410706], [-46.34336411948933, -23.937166498723222], [-46.34196380832102, -23.93583105782951]]], "type": "Polygon"}, "id": "43", "properties": {"area_ha": 5.67106477174117, "avg_declivity_pct": 1.9745833333333334, "avg_depth_m": 2.0467333333333335, "avg_pressure_mca": 11.377666666666668, "bairro_setor": "ST-CRUZEIRO", "cluster_id": 47, "connection_count": 24, "density_conn_ha": 4.232009501917812, "heat_class": "Critico", "node_depth_m": 2.470096899295283, "node_pressure_mca": 34.133, "priority_score": 0.608836717068465, "total_flow_ls": 0.5302, "vor_id": 44}, "type": "Feature"}, {"geometry": {"coordinates": [[[-46.340027715155124, -23.93691639514864], [-46.338229363220314, -23.93568292227683], [-46.33457153495038, -23.935929979286566], [-46.33752083398037, -23.94108424570153], [-46.34034862058307, -23.938167940000938], [-46.340027715155124, -23.93691639514864]]], "type": "Polygon"}, "id": "44", "properties": {"area_ha": 19.52455728978581, "avg_declivity_pct": 7.346247058823529, "avg_depth_m": 3.905882352941177, "avg_pressure_mca": 14.996058823529411, "bairro_setor": "ST-CRUZEIRO", "cluster_id": 29, "connection_count": 17, "density_conn_ha": 0.8706983593883318, "heat_class": "Medio", "node_depth_m": 5.8, "node_pressure_mca": 36.419, "priority_score": 0.25129054491606934, "total_flow_ls": 0.2958, "vor_id": 45}, "type": "Feature"}, {"geometry": {"coordinates": [[[-46.34163208284954, -23.932649615691993], [-46.33801282590205, -23.93148519280277], [-46.33993439999249, -23.93431713529418], [-46.34134918689496, -23.934060580691515], [-46.34163208284954, -23.932649615691993]]], "type": "Polygon"}, "id": "45", "properties": {"area_ha": 5.599589055449407, "avg_declivity_pct": 2.556032, "avg_depth_m": 2.574128, "avg_pressure_mca": 14.964003999999997, "bairro_setor": "ST-CRUZEIRO", "cluster_id": 12, "connection_count": 25, "density_conn_ha": 4.464613340807663, "heat_class": "Critico", "node_depth_m": 3.653828891332768, "node_pressure_mca": 34.0091, "priority_score": 0.5992640618543665, "total_flow_ls": 0.4636, "vor_id": 46}, "type": "Feature"}, {"geometry": {"coordinates": [[[-46.32390343943324, -23.92117873172447], [-46.32556363758104, -23.926221398683218], [-46.33055233684961, -23.93341181281562], [-46.33457153495038, -23.935929979286566], [-46.338229363220314, -23.93568292227683], [-46.33993439999249, -23.93431713529418], [-46.33801282590205, -23.93148519280277], [-46.32390343943324, -23.92117873172447]]], "type": "Polygon"}, "id": "46", "properties": {"area_ha": 93.93952479887992, "avg_declivity_pct": 8.61748888888889, "avg_depth_m": 4.522222222222222, "avg_pressure_mca": 10.192416666666666, "bairro_setor": "ST-CRUZEIRO", "cluster_id": 44, "connection_count": 18, "density_conn_ha": 0.1916126363055077, "heat_class": "Medio", "node_depth_m": 5.8, "node_pressure_mca": 36.6927, "priority_score": 0.23775764237805846, "total_flow_ls": 0.3994, "vor_id": 47}, "type": "Feature"}, {"geometry": {"coordinates": [[[-46.32431385884956, -23.93365704507639], [-46.326091995545575, -23.948002120027347], [-46.330545150745344, -23.947914589645595], [-46.33055233684961, -23.93341181281562], [-46.32556363758104, -23.926221398683218], [-46.32431385884956, -23.93365704507639]]], "type": "Polygon"}, "id": "47", "properties": {"area_ha": 113.04480352410248, "avg_declivity_pct": 34.3834125, "avg_depth_m": 37.536462500000006, "avg_pressure_mca": 10.6183, "bairro_setor": "ST-MONTE SERRAT", "cluster_id": 18, "connection_count": 24, "density_conn_ha": 0.21230520335136785, "heat_class": "Alto", "node_depth_m": 68.28272674809365, "node_pressure_mca": 23.1672, "priority_score": 0.35876823878293773, "total_flow_ls": 0.5167999999999999, "vor_id": 48}, "type": "Feature"}, {"geometry": {"coordinates": [[[-46.314539431238885, -23.951240512062874], [-46.31519633851599, -23.950958439717187], [-46.32431385884956, -23.93365704507639], [-46.32556363758104, -23.926221398683218], [-46.32390343943324, -23.92117873172447], [-46.320533810485244, -23.9131714368598], [-46.308225378457976, -23.912291058941626], [-46.308158555505244, -23.912287444980148], [-46.307985176607524, -23.912281092783793], [-46.30781166750057, -23.91228256893814], [-46.30763844615176, -23.91229186988864], [-46.30746592983555, -23.912308973231486], [-46.307294534128495, -23.912333837767566], [-46.307236377052675, -23.912343192026675], [-46.2848427857911, -23.91629866029487], [-46.284731072450136, -23.916321855899774], [-46.284563139675505, -23.916362020614525], [-46.28439755288208, -23.916409711761236], [-46.284234710958124, -23.916464814456905], [-46.28407500618115, -23.916527195964502], [-46.28391882327318, -23.916596706012694], [-46.28376653847428, -23.91667317715759], [-46.283618518636096, -23.91675642518618], [-46.2834751203384, -23.916846249559907], [-46.2833366890302, -23.91694243389762], [-46.28320355819745, -23.917044746496867], [-46.28307604855988, -23.91715294089178], [-46.282954467298325, -23.91726675644682], [-46.28283910731468, -23.91738591898452], [-46.28273024652632, -23.917510141445828], [-46.28262814719657, -23.917639124581463], [-46.282533055302686, -23.917772557672812], [-46.282445199943155, -23.917910119280393], [-46.28236479278581, -23.91805147801797], [-46.28229202755765, -23.91819629335079], [-46.28222707957787, -23.918344216415985], [-46.28217010533545, -23.918494890862792], [-46.28212124211181, -23.918647953711016], [-46.2820806076499, -23.918803036225402], [-46.28204829987028, -23.918959764803848], [-46.28202439663493, -23.91911776187742], [-46.28200895555939, -23.919276646819895], [-46.28200201387369, -23.91943603686475], [-46.28200358833232, -23.9195955480272], [-46.2820136751736, -23.91975479602929], [-46.282026417779676, -23.91987665944861], [-46.28490490481027, -23.939576810512406], [-46.314539431238885, -23.951240512062874]]], "type": "Polygon"}, "id": "48", "properties": {"area_ha": 1412.4649872348602, "avg_declivity_pct": 2.493575, "avg_depth_m": 3.3144750000000003, "avg_pressure_mca": 5.79595, "bairro_setor": "ST-ZONA LESTE", "cluster_id": 42, "connection_count": 4, "density_conn_ha": 0.002831928604354773, "heat_class": "Baixo", "node_depth_m": 4.019330228669146, "node_pressure_mca": 23.1838, "priority_score": 0.19390060772285062, "total_flow_ls": 0.12819999999999998, "vor_id": 49}, "type": "Feature"}, {"geometry": {"coordinates": [[[-46.326091995545575, -23.948002120027347], [-46.32431385884956, -23.93365704507639], [-46.31519633851599, -23.950958439717187], [-46.326091995545575, -23.948002120027347]]], "type": "Polygon"}, "id": "49", "properties": {"area_ha": 91.03787594271394, "avg_declivity_pct": 0.6739200000000001, "avg_depth_m": 1.94832, "avg_pressure_mca": 9.2, "bairro_setor": "ST-ZONA LESTE", "cluster_id": 7, "connection_count": 5, "density_conn_ha": 0.05492219527558262, "heat_class": "Baixo", "node_depth_m": 2.447163347851518, "node_pressure_mca": 23.0, "priority_score": 0.1778554476835555, "total_flow_ls": 0.1432, "vor_id": 50}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+    geo_json_91a15da03dab72d5e23db9e2e5e9deeb.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["cluster_id", "priority_score", "bairro_setor"];
+    let aliases = ["cluster_id", "priority_score", "bairro_setor"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i]}</th>
+            
+            <td>${handleObject(layer.feature.properties[v])}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+            geo_json_91a15da03dab72d5e23db9e2e5e9deeb.addTo(map_2772347713465779789bdd70b3d0969a);
+        
+    
+        function geo_json_033991e6aaae78fad3b1a7ad7e85d211_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "#1f78b4", "weight": 2};
+            }
+        }
+
+        function geo_json_033991e6aaae78fad3b1a7ad7e85d211_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_033991e6aaae78fad3b1a7ad7e85d211 = L.geoJson(null, {
+                onEachFeature: geo_json_033991e6aaae78fad3b1a7ad7e85d211_onEachFeature,
+            
+                style: geo_json_033991e6aaae78fad3b1a7ad7e85d211_styler,
+            ...{
+}
+        });
+
+        function geo_json_033991e6aaae78fad3b1a7ad7e85d211_add (data) {
+            geo_json_033991e6aaae78fad3b1a7ad7e85d211
+                .addData(data);
+        }
+            geo_json_033991e6aaae78fad3b1a7ad7e85d211_add({"features": [{"geometry": {"coordinates": [[-46.3950142889247, -23.923497420126214], [-46.39401409598809, -23.922502365903284]], "type": "LineString"}, "id": "0", "properties": {"category": "tronco", "diameter_mm": 60, "edge_id": "WA_45_3", "flow_ls": 7.6322, "friction_factor": 0.026, "from_cluster": 45, "headloss_m": 20.8743, "length_m": 165.033, "material": "PEAD", "pressure_drop_m": 20.9731, "raw_length_m": 150.03, "to_cluster": 3, "velocity_ms": 2.6993}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.39401409598809, -23.922502365903284], [-46.392509575953774, -23.92054567444612]], "type": "LineString"}, "id": "1", "properties": {"category": "secundaria", "diameter_mm": 50, "edge_id": "WA_3_22", "flow_ls": 0.6544, "friction_factor": 0.03272, "from_cluster": 3, "headloss_m": 0.9489, "length_m": 291.882, "material": "PEAD", "pressure_drop_m": 0.9489, "raw_length_m": 265.347, "to_cluster": 22, "velocity_ms": 0.3333}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.39401409598809, -23.922502365903284], [-46.38535897302933, -23.927995461475554]], "type": "LineString"}, "id": "2", "properties": {"category": "tronco", "diameter_mm": 60, "edge_id": "WA_3_6", "flow_ls": 6.678, "friction_factor": 0.02614, "from_cluster": 3, "headloss_m": 116.3208, "length_m": 1177.71, "material": "PEAD", "pressure_drop_m": 116.3208, "raw_length_m": 1070.645, "to_cluster": 6, "velocity_ms": 2.3619}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.38535897302933, -23.927995461475554], [-46.37937030665536, -23.930552213196076]], "type": "LineString"}, "id": "3", "properties": {"category": "tronco", "diameter_mm": 60, "edge_id": "WA_6_23", "flow_ls": 6.6126, "friction_factor": 0.02615, "from_cluster": 6, "headloss_m": 71.706, "length_m": 739.353, "material": "PEAD", "pressure_drop_m": 74.5081, "raw_length_m": 672.139, "to_cluster": 23, "velocity_ms": 2.3387}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.37937030665536, -23.930552213196076], [-46.37869411352108, -23.9359581711136]], "type": "LineString"}, "id": "4", "properties": {"category": "tronco", "diameter_mm": 60, "edge_id": "WA_23_33", "flow_ls": 6.5976, "friction_factor": 0.02616, "from_cluster": 23, "headloss_m": 64.0174, "length_m": 662.859, "material": "PEAD", "pressure_drop_m": 69.9743, "raw_length_m": 602.599, "to_cluster": 33, "velocity_ms": 2.3334}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.37869411352108, -23.9359581711136], [-46.37478046048409, -23.935891184795885]], "type": "LineString"}, "id": "5", "properties": {"category": "tronco", "diameter_mm": 60, "edge_id": "WA_33_9", "flow_ls": 6.3822, "friction_factor": 0.02619, "from_cluster": 33, "headloss_m": 39.8032, "length_m": 438.267, "material": "PEAD", "pressure_drop_m": 40.0774, "raw_length_m": 398.424, "to_cluster": 9, "velocity_ms": 2.2572}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.37869411352108, -23.9359581711136], [-46.382465550994795, -23.93857443927479]], "type": "LineString"}, "id": "6", "properties": {"category": "secundaria", "diameter_mm": 50, "edge_id": "WA_33_13", "flow_ls": 0.2154, "friction_factor": 0.04054, "from_cluster": 33, "headloss_m": 0.2196, "length_m": 529.032, "material": "PEAD", "pressure_drop_m": 0.2196, "raw_length_m": 480.939, "to_cluster": 13, "velocity_ms": 0.1097}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.37478046048409, -23.935891184795885], [-46.367474915692945, -23.932019616433756]], "type": "LineString"}, "id": "7", "properties": {"category": "secundaria", "diameter_mm": 50, "edge_id": "WA_9_30", "flow_ls": 0.7388, "friction_factor": 0.03215, "from_cluster": 9, "headloss_m": 3.8427, "length_m": 944.191, "material": "PEAD", "pressure_drop_m": 4.7262, "raw_length_m": 858.355, "to_cluster": 30, "velocity_ms": 0.3763}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.37478046048409, -23.935891184795885], [-46.36502929302011, -23.944593171556054]], "type": "LineString"}, "id": "8", "properties": {"category": "tronco", "diameter_mm": 50, "edge_id": "WA_9_26", "flow_ls": 5.6434, "friction_factor": 0.0273, "from_cluster": 9, "headloss_m": 267.4527, "length_m": 1521.695, "material": "PEAD", "pressure_drop_m": 267.4527, "raw_length_m": 1383.359, "to_cluster": 26, "velocity_ms": 2.8742}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.367474915692945, -23.932019616433756], [-46.36517371587971, -23.930794670049938]], "type": "LineString"}, "id": "9", "properties": {"category": "secundaria", "diameter_mm": 50, "edge_id": "WA_30_49", "flow_ls": 0.5902, "friction_factor": 0.03324, "from_cluster": 30, "headloss_m": 0.7995, "length_m": 297.749, "material": "PEAD", "pressure_drop_m": 1.1697, "raw_length_m": 270.681, "to_cluster": 49, "velocity_ms": 0.3006}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.36502929302011, -23.944593171556054], [-46.36253339405225, -23.940417953395237]], "type": "LineString"}, "id": "10", "properties": {"category": "tronco", "diameter_mm": 50, "edge_id": "WA_26_37", "flow_ls": 5.6284, "friction_factor": 0.0273, "from_cluster": 26, "headloss_m": 101.4931, "length_m": 580.307, "material": "PEAD", "pressure_drop_m": 166.0224, "raw_length_m": 527.552, "to_cluster": 37, "velocity_ms": 2.8665}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.36517371587971, -23.930794670049938], [-46.36671158864827, -23.92960451002783]], "type": "LineString"}, "id": "11", "properties": {"category": "secundaria", "diameter_mm": 50, "edge_id": "WA_49_1", "flow_ls": 0.075, "friction_factor": 0.03351, "from_cluster": 49, "headloss_m": 0.0132, "length_m": 225.098, "material": "PEAD", "pressure_drop_m": 0.0132, "raw_length_m": 204.635, "to_cluster": 1, "velocity_ms": 0.0382}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.36517371587971, -23.930794670049938], [-46.363099773676055, -23.930489614717597]], "type": "LineString"}, "id": "12", "properties": {"category": "secundaria", "diameter_mm": 50, "edge_id": "WA_49_28", "flow_ls": 0.1908, "friction_factor": 0.04175, "from_cluster": 49, "headloss_m": 0.078, "length_m": 235.171, "material": "PEAD", "pressure_drop_m": 0.5478, "raw_length_m": 213.792, "to_cluster": 28, "velocity_ms": 0.0972}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.36253339405225, -23.940417953395237], [-46.358974699126414, -23.938525557100743]], "type": "LineString"}, "id": "13", "properties": {"category": "tronco", "diameter_mm": 50, "edge_id": "WA_37_14", "flow_ls": 5.6284, "friction_factor": 0.0273, "from_cluster": 37, "headloss_m": 80.5069, "length_m": 460.314, "material": "PEAD", "pressure_drop_m": 80.5069, "raw_length_m": 418.468, "to_cluster": 14, "velocity_ms": 2.8665}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.358974699126414, -23.938525557100743], [-46.35657778762289, -23.938371596605375]], "type": "LineString"}, "id": "14", "properties": {"category": "tronco", "diameter_mm": 50, "edge_id": "WA_14_31", "flow_ls": 5.3926, "friction_factor": 0.02735, "from_cluster": 14, "headloss_m": 43.4646, "length_m": 269.017, "material": "PEAD", "pressure_drop_m": 47.4659, "raw_length_m": 244.561, "to_cluster": 31, "velocity_ms": 2.7464}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.35657778762289, -23.938371596605375], [-46.35311985831033, -23.940040681537685]], "type": "LineString"}, "id": "15", "properties": {"category": "tronco", "diameter_mm": 50, "edge_id": "WA_31_4", "flow_ls": 5.2194, "friction_factor": 0.02738, "from_cluster": 31, "headloss_m": 66.5076, "length_m": 437.293, "material": "PEAD", "pressure_drop_m": 66.5076, "raw_length_m": 397.539, "to_cluster": 4, "velocity_ms": 2.6582}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.35311985831033, -23.940040681537685], [-46.349858085744394, -23.940410936656665]], "type": "LineString"}, "id": "16", "properties": {"category": "tronco", "diameter_mm": 50, "edge_id": "WA_4_46", "flow_ls": 4.1424, "friction_factor": 0.02765, "from_cluster": 4, "headloss_m": 36.4771, "length_m": 367.962, "material": "PEAD", "pressure_drop_m": 41.0515, "raw_length_m": 334.511, "to_cluster": 46, "velocity_ms": 2.1097}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.35311985831033, -23.940040681537685], [-46.350458483213515, -23.934169499734637]], "type": "LineString"}, "id": "17", "properties": {"category": "secundaria", "diameter_mm": 50, "edge_id": "WA_4_38", "flow_ls": 0.942, "friction_factor": 0.03114, "from_cluster": 4, "headloss_m": 4.9452, "length_m": 774.776, "material": "PEAD", "pressure_drop_m": 4.9452, "raw_length_m": 704.342, "to_cluster": 38, "velocity_ms": 0.4798}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.349858085744394, -23.940410936656665], [-46.34764093565177, -23.93984390358383]], "type": "LineString"}, "id": "18", "properties": {"category": "tronco", "diameter_mm": 50, "edge_id": "WA_46_17", "flow_ls": 2.703, "friction_factor": 0.02829, "from_cluster": 46, "headloss_m": 11.585, "length_m": 257.663, "material": "PEAD", "pressure_drop_m": 12.7375, "raw_length_m": 234.239, "to_cluster": 17, "velocity_ms": 1.3766}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.349858085744394, -23.940410936656665], [-46.354750223598835, -23.94419551213631]], "type": "LineString"}, "id": "19", "properties": {"category": "tronco", "diameter_mm": 50, "edge_id": "WA_46_20", "flow_ls": 1.3794, "friction_factor": 0.02985, "from_cluster": 46, "headloss_m": 9.2604, "length_m": 715.906, "material": "PEAD", "pressure_drop_m": 61.3863, "raw_length_m": 650.824, "to_cluster": 20, "velocity_ms": 0.7025}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.350458483213515, -23.934169499734637], [-46.35124814733733, -23.932586998236207]], "type": "LineString"}, "id": "20", "properties": {"category": "secundaria", "diameter_mm": 50, "edge_id": "WA_38_8", "flow_ls": 0.488, "friction_factor": 0.0343, "from_cluster": 38, "headloss_m": 0.4004, "length_m": 212.078, "material": "PEAD", "pressure_drop_m": 0.4004, "raw_length_m": 192.798, "to_cluster": 8, "velocity_ms": 0.2485}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.34764093565177, -23.93984390358383], [-46.34534864929576, -23.938805870395097]], "type": "LineString"}, "id": "21", "properties": {"category": "tronco", "diameter_mm": 50, "edge_id": "WA_17_36", "flow_ls": 2.658, "friction_factor": 0.02832, "from_cluster": 17, "headloss_m": 12.47, "length_m": 286.104, "material": "PEAD", "pressure_drop_m": 13.1606, "raw_length_m": 260.094, "to_cluster": 36, "velocity_ms": 1.3537}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.354750223598835, -23.94419551213631], [-46.3518651982189, -23.952672089582]], "type": "LineString"}, "id": "22", "properties": {"category": "tronco", "diameter_mm": 50, "edge_id": "WA_20_41", "flow_ls": 1.2894, "friction_factor": 0.03005, "from_cluster": 20, "headloss_m": 12.3506, "length_m": 1081.895, "material": "PEAD", "pressure_drop_m": 21.5394, "raw_length_m": 983.54, "to_cluster": 41, "velocity_ms": 0.6567}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.34534864929576, -23.938805870395097], [-46.34289954952704, -23.938889851728625]], "type": "LineString"}, "id": "23", "properties": {"category": "tronco", "diameter_mm": 50, "edge_id": "WA_36_16", "flow_ls": 2.4412, "friction_factor": 0.02848, "from_cluster": 36, "headloss_m": 10.216, "length_m": 274.394, "material": "PEAD", "pressure_drop_m": 62.3265, "raw_length_m": 249.449, "to_cluster": 16, "velocity_ms": 1.2433}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.3518651982189, -23.952672089582], [-46.353639477419115, -23.954108228156482]], "type": "LineString"}, "id": "24", "properties": {"category": "secundaria", "diameter_mm": 50, "edge_id": "WA_41_11", "flow_ls": 1.1736, "friction_factor": 0.03035, "from_cluster": 41, "headloss_m": 2.5383, "length_m": 264.683, "material": "PEAD", "pressure_drop_m": 2.9959, "raw_length_m": 240.621, "to_cluster": 11, "velocity_ms": 0.5977}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.3518651982189, -23.952672089582], [-46.34679913988935, -23.950328677422473]], "type": "LineString"}, "id": "25", "properties": {"category": "secundaria", "diameter_mm": 50, "edge_id": "WA_41_27", "flow_ls": 0.0654, "friction_factor": 0.03843, "from_cluster": 41, "headloss_m": 0.029, "length_m": 634.934, "material": "PEAD", "pressure_drop_m": 0.6332, "raw_length_m": 577.212, "to_cluster": 27, "velocity_ms": 0.0333}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.34289954952704, -23.938889851728625], [-46.341058255238636, -23.939465105836785]], "type": "LineString"}, "id": "26", "properties": {"category": "secundaria", "diameter_mm": 50, "edge_id": "WA_16_0", "flow_ls": 0.0858, "friction_factor": 0.02929, "from_cluster": 16, "headloss_m": 0.0164, "length_m": 217.736, "material": "PEAD", "pressure_drop_m": 0.4879, "raw_length_m": 197.942, "to_cluster": 0, "velocity_ms": 0.0437}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.34289954952704, -23.938889851728625], [-46.34143334858396, -23.93711246284979]], "type": "LineString"}, "id": "27", "properties": {"category": "tronco", "diameter_mm": 50, "edge_id": "WA_16_47", "flow_ls": 2.0392, "friction_factor": 0.02885, "from_cluster": 16, "headloss_m": 7.2491, "length_m": 271.705, "material": "PEAD", "pressure_drop_m": 7.2491, "raw_length_m": 247.005, "to_cluster": 47, "velocity_ms": 1.0386}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.34289954952704, -23.938889851728625], [-46.3436643832135, -23.941682546865746]], "type": "LineString"}, "id": "28", "properties": {"category": "secundaria", "diameter_mm": 50, "edge_id": "WA_16_25", "flow_ls": 0.2412, "friction_factor": 0.03949, "from_cluster": 16, "headloss_m": 0.1796, "length_m": 350.797, "material": "PEAD", "pressure_drop_m": 0.9713, "raw_length_m": 318.906, "to_cluster": 25, "velocity_ms": 0.1228}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.353639477419115, -23.954108228156482], [-46.348275199913424, -23.95663678253277]], "type": "LineString"}, "id": "29", "properties": {"category": "secundaria", "diameter_mm": 50, "edge_id": "WA_11_19", "flow_ls": 0.0804, "friction_factor": 0.03126, "from_cluster": 11, "headloss_m": 0.0452, "length_m": 674.898, "material": "PEAD", "pressure_drop_m": 0.0452, "raw_length_m": 613.544, "to_cluster": 19, "velocity_ms": 0.0409}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.353639477419115, -23.954108228156482], [-46.35757042057822, -23.96017869116893]], "type": "LineString"}, "id": "30", "properties": {"category": "secundaria", "diameter_mm": 50, "edge_id": "WA_11_35", "flow_ls": 0.9978, "friction_factor": 0.03092, "from_cluster": 11, "headloss_m": 6.11, "length_m": 860.494, "material": "PEAD", "pressure_drop_m": 6.3221, "raw_length_m": 782.268, "to_cluster": 35, "velocity_ms": 0.5082}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.34143334858396, -23.93711246284979], [-46.34048150187325, -23.935677983241384]], "type": "LineString"}, "id": "31", "properties": {"category": "secundaria", "diameter_mm": 50, "edge_id": "WA_47_34", "flow_ls": 0.6856, "friction_factor": 0.0325, "from_cluster": 47, "headloss_m": 0.7253, "length_m": 204.672, "material": "PEAD", "pressure_drop_m": 0.7899, "raw_length_m": 186.065, "to_cluster": 34, "velocity_ms": 0.3492}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.34143334858396, -23.93711246284979], [-46.338865259109724, -23.937668749169887]], "type": "LineString"}, "id": "32", "properties": {"category": "secundaria", "diameter_mm": 50, "edge_id": "WA_47_29", "flow_ls": 0.5222, "friction_factor": 0.03391, "from_cluster": 47, "headloss_m": 0.6323, "length_m": 295.405, "material": "PEAD", "pressure_drop_m": 0.6323, "raw_length_m": 268.55, "to_cluster": 29, "velocity_ms": 0.266}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.34143334858396, -23.93711246284979], [-46.343376541926574, -23.93539107047321]], "type": "LineString"}, "id": "33", "properties": {"category": "secundaria", "diameter_mm": 50, "edge_id": "WA_47_21", "flow_ls": 0.6228, "friction_factor": 0.03297, "from_cluster": 47, "headloss_m": 0.8963, "length_m": 302.165, "material": "PEAD", "pressure_drop_m": 0.8963, "raw_length_m": 274.695, "to_cluster": 21, "velocity_ms": 0.3172}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.35757042057822, -23.96017869116893], [-46.357133658621756, -23.962149363529047]], "type": "LineString"}, "id": "34", "properties": {"category": "secundaria", "diameter_mm": 50, "edge_id": "WA_35_2", "flow_ls": 0.7006, "friction_factor": 0.03239, "from_cluster": 35, "headloss_m": 0.9037, "length_m": 244.983, "material": "PEAD", "pressure_drop_m": 1.3782, "raw_length_m": 222.711, "to_cluster": 2, "velocity_ms": 0.3568}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.34048150187325, -23.935677983241384], [-46.338542538463464, -23.93363297990828]], "type": "LineString"}, "id": "35", "properties": {"category": "secundaria", "diameter_mm": 50, "edge_id": "WA_34_44", "flow_ls": 0.5452, "friction_factor": 0.03367, "from_cluster": 34, "headloss_m": 0.766, "length_m": 330.43, "material": "PEAD", "pressure_drop_m": 0.766, "raw_length_m": 300.391, "to_cluster": 44, "velocity_ms": 0.2777}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.338865259109724, -23.937668749169887], [-46.333697104098846, -23.940167017841983]], "type": "LineString"}, "id": "36", "properties": {"category": "secundaria", "diameter_mm": 50, "edge_id": "WA_29_40", "flow_ls": 0.3968, "friction_factor": 0.0356, "from_cluster": 29, "headloss_m": 0.8415, "length_m": 653.775, "material": "PEAD", "pressure_drop_m": 0.8415, "raw_length_m": 594.341, "to_cluster": 40, "velocity_ms": 0.2021}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.343376541926574, -23.93539107047321], [-46.34318631650108, -23.933427635980138]], "type": "LineString"}, "id": "37", "properties": {"category": "secundaria", "diameter_mm": 50, "edge_id": "WA_21_43", "flow_ls": 0.2058, "friction_factor": 0.04098, "from_cluster": 21, "headloss_m": 0.0916, "length_m": 240.117, "material": "PEAD", "pressure_drop_m": 0.0916, "raw_length_m": 218.288, "to_cluster": 43, "velocity_ms": 0.1048}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.357133658621756, -23.962149363529047], [-46.356658266251074, -23.96386605614389]], "type": "LineString"}, "id": "38", "properties": {"category": "secundaria", "diameter_mm": 50, "edge_id": "WA_2_39", "flow_ls": 0.4116, "friction_factor": 0.03536, "from_cluster": 2, "headloss_m": 0.2972, "length_m": 215.781, "material": "PEAD", "pressure_drop_m": 0.934, "raw_length_m": 196.165, "to_cluster": 39, "velocity_ms": 0.2096}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.338542538463464, -23.93363297990828], [-46.33987822282698, -23.932867266237977]], "type": "LineString"}, "id": "39", "properties": {"category": "secundaria", "diameter_mm": 50, "edge_id": "WA_44_12", "flow_ls": 0.4498, "friction_factor": 0.03479, "from_cluster": 44, "headloss_m": 0.2862, "length_m": 176.253, "material": "PEAD", "pressure_drop_m": 2.6837, "raw_length_m": 160.23, "to_cluster": 12, "velocity_ms": 0.2291}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.333697104098846, -23.940167017841983], [-46.32740085248422, -23.940164381287858]], "type": "LineString"}, "id": "40", "properties": {"category": "secundaria", "diameter_mm": 50, "edge_id": "WA_40_18", "flow_ls": 0.3968, "friction_factor": 0.0356, "from_cluster": 40, "headloss_m": 0.9073, "length_m": 704.923, "material": "PEAD", "pressure_drop_m": 66.0675, "raw_length_m": 640.839, "to_cluster": 18, "velocity_ms": 0.2021}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.356658266251074, -23.96386605614389], [-46.3557626820437, -23.965833557261835]], "type": "LineString"}, "id": "41", "properties": {"category": "secundaria", "diameter_mm": 50, "edge_id": "WA_39_32", "flow_ls": 0.2358, "friction_factor": 0.03969, "from_cluster": 39, "headloss_m": 0.1275, "length_m": 259.79, "material": "PEAD", "pressure_drop_m": 0.4315, "raw_length_m": 236.173, "to_cluster": 32, "velocity_ms": 0.1201}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.33987822282698, -23.932867266237977], [-46.34040872422166, -23.93147413173534]], "type": "LineString"}, "id": "42", "properties": {"category": "secundaria", "diameter_mm": 50, "edge_id": "WA_12_48", "flow_ls": 0.1962, "friction_factor": 0.04146, "from_cluster": 12, "headloss_m": 0.0628, "length_m": 179.796, "material": "PEAD", "pressure_drop_m": 0.0628, "raw_length_m": 163.451, "to_cluster": 48, "velocity_ms": 0.0999}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.32740085248422, -23.940164381287858], [-46.32289840612799, -23.940635842099613]], "type": "LineString"}, "id": "43", "properties": {"category": "secundaria", "diameter_mm": 50, "edge_id": "WA_18_7", "flow_ls": 0.1432, "friction_factor": 0.04496, "from_cluster": 18, "headloss_m": 0.0989, "length_m": 507.349, "material": "PEAD", "pressure_drop_m": 0.1672, "raw_length_m": 461.227, "to_cluster": 7, "velocity_ms": 0.0729}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.3557626820437, -23.965833557261835], [-46.35430036078793, -23.965048273160082]], "type": "LineString"}, "id": "44", "properties": {"category": "secundaria", "diameter_mm": 50, "edge_id": "WA_32_15", "flow_ls": 0.1158, "friction_factor": 0.04771, "from_cluster": 32, "headloss_m": 0.0249, "length_m": 189.591, "material": "PEAD", "pressure_drop_m": 0.0249, "raw_length_m": 172.356, "to_cluster": 15, "velocity_ms": 0.059}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.32289840612799, -23.940635842099613], [-46.319234131760815, -23.939004638840398]], "type": "LineString"}, "id": "45", "properties": {"category": "secundaria", "diameter_mm": 50, "edge_id": "WA_7_42", "flow_ls": 0.0832, "friction_factor": 0.03021, "from_cluster": 7, "headloss_m": 0.0325, "length_m": 455.835, "material": "PEAD", "pressure_drop_m": 0.0325, "raw_length_m": 414.396, "to_cluster": 42, "velocity_ms": 0.0424}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.32289840612799, -23.940635842099613], [-46.327764175798855, -23.95578128483218]], "type": "LineString"}, "id": "46", "properties": {"category": "secundaria", "diameter_mm": 50, "edge_id": "WA_7_24", "flow_ls": 0.03, "friction_factor": 0.08378, "from_cluster": 7, "headloss_m": 0.0207, "length_m": 1923.634, "material": "PEAD", "pressure_drop_m": 0.0207, "raw_length_m": 1748.759, "to_cluster": 24, "velocity_ms": 0.0153}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.327764175798855, -23.95578128483218], [-46.30814566147232, -23.962808087835956]], "type": "LineString"}, "id": "47", "properties": {"category": "secundaria", "diameter_mm": 50, "edge_id": "WA_24_10", "flow_ls": 0.03, "friction_factor": 0.08378, "from_cluster": 24, "headloss_m": 0.0254, "length_m": 2357.048, "material": "PEAD", "pressure_drop_m": 0.0254, "raw_length_m": 2142.771, "to_cluster": 10, "velocity_ms": 0.0153}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.30814566147232, -23.962808087835956], [-46.29451713631943, -23.98270305646144]], "type": "LineString"}, "id": "48", "properties": {"category": "secundaria", "diameter_mm": 50, "edge_id": "WA_10_5", "flow_ls": 0.0, "friction_factor": 0.0, "from_cluster": 10, "headloss_m": 0.0001, "length_m": 2863.562, "material": "PEAD", "pressure_drop_m": 8.2331, "raw_length_m": 2603.238, "to_cluster": 5, "velocity_ms": 0.0}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_033991e6aaae78fad3b1a7ad7e85d211.addTo(map_2772347713465779789bdd70b3d0969a);
+        
+    
+        function geo_json_63b27fd5dc1fbedbf66da49cdcdf33c8_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "#e31a1c", "weight": 2};
+            }
+        }
+
+        function geo_json_63b27fd5dc1fbedbf66da49cdcdf33c8_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_63b27fd5dc1fbedbf66da49cdcdf33c8 = L.geoJson(null, {
+                onEachFeature: geo_json_63b27fd5dc1fbedbf66da49cdcdf33c8_onEachFeature,
+            
+                style: geo_json_63b27fd5dc1fbedbf66da49cdcdf33c8_styler,
+            ...{
+}
+        });
+
+        function geo_json_63b27fd5dc1fbedbf66da49cdcdf33c8_add (data) {
+            geo_json_63b27fd5dc1fbedbf66da49cdcdf33c8
+                .addData(data);
+        }
+            geo_json_63b27fd5dc1fbedbf66da49cdcdf33c8_add({"features": [{"geometry": {"coordinates": [[-46.341058255238636, -23.939465105836785], [-46.34534864929576, -23.938805870395097]], "type": "LineString"}, "id": "0", "properties": {"category": "secundaria", "depth_downstream_m": 1.2, "depth_upstream_m": 1.2, "design_slope_pct": 11.8763, "diameter_mm": 100, "edge_id": "SE_0_36", "flow_ls": 1.1018, "from_cluster": 0, "length_m": 487.021, "material": "PVC Ocre", "natural_slope_pct": 11.8763, "needs_pump": false, "raw_length_m": 442.746, "shear_pa": 29.1267, "to_cluster": 36, "velocity_ms": 2.2665, "y_d_ratio": 0.0619}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.34534864929576, -23.938805870395097], [-46.34764093565177, -23.93984390358383]], "type": "LineString"}, "id": "1", "properties": {"category": "tronco", "depth_downstream_m": 1.2897, "depth_upstream_m": 1.2, "design_slope_pct": 0.3, "diameter_mm": 250, "edge_id": "SE_36_17", "flow_ls": 3.6058, "from_cluster": 36, "length_m": 286.104, "material": "PVC Ocre", "natural_slope_pct": 0.2655, "needs_pump": true, "raw_length_m": 260.094, "shear_pa": 1.8394, "to_cluster": 17, "velocity_ms": 0.6635, "y_d_ratio": 0.1107}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.34764093565177, -23.93984390358383], [-46.349858085744394, -23.940410936656665]], "type": "LineString"}, "id": "2", "properties": {"category": "tronco", "depth_downstream_m": 1.2, "depth_upstream_m": 1.2, "design_slope_pct": 0.492, "diameter_mm": 200, "edge_id": "SE_17_46", "flow_ls": 3.937, "from_cluster": 17, "length_m": 257.663, "material": "PVC Ocre", "natural_slope_pct": 0.492, "needs_pump": false, "raw_length_m": 234.239, "shear_pa": 2.4134, "to_cluster": 46, "velocity_ms": 0.7323, "y_d_ratio": 0.1711}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.349858085744394, -23.940410936656665], [-46.358974699126414, -23.938525557100743]], "type": "LineString"}, "id": "3", "properties": {"category": "tronco", "depth_downstream_m": 48.8071, "depth_upstream_m": 93.5609, "design_slope_pct": 0.3, "diameter_mm": 250, "edge_id": "SE_46_14", "flow_ls": 5.4402, "from_cluster": 46, "length_m": 1046.221, "material": "PVC Ocre", "natural_slope_pct": -4.7054, "needs_pump": true, "raw_length_m": 951.11, "shear_pa": 1.8394, "to_cluster": 14, "velocity_ms": 0.6635, "y_d_ratio": 0.167}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.358974699126414, -23.938525557100743], [-46.36502929302011, -23.944593171556054]], "type": "LineString"}, "id": "4", "properties": {"category": "tronco", "depth_downstream_m": 1.2, "depth_upstream_m": 1.2, "design_slope_pct": 6.5564, "diameter_mm": 100, "edge_id": "SE_14_26", "flow_ls": 10.067, "from_cluster": 14, "length_m": 1002.894, "material": "PVC Ocre", "natural_slope_pct": 6.5564, "needs_pump": false, "raw_length_m": 911.722, "shear_pa": 16.0795, "to_cluster": 26, "velocity_ms": 1.684, "y_d_ratio": 0.7611}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.36502929302011, -23.944593171556054], [-46.37478046048409, -23.935891184795885]], "type": "LineString"}, "id": "5", "properties": {"category": "tronco", "depth_downstream_m": 8.7218, "depth_upstream_m": 12.0935, "design_slope_pct": 0.3, "diameter_mm": 250, "edge_id": "SE_26_9", "flow_ls": 9.6514, "from_cluster": 26, "length_m": 1521.695, "material": "PVC Ocre", "natural_slope_pct": -0.2437, "needs_pump": true, "raw_length_m": 1383.359, "shear_pa": 1.8394, "to_cluster": 9, "velocity_ms": 0.6635, "y_d_ratio": 0.2963}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.37478046048409, -23.935891184795885], [-46.382465550994795, -23.93857443927479]], "type": "LineString"}, "id": "6", "properties": {"category": "tronco", "depth_downstream_m": 1.2, "depth_upstream_m": 1.2, "design_slope_pct": 0.7295, "diameter_mm": 150, "edge_id": "SE_9_13", "flow_ls": 11.9512, "from_cluster": 9, "length_m": 920.441, "material": "PVC Ocre", "natural_slope_pct": 0.7295, "needs_pump": false, "raw_length_m": 836.764, "shear_pa": 2.6837, "to_cluster": 13, "velocity_ms": 0.7361, "y_d_ratio": 0.9188}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.36671158864827, -23.92960451002783], [-46.37478046048409, -23.935891184795885]], "type": "LineString"}, "id": "7", "properties": {"category": "tronco", "depth_downstream_m": 3.4658, "depth_upstream_m": 2.5016, "design_slope_pct": 0.3, "diameter_mm": 250, "edge_id": "SE_1_9", "flow_ls": 1.5664, "from_cluster": 1, "length_m": 1184.345, "material": "PVC Ocre", "natural_slope_pct": 0.0896, "needs_pump": true, "raw_length_m": 1076.677, "shear_pa": 1.8394, "to_cluster": 9, "velocity_ms": 0.6635, "y_d_ratio": 0.0481}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.357133658621756, -23.962149363529047], [-46.353639477419115, -23.954108228156482]], "type": "LineString"}, "id": "8", "properties": {"category": "secundaria", "depth_downstream_m": 3.3899, "depth_upstream_m": 2.7033, "design_slope_pct": 0.3, "diameter_mm": 250, "edge_id": "SE_2_11", "flow_ls": 0.8124, "from_cluster": 2, "length_m": 1054.73, "material": "PVC Ocre", "natural_slope_pct": 0.0716, "needs_pump": true, "raw_length_m": 958.846, "shear_pa": 1.8394, "to_cluster": 11, "velocity_ms": 0.6635, "y_d_ratio": 0.0249}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.353639477419115, -23.954108228156482], [-46.354750223598835, -23.94419551213631]], "type": "LineString"}, "id": "9", "properties": {"category": "tronco", "depth_downstream_m": 1.2, "depth_upstream_m": 1.2, "design_slope_pct": 0.8741, "diameter_mm": 150, "edge_id": "SE_11_20", "flow_ls": 2.5904, "from_cluster": 11, "length_m": 1213.884, "material": "PVC Ocre", "natural_slope_pct": 0.8741, "needs_pump": false, "raw_length_m": 1103.531, "shear_pa": 3.2157, "to_cluster": 20, "velocity_ms": 0.8057, "y_d_ratio": 0.1819}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.354750223598835, -23.94419551213631], [-46.35657778762289, -23.938371596605375]], "type": "LineString"}, "id": "10", "properties": {"category": "tronco", "depth_downstream_m": 1.2, "depth_upstream_m": 1.2, "design_slope_pct": 0.5022, "diameter_mm": 200, "edge_id": "SE_20_31", "flow_ls": 3.0252, "from_cluster": 20, "length_m": 738.346, "material": "PVC Ocre", "natural_slope_pct": 0.5022, "needs_pump": false, "raw_length_m": 671.224, "shear_pa": 2.4633, "to_cluster": 31, "velocity_ms": 0.7398, "y_d_ratio": 0.1302}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.35657778762289, -23.938371596605375], [-46.358974699126414, -23.938525557100743]], "type": "LineString"}, "id": "11", "properties": {"category": "tronco", "depth_downstream_m": 1.2, "depth_upstream_m": 1.2, "design_slope_pct": 1.6361, "diameter_mm": 100, "edge_id": "SE_31_14", "flow_ls": 4.439, "from_cluster": 31, "length_m": 269.017, "material": "PVC Ocre", "natural_slope_pct": 1.6361, "needs_pump": false, "raw_length_m": 244.561, "shear_pa": 4.0126, "to_cluster": 14, "velocity_ms": 0.8412, "y_d_ratio": 0.6718}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.39401409598809, -23.922502365903284], [-46.382465550994795, -23.93857443927479]], "type": "LineString"}, "id": "12", "properties": {"category": "secundaria", "depth_downstream_m": 2.6391, "depth_upstream_m": 1.2, "design_slope_pct": 0.3, "diameter_mm": 250, "edge_id": "SE_3_13", "flow_ls": 0.668, "from_cluster": 3, "length_m": 2346.292, "material": "PVC Ocre", "natural_slope_pct": 0.2325, "needs_pump": true, "raw_length_m": 2132.993, "shear_pa": 1.8394, "to_cluster": 13, "velocity_ms": 0.6635, "y_d_ratio": 0.0205}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.35311985831033, -23.940040681537685], [-46.349858085744394, -23.940410936656665]], "type": "LineString"}, "id": "13", "properties": {"category": "secundaria", "depth_downstream_m": 6.7779, "depth_upstream_m": 11.3523, "design_slope_pct": 0.3, "diameter_mm": 250, "edge_id": "SE_4_46", "flow_ls": 0.4824, "from_cluster": 4, "length_m": 367.962, "material": "PVC Ocre", "natural_slope_pct": -1.3675, "needs_pump": true, "raw_length_m": 334.511, "shear_pa": 1.8394, "to_cluster": 46, "velocity_ms": 0.6635, "y_d_ratio": 0.0148}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.29451713631943, -23.98270305646144], [-46.327764175798855, -23.95578128483218]], "type": "LineString"}, "id": "14", "properties": {"category": "secundaria", "depth_downstream_m": 7.0598, "depth_upstream_m": 1.2, "design_slope_pct": 0.3, "diameter_mm": 250, "edge_id": "SE_5_24", "flow_ls": 0.06, "from_cluster": 5, "length_m": 4960.199, "material": "PVC Ocre", "natural_slope_pct": 0.17, "needs_pump": true, "raw_length_m": 4509.272, "shear_pa": 1.8394, "to_cluster": 24, "velocity_ms": 0.6635, "y_d_ratio": 0.0018}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.327764175798855, -23.95578128483218], [-46.348275199913424, -23.95663678253277]], "type": "LineString"}, "id": "15", "properties": {"category": "secundaria", "depth_downstream_m": 4.7515, "depth_upstream_m": 2.0344, "design_slope_pct": 0.3, "diameter_mm": 250, "edge_id": "SE_24_19", "flow_ls": 0.2032, "from_cluster": 24, "length_m": 2298.483, "material": "PVC Ocre", "natural_slope_pct": 0.13, "needs_pump": true, "raw_length_m": 2089.53, "shear_pa": 1.8394, "to_cluster": 19, "velocity_ms": 0.6635, "y_d_ratio": 0.0062}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.348275199913424, -23.95663678253277], [-46.353639477419115, -23.954108228156482]], "type": "LineString"}, "id": "16", "properties": {"category": "secundaria", "depth_downstream_m": 66.8937, "depth_upstream_m": 130.7469, "design_slope_pct": 0.3, "diameter_mm": 250, "edge_id": "SE_19_11", "flow_ls": 0.3382, "from_cluster": 19, "length_m": 674.898, "material": "PVC Ocre", "natural_slope_pct": -10.4073, "needs_pump": true, "raw_length_m": 613.544, "shear_pa": 1.8394, "to_cluster": 11, "velocity_ms": 0.6635, "y_d_ratio": 0.0104}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.38535897302933, -23.927995461475554], [-46.37937030665536, -23.930552213196076]], "type": "LineString"}, "id": "17", "properties": {"category": "secundaria", "depth_downstream_m": 6.0185, "depth_upstream_m": 8.8206, "design_slope_pct": 0.3, "diameter_mm": 250, "edge_id": "SE_6_23", "flow_ls": 0.2508, "from_cluster": 6, "length_m": 739.353, "material": "PVC Ocre", "natural_slope_pct": -0.4169, "needs_pump": true, "raw_length_m": 672.139, "shear_pa": 1.8394, "to_cluster": 23, "velocity_ms": 0.6635, "y_d_ratio": 0.0077}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.37937030665536, -23.930552213196076], [-46.382465550994795, -23.93857443927479]], "type": "LineString"}, "id": "18", "properties": {"category": "secundaria", "depth_downstream_m": 4.1547, "depth_upstream_m": 4.2816, "design_slope_pct": 0.3, "diameter_mm": 250, "edge_id": "SE_23_13", "flow_ls": 0.6026, "from_cluster": 23, "length_m": 1036.852, "material": "PVC Ocre", "natural_slope_pct": -0.0135, "needs_pump": true, "raw_length_m": 942.593, "shear_pa": 1.8394, "to_cluster": 13, "velocity_ms": 0.6635, "y_d_ratio": 0.0185}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.32289840612799, -23.940635842099613], [-46.32740085248422, -23.940164381287858]], "type": "LineString"}, "id": "19", "properties": {"category": "secundaria", "depth_downstream_m": 2.5154, "depth_upstream_m": 2.4472, "design_slope_pct": 0.3, "diameter_mm": 250, "edge_id": "SE_7_18", "flow_ls": 0.2264, "from_cluster": 7, "length_m": 507.349, "material": "PVC Ocre", "natural_slope_pct": 0.0148, "needs_pump": true, "raw_length_m": 461.227, "shear_pa": 1.8394, "to_cluster": 18, "velocity_ms": 0.6635, "y_d_ratio": 0.007}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.32740085248422, -23.940164381287858], [-46.341058255238636, -23.939465105836785]], "type": "LineString"}, "id": "20", "properties": {"category": "secundaria", "depth_downstream_m": 1.2, "depth_upstream_m": 1.2, "design_slope_pct": 0.5638, "diameter_mm": 200, "edge_id": "SE_18_0", "flow_ls": 0.7978, "from_cluster": 18, "length_m": 1531.449, "material": "PVC Ocre", "natural_slope_pct": 0.5638, "needs_pump": false, "raw_length_m": 1392.226, "shear_pa": 2.7652, "to_cluster": 0, "velocity_ms": 0.7839, "y_d_ratio": 0.0324}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.35124814733733, -23.932586998236207], [-46.350458483213515, -23.934169499734637]], "type": "LineString"}, "id": "21", "properties": {"category": "secundaria", "depth_downstream_m": 2.7551, "depth_upstream_m": 3.7318, "design_slope_pct": 0.3, "diameter_mm": 250, "edge_id": "SE_8_38", "flow_ls": 0.9048, "from_cluster": 8, "length_m": 212.078, "material": "PVC Ocre", "natural_slope_pct": -0.5066, "needs_pump": true, "raw_length_m": 192.798, "shear_pa": 1.8394, "to_cluster": 38, "velocity_ms": 0.6635, "y_d_ratio": 0.0278}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.350458483213515, -23.934169499734637], [-46.35657778762289, -23.938371596605375]], "type": "LineString"}, "id": "22", "properties": {"category": "secundaria", "depth_downstream_m": 69.4626, "depth_upstream_m": 135.3927, "design_slope_pct": 0.3, "diameter_mm": 250, "edge_id": "SE_38_31", "flow_ls": 1.4396, "from_cluster": 38, "length_m": 855.234, "material": "PVC Ocre", "natural_slope_pct": -8.4799, "needs_pump": true, "raw_length_m": 777.485, "shear_pa": 1.8394, "to_cluster": 31, "velocity_ms": 0.6635, "y_d_ratio": 0.0442}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.30814566147232, -23.962808087835956], [-46.327764175798855, -23.95578128483218]], "type": "LineString"}, "id": "23", "properties": {"category": "secundaria", "depth_downstream_m": 8.1933, "depth_upstream_m": 8.7583, "design_slope_pct": 0.3, "diameter_mm": 250, "edge_id": "SE_10_24", "flow_ls": 0.2864, "from_cluster": 10, "length_m": 2357.048, "material": "PVC Ocre", "natural_slope_pct": -0.0264, "needs_pump": true, "raw_length_m": 2142.771, "shear_pa": 1.8394, "to_cluster": 24, "velocity_ms": 0.6635, "y_d_ratio": 0.0088}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.33987822282698, -23.932867266237977], [-46.343376541926574, -23.93539107047321]], "type": "LineString"}, "id": "24", "properties": {"category": "secundaria", "depth_downstream_m": 3.1059, "depth_upstream_m": 3.6538, "design_slope_pct": 0.3, "diameter_mm": 250, "edge_id": "SE_12_21", "flow_ls": 0.42, "from_cluster": 12, "length_m": 497.929, "material": "PVC Ocre", "natural_slope_pct": -0.121, "needs_pump": true, "raw_length_m": 452.663, "shear_pa": 1.8394, "to_cluster": 21, "velocity_ms": 0.6635, "y_d_ratio": 0.0129}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.343376541926574, -23.93539107047321], [-46.34534864929576, -23.938805870395097]], "type": "LineString"}, "id": "25", "properties": {"category": "secundaria", "depth_downstream_m": 1.2, "depth_upstream_m": 1.2, "design_slope_pct": 11.8518, "diameter_mm": 100, "edge_id": "SE_21_36", "flow_ls": 0.901, "from_cluster": 21, "length_m": 470.936, "material": "PVC Ocre", "natural_slope_pct": 11.8518, "needs_pump": false, "raw_length_m": 428.123, "shear_pa": 29.0665, "to_cluster": 36, "velocity_ms": 2.2642, "y_d_ratio": 0.0507}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.35430036078793, -23.965048273160082], [-46.353639477419115, -23.954108228156482]], "type": "LineString"}, "id": "26", "properties": {"category": "secundaria", "depth_downstream_m": 3.2538, "depth_upstream_m": 1.6675, "design_slope_pct": 0.3, "diameter_mm": 250, "edge_id": "SE_15_11", "flow_ls": 0.968, "from_cluster": 15, "length_m": 1334.694, "material": "PVC Ocre", "natural_slope_pct": 0.1307, "needs_pump": true, "raw_length_m": 1213.358, "shear_pa": 1.8394, "to_cluster": 11, "velocity_ms": 0.6635, "y_d_ratio": 0.0297}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.34289954952704, -23.938889851728625], [-46.34534864929576, -23.938805870395097]], "type": "LineString"}, "id": "27", "properties": {"category": "tronco", "depth_downstream_m": 1.2, "depth_upstream_m": 1.2, "design_slope_pct": 20.8902, "diameter_mm": 100, "edge_id": "SE_16_36", "flow_ls": 1.8934, "from_cluster": 16, "length_m": 274.394, "material": "PVC Ocre", "natural_slope_pct": 20.8902, "needs_pump": false, "raw_length_m": 249.449, "shear_pa": 51.2333, "to_cluster": 36, "velocity_ms": 3.006, "y_d_ratio": 0.0802}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.392509575953774, -23.92054567444612], [-46.382465550994795, -23.93857443927479]], "type": "LineString"}, "id": "28", "properties": {"category": "tronco", "depth_downstream_m": 2.9891, "depth_upstream_m": 1.2, "design_slope_pct": 0.3, "diameter_mm": 250, "edge_id": "SE_22_13", "flow_ls": 1.5432, "from_cluster": 22, "length_m": 2467.371, "material": "PVC Ocre", "natural_slope_pct": 0.2202, "needs_pump": true, "raw_length_m": 2243.065, "shear_pa": 1.8394, "to_cluster": 13, "velocity_ms": 0.6635, "y_d_ratio": 0.0474}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.3436643832135, -23.941682546865746], [-46.349858085744394, -23.940410936656665]], "type": "LineString"}, "id": "29", "properties": {"category": "secundaria", "depth_downstream_m": 1.2, "depth_upstream_m": 1.2, "design_slope_pct": 8.4753, "diameter_mm": 100, "edge_id": "SE_25_46", "flow_ls": 0.8148, "from_cluster": 25, "length_m": 710.531, "material": "PVC Ocre", "natural_slope_pct": 8.4753, "needs_pump": false, "raw_length_m": 645.937, "shear_pa": 20.7858, "to_cluster": 46, "velocity_ms": 1.9147, "y_d_ratio": 0.0542}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.34679913988935, -23.950328677422473], [-46.349858085744394, -23.940410936656665]], "type": "LineString"}, "id": "30", "properties": {"category": "secundaria", "depth_downstream_m": 1.2, "depth_upstream_m": 1.2, "design_slope_pct": 5.4241, "diameter_mm": 100, "edge_id": "SE_27_46", "flow_ls": 0.06, "from_cluster": 27, "length_m": 1255.709, "material": "PVC Ocre", "natural_slope_pct": 5.4241, "needs_pump": false, "raw_length_m": 1141.554, "shear_pa": 13.3026, "to_cluster": 46, "velocity_ms": 1.5317, "y_d_ratio": 0.005}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.363099773676055, -23.930489614717597], [-46.36517371587971, -23.930794670049938]], "type": "LineString"}, "id": "31", "properties": {"category": "secundaria", "depth_downstream_m": 1.3716, "depth_upstream_m": 1.2, "design_slope_pct": 0.3, "diameter_mm": 250, "edge_id": "SE_28_49", "flow_ls": 0.788, "from_cluster": 28, "length_m": 235.171, "material": "PVC Ocre", "natural_slope_pct": 0.2197, "needs_pump": true, "raw_length_m": 213.792, "shear_pa": 1.8394, "to_cluster": 49, "velocity_ms": 0.6635, "y_d_ratio": 0.0242}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.36517371587971, -23.930794670049938], [-46.36671158864827, -23.92960451002783]], "type": "LineString"}, "id": "32", "properties": {"category": "tronco", "depth_downstream_m": 1.5245, "depth_upstream_m": 1.2351, "design_slope_pct": 0.3, "diameter_mm": 250, "edge_id": "SE_49_1", "flow_ls": 1.8172, "from_cluster": 49, "length_m": 225.098, "material": "PVC Ocre", "natural_slope_pct": 0.1414, "needs_pump": true, "raw_length_m": 204.635, "shear_pa": 1.8394, "to_cluster": 1, "velocity_ms": 0.6635, "y_d_ratio": 0.0558}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.338865259109724, -23.937668749169887], [-46.34289954952704, -23.938889851728625]], "type": "LineString"}, "id": "33", "properties": {"category": "secundaria", "depth_downstream_m": 5.6798, "depth_upstream_m": 8.8627, "design_slope_pct": 0.3, "diameter_mm": 250, "edge_id": "SE_29_16", "flow_ls": 0.3408, "from_cluster": 29, "length_m": 475.546, "material": "PVC Ocre", "natural_slope_pct": -0.7362, "needs_pump": true, "raw_length_m": 432.314, "shear_pa": 1.8394, "to_cluster": 16, "velocity_ms": 0.6635, "y_d_ratio": 0.0105}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.367474915692945, -23.932019616433756], [-46.37478046048409, -23.935891184795885]], "type": "LineString"}, "id": "34", "properties": {"category": "secundaria", "depth_downstream_m": 2.8916, "depth_upstream_m": 2.0082, "design_slope_pct": 0.3, "diameter_mm": 250, "edge_id": "SE_30_9", "flow_ls": 0.5016, "from_cluster": 30, "length_m": 944.191, "material": "PVC Ocre", "natural_slope_pct": 0.1029, "needs_pump": true, "raw_length_m": 858.355, "shear_pa": 1.8394, "to_cluster": 9, "velocity_ms": 0.6635, "y_d_ratio": 0.0154}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.3557626820437, -23.965833557261835], [-46.353639477419115, -23.954108228156482]], "type": "LineString"}, "id": "35", "properties": {"category": "secundaria", "depth_downstream_m": 3.5216, "depth_upstream_m": 1.8942, "design_slope_pct": 0.3, "diameter_mm": 250, "edge_id": "SE_32_11", "flow_ls": 1.02, "from_cluster": 32, "length_m": 1447.941, "material": "PVC Ocre", "natural_slope_pct": 0.1236, "needs_pump": true, "raw_length_m": 1316.31, "shear_pa": 1.8394, "to_cluster": 11, "velocity_ms": 0.6635, "y_d_ratio": 0.0313}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.37869411352108, -23.9359581711136], [-46.382465550994795, -23.93857443927479]], "type": "LineString"}, "id": "36", "properties": {"category": "secundaria", "depth_downstream_m": 1.2, "depth_upstream_m": 1.2, "design_slope_pct": 1.2122, "diameter_mm": 100, "edge_id": "SE_33_13", "flow_ls": 0.4964, "from_cluster": 33, "length_m": 529.032, "material": "PVC Ocre", "natural_slope_pct": 1.2122, "needs_pump": false, "raw_length_m": 480.939, "shear_pa": 2.9729, "to_cluster": 13, "velocity_ms": 0.7241, "y_d_ratio": 0.0873}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.34048150187325, -23.935677983241384], [-46.34143334858396, -23.93711246284979]], "type": "LineString"}, "id": "37", "properties": {"category": "secundaria", "depth_downstream_m": 1.6936, "depth_upstream_m": 1.6291, "design_slope_pct": 0.3, "diameter_mm": 250, "edge_id": "SE_34_47", "flow_ls": 1.19, "from_cluster": 34, "length_m": 204.672, "material": "PVC Ocre", "natural_slope_pct": 0.0347, "needs_pump": true, "raw_length_m": 186.065, "shear_pa": 1.8394, "to_cluster": 47, "velocity_ms": 0.6635, "y_d_ratio": 0.0365}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.34143334858396, -23.93711246284979], [-46.34289954952704, -23.938889851728625]], "type": "LineString"}, "id": "38", "properties": {"category": "secundaria", "depth_downstream_m": 2.2056, "depth_upstream_m": 2.4701, "design_slope_pct": 0.3, "diameter_mm": 250, "edge_id": "SE_47_16", "flow_ls": 1.3902, "from_cluster": 47, "length_m": 271.705, "material": "PVC Ocre", "natural_slope_pct": -0.1071, "needs_pump": true, "raw_length_m": 247.005, "shear_pa": 1.8394, "to_cluster": 16, "velocity_ms": 0.6635, "y_d_ratio": 0.0427}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.35757042057822, -23.96017869116893], [-46.353639477419115, -23.954108228156482]], "type": "LineString"}, "id": "39", "properties": {"category": "secundaria", "depth_downstream_m": 3.3348, "depth_upstream_m": 3.1227, "design_slope_pct": 0.3, "diameter_mm": 250, "edge_id": "SE_35_11", "flow_ls": 0.6788, "from_cluster": 35, "length_m": 860.494, "material": "PVC Ocre", "natural_slope_pct": 0.0271, "needs_pump": true, "raw_length_m": 782.268, "shear_pa": 1.8394, "to_cluster": 11, "velocity_ms": 0.6635, "y_d_ratio": 0.0208}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.36253339405225, -23.940417953395237], [-46.358974699126414, -23.938525557100743]], "type": "LineString"}, "id": "40", "properties": {"category": "secundaria", "depth_downstream_m": 1.2, "depth_upstream_m": 1.2, "design_slope_pct": 1.1359, "diameter_mm": 100, "edge_id": "SE_37_14", "flow_ls": 0.12, "from_cluster": 37, "length_m": 460.314, "material": "PVC Ocre", "natural_slope_pct": 1.1359, "needs_pump": false, "raw_length_m": 418.468, "shear_pa": 2.7859, "to_cluster": 14, "velocity_ms": 0.701, "y_d_ratio": 0.0218}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.356658266251074, -23.96386605614389], [-46.353639477419115, -23.954108228156482]], "type": "LineString"}, "id": "41", "properties": {"category": "secundaria", "depth_downstream_m": 3.2468, "depth_upstream_m": 1.9234, "design_slope_pct": 0.3, "diameter_mm": 250, "edge_id": "SE_39_11", "flow_ls": 0.6024, "from_cluster": 39, "length_m": 1235.738, "material": "PVC Ocre", "natural_slope_pct": 0.1178, "needs_pump": true, "raw_length_m": 1123.398, "shear_pa": 1.8394, "to_cluster": 11, "velocity_ms": 0.6635, "y_d_ratio": 0.0185}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.333697104098846, -23.940167017841983], [-46.32740085248422, -23.940164381287858]], "type": "LineString"}, "id": "42", "properties": {"category": "secundaria", "depth_downstream_m": 68.2827, "depth_upstream_m": 133.4429, "design_slope_pct": 0.3, "diameter_mm": 250, "edge_id": "SE_40_18", "flow_ls": 0.2264, "from_cluster": 40, "length_m": 704.923, "material": "PVC Ocre", "natural_slope_pct": -10.1679, "needs_pump": true, "raw_length_m": 640.839, "shear_pa": 1.8394, "to_cluster": 18, "velocity_ms": 0.6635, "y_d_ratio": 0.007}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.3518651982189, -23.952672089582], [-46.354750223598835, -23.94419551213631]], "type": "LineString"}, "id": "43", "properties": {"category": "secundaria", "depth_downstream_m": 1.2, "depth_upstream_m": 1.2, "design_slope_pct": 0.9343, "diameter_mm": 150, "edge_id": "SE_41_20", "flow_ls": 0.3216, "from_cluster": 41, "length_m": 1081.895, "material": "PVC Ocre", "natural_slope_pct": 0.9343, "needs_pump": false, "raw_length_m": 983.54, "shear_pa": 3.4369, "to_cluster": 20, "velocity_ms": 0.833, "y_d_ratio": 0.0218}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.319234131760815, -23.939004638840398], [-46.32740085248422, -23.940164381287858]], "type": "LineString"}, "id": "44", "properties": {"category": "secundaria", "depth_downstream_m": 3.8713, "depth_upstream_m": 4.0193, "design_slope_pct": 0.3, "diameter_mm": 250, "edge_id": "SE_42_18", "flow_ls": 0.09, "from_cluster": 42, "length_m": 925.191, "material": "PVC Ocre", "natural_slope_pct": -0.0176, "needs_pump": true, "raw_length_m": 841.082, "shear_pa": 1.8394, "to_cluster": 18, "velocity_ms": 0.6635, "y_d_ratio": 0.0028}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.34318631650108, -23.933427635980138], [-46.343376541926574, -23.93539107047321]], "type": "LineString"}, "id": "45", "properties": {"category": "secundaria", "depth_downstream_m": 2.7724, "depth_upstream_m": 3.69, "design_slope_pct": 0.3, "diameter_mm": 250, "edge_id": "SE_43_21", "flow_ls": 0.6788, "from_cluster": 43, "length_m": 240.117, "material": "PVC Ocre", "natural_slope_pct": -0.4203, "needs_pump": true, "raw_length_m": 218.288, "shear_pa": 1.8394, "to_cluster": 21, "velocity_ms": 0.6635, "y_d_ratio": 0.0208}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.338542538463464, -23.93363297990828], [-46.34048150187325, -23.935677983241384]], "type": "LineString"}, "id": "46", "properties": {"category": "secundaria", "depth_downstream_m": 6.2168, "depth_upstream_m": 10.3324, "design_slope_pct": 0.3, "diameter_mm": 250, "edge_id": "SE_44_34", "flow_ls": 0.608, "from_cluster": 44, "length_m": 330.43, "material": "PVC Ocre", "natural_slope_pct": -1.3701, "needs_pump": true, "raw_length_m": 300.391, "shear_pa": 1.8394, "to_cluster": 34, "velocity_ms": 0.6635, "y_d_ratio": 0.0187}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.3950142889247, -23.923497420126214], [-46.382465550994795, -23.93857443927479]], "type": "LineString"}, "id": "47", "properties": {"category": "secundaria", "depth_downstream_m": 2.6455, "depth_upstream_m": 1.2, "design_slope_pct": 0.3, "diameter_mm": 250, "edge_id": "SE_45_13", "flow_ls": 0.3764, "from_cluster": 45, "length_m": 2312.427, "material": "PVC Ocre", "natural_slope_pct": 0.2312, "needs_pump": true, "raw_length_m": 2102.206, "shear_pa": 1.8394, "to_cluster": 13, "velocity_ms": 0.6635, "y_d_ratio": 0.0116}, "type": "Feature"}, {"geometry": {"coordinates": [[-46.34040872422166, -23.93147413173534], [-46.34318631650108, -23.933427635980138]], "type": "LineString"}, "id": "48", "properties": {"category": "secundaria", "depth_downstream_m": 2.4646, "depth_upstream_m": 2.6612, "design_slope_pct": 0.3, "diameter_mm": 250, "edge_id": "SE_48_43", "flow_ls": 0.7632, "from_cluster": 48, "length_m": 391.592, "material": "PVC Ocre", "natural_slope_pct": -0.0552, "needs_pump": true, "raw_length_m": 355.993, "shear_pa": 1.8394, "to_cluster": 43, "velocity_ms": 0.6635, "y_d_ratio": 0.0234}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_63b27fd5dc1fbedbf66da49cdcdf33c8.addTo(map_2772347713465779789bdd70b3d0969a);
+        
+    
+            var circle_marker_59d8f0d32125124b807f35c35c613ce4 = L.circleMarker(
+                [-23.962149363529047, -46.357133658621756],
+                {"bubblingMouseEvents": true, "color": "#33a02c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#33a02c", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_2772347713465779789bdd70b3d0969a);
+        
+    
+        var popup_d66057959ec9fe8472a4a110b0cdae26 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6dc4ab7cddaf69f44a984819a679e434 = $(`<div id="html_6dc4ab7cddaf69f44a984819a679e434" style="width: 100.0%; height: 100.0%;">Booster 2</div>`)[0];
+                popup_d66057959ec9fe8472a4a110b0cdae26.setContent(html_6dc4ab7cddaf69f44a984819a679e434);
+            
+        
+
+        circle_marker_59d8f0d32125124b807f35c35c613ce4.bindPopup(popup_d66057959ec9fe8472a4a110b0cdae26)
+        ;
+
+        
+    
+    
+            var circle_marker_63e6896f4415add6d2517ef6b2b3be6e = L.circleMarker(
+                [-23.940635842099613, -46.32289840612799],
+                {"bubblingMouseEvents": true, "color": "#33a02c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#33a02c", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_2772347713465779789bdd70b3d0969a);
+        
+    
+        var popup_b64f331b563b7aeed2e6c9692c0193c3 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0228aadd6444218343aad7053e3f1b0c = $(`<div id="html_0228aadd6444218343aad7053e3f1b0c" style="width: 100.0%; height: 100.0%;">Booster 7</div>`)[0];
+                popup_b64f331b563b7aeed2e6c9692c0193c3.setContent(html_0228aadd6444218343aad7053e3f1b0c);
+            
+        
+
+        circle_marker_63e6896f4415add6d2517ef6b2b3be6e.bindPopup(popup_b64f331b563b7aeed2e6c9692c0193c3)
+        ;
+
+        
+    
+    
+            var circle_marker_04491ccad358cccf17c72fd6754131eb = L.circleMarker(
+                [-23.965048273160082, -46.35430036078793],
+                {"bubblingMouseEvents": true, "color": "#33a02c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#33a02c", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_2772347713465779789bdd70b3d0969a);
+        
+    
+        var popup_e0d7158e5de2acb578bbdb217d67f4af = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_7a3ee92c9586e502c8c74e1c9f713801 = $(`<div id="html_7a3ee92c9586e502c8c74e1c9f713801" style="width: 100.0%; height: 100.0%;">Booster 15</div>`)[0];
+                popup_e0d7158e5de2acb578bbdb217d67f4af.setContent(html_7a3ee92c9586e502c8c74e1c9f713801);
+            
+        
+
+        circle_marker_04491ccad358cccf17c72fd6754131eb.bindPopup(popup_e0d7158e5de2acb578bbdb217d67f4af)
+        ;
+
+        
+    
+    
+            var circle_marker_4dbe5393ee850272a4f0ff66e332693e = L.circleMarker(
+                [-23.940164381287858, -46.32740085248422],
+                {"bubblingMouseEvents": true, "color": "#33a02c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#33a02c", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_2772347713465779789bdd70b3d0969a);
+        
+    
+        var popup_0236e95ca4032e6a373ea180444cacd8 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8e6525705900a5c98e596b412ec0d809 = $(`<div id="html_8e6525705900a5c98e596b412ec0d809" style="width: 100.0%; height: 100.0%;">Booster 18</div>`)[0];
+                popup_0236e95ca4032e6a373ea180444cacd8.setContent(html_8e6525705900a5c98e596b412ec0d809);
+            
+        
+
+        circle_marker_4dbe5393ee850272a4f0ff66e332693e.bindPopup(popup_0236e95ca4032e6a373ea180444cacd8)
+        ;
+
+        
+    
+    
+            var circle_marker_77d9668618348a450e75b8227697ab4c = L.circleMarker(
+                [-23.965833557261835, -46.3557626820437],
+                {"bubblingMouseEvents": true, "color": "#33a02c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#33a02c", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_2772347713465779789bdd70b3d0969a);
+        
+    
+        var popup_eb52684e07c8f40616bd0c057199d909 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_37b4492d16cc8ffe8afa123b51e7314d = $(`<div id="html_37b4492d16cc8ffe8afa123b51e7314d" style="width: 100.0%; height: 100.0%;">Booster 32</div>`)[0];
+                popup_eb52684e07c8f40616bd0c057199d909.setContent(html_37b4492d16cc8ffe8afa123b51e7314d);
+            
+        
+
+        circle_marker_77d9668618348a450e75b8227697ab4c.bindPopup(popup_eb52684e07c8f40616bd0c057199d909)
+        ;
+
+        
+    
+    
+            var circle_marker_d3a82cfa8ddb419b56d55e785d652345 = L.circleMarker(
+                [-23.96017869116893, -46.35757042057822],
+                {"bubblingMouseEvents": true, "color": "#33a02c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#33a02c", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_2772347713465779789bdd70b3d0969a);
+        
+    
+        var popup_ba170d02d3a9d9e341fdd2da12c89058 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_31094efa1f21663b377e8f68719f7436 = $(`<div id="html_31094efa1f21663b377e8f68719f7436" style="width: 100.0%; height: 100.0%;">Booster 35</div>`)[0];
+                popup_ba170d02d3a9d9e341fdd2da12c89058.setContent(html_31094efa1f21663b377e8f68719f7436);
+            
+        
+
+        circle_marker_d3a82cfa8ddb419b56d55e785d652345.bindPopup(popup_ba170d02d3a9d9e341fdd2da12c89058)
+        ;
+
+        
+    
+    
+            var circle_marker_a0d8bf0b8711dae26000eee379f40abc = L.circleMarker(
+                [-23.96386605614389, -46.356658266251074],
+                {"bubblingMouseEvents": true, "color": "#33a02c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#33a02c", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_2772347713465779789bdd70b3d0969a);
+        
+    
+        var popup_cdf6c98befc5a2aaa8f2563d0f2c50cc = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ba322c7821bcfa7803c890f34b3bbc99 = $(`<div id="html_ba322c7821bcfa7803c890f34b3bbc99" style="width: 100.0%; height: 100.0%;">Booster 39</div>`)[0];
+                popup_cdf6c98befc5a2aaa8f2563d0f2c50cc.setContent(html_ba322c7821bcfa7803c890f34b3bbc99);
+            
+        
+
+        circle_marker_a0d8bf0b8711dae26000eee379f40abc.bindPopup(popup_cdf6c98befc5a2aaa8f2563d0f2c50cc)
+        ;
+
+        
+    
+    
+            var circle_marker_2f0870e48c80a4a0f99c2d03b8a1515d = L.circleMarker(
+                [-23.939004638840398, -46.319234131760815],
+                {"bubblingMouseEvents": true, "color": "#33a02c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#33a02c", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_2772347713465779789bdd70b3d0969a);
+        
+    
+        var popup_aa3e06f1a883fd3f604f3edd03c84c16 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_90e59a2ccb3dd53ab2835a1f1ff4710a = $(`<div id="html_90e59a2ccb3dd53ab2835a1f1ff4710a" style="width: 100.0%; height: 100.0%;">Booster 42</div>`)[0];
+                popup_aa3e06f1a883fd3f604f3edd03c84c16.setContent(html_90e59a2ccb3dd53ab2835a1f1ff4710a);
+            
+        
+
+        circle_marker_2f0870e48c80a4a0f99c2d03b8a1515d.bindPopup(popup_aa3e06f1a883fd3f604f3edd03c84c16)
+        ;
+
+        
+    
+    
+            var circle_marker_76c559f85194f6147b52e5a6d85d449e = L.circleMarker(
+                [-23.938805870395097, -46.34534864929576],
+                {"bubblingMouseEvents": true, "color": "#6a3d9a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#6a3d9a", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_2772347713465779789bdd70b3d0969a);
+        
+    
+        var popup_46aa5389afcc835e3606c08bbe4e1b62 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_9ffcc7df3d2fc0410a8dff3b13a9b1df = $(`<div id="html_9ffcc7df3d2fc0410a8dff3b13a9b1df" style="width: 100.0%; height: 100.0%;">EEE 36</div>`)[0];
+                popup_46aa5389afcc835e3606c08bbe4e1b62.setContent(html_9ffcc7df3d2fc0410a8dff3b13a9b1df);
+            
+        
+
+        circle_marker_76c559f85194f6147b52e5a6d85d449e.bindPopup(popup_46aa5389afcc835e3606c08bbe4e1b62)
+        ;
+
+        
+    
+    
+            var circle_marker_042b3a7daa69655f4edc500c596668fb = L.circleMarker(
+                [-23.940410936656665, -46.349858085744394],
+                {"bubblingMouseEvents": true, "color": "#6a3d9a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#6a3d9a", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_2772347713465779789bdd70b3d0969a);
+        
+    
+        var popup_34b15c6314338b2b1dbe470feb921d77 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_12891ecd82f761ba33d90413ccfe9180 = $(`<div id="html_12891ecd82f761ba33d90413ccfe9180" style="width: 100.0%; height: 100.0%;">EEE 46</div>`)[0];
+                popup_34b15c6314338b2b1dbe470feb921d77.setContent(html_12891ecd82f761ba33d90413ccfe9180);
+            
+        
+
+        circle_marker_042b3a7daa69655f4edc500c596668fb.bindPopup(popup_34b15c6314338b2b1dbe470feb921d77)
+        ;
+
+        
+    
+    
+            var circle_marker_55186ed53ff2a5fba9e7538c961896de = L.circleMarker(
+                [-23.944593171556054, -46.36502929302011],
+                {"bubblingMouseEvents": true, "color": "#6a3d9a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#6a3d9a", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_2772347713465779789bdd70b3d0969a);
+        
+    
+        var popup_bbacb970e3ff09131d35333585cd5dba = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_65a0aaebba09cf3faf3d86d5ac3736a0 = $(`<div id="html_65a0aaebba09cf3faf3d86d5ac3736a0" style="width: 100.0%; height: 100.0%;">EEE 26</div>`)[0];
+                popup_bbacb970e3ff09131d35333585cd5dba.setContent(html_65a0aaebba09cf3faf3d86d5ac3736a0);
+            
+        
+
+        circle_marker_55186ed53ff2a5fba9e7538c961896de.bindPopup(popup_bbacb970e3ff09131d35333585cd5dba)
+        ;
+
+        
+    
+    
+            var circle_marker_cb8d06e1e28247b1281692e69e09725b = L.circleMarker(
+                [-23.92960451002783, -46.36671158864827],
+                {"bubblingMouseEvents": true, "color": "#6a3d9a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#6a3d9a", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_2772347713465779789bdd70b3d0969a);
+        
+    
+        var popup_65e1b0a349b27bc486e3fcb6e12b4434 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2095e5ec4bfc6edb473bba8863c4ea6c = $(`<div id="html_2095e5ec4bfc6edb473bba8863c4ea6c" style="width: 100.0%; height: 100.0%;">EEE 1</div>`)[0];
+                popup_65e1b0a349b27bc486e3fcb6e12b4434.setContent(html_2095e5ec4bfc6edb473bba8863c4ea6c);
+            
+        
+
+        circle_marker_cb8d06e1e28247b1281692e69e09725b.bindPopup(popup_65e1b0a349b27bc486e3fcb6e12b4434)
+        ;
+
+        
+    
+    
+            var circle_marker_317b6addf74743873d017597e6daef31 = L.circleMarker(
+                [-23.962149363529047, -46.357133658621756],
+                {"bubblingMouseEvents": true, "color": "#6a3d9a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#6a3d9a", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_2772347713465779789bdd70b3d0969a);
+        
+    
+        var popup_14f36e6c45a9887ac6ea1ced88ee7333 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_392c68d933a9d221a7365c2666246e73 = $(`<div id="html_392c68d933a9d221a7365c2666246e73" style="width: 100.0%; height: 100.0%;">EEE 2</div>`)[0];
+                popup_14f36e6c45a9887ac6ea1ced88ee7333.setContent(html_392c68d933a9d221a7365c2666246e73);
+            
+        
+
+        circle_marker_317b6addf74743873d017597e6daef31.bindPopup(popup_14f36e6c45a9887ac6ea1ced88ee7333)
+        ;
+
+        
+    
+    
+            var circle_marker_d918448986284ac3aac5d016c443d8f7 = L.circleMarker(
+                [-23.922502365903284, -46.39401409598809],
+                {"bubblingMouseEvents": true, "color": "#6a3d9a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#6a3d9a", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_2772347713465779789bdd70b3d0969a);
+        
+    
+        var popup_a9ca73b064ac8b1e6ff9038c85b58363 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0b98909c4dee7bb9b1d8c4a736a8df33 = $(`<div id="html_0b98909c4dee7bb9b1d8c4a736a8df33" style="width: 100.0%; height: 100.0%;">EEE 3</div>`)[0];
+                popup_a9ca73b064ac8b1e6ff9038c85b58363.setContent(html_0b98909c4dee7bb9b1d8c4a736a8df33);
+            
+        
+
+        circle_marker_d918448986284ac3aac5d016c443d8f7.bindPopup(popup_a9ca73b064ac8b1e6ff9038c85b58363)
+        ;
+
+        
+    
+    
+            var circle_marker_30fd40e14301f21027c7707f173101f9 = L.circleMarker(
+                [-23.940040681537685, -46.35311985831033],
+                {"bubblingMouseEvents": true, "color": "#6a3d9a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#6a3d9a", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_2772347713465779789bdd70b3d0969a);
+        
+    
+        var popup_3ae3f2241038764edd149c67724bdd42 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_cfa1a8a09eaad3731c86840a7ff8d2f6 = $(`<div id="html_cfa1a8a09eaad3731c86840a7ff8d2f6" style="width: 100.0%; height: 100.0%;">EEE 4</div>`)[0];
+                popup_3ae3f2241038764edd149c67724bdd42.setContent(html_cfa1a8a09eaad3731c86840a7ff8d2f6);
+            
+        
+
+        circle_marker_30fd40e14301f21027c7707f173101f9.bindPopup(popup_3ae3f2241038764edd149c67724bdd42)
+        ;
+
+        
+    
+    
+            var circle_marker_95ff3a941e1725dcc8e2215dcde14002 = L.circleMarker(
+                [-23.98270305646144, -46.29451713631943],
+                {"bubblingMouseEvents": true, "color": "#6a3d9a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#6a3d9a", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_2772347713465779789bdd70b3d0969a);
+        
+    
+        var popup_29b8e06896c86d526165087f96f78b18 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5f0b699742d640a53322113d2d1dbba9 = $(`<div id="html_5f0b699742d640a53322113d2d1dbba9" style="width: 100.0%; height: 100.0%;">EEE 5</div>`)[0];
+                popup_29b8e06896c86d526165087f96f78b18.setContent(html_5f0b699742d640a53322113d2d1dbba9);
+            
+        
+
+        circle_marker_95ff3a941e1725dcc8e2215dcde14002.bindPopup(popup_29b8e06896c86d526165087f96f78b18)
+        ;
+
+        
+    
+    
+            var circle_marker_adbf56d6f7b57e7bd83b7f25a14db738 = L.circleMarker(
+                [-23.95578128483218, -46.327764175798855],
+                {"bubblingMouseEvents": true, "color": "#6a3d9a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#6a3d9a", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_2772347713465779789bdd70b3d0969a);
+        
+    
+        var popup_0c7f47230c2186b10e888255ff931e37 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8a7af2667772db5f079abd07459bb046 = $(`<div id="html_8a7af2667772db5f079abd07459bb046" style="width: 100.0%; height: 100.0%;">EEE 24</div>`)[0];
+                popup_0c7f47230c2186b10e888255ff931e37.setContent(html_8a7af2667772db5f079abd07459bb046);
+            
+        
+
+        circle_marker_adbf56d6f7b57e7bd83b7f25a14db738.bindPopup(popup_0c7f47230c2186b10e888255ff931e37)
+        ;
+
+        
+    
+    
+            var circle_marker_472b1192669ef004271963d21517d24c = L.circleMarker(
+                [-23.95663678253277, -46.348275199913424],
+                {"bubblingMouseEvents": true, "color": "#6a3d9a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#6a3d9a", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_2772347713465779789bdd70b3d0969a);
+        
+    
+        var popup_835bb5521f306d3a57a907583d14d3b2 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f31d39b01ee0ad8d1b91303204b7f8cb = $(`<div id="html_f31d39b01ee0ad8d1b91303204b7f8cb" style="width: 100.0%; height: 100.0%;">EEE 19</div>`)[0];
+                popup_835bb5521f306d3a57a907583d14d3b2.setContent(html_f31d39b01ee0ad8d1b91303204b7f8cb);
+            
+        
+
+        circle_marker_472b1192669ef004271963d21517d24c.bindPopup(popup_835bb5521f306d3a57a907583d14d3b2)
+        ;
+
+        
+    
+    
+            var circle_marker_fc4d312d2ce43e34c70ea46c0f3bab55 = L.circleMarker(
+                [-23.927995461475554, -46.38535897302933],
+                {"bubblingMouseEvents": true, "color": "#6a3d9a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#6a3d9a", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_2772347713465779789bdd70b3d0969a);
+        
+    
+        var popup_d66b2371015d76c125ee40d00fdf3333 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_87c6a3207e14747d9837cdd0d42dc633 = $(`<div id="html_87c6a3207e14747d9837cdd0d42dc633" style="width: 100.0%; height: 100.0%;">EEE 6</div>`)[0];
+                popup_d66b2371015d76c125ee40d00fdf3333.setContent(html_87c6a3207e14747d9837cdd0d42dc633);
+            
+        
+
+        circle_marker_fc4d312d2ce43e34c70ea46c0f3bab55.bindPopup(popup_d66b2371015d76c125ee40d00fdf3333)
+        ;
+
+        
+    
+    
+            var circle_marker_53bbec5deebf45ed0247afb97ef8c551 = L.circleMarker(
+                [-23.930552213196076, -46.37937030665536],
+                {"bubblingMouseEvents": true, "color": "#6a3d9a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#6a3d9a", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_2772347713465779789bdd70b3d0969a);
+        
+    
+        var popup_be3a9e0954ad554b9f7a0d531b3474b5 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_af5c7074111fd78bf4d927c29be1d047 = $(`<div id="html_af5c7074111fd78bf4d927c29be1d047" style="width: 100.0%; height: 100.0%;">EEE 23</div>`)[0];
+                popup_be3a9e0954ad554b9f7a0d531b3474b5.setContent(html_af5c7074111fd78bf4d927c29be1d047);
+            
+        
+
+        circle_marker_53bbec5deebf45ed0247afb97ef8c551.bindPopup(popup_be3a9e0954ad554b9f7a0d531b3474b5)
+        ;
+
+        
+    
+    
+            var circle_marker_96054a12e1a7d424a097c79286ad5ab5 = L.circleMarker(
+                [-23.940635842099613, -46.32289840612799],
+                {"bubblingMouseEvents": true, "color": "#6a3d9a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#6a3d9a", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_2772347713465779789bdd70b3d0969a);
+        
+    
+        var popup_316ef83eaf9f8a84ed29be815890716c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8498b86d64a475f87bde865f428e816e = $(`<div id="html_8498b86d64a475f87bde865f428e816e" style="width: 100.0%; height: 100.0%;">EEE 7</div>`)[0];
+                popup_316ef83eaf9f8a84ed29be815890716c.setContent(html_8498b86d64a475f87bde865f428e816e);
+            
+        
+
+        circle_marker_96054a12e1a7d424a097c79286ad5ab5.bindPopup(popup_316ef83eaf9f8a84ed29be815890716c)
+        ;
+
+        
+    
+    
+            var circle_marker_ac94db53321f7c37bbe6e68442d59b0f = L.circleMarker(
+                [-23.932586998236207, -46.35124814733733],
+                {"bubblingMouseEvents": true, "color": "#6a3d9a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#6a3d9a", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_2772347713465779789bdd70b3d0969a);
+        
+    
+        var popup_1f163a445ffd49b0d12122edaff1bf1a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1b73c96c82cce38ed67972f44ecd92f0 = $(`<div id="html_1b73c96c82cce38ed67972f44ecd92f0" style="width: 100.0%; height: 100.0%;">EEE 8</div>`)[0];
+                popup_1f163a445ffd49b0d12122edaff1bf1a.setContent(html_1b73c96c82cce38ed67972f44ecd92f0);
+            
+        
+
+        circle_marker_ac94db53321f7c37bbe6e68442d59b0f.bindPopup(popup_1f163a445ffd49b0d12122edaff1bf1a)
+        ;
+
+        
+    
+    
+            var circle_marker_e33eb7bdffa42e9ba24b532164b6e2c8 = L.circleMarker(
+                [-23.934169499734637, -46.350458483213515],
+                {"bubblingMouseEvents": true, "color": "#6a3d9a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#6a3d9a", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_2772347713465779789bdd70b3d0969a);
+        
+    
+        var popup_9ebc4ee157794681db867fbe0cbae17d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_04677f237614703f46ed63bab88bce1e = $(`<div id="html_04677f237614703f46ed63bab88bce1e" style="width: 100.0%; height: 100.0%;">EEE 38</div>`)[0];
+                popup_9ebc4ee157794681db867fbe0cbae17d.setContent(html_04677f237614703f46ed63bab88bce1e);
+            
+        
+
+        circle_marker_e33eb7bdffa42e9ba24b532164b6e2c8.bindPopup(popup_9ebc4ee157794681db867fbe0cbae17d)
+        ;
+
+        
+    
+    
+            var circle_marker_d5b0700098c6617c088c813a7ff00ebe = L.circleMarker(
+                [-23.962808087835956, -46.30814566147232],
+                {"bubblingMouseEvents": true, "color": "#6a3d9a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#6a3d9a", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_2772347713465779789bdd70b3d0969a);
+        
+    
+        var popup_d47efaeada0d7fd638890202489c7c6c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_89c013825e85107c44fb4c5400c0e981 = $(`<div id="html_89c013825e85107c44fb4c5400c0e981" style="width: 100.0%; height: 100.0%;">EEE 10</div>`)[0];
+                popup_d47efaeada0d7fd638890202489c7c6c.setContent(html_89c013825e85107c44fb4c5400c0e981);
+            
+        
+
+        circle_marker_d5b0700098c6617c088c813a7ff00ebe.bindPopup(popup_d47efaeada0d7fd638890202489c7c6c)
+        ;
+
+        
+    
+    
+            var circle_marker_89e9ff5b2194e2156a84ca596525b4c9 = L.circleMarker(
+                [-23.932867266237977, -46.33987822282698],
+                {"bubblingMouseEvents": true, "color": "#6a3d9a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#6a3d9a", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_2772347713465779789bdd70b3d0969a);
+        
+    
+        var popup_725470a6fcd4ab3f449a19906b22ac4b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b2437d7b631a7b52b5e672545f21b349 = $(`<div id="html_b2437d7b631a7b52b5e672545f21b349" style="width: 100.0%; height: 100.0%;">EEE 12</div>`)[0];
+                popup_725470a6fcd4ab3f449a19906b22ac4b.setContent(html_b2437d7b631a7b52b5e672545f21b349);
+            
+        
+
+        circle_marker_89e9ff5b2194e2156a84ca596525b4c9.bindPopup(popup_725470a6fcd4ab3f449a19906b22ac4b)
+        ;
+
+        
+    
+    
+            var circle_marker_9dc48314a043907ae27f58bdb8d3ac4b = L.circleMarker(
+                [-23.965048273160082, -46.35430036078793],
+                {"bubblingMouseEvents": true, "color": "#6a3d9a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#6a3d9a", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_2772347713465779789bdd70b3d0969a);
+        
+    
+        var popup_a8736f90b4e52a7c7cf36ae4744c22bf = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e8821980958744e800f3b3cab3743d62 = $(`<div id="html_e8821980958744e800f3b3cab3743d62" style="width: 100.0%; height: 100.0%;">EEE 15</div>`)[0];
+                popup_a8736f90b4e52a7c7cf36ae4744c22bf.setContent(html_e8821980958744e800f3b3cab3743d62);
+            
+        
+
+        circle_marker_9dc48314a043907ae27f58bdb8d3ac4b.bindPopup(popup_a8736f90b4e52a7c7cf36ae4744c22bf)
+        ;
+
+        
+    
+    
+            var circle_marker_ad419c3bb83c5c3f1ee71c6048c7575a = L.circleMarker(
+                [-23.92054567444612, -46.392509575953774],
+                {"bubblingMouseEvents": true, "color": "#6a3d9a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#6a3d9a", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_2772347713465779789bdd70b3d0969a);
+        
+    
+        var popup_2de5b4804523c96db90f54c7ee775507 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_9d7dd9531478def720de921114b1af58 = $(`<div id="html_9d7dd9531478def720de921114b1af58" style="width: 100.0%; height: 100.0%;">EEE 22</div>`)[0];
+                popup_2de5b4804523c96db90f54c7ee775507.setContent(html_9d7dd9531478def720de921114b1af58);
+            
+        
+
+        circle_marker_ad419c3bb83c5c3f1ee71c6048c7575a.bindPopup(popup_2de5b4804523c96db90f54c7ee775507)
+        ;
+
+        
+    
+    
+            var circle_marker_1a21867a832dbe2ece1b83d1bc4be688 = L.circleMarker(
+                [-23.930489614717597, -46.363099773676055],
+                {"bubblingMouseEvents": true, "color": "#6a3d9a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#6a3d9a", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_2772347713465779789bdd70b3d0969a);
+        
+    
+        var popup_82be7c8fb1a1a7fca40e6027c5432cc2 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_226c777d6c63255972a536924d0ab519 = $(`<div id="html_226c777d6c63255972a536924d0ab519" style="width: 100.0%; height: 100.0%;">EEE 28</div>`)[0];
+                popup_82be7c8fb1a1a7fca40e6027c5432cc2.setContent(html_226c777d6c63255972a536924d0ab519);
+            
+        
+
+        circle_marker_1a21867a832dbe2ece1b83d1bc4be688.bindPopup(popup_82be7c8fb1a1a7fca40e6027c5432cc2)
+        ;
+
+        
+    
+    
+            var circle_marker_296a331b1df6148da4dd36ca4b90c695 = L.circleMarker(
+                [-23.930794670049938, -46.36517371587971],
+                {"bubblingMouseEvents": true, "color": "#6a3d9a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#6a3d9a", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_2772347713465779789bdd70b3d0969a);
+        
+    
+        var popup_c0df213da1f50d595d328ada8eb7406f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1405e98935762c282d1ab1288fdcc0c4 = $(`<div id="html_1405e98935762c282d1ab1288fdcc0c4" style="width: 100.0%; height: 100.0%;">EEE 49</div>`)[0];
+                popup_c0df213da1f50d595d328ada8eb7406f.setContent(html_1405e98935762c282d1ab1288fdcc0c4);
+            
+        
+
+        circle_marker_296a331b1df6148da4dd36ca4b90c695.bindPopup(popup_c0df213da1f50d595d328ada8eb7406f)
+        ;
+
+        
+    
+    
+            var circle_marker_e1c27da8cdb4d4acb49442ec1728ef1c = L.circleMarker(
+                [-23.937668749169887, -46.338865259109724],
+                {"bubblingMouseEvents": true, "color": "#6a3d9a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#6a3d9a", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_2772347713465779789bdd70b3d0969a);
+        
+    
+        var popup_08ee532c61dfa049740272b5a11ff244 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f9af0288d3f8e6a8bc96e0ebf1bcc2f2 = $(`<div id="html_f9af0288d3f8e6a8bc96e0ebf1bcc2f2" style="width: 100.0%; height: 100.0%;">EEE 29</div>`)[0];
+                popup_08ee532c61dfa049740272b5a11ff244.setContent(html_f9af0288d3f8e6a8bc96e0ebf1bcc2f2);
+            
+        
+
+        circle_marker_e1c27da8cdb4d4acb49442ec1728ef1c.bindPopup(popup_08ee532c61dfa049740272b5a11ff244)
+        ;
+
+        
+    
+    
+            var circle_marker_a6d56acc02a1b3400ae21720e261852b = L.circleMarker(
+                [-23.932019616433756, -46.367474915692945],
+                {"bubblingMouseEvents": true, "color": "#6a3d9a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#6a3d9a", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_2772347713465779789bdd70b3d0969a);
+        
+    
+        var popup_d6655ba9e63f446445d3ce54901122fc = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_54caf2a1e12bc19f19cd69f44e8fac27 = $(`<div id="html_54caf2a1e12bc19f19cd69f44e8fac27" style="width: 100.0%; height: 100.0%;">EEE 30</div>`)[0];
+                popup_d6655ba9e63f446445d3ce54901122fc.setContent(html_54caf2a1e12bc19f19cd69f44e8fac27);
+            
+        
+
+        circle_marker_a6d56acc02a1b3400ae21720e261852b.bindPopup(popup_d6655ba9e63f446445d3ce54901122fc)
+        ;
+
+        
+    
+    
+            var circle_marker_90e462e6a2e92e748abae700de9d2eda = L.circleMarker(
+                [-23.965833557261835, -46.3557626820437],
+                {"bubblingMouseEvents": true, "color": "#6a3d9a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#6a3d9a", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_2772347713465779789bdd70b3d0969a);
+        
+    
+        var popup_5bfe10a959cce07b153a82064c08d0d0 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_460275c9f3e546a710c91ab1531131df = $(`<div id="html_460275c9f3e546a710c91ab1531131df" style="width: 100.0%; height: 100.0%;">EEE 32</div>`)[0];
+                popup_5bfe10a959cce07b153a82064c08d0d0.setContent(html_460275c9f3e546a710c91ab1531131df);
+            
+        
+
+        circle_marker_90e462e6a2e92e748abae700de9d2eda.bindPopup(popup_5bfe10a959cce07b153a82064c08d0d0)
+        ;
+
+        
+    
+    
+            var circle_marker_15a05b2df4eeb9dca865750962d43d98 = L.circleMarker(
+                [-23.935677983241384, -46.34048150187325],
+                {"bubblingMouseEvents": true, "color": "#6a3d9a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#6a3d9a", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_2772347713465779789bdd70b3d0969a);
+        
+    
+        var popup_bc13fc33cc806ef9459167eaaca9c08a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c14b2e6bd132cfd1b2a2d5ea885b7cd0 = $(`<div id="html_c14b2e6bd132cfd1b2a2d5ea885b7cd0" style="width: 100.0%; height: 100.0%;">EEE 34</div>`)[0];
+                popup_bc13fc33cc806ef9459167eaaca9c08a.setContent(html_c14b2e6bd132cfd1b2a2d5ea885b7cd0);
+            
+        
+
+        circle_marker_15a05b2df4eeb9dca865750962d43d98.bindPopup(popup_bc13fc33cc806ef9459167eaaca9c08a)
+        ;
+
+        
+    
+    
+            var circle_marker_c04bc6a50397bd23426e3dbb82bbb18c = L.circleMarker(
+                [-23.93711246284979, -46.34143334858396],
+                {"bubblingMouseEvents": true, "color": "#6a3d9a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#6a3d9a", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_2772347713465779789bdd70b3d0969a);
+        
+    
+        var popup_9956f5305c0bf47f5ee8dade2b3dd8f9 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e5e4539b5f5fd84bce88161c717c4d5c = $(`<div id="html_e5e4539b5f5fd84bce88161c717c4d5c" style="width: 100.0%; height: 100.0%;">EEE 47</div>`)[0];
+                popup_9956f5305c0bf47f5ee8dade2b3dd8f9.setContent(html_e5e4539b5f5fd84bce88161c717c4d5c);
+            
+        
+
+        circle_marker_c04bc6a50397bd23426e3dbb82bbb18c.bindPopup(popup_9956f5305c0bf47f5ee8dade2b3dd8f9)
+        ;
+
+        
+    
+    
+            var circle_marker_330fa399badb199ffb4fa3787d544c75 = L.circleMarker(
+                [-23.96017869116893, -46.35757042057822],
+                {"bubblingMouseEvents": true, "color": "#6a3d9a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#6a3d9a", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_2772347713465779789bdd70b3d0969a);
+        
+    
+        var popup_7bd83f99d10e393dfab6b23b561a552a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_297da8df949d556c4dd4b6e091c98c13 = $(`<div id="html_297da8df949d556c4dd4b6e091c98c13" style="width: 100.0%; height: 100.0%;">EEE 35</div>`)[0];
+                popup_7bd83f99d10e393dfab6b23b561a552a.setContent(html_297da8df949d556c4dd4b6e091c98c13);
+            
+        
+
+        circle_marker_330fa399badb199ffb4fa3787d544c75.bindPopup(popup_7bd83f99d10e393dfab6b23b561a552a)
+        ;
+
+        
+    
+    
+            var circle_marker_f8350fcf079895951475ca21069eee87 = L.circleMarker(
+                [-23.96386605614389, -46.356658266251074],
+                {"bubblingMouseEvents": true, "color": "#6a3d9a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#6a3d9a", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_2772347713465779789bdd70b3d0969a);
+        
+    
+        var popup_b7e5b03d060f5d00507fabb1657f69cf = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_77d3f7f8dcacfa9fa9684a16de433990 = $(`<div id="html_77d3f7f8dcacfa9fa9684a16de433990" style="width: 100.0%; height: 100.0%;">EEE 39</div>`)[0];
+                popup_b7e5b03d060f5d00507fabb1657f69cf.setContent(html_77d3f7f8dcacfa9fa9684a16de433990);
+            
+        
+
+        circle_marker_f8350fcf079895951475ca21069eee87.bindPopup(popup_b7e5b03d060f5d00507fabb1657f69cf)
+        ;
+
+        
+    
+    
+            var circle_marker_50ec1ce6b2b05533007be5311d29a318 = L.circleMarker(
+                [-23.940167017841983, -46.333697104098846],
+                {"bubblingMouseEvents": true, "color": "#6a3d9a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#6a3d9a", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_2772347713465779789bdd70b3d0969a);
+        
+    
+        var popup_fb46d9e5abdb7ee7f6e61f839f7138f7 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_eb69ac0d58c337bb267c4f7931293618 = $(`<div id="html_eb69ac0d58c337bb267c4f7931293618" style="width: 100.0%; height: 100.0%;">EEE 40</div>`)[0];
+                popup_fb46d9e5abdb7ee7f6e61f839f7138f7.setContent(html_eb69ac0d58c337bb267c4f7931293618);
+            
+        
+
+        circle_marker_50ec1ce6b2b05533007be5311d29a318.bindPopup(popup_fb46d9e5abdb7ee7f6e61f839f7138f7)
+        ;
+
+        
+    
+    
+            var circle_marker_34db39f9b596209624371b9eef597c3c = L.circleMarker(
+                [-23.939004638840398, -46.319234131760815],
+                {"bubblingMouseEvents": true, "color": "#6a3d9a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#6a3d9a", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_2772347713465779789bdd70b3d0969a);
+        
+    
+        var popup_b99afac9ba6e7d1adb8383b9fc39ebd1 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d4d6fa2915ebdb0d5034dfd4d1c8502e = $(`<div id="html_d4d6fa2915ebdb0d5034dfd4d1c8502e" style="width: 100.0%; height: 100.0%;">EEE 42</div>`)[0];
+                popup_b99afac9ba6e7d1adb8383b9fc39ebd1.setContent(html_d4d6fa2915ebdb0d5034dfd4d1c8502e);
+            
+        
+
+        circle_marker_34db39f9b596209624371b9eef597c3c.bindPopup(popup_b99afac9ba6e7d1adb8383b9fc39ebd1)
+        ;
+
+        
+    
+    
+            var circle_marker_03c27c4c4d5f6d5cdfdc9efa5bcbab56 = L.circleMarker(
+                [-23.933427635980138, -46.34318631650108],
+                {"bubblingMouseEvents": true, "color": "#6a3d9a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#6a3d9a", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_2772347713465779789bdd70b3d0969a);
+        
+    
+        var popup_02f243939dd9d4b824291f6a9a472e6b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6f342d4eb90361e7ef7ac3b4bd78a4ad = $(`<div id="html_6f342d4eb90361e7ef7ac3b4bd78a4ad" style="width: 100.0%; height: 100.0%;">EEE 43</div>`)[0];
+                popup_02f243939dd9d4b824291f6a9a472e6b.setContent(html_6f342d4eb90361e7ef7ac3b4bd78a4ad);
+            
+        
+
+        circle_marker_03c27c4c4d5f6d5cdfdc9efa5bcbab56.bindPopup(popup_02f243939dd9d4b824291f6a9a472e6b)
+        ;
+
+        
+    
+    
+            var circle_marker_c88f46e0e6bfa8d8bcfe2d8329022bcd = L.circleMarker(
+                [-23.93363297990828, -46.338542538463464],
+                {"bubblingMouseEvents": true, "color": "#6a3d9a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#6a3d9a", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_2772347713465779789bdd70b3d0969a);
+        
+    
+        var popup_99353a2e63e65519d2b0d08b650f7f0b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2e8a2f8b792a2de1bc3447e2094d26b7 = $(`<div id="html_2e8a2f8b792a2de1bc3447e2094d26b7" style="width: 100.0%; height: 100.0%;">EEE 44</div>`)[0];
+                popup_99353a2e63e65519d2b0d08b650f7f0b.setContent(html_2e8a2f8b792a2de1bc3447e2094d26b7);
+            
+        
+
+        circle_marker_c88f46e0e6bfa8d8bcfe2d8329022bcd.bindPopup(popup_99353a2e63e65519d2b0d08b650f7f0b)
+        ;
+
+        
+    
+    
+            var circle_marker_b6bed44e53707bcb0b87258f5922189c = L.circleMarker(
+                [-23.923497420126214, -46.3950142889247],
+                {"bubblingMouseEvents": true, "color": "#6a3d9a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#6a3d9a", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_2772347713465779789bdd70b3d0969a);
+        
+    
+        var popup_796e0739b2221aa007bf4632377c2f42 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_89cdfebcba358cde57a44c2bdf20bc4d = $(`<div id="html_89cdfebcba358cde57a44c2bdf20bc4d" style="width: 100.0%; height: 100.0%;">EEE 45</div>`)[0];
+                popup_796e0739b2221aa007bf4632377c2f42.setContent(html_89cdfebcba358cde57a44c2bdf20bc4d);
+            
+        
+
+        circle_marker_b6bed44e53707bcb0b87258f5922189c.bindPopup(popup_796e0739b2221aa007bf4632377c2f42)
+        ;
+
+        
+    
+    
+            var circle_marker_fdc8b646b78db0cbe8a5e7414190d6dd = L.circleMarker(
+                [-23.93147413173534, -46.34040872422166],
+                {"bubblingMouseEvents": true, "color": "#6a3d9a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#6a3d9a", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_2772347713465779789bdd70b3d0969a);
+        
+    
+        var popup_dbba162780bafdc92f1a0369faa63a03 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_95dddb8913f7d6bcc7b96b34d7a5d3ac = $(`<div id="html_95dddb8913f7d6bcc7b96b34d7a5d3ac" style="width: 100.0%; height: 100.0%;">EEE 48</div>`)[0];
+                popup_dbba162780bafdc92f1a0369faa63a03.setContent(html_95dddb8913f7d6bcc7b96b34d7a5d3ac);
+            
+        
+
+        circle_marker_fdc8b646b78db0cbe8a5e7414190d6dd.bindPopup(popup_dbba162780bafdc92f1a0369faa63a03)
+        ;
+
+        
+    
+    
+            var layer_control_3c4341cb6f1abeb2d9dac6e17acb0e6f_layers = {
+                base_layers : {
+                    "cartodbpositron" : tile_layer_ad678a0c40bf7aa721629efd527f26f0,
+                },
+                overlays :  {
+                    "Heatmap Poligonal" : geo_json_91a15da03dab72d5e23db9e2e5e9deeb,
+                    "Rede Agua" : geo_json_033991e6aaae78fad3b1a7ad7e85d211,
+                    "Rede Esgoto" : geo_json_63b27fd5dc1fbedbf66da49cdcdf33c8,
+                },
+            };
+            let layer_control_3c4341cb6f1abeb2d9dac6e17acb0e6f = L.control.layers(
+                layer_control_3c4341cb6f1abeb2d9dac6e17acb0e6f_layers.base_layers,
+                layer_control_3c4341cb6f1abeb2d9dac6e17acb0e6f_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": true,
+  "autoZIndex": true,
+}
+            ).addTo(map_2772347713465779789bdd70b3d0969a);
+
+        
+</script>
+</html>

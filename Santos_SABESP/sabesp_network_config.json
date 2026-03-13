@@ -1,0 +1,48 @@
+{
+  "project_name": "SABESP Santos - Pre-Projeto de Redes",
+  "municipality": "Santos",
+  "state": "SP",
+  "base_dir": "C:/Users/felip/Documents/Santos_SABESP",
+  "data": {
+    "gpkg_path": "ox nucleos.gpkg",
+    "nuclei_layer": "nucleos_enriquecido",
+    "geojson_path": "AREAS_IRREGULARES_ENRIQUECIDO.geojson",
+    "area_line_layer": "polylines",
+    "area_line_keyword": "AREA",
+    "target_crs": "EPSG:31983",
+    "optional_dem": null
+  },
+  "design": {
+    "target_connections": 1000,
+    "random_seed": 42,
+    "cluster_count": 50,
+    "nearest_neighbors": 6,
+    "area_buffer_m": 180.0,
+    "road_offset_m": 15.0,
+    "network_loss_factor": 1.1,
+    "min_depth_m": 1.2,
+    "max_depth_m": 6.0,
+    "min_sewer_slope_pct": 0.3,
+    "low_pressure_mca": 10.0,
+    "target_pressure_mca": 18.0,
+    "booster_radius_m": 500.0,
+    "demand_l_hab_day": 180.0,
+    "k1": 1.2,
+    "k2": 1.5,
+    "water_hazen_williams_c": 130.0,
+    "sewer_manning_n": 0.013,
+    "pump_efficiency": 0.7,
+    "growth_rate_pct_year": 1.5,
+    "design_life_years": 20
+  },
+  "output": {
+    "output_dir": "outputs/sabesp_network",
+    "create_pdf": true,
+    "create_docx": true,
+    "create_ifc": true,
+    "create_dxf": true,
+    "create_sqlite": true,
+    "create_interactive_html": true,
+    "create_plots": true
+  }
+}

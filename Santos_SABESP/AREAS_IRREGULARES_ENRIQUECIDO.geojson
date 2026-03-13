@@ -1,0 +1,1797 @@
+{
+  "type": "FeatureCollection",
+  "name": "areas_irregulares_enriquecido",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "urn:ogc:def:crs:EPSG::31983"
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          358185.0299248467,
+          7353751.853895377
+        ]
+      },
+      "properties": {
+        "TAG": "010444",
+        "NOME": "010444_Vila dos Criadores (Alemoa)",
+        "MUNICIPIO": "SANTOS",
+        "SETOR_ABST": "ST-ALEMOA",
+        "TAG_NUCLEO": "10444.0",
+        "NUCLEOSBSP": "Vila dos Criadores (Alemoa)",
+        "AGUA_REGULARIZAR": 904.0,
+        "ESGOTO_REGULARIZAR": 904.0,
+        "DOMIC_SBSP": 904.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          358565.9528449437,
+          7353131.409714241
+        ]
+      },
+      "properties": {
+        "TAG": "010476",
+        "NOME": "010476_Favela Piratininga",
+        "MUNICIPIO": "SANTOS",
+        "SETOR_ABST": "ST-JD. PIRATININGA",
+        "TAG_NUCLEO": "10476.0",
+        "NUCLEOSBSP": "Favela Piratininga",
+        "AGUA_REGULARIZAR": 33.0,
+        "ESGOTO_REGULARIZAR": 33.0,
+        "DOMIC_SBSP": 33.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          358999.791682027,
+          7353044.394876421
+        ]
+      },
+      "properties": {
+        "TAG": "010480",
+        "NOME": "010480_Caneleira IV CDHU",
+        "MUNICIPIO": "SANTOS",
+        "SETOR_ABST": "ST-CANELEIRA",
+        "TAG_NUCLEO": "10480.0",
+        "NUCLEOSBSP": "Caneleira IV CDHU",
+        "AGUA_REGULARIZAR": 264.0,
+        "ESGOTO_REGULARIZAR": 277.0,
+        "DOMIC_SBSP": 277.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          359218.5552173714,
+          7353123.865579342
+        ]
+      },
+      "properties": {
+        "TAG": "010498",
+        "NOME": "010498_REGULARIZADO_AG_ES (Jd. Bom Retiro - Sao Manoel)",
+        "MUNICIPIO": "SANTOS",
+        "SETOR_ABST": "ST-REGULARIZADO_AG_ES",
+        "TAG_NUCLEO": "10498.0",
+        "NUCLEOSBSP": "_REGULARIZADO_AG_ES (Jd. Bom Retiro - Sao Manoel)",
+        "AGUA_REGULARIZAR": 0.0,
+        "ESGOTO_REGULARIZAR": 0.0,
+        "DOMIC_SBSP": 0.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          359563.4078927939,
+          7352983.991262565
+        ]
+      },
+      "properties": {
+        "TAG": "010500",
+        "NOME": "010500_REGULARIZADO_AG_ES (Loteamento Sao Manoel)",
+        "MUNICIPIO": "SANTOS",
+        "SETOR_ABST": "ST-REGULARIZADO_AG_ES",
+        "TAG_NUCLEO": "10500.0",
+        "NUCLEOSBSP": "_REGULARIZADO_AG_ES (Loteamento Sao Manoel)",
+        "AGUA_REGULARIZAR": 0.0,
+        "ESGOTO_REGULARIZAR": 0.0,
+        "DOMIC_SBSP": 0.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          359740.7529968228,
+          7352725.971071127
+        ]
+      },
+      "properties": {
+        "TAG": "010497",
+        "NOME": "010497_REGULARIZADO_AG (Dique Sao Manoel (Palafitas))",
+        "MUNICIPIO": "SANTOS",
+        "SETOR_ABST": "ST-REGULARIZADO_AG",
+        "TAG_NUCLEO": "10497.0",
+        "NUCLEOSBSP": "_REGULARIZADO_AG (Dique Sao Manoel (Palafitas))",
+        "AGUA_REGULARIZAR": 0.0,
+        "ESGOTO_REGULARIZAR": 408.0,
+        "DOMIC_SBSP": 408.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          358905.3358564707,
+          7352808.128918658
+        ]
+      },
+      "properties": {
+        "TAG": "010501",
+        "NOME": "010501_Parte do loteamento Jd Bom Retiro área da ZEIS",
+        "MUNICIPIO": "SANTOS",
+        "SETOR_ABST": "ST-ZONA LESTE",
+        "TAG_NUCLEO": "10501.0",
+        "NUCLEOSBSP": "Parte do loteamento Jd Bom Retiro área da ZEIS",
+        "AGUA_REGULARIZAR": 33.0,
+        "ESGOTO_REGULARIZAR": 43.0,
+        "DOMIC_SBSP": 43.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          358908.6096870962,
+          7352617.192776354
+        ]
+      },
+      "properties": {
+        "TAG": "010496",
+        "NOME": "010496_REGULARIZADO_AG (Dique Sao Manoel (Palafitas))",
+        "MUNICIPIO": "SANTOS",
+        "SETOR_ABST": "ST-JD. SAO MANOEL_AG",
+        "TAG_NUCLEO": "10496.0",
+        "NUCLEOSBSP": "_REGULARIZADO_AG (Dique Sao Manoel (Palafitas))",
+        "AGUA_REGULARIZAR": 0.0,
+        "ESGOTO_REGULARIZAR": 198.0,
+        "DOMIC_SBSP": 198.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          359306.4565836094,
+          7352528.491000074
+        ]
+      },
+      "properties": {
+        "TAG": "010499",
+        "NOME": "010499_Dique Sao Manoel (Palafitas)/ Cam. S. Manoel/ Cam. Uniao",
+        "MUNICIPIO": "SANTOS",
+        "SETOR_ABST": "ST-JD. SAO MANOEL",
+        "TAG_NUCLEO": "10499.0",
+        "NUCLEOSBSP": "Dique Sao Manoel (Palafitas)/ Cam. S. Manoel/ Cam. Uniao",
+        "AGUA_REGULARIZAR": 1.606,
+        "ESGOTO_REGULARIZAR": 1.801,
+        "DOMIC_SBSP": 1.801
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          359490.6157470366,
+          7352372.006292338
+        ]
+      },
+      "properties": {
+        "TAG": "010517",
+        "NOME": "010517_Favela Butanta",
+        "MUNICIPIO": "SANTOS",
+        "SETOR_ABST": "ST-ZONA NOROESTE",
+        "TAG_NUCLEO": "10517.0",
+        "NUCLEOSBSP": "Favela Butanta",
+        "AGUA_REGULARIZAR": 7.0,
+        "ESGOTO_REGULARIZAR": 7.0,
+        "DOMIC_SBSP": 7.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          359842.2170607942,
+          7352172.386261194
+        ]
+      },
+      "properties": {
+        "TAG": "010518",
+        "NOME": "010518_Ilheu Baixo - Loteamento COHAB-ST",
+        "MUNICIPIO": "SANTOS",
+        "SETOR_ABST": "ST-ZONA NOROESTE",
+        "TAG_NUCLEO": "10518.0",
+        "NUCLEOSBSP": "Ilheu Baixo - Loteamento COHAB-ST",
+        "AGUA_REGULARIZAR": 73.0,
+        "ESGOTO_REGULARIZAR": 603.0,
+        "DOMIC_SBSP": 603.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          361079.9220882351,
+          7352786.857804857
+        ]
+      },
+      "properties": {
+        "TAG": "010524",
+        "NOME": "010524_Vila Alemoa - Remoção do Assentamento Precário",
+        "MUNICIPIO": "SANTOS",
+        "SETOR_ABST": "ST-ZONA NOROESTE",
+        "TAG_NUCLEO": "10524.0",
+        "NUCLEOSBSP": "Vila Alemoa - Remoção do Assentamento Precário",
+        "AGUA_REGULARIZAR": 461.0,
+        "ESGOTO_REGULARIZAR": 946.0,
+        "DOMIC_SBSP": 946.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          360817.6192968231,
+          7352786.857804857
+        ]
+      },
+      "properties": {
+        "TAG": "010523",
+        "NOME": "010523_Vila Alemoa - Empreendimento COHAB-ST",
+        "MUNICIPIO": "SANTOS",
+        "SETOR_ABST": "ST-ZONA NOROESTE",
+        "TAG_NUCLEO": "10523.0",
+        "NUCLEOSBSP": "Vila Alemoa - Empreendimento COHAB-ST",
+        "AGUA_REGULARIZAR": 39.0,
+        "ESGOTO_REGULARIZAR": 39.0,
+        "DOMIC_SBSP": 39.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          361520.0353819258,
+          7352813.937161867
+        ]
+      },
+      "properties": {
+        "TAG": "010525",
+        "NOME": "010525_Vila Alemoa - Remoção do Assentamento Precário",
+        "MUNICIPIO": "SANTOS",
+        "SETOR_ABST": "ST-ZONA NOROESTE",
+        "TAG_NUCLEO": "10525.0",
+        "NUCLEOSBSP": "Vila Alemoa - Remanescente Assentamento Precário",
+        "AGUA_REGULARIZAR": 50.0,
+        "ESGOTO_REGULARIZAR": 50.0,
+        "DOMIC_SBSP": 50.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          358634.604437113,
+          7351612.639985112
+        ]
+      },
+      "properties": {
+        "TAG": "010516",
+        "NOME": "010516_Dique Vila Gilda (Consolidacao/COHAB/Palafitas)",
+        "MUNICIPIO": "SANTOS",
+        "SETOR_ABST": "ST-ZONA NOROESTE",
+        "TAG_NUCLEO": "10516.0",
+        "NUCLEOSBSP": "Dique Vila Gilda (Consolidacao/COHAB/Palafitas)",
+        "AGUA_REGULARIZAR": 3.999,
+        "ESGOTO_REGULARIZAR": 4.6,
+        "DOMIC_SBSP": 4.6
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          359433.5004857213,
+          7351892.507721136
+        ]
+      },
+      "properties": {
+        "TAG": "010519",
+        "NOME": "010519_Dique Vila Gilda (Consolidacao/COHAB/Palafitas)",
+        "MUNICIPIO": "SANTOS",
+        "SETOR_ABST": "ST-ZONA NOROESTE",
+        "TAG_NUCLEO": "10519.0",
+        "NUCLEOSBSP": "Dique Vila Gilda (Consolidacao/COHAB/Palafitas)",
+        "AGUA_REGULARIZAR": 634.0,
+        "ESGOTO_REGULARIZAR": 811.0,
+        "DOMIC_SBSP": 811.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          359433.5004857213,
+          7352084.838539757
+        ]
+      },
+      "properties": {
+        "TAG": "010526",
+        "NOME": "010526_Vila Telma - Loteamento COHAB-ST",
+        "MUNICIPIO": "SANTOS",
+        "SETOR_ABST": "ST-ZONA NOROESTE",
+        "TAG_NUCLEO": "10526.0",
+        "NUCLEOSBSP": "Vila Telma - Loteamento COHAB-ST",
+        "AGUA_REGULARIZAR": 48.0,
+        "ESGOTO_REGULARIZAR": 143.0,
+        "DOMIC_SBSP": 143.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          359893.8207268466,
+          7351281.191174655
+        ]
+      },
+      "properties": {
+        "TAG": "010520",
+        "NOME": "010520_Joao de Barro - Empreendimento COHAB-ST",
+        "MUNICIPIO": "SANTOS",
+        "SETOR_ABST": "ST-ZONA NOROESTE",
+        "TAG_NUCLEO": "10520.0",
+        "NUCLEOSBSP": "Joao de Barro - Empreendimento COHAB-ST",
+        "AGUA_REGULARIZAR": 29.0,
+        "ESGOTO_REGULARIZAR": 58.0,
+        "DOMIC_SBSP": 58.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          361015.6497126091,
+          7351228.491295371
+        ]
+      },
+      "properties": {
+        "TAG": "010481",
+        "NOME": "010481_Vila Ayrton Senna",
+        "MUNICIPIO": "SANTOS",
+        "SETOR_ABST": "ST-CANELEIRA",
+        "TAG_NUCLEO": "10481.0",
+        "NUCLEOSBSP": "Vila Ayrton Senna",
+        "AGUA_REGULARIZAR": 70.0,
+        "ESGOTO_REGULARIZAR": 169.0,
+        "DOMIC_SBSP": 169.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          361191.6468795243,
+          7351267.918825662
+        ]
+      },
+      "properties": {
+        "TAG": "010484",
+        "NOME": "010484_Vila Esperanca",
+        "MUNICIPIO": "SANTOS",
+        "SETOR_ABST": "ST-CANELEIRA",
+        "TAG_NUCLEO": "10484.0",
+        "NUCLEOSBSP": "Vila Esperanca",
+        "AGUA_REGULARIZAR": 52.0,
+        "ESGOTO_REGULARIZAR": 168.0,
+        "DOMIC_SBSP": 168.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          361892.8196123472,
+          7349492.108145465
+        ]
+      },
+      "properties": {
+        "TAG": "010485",
+        "NOME": "010485_M. Z. Menino II - Proprio Municipal (ZM)",
+        "MUNICIPIO": "SANTOS",
+        "SETOR_ABST": "ST-MORRO J MENINO (ZM)",
+        "TAG_NUCLEO": "10485.0",
+        "NUCLEOSBSP": "M. Z. Menino II - Proprio Municipal (ZM)",
+        "AGUA_REGULARIZAR": 194.0,
+        "ESGOTO_REGULARIZAR": 300.0,
+        "DOMIC_SBSP": 300.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          362033.7732475917,
+          7349060.122862123
+        ]
+      },
+      "properties": {
+        "TAG": "010486",
+        "NOME": "010486_M. Z. Menino II - Proprio Municipal (ZM)",
+        "MUNICIPIO": "SANTOS",
+        "SETOR_ABST": "ST-MORRO J MENINO (ZM)",
+        "TAG_NUCLEO": "10486.0",
+        "NUCLEOSBSP": "M. Z. Menino II - Proprio Municipal (ZM)",
+        "AGUA_REGULARIZAR": 195.0,
+        "ESGOTO_REGULARIZAR": 682.0,
+        "DOMIC_SBSP": 682.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          362785.854866496,
+          7349890.391204516
+        ]
+      },
+      "properties": {
+        "TAG": "010467",
+        "NOME": "010467_Caminhos do Marape (Fase 1 e 2)",
+        "MUNICIPIO": "SANTOS",
+        "SETOR_ABST": "ST-ZONA LESTE",
+        "TAG_NUCLEO": "10467.0",
+        "NUCLEOSBSP": "Caminhos do Marape (Fase 1 e 2)",
+        "AGUA_REGULARIZAR": 152.0,
+        "ESGOTO_REGULARIZAR": 349.0,
+        "DOMIC_SBSP": 349.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          362186.2580138107,
+          7350132.584733273
+        ]
+      },
+      "properties": {
+        "TAG": "010528",
+        "NOME": "010528_Av. Pref. Dr. Antonio Manoel de Carvalho",
+        "MUNICIPIO": "SANTOS",
+        "SETOR_ABST": "ST-MORRO MARAPE",
+        "TAG_NUCLEO": "10528.0",
+        "NUCLEOSBSP": "Av. Pref. Dr. Antonio Manoel de Carvalho",
+        "AGUA_REGULARIZAR": 108.0,
+        "ESGOTO_REGULARIZAR": 108.0,
+        "DOMIC_SBSP": 108.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          362327.0466099866,
+          7350204.857914643
+        ]
+      },
+      "properties": {
+        "TAG": "010527",
+        "NOME": "010527_Area sobre o Tunel Projetado",
+        "MUNICIPIO": "SANTOS",
+        "SETOR_ABST": "ST-MORRO MARAPE",
+        "TAG_NUCLEO": "10527.0",
+        "NUCLEOSBSP": "Area sobre o Tunel Projetado",
+        "AGUA_REGULARIZAR": 95.0,
+        "ESGOTO_REGULARIZAR": 239.0,
+        "DOMIC_SBSP": 239.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          362512.5448565004,
+          7350393.624423918
+        ]
+      },
+      "properties": {
+        "TAG": "010474",
+        "NOME": "010474_Morro do Marape II, III e IV",
+        "MUNICIPIO": "SANTOS",
+        "SETOR_ABST": "ST-ZONA LESTE",
+        "TAG_NUCLEO": "10474.0",
+        "NUCLEOSBSP": "Morro do Marape II, III e IV",
+        "AGUA_REGULARIZAR": 209.0,
+        "ESGOTO_REGULARIZAR": 331.0,
+        "DOMIC_SBSP": 331.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          362830.1590023843,
+          7350529.474209564
+        ]
+      },
+      "properties": {
+        "TAG": "010530",
+        "NOME": "010530_Morro do Marape II, III e IV_a",
+        "MUNICIPIO": "SANTOS",
+        "SETOR_ABST": "ST-ZONA LESTE",
+        "TAG_NUCLEO": "10530.0",
+        "NUCLEOSBSP": "Morro do Marape II, III e IV_a",
+        "AGUA_REGULARIZAR": 104.0,
+        "ESGOTO_REGULARIZAR": 164.0,
+        "DOMIC_SBSP": 164.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          363206.2289564107,
+          7350715.445146018
+        ]
+      },
+      "properties": {
+        "TAG": "010531",
+        "NOME": "010531_Morro do Marape II, III e IV_b",
+        "MUNICIPIO": "SANTOS",
+        "SETOR_ABST": "ST-ZONA LESTE",
+        "TAG_NUCLEO": "10531.0",
+        "NUCLEOSBSP": "Morro do Marape II, III e IV_b",
+        "AGUA_REGULARIZAR": 88.0,
+        "ESGOTO_REGULARIZAR": 138.0,
+        "DOMIC_SBSP": 138.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          364874.3595334583,
+          7350054.618117699
+        ]
+      },
+      "properties": {
+        "TAG": "010475",
+        "NOME": "010475_Alojamento Vila Santa Casa",
+        "MUNICIPIO": "SANTOS",
+        "SETOR_ABST": "ST-ZONA LESTE",
+        "TAG_NUCLEO": "10475.0",
+        "NUCLEOSBSP": "Alojamento Vila Santa Casa",
+        "AGUA_REGULARIZAR": 76.0,
+        "ESGOTO_REGULARIZAR": 76.0,
+        "DOMIC_SBSP": 76.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          368283.3693472665,
+          7347098.836633014
+        ]
+      },
+      "properties": {
+        "TAG": "010472",
+        "NOME": "010472_Vila Sapo",
+        "MUNICIPIO": "SANTOS",
+        "SETOR_ABST": "ST-ZONA LESTE",
+        "TAG_NUCLEO": "10472.0",
+        "NUCLEOSBSP": "Vila Sapo",
+        "AGUA_REGULARIZAR": 131.0,
+        "ESGOTO_REGULARIZAR": 162.0,
+        "DOMIC_SBSP": 162.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          367664.6300875917,
+          7348716.933837046
+        ]
+      },
+      "properties": {
+        "TAG": "010470",
+        "NOME": "010470_NSRA Aparecida - COHAB (Sabesp Mario Covas)",
+        "MUNICIPIO": "SANTOS",
+        "SETOR_ABST": "ST-ZONA LESTE",
+        "TAG_NUCLEO": "10470.0",
+        "NUCLEOSBSP": "NSRA Aparecida - COHAB (Sabesp Mario Covas)",
+        "AGUA_REGULARIZAR": 27.0,
+        "ESGOTO_REGULARIZAR": 74.0,
+        "DOMIC_SBSP": 74.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          366896.2652041886,
+          7349238.868953376
+        ]
+      },
+      "properties": {
+        "TAG": "010473",
+        "NOME": "010473_Clovis Galvao de Moura (Fase 1 e 2)",
+        "MUNICIPIO": "SANTOS",
+        "SETOR_ABST": "ST-ZONA LESTE",
+        "TAG_NUCLEO": "10473.0",
+        "NUCLEOSBSP": "Clovis Galvao de Moura (Fase 1 e 2)",
+        "AGUA_REGULARIZAR": 172.0,
+        "ESGOTO_REGULARIZAR": 504.0,
+        "DOMIC_SBSP": 504.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          362157.0065359934,
+          7351285.590341587
+        ]
+      },
+      "properties": {
+        "TAG": "010458",
+        "NOME": "010458_Torquato Dias - Aluguel de Chao",
+        "MUNICIPIO": "SANTOS",
+        "SETOR_ABST": "ST-CRUZEIRO",
+        "TAG_NUCLEO": "10458.0",
+        "NUCLEOSBSP": "Torquato Dias - Aluguel de Chao",
+        "AGUA_REGULARIZAR": 43.0,
+        "ESGOTO_REGULARIZAR": 342.0,
+        "DOMIC_SBSP": 342.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          362559.8159032159,
+          7351366.563245364
+        ]
+      },
+      "properties": {
+        "TAG": "010456",
+        "NOME": "010456_Nova Cintra I (Cel. Gualhardo)",
+        "MUNICIPIO": "SANTOS",
+        "SETOR_ABST": "ST-CRUZEIRO",
+        "TAG_NUCLEO": "10456.0",
+        "NUCLEOSBSP": "Nova Cintra I (Cel. Gualhardo)",
+        "AGUA_REGULARIZAR": 45.0,
+        "ESGOTO_REGULARIZAR": 45.0,
+        "DOMIC_SBSP": 45.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          362686.4118478155,
+          7351491.657952266
+        ]
+      },
+      "properties": {
+        "TAG": "010453",
+        "NOME": "010453_Nova Cintra I (Cel. Gualhardo)",
+        "MUNICIPIO": "SANTOS",
+        "SETOR_ABST": "ST-CRUZEIRO",
+        "TAG_NUCLEO": "10453.0",
+        "NUCLEOSBSP": "Nova Cintra I (Cel. Gualhardo)",
+        "AGUA_REGULARIZAR": 30.0,
+        "ESGOTO_REGULARIZAR": 195.0,
+        "DOMIC_SBSP": 195.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          362885.6660652799,
+          7351626.031747984
+        ]
+      },
+      "properties": {
+        "TAG": "010459",
+        "NOME": "010459_Vila Vitoria",
+        "MUNICIPIO": "SANTOS",
+        "SETOR_ABST": "ST-CRUZEIRO",
+        "TAG_NUCLEO": "10459.0",
+        "NUCLEOSBSP": "Vila Vitoria",
+        "AGUA_REGULARIZAR": 88.0,
+        "ESGOTO_REGULARIZAR": 88.0,
+        "DOMIC_SBSP": 88.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          362714.1894105353,
+          7351751.251847978
+        ]
+      },
+      "properties": {
+        "TAG": "010507",
+        "NOME": "010507_V. Progresso - Aluguel de Chao",
+        "MUNICIPIO": "SANTOS",
+        "SETOR_ABST": "ST-VILA PROGRESSO",
+        "TAG_NUCLEO": "10507.0",
+        "NUCLEOSBSP": "V. Progresso - Aluguel de Chao",
+        "AGUA_REGULARIZAR": 71.0,
+        "ESGOTO_REGULARIZAR": 537.0,
+        "DOMIC_SBSP": 537.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          363107.679382799,
+          7351559.591022898
+        ]
+      },
+      "properties": {
+        "TAG": "010533",
+        "NOME": "010533_GRusso-\\PJGSilveira-\\PCContorno-\\PSBernardo-\\PJLessa-Jabaq_a",
+        "MUNICIPIO": "SANTOS",
+        "SETOR_ABST": "ST-CRUZEIRO",
+        "TAG_NUCLEO": "10533.0",
+        "NUCLEOSBSP": "GRusso-JGSilveira-CContorno-SBernardo-JLessa-Jabaq_a",
+        "AGUA_REGULARIZAR": 61.0,
+        "ESGOTO_REGULARIZAR": 121.0,
+        "DOMIC_SBSP": 121.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          363388.07509375,
+          7351673.508550228
+        ]
+      },
+      "properties": {
+        "TAG": "010464",
+        "NOME": "010464_GRusso-JGSilveira-\\PCContorno-SBernardo-\\PJLessa-Jabaq",
+        "MUNICIPIO": "SANTOS",
+        "SETOR_ABST": "ST-CRUZEIRO",
+        "TAG_NUCLEO": "10464.0",
+        "NUCLEOSBSP": "GRusso-JGSilveira-CContorno-SBernardo-JLessa-Jabaq",
+        "AGUA_REGULARIZAR": 235.0,
+        "ESGOTO_REGULARIZAR": 473.0,
+        "DOMIC_SBSP": 473.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          364948.7482753005,
+          7351691.221897148
+        ]
+      },
+      "properties": {
+        "TAG": "010468",
+        "NOME": "010468_Divisa da Tiro Naval - Monte Serrat",
+        "MUNICIPIO": "SANTOS",
+        "SETOR_ABST": "ST-ZONA LESTE",
+        "TAG_NUCLEO": "10468.0",
+        "NUCLEOSBSP": "Divisa da Tiro Naval - Monte Serrat",
+        "AGUA_REGULARIZAR": 217.0,
+        "ESGOTO_REGULARIZAR": 519.0,
+        "DOMIC_SBSP": 519.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          364833.4645901208,
+          7351897.604668057
+        ]
+      },
+      "properties": {
+        "TAG": "010489",
+        "NOME": "010489_Monte Serrat II Proprio Municipal",
+        "MUNICIPIO": "SANTOS",
+        "SETOR_ABST": "ST-MONTE SERRAT",
+        "TAG_NUCLEO": "10489.0",
+        "NUCLEOSBSP": "Monte Serrat II Proprio Municipal",
+        "AGUA_REGULARIZAR": 136.0,
+        "ESGOTO_REGULARIZAR": 136.0,
+        "DOMIC_SBSP": 136.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          364522.3429253642,
+          7351816.594649602
+        ]
+      },
+      "properties": {
+        "TAG": "010488",
+        "NOME": "010488_Monte Serrat I",
+        "MUNICIPIO": "SANTOS",
+        "SETOR_ABST": "ST-MONTE SERRAT",
+        "TAG_NUCLEO": "10488.0",
+        "NUCLEOSBSP": "Monte Serrat I",
+        "AGUA_REGULARIZAR": 10.0,
+        "ESGOTO_REGULARIZAR": 10.0,
+        "DOMIC_SBSP": 10.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          364268.876207158,
+          7351816.594649602
+        ]
+      },
+      "properties": {
+        "TAG": "010494",
+        "NOME": "010494_Av. Dr Waldemar Leao - Fontana (V. da Gama)",
+        "MUNICIPIO": "SANTOS",
+        "SETOR_ABST": "ST-SAO BENTO",
+        "TAG_NUCLEO": "10494.0",
+        "NUCLEOSBSP": "Av. Dr Waldemar Leao - Fontana (V. da Gama)",
+        "AGUA_REGULARIZAR": 39.0,
+        "ESGOTO_REGULARIZAR": 64.0,
+        "DOMIC_SBSP": 64.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          364414.3510628951,
+          7352005.119808628
+        ]
+      },
+      "properties": {
+        "TAG": "010495",
+        "NOME": "010495_Travessia Santa Casa - Sao Bento",
+        "MUNICIPIO": "SANTOS",
+        "SETOR_ABST": "ST-SAO BENTO",
+        "TAG_NUCLEO": "10495.0",
+        "NUCLEOSBSP": "Travessia Santa Casa - Sao Bento",
+        "AGUA_REGULARIZAR": 22.0,
+        "ESGOTO_REGULARIZAR": 22.0,
+        "DOMIC_SBSP": 22.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          364260.7581266211,
+          7352169.051827157
+        ]
+      },
+      "properties": {
+        "TAG": "010491",
+        "NOME": "010491_Av. Pres. Getulio Dornelles Vargas - S Bento",
+        "MUNICIPIO": "SANTOS",
+        "SETOR_ABST": "ST-SAO BENTO",
+        "TAG_NUCLEO": "10491.0",
+        "NUCLEOSBSP": "Av. Pres. Getulio Dornelles Vargas - S Bento",
+        "AGUA_REGULARIZAR": 13.0,
+        "ESGOTO_REGULARIZAR": 13.0,
+        "DOMIC_SBSP": 13.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          364028.7970929418,
+          7352305.89374158
+        ]
+      },
+      "properties": {
+        "TAG": "010493",
+        "NOME": "010493_Sao Bento II",
+        "MUNICIPIO": "SANTOS",
+        "SETOR_ABST": "ST-SAO BENTO",
+        "TAG_NUCLEO": "10493.0",
+        "NUCLEOSBSP": "Sao Bento II",
+        "AGUA_REGULARIZAR": 27.0,
+        "ESGOTO_REGULARIZAR": 27.0,
+        "DOMIC_SBSP": 27.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          364009.6978559139,
+          7351947.221377015
+        ]
+      },
+      "properties": {
+        "TAG": "010492",
+        "NOME": "010492_Rua Sao Geraldo - Sao Bento",
+        "MUNICIPIO": "SANTOS",
+        "SETOR_ABST": "ST-SAO BENTO",
+        "TAG_NUCLEO": "10492.0",
+        "NUCLEOSBSP": "Rua Sao Geraldo - Sao Bento",
+        "AGUA_REGULARIZAR": 46.0,
+        "ESGOTO_REGULARIZAR": 46.0,
+        "DOMIC_SBSP": 46.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          363557.2984985142,
+          7352025.07329286
+        ]
+      },
+      "properties": {
+        "TAG": "010449",
+        "NOME": "010449_Area Contigua a ZEIS Sao Bento I",
+        "MUNICIPIO": "SANTOS",
+        "SETOR_ABST": "ST-CRUZEIRO",
+        "TAG_NUCLEO": "10449.0",
+        "NUCLEOSBSP": "Area Contigua a ZEIS Sao Bento I",
+        "AGUA_REGULARIZAR": 199.0,
+        "ESGOTO_REGULARIZAR": 344.0,
+        "DOMIC_SBSP": 344.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          363454.6473853032,
+          7352149.957473567
+        ]
+      },
+      "properties": {
+        "TAG": "010457",
+        "NOME": "010457_Sao Bento I",
+        "MUNICIPIO": "SANTOS",
+        "SETOR_ABST": "ST-CRUZEIRO",
+        "TAG_NUCLEO": "10457.0",
+        "NUCLEOSBSP": "Sao Bento I",
+        "AGUA_REGULARIZAR": 632.0,
+        "ESGOTO_REGULARIZAR": 1.57,
+        "DOMIC_SBSP": 1.57
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          363836.1209872834,
+          7352262.163966846
+        ]
+      },
+      "properties": {
+        "TAG": "010490",
+        "NOME": "010490_Av. Bandeirantes - V. Sao Bento",
+        "MUNICIPIO": "SANTOS",
+        "SETOR_ABST": "ST-SAO BENTO",
+        "TAG_NUCLEO": "10490.0",
+        "NUCLEOSBSP": "Av. Bandeirantes - V. Sao Bento",
+        "AGUA_REGULARIZAR": 90.0,
+        "ESGOTO_REGULARIZAR": 197.0,
+        "DOMIC_SBSP": 197.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          362756.5598268644,
+          7351901.667781681
+        ]
+      },
+      "properties": {
+        "TAG": "010503",
+        "NOME": "010503_Encosta Saboo (Proprio Municipal) - V.Progresso II",
+        "MUNICIPIO": "SANTOS",
+        "SETOR_ABST": "ST-VILA PROGRESSO",
+        "TAG_NUCLEO": "10503.0",
+        "NUCLEOSBSP": "Encosta Saboo (Proprio Municipal) - V.Progresso II",
+        "AGUA_REGULARIZAR": 140.0,
+        "ESGOTO_REGULARIZAR": 140.0,
+        "DOMIC_SBSP": 140.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          363023.6171671953,
+          7351951.293388485
+        ]
+      },
+      "properties": {
+        "TAG": "010506",
+        "NOME": "010506_Rua Nove - Saboo",
+        "MUNICIPIO": "SANTOS",
+        "SETOR_ABST": "ST-VILA PROGRESSO",
+        "TAG_NUCLEO": "10506.0",
+        "NUCLEOSBSP": "Rua Nove - Saboo",
+        "AGUA_REGULARIZAR": 27.0,
+        "ESGOTO_REGULARIZAR": 27.0,
+        "DOMIC_SBSP": 27.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          362846.9597996022,
+          7352095.534938056
+        ]
+      },
+      "properties": {
+        "TAG": "010509",
+        "NOME": "010509_R. Maria Mercedes Fea - Saboo",
+        "MUNICIPIO": "SANTOS",
+        "SETOR_ABST": "ST-VILA PROGRESSO",
+        "TAG_NUCLEO": "10509.0",
+        "NUCLEOSBSP": "R. Maria Mercedes Fea - Saboo",
+        "AGUA_REGULARIZAR": 11.0,
+        "ESGOTO_REGULARIZAR": 36.0,
+        "DOMIC_SBSP": 36.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          361941.5749481966,
+          7351719.512507859
+        ]
+      },
+      "properties": {
+        "TAG": "010463",
+        "NOME": "010463_Vila Pantanal Morro - Rua Um",
+        "MUNICIPIO": "SANTOS",
+        "SETOR_ABST": "ST-CRUZEIRO",
+        "TAG_NUCLEO": "10463.0",
+        "NUCLEOSBSP": "Vila Pantanal Morro - Rua Um",
+        "AGUA_REGULARIZAR": 61.0,
+        "ESGOTO_REGULARIZAR": 61.0,
+        "DOMIC_SBSP": 61.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          362371.1882892987,
+          7351936.296824479
+        ]
+      },
+      "properties": {
+        "TAG": "010508",
+        "NOME": "010508_V. Telma de Cima - Empreendimento COHAB-ST",
+        "MUNICIPIO": "SANTOS",
+        "SETOR_ABST": "ST-VILA PROGRESSO",
+        "TAG_NUCLEO": "10508.0",
+        "NUCLEOSBSP": "V. Telma de Cima - Empreendimento COHAB-ST",
+        "AGUA_REGULARIZAR": 11.0,
+        "ESGOTO_REGULARIZAR": 11.0,
+        "DOMIC_SBSP": 11.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          362122.5618907284,
+          7351792.59067933
+        ]
+      },
+      "properties": {
+        "TAG": "010504",
+        "NOME": "010504_Menino Jesus",
+        "MUNICIPIO": "SANTOS",
+        "SETOR_ABST": "ST-VILA PROGRESSO",
+        "TAG_NUCLEO": "10504.0",
+        "NUCLEOSBSP": "Menino Jesus",
+        "AGUA_REGULARIZAR": 79.0,
+        "ESGOTO_REGULARIZAR": 79.0,
+        "DOMIC_SBSP": 79.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          362089.6982823199,
+          7351585.013738423
+        ]
+      },
+      "properties": {
+        "TAG": "010505",
+        "NOME": "010505_Nova Cintra III",
+        "MUNICIPIO": "SANTOS",
+        "SETOR_ABST": "ST-VILA PROGRESSO",
+        "TAG_NUCLEO": "10505.0",
+        "NUCLEOSBSP": "Nova Cintra III",
+        "AGUA_REGULARIZAR": 110.0,
+        "ESGOTO_REGULARIZAR": 110.0,
+        "DOMIC_SBSP": 110.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          362265.1960820962,
+          7351528.812680339
+        ]
+      },
+      "properties": {
+        "TAG": "010461",
+        "NOME": "010461_Vila Cesar",
+        "MUNICIPIO": "SANTOS",
+        "SETOR_ABST": "ST-CRUZEIRO",
+        "TAG_NUCLEO": "10461.0",
+        "NUCLEOSBSP": "Vila Cesar",
+        "AGUA_REGULARIZAR": 125.0,
+        "ESGOTO_REGULARIZAR": 125.0,
+        "DOMIC_SBSP": 125.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          362378.4021965691,
+          7351681.184997905
+        ]
+      },
+      "properties": {
+        "TAG": "010502",
+        "NOME": "010502_R Um-N. Cintra",
+        "MUNICIPIO": "SANTOS",
+        "SETOR_ABST": "ST-VILA PROGRESSO",
+        "TAG_NUCLEO": "10502.0",
+        "NUCLEOSBSP": "R Um-N. Cintra",
+        "AGUA_REGULARIZAR": 246.0,
+        "ESGOTO_REGULARIZAR": 450.0,
+        "DOMIC_SBSP": 450.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          361859.5813431241,
+          7351963.993810032
+        ]
+      },
+      "properties": {
+        "TAG": "010455",
+        "NOME": "010455_Santa Maria - Gleba I e II",
+        "MUNICIPIO": "SANTOS",
+        "SETOR_ABST": "ST-CRUZEIRO",
+        "TAG_NUCLEO": "10455.0",
+        "NUCLEOSBSP": "Santa Maria - Gleba I e II",
+        "AGUA_REGULARIZAR": 237.0,
+        "ESGOTO_REGULARIZAR": 388.0,
+        "DOMIC_SBSP": 388.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          361323.8127156082,
+          7351437.981424528
+        ]
+      },
+      "properties": {
+        "TAG": "010445",
+        "NOME": "010445_Caminho das Pedras - Caneleira III",
+        "MUNICIPIO": "SANTOS",
+        "SETOR_ABST": "ST-CRUZEIRO",
+        "TAG_NUCLEO": "10445.0",
+        "NUCLEOSBSP": "Caminho das Pedras - Caneleira III",
+        "AGUA_REGULARIZAR": 74.0,
+        "ESGOTO_REGULARIZAR": 74.0,
+        "DOMIC_SBSP": 74.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          361597.2679316513,
+          7351436.81828827
+        ]
+      },
+      "properties": {
+        "TAG": "010448",
+        "NOME": "010448_Caneleira III (Morro)",
+        "MUNICIPIO": "SANTOS",
+        "SETOR_ABST": "ST-CRUZEIRO",
+        "TAG_NUCLEO": "10448.0",
+        "NUCLEOSBSP": "Caneleira III (Morro)",
+        "AGUA_REGULARIZAR": 1.022,
+        "ESGOTO_REGULARIZAR": 1.026,
+        "DOMIC_SBSP": 1.026
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          361415.6604988875,
+          7351677.691708264
+        ]
+      },
+      "properties": {
+        "TAG": "010448",
+        "NOME": "010448_Caneleira III (Morro)",
+        "MUNICIPIO": "SANTOS",
+        "SETOR_ABST": "ST-CRUZEIRO",
+        "TAG_NUCLEO": "10448.0",
+        "NUCLEOSBSP": "Caneleira III (Morro)",
+        "AGUA_REGULARIZAR": 1.022,
+        "ESGOTO_REGULARIZAR": 1.026,
+        "DOMIC_SBSP": 1.026
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          360991.1233487084,
+          7351795.386335543
+        ]
+      },
+      "properties": {
+        "TAG": "010479",
+        "NOME": "010479_Caminho Particular Sao Jorge - Caneleira III",
+        "MUNICIPIO": "SANTOS",
+        "SETOR_ABST": "ST-CANELEIRA",
+        "TAG_NUCLEO": "10479.0",
+        "NUCLEOSBSP": "Caminho Particular Sao Jorge - Caneleira III",
+        "AGUA_REGULARIZAR": 12.0,
+        "ESGOTO_REGULARIZAR": 12.0,
+        "DOMIC_SBSP": 12.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          361130.5165501843,
+          7351971.559436244
+        ]
+      },
+      "properties": {
+        "TAG": "010446",
+        "NOME": "010446_Cam. Particular S. Jorge - Nascente-Caneleira III",
+        "MUNICIPIO": "SANTOS",
+        "SETOR_ABST": "ST-CRUZEIRO",
+        "TAG_NUCLEO": "10446.0",
+        "NUCLEOSBSP": "Cam. Particular S. Jorge - Nascente-Caneleira III",
+        "AGUA_REGULARIZAR": 45.0,
+        "ESGOTO_REGULARIZAR": 45.0,
+        "DOMIC_SBSP": 45.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          361371.3577796436,
+          7351959.334448511
+        ]
+      },
+      "properties": {
+        "TAG": "010451",
+        "NOME": "010451_Jusante - Santa Maria I",
+        "MUNICIPIO": "SANTOS",
+        "SETOR_ABST": "ST-CRUZEIRO",
+        "TAG_NUCLEO": "10451.0",
+        "NUCLEOSBSP": "Jusante - Santa Maria I",
+        "AGUA_REGULARIZAR": 43.0,
+        "ESGOTO_REGULARIZAR": 43.0,
+        "DOMIC_SBSP": 43.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          361428.4173813993,
+          7352087.480946487
+        ]
+      },
+      "properties": {
+        "TAG": "010450",
+        "NOME": "010450_Bela Vista - Cuzcuz",
+        "MUNICIPIO": "SANTOS",
+        "SETOR_ABST": "ST-CRUZEIRO",
+        "TAG_NUCLEO": "10450.0",
+        "NUCLEOSBSP": "Bela Vista - Cuzcuz",
+        "AGUA_REGULARIZAR": 65.0,
+        "ESGOTO_REGULARIZAR": 293.0,
+        "DOMIC_SBSP": 293.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          361759.6249382927,
+          7351504.282078401
+        ]
+      },
+      "properties": {
+        "TAG": "010534",
+        "NOME": "010534_Vale Verde_a",
+        "MUNICIPIO": "SANTOS",
+        "SETOR_ABST": "ST-CRUZEIRO",
+        "TAG_NUCLEO": "10534.0",
+        "NUCLEOSBSP": "Vale Verde_a",
+        "AGUA_REGULARIZAR": 31.0,
+        "ESGOTO_REGULARIZAR": 31.0,
+        "DOMIC_SBSP": 31.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          361863.2988687357,
+          7351578.590066737
+        ]
+      },
+      "properties": {
+        "TAG": "010447",
+        "NOME": "010447_Vale Verde",
+        "MUNICIPIO": "SANTOS",
+        "SETOR_ABST": "ST-CRUZEIRO",
+        "TAG_NUCLEO": "10447.0",
+        "NUCLEOSBSP": "Vale Verde",
+        "AGUA_REGULARIZAR": 27.0,
+        "ESGOTO_REGULARIZAR": 27.0,
+        "DOMIC_SBSP": 27.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          361711.6392978596,
+          7352218.095885066
+        ]
+      },
+      "properties": {
+        "TAG": "010522",
+        "NOME": "010522_NSRA de Fatima (Igreja)",
+        "MUNICIPIO": "SANTOS",
+        "SETOR_ABST": "ST-ZONA NOROESTE",
+        "TAG_NUCLEO": "10522.0",
+        "NUCLEOSBSP": "NSRA de Fatima (Igreja)",
+        "AGUA_REGULARIZAR": 91.0,
+        "ESGOTO_REGULARIZAR": 170.0,
+        "DOMIC_SBSP": 170.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          361625.5774443302,
+          7352465.498981745
+        ]
+      },
+      "properties": {
+        "TAG": "010521",
+        "NOME": "010521_Lote em L - Chico de Paula (Av. N.S. Fatima 233)",
+        "MUNICIPIO": "SANTOS",
+        "SETOR_ABST": "ST-ZONA NOROESTE",
+        "TAG_NUCLEO": "10521.0",
+        "NUCLEOSBSP": "Lote em L - Chico de Paula (Av. N.S. Fatima 233)",
+        "AGUA_REGULARIZAR": 48.0,
+        "ESGOTO_REGULARIZAR": 48.0,
+        "DOMIC_SBSP": 48.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          362341.5792562106,
+          7352311.181184066
+        ]
+      },
+      "properties": {
+        "TAG": "010515",
+        "NOME": "010515_Saboo II",
+        "MUNICIPIO": "SANTOS",
+        "SETOR_ABST": "ST-ZONA NOROESTE",
+        "TAG_NUCLEO": "10515.0",
+        "NUCLEOSBSP": "Saboo II",
+        "AGUA_REGULARIZAR": 37.0,
+        "ESGOTO_REGULARIZAR": 49.0,
+        "DOMIC_SBSP": 49.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          362545.8108536533,
+          7352471.45536331
+        ]
+      },
+      "properties": {
+        "TAG": "010471",
+        "NOME": "010471_V.Pantanal - Remanescente do Assentamento Precario",
+        "MUNICIPIO": "SANTOS",
+        "SETOR_ABST": "ST-ZONA LESTE",
+        "TAG_NUCLEO": "10471.0",
+        "NUCLEOSBSP": "V.Pantanal - Remanescente do Assentamento Precario",
+        "AGUA_REGULARIZAR": 674.0,
+        "ESGOTO_REGULARIZAR": 835.0,
+        "DOMIC_SBSP": 835.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          362668.047429379,
+          7352711.65358973
+        ]
+      },
+      "properties": {
+        "TAG": "010469",
+        "NOME": "010469_Flaminio Levy",
+        "MUNICIPIO": "SANTOS",
+        "SETOR_ABST": "ST-ZONA LESTE",
+        "TAG_NUCLEO": "10469.0",
+        "NUCLEOSBSP": "Flaminio Levy",
+        "AGUA_REGULARIZAR": 42.0,
+        "ESGOTO_REGULARIZAR": 42.0,
+        "DOMIC_SBSP": 42.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          363961.5712207525,
+          7352499.658273663
+        ]
+      },
+      "properties": {
+        "TAG": "010466",
+        "NOME": "010466_Av. Martins Fontes - Pacheco",
+        "MUNICIPIO": "SANTOS",
+        "SETOR_ABST": "ST-ZONA LESTE",
+        "TAG_NUCLEO": "10466.0",
+        "NUCLEOSBSP": "Av. Martins Fontes - Pacheco",
+        "AGUA_REGULARIZAR": 45.0,
+        "ESGOTO_REGULARIZAR": 64.0,
+        "DOMIC_SBSP": 64.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          363650.840904002,
+          7352558.900219072
+        ]
+      },
+      "properties": {
+        "TAG": "010460",
+        "NOME": "010460_Pacheco - Area Particular",
+        "MUNICIPIO": "SANTOS",
+        "SETOR_ABST": "ST-CRUZEIRO",
+        "TAG_NUCLEO": "10460.0",
+        "NUCLEOSBSP": "Pacheco - Area Particular",
+        "AGUA_REGULARIZAR": 239.0,
+        "ESGOTO_REGULARIZAR": 687.0,
+        "DOMIC_SBSP": 687.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          363584.6485501827,
+          7352409.403135754
+        ]
+      },
+      "properties": {
+        "TAG": "010454",
+        "NOME": "010454_Pacheco - Santa Casa - Aluguel de Chao",
+        "MUNICIPIO": "SANTOS",
+        "SETOR_ABST": "ST-CRUZEIRO",
+        "TAG_NUCLEO": "10454.0",
+        "NUCLEOSBSP": "Pacheco - Santa Casa - Aluguel de Chao",
+        "AGUA_REGULARIZAR": 50.0,
+        "ESGOTO_REGULARIZAR": 50.0,
+        "DOMIC_SBSP": 50.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          363888.5060167937,
+          7352767.804481508
+        ]
+      },
+      "properties": {
+        "TAG": "010532",
+        "NOME": "010532_Av. Martins Fontes - Pacheco_a",
+        "MUNICIPIO": "SANTOS",
+        "SETOR_ABST": "ST-ZONA LESTE",
+        "TAG_NUCLEO": "10532.0",
+        "NUCLEOSBSP": "Av. Martins Fontes - Pacheco_a",
+        "AGUA_REGULARIZAR": 29.0,
+        "ESGOTO_REGULARIZAR": 41.0,
+        "DOMIC_SBSP": 41.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          363733.0540889511,
+          7352904.24055325
+        ]
+      },
+      "properties": {
+        "TAG": "010466",
+        "NOME": "010466_Av. Martins Fontes - Pacheco",
+        "MUNICIPIO": "SANTOS",
+        "SETOR_ABST": "ST-ZONA LESTE",
+        "TAG_NUCLEO": "10466.0",
+        "NUCLEOSBSP": "Av. Martins Fontes - Pacheco",
+        "AGUA_REGULARIZAR": 45.0,
+        "ESGOTO_REGULARIZAR": 64.0,
+        "DOMIC_SBSP": 64.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          363298.840195272,
+          7352426.581360316
+        ]
+      },
+      "properties": {
+        "TAG": "010452",
+        "NOME": "010452_Lomba da Penha",
+        "MUNICIPIO": "SANTOS",
+        "SETOR_ABST": "ST-CRUZEIRO",
+        "TAG_NUCLEO": "10452.0",
+        "NUCLEOSBSP": "Lomba da Penha",
+        "AGUA_REGULARIZAR": 567.0,
+        "ESGOTO_REGULARIZAR": 1.12,
+        "DOMIC_SBSP": 1.12
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          363132.345878761,
+          7352496.790588165
+        ]
+      },
+      "properties": {
+        "TAG": "010465",
+        "NOME": "010465_Caminho Maria Rosa - Penha",
+        "MUNICIPIO": "SANTOS",
+        "SETOR_ABST": "ST-ZONA LESTE",
+        "TAG_NUCLEO": "10465.0",
+        "NUCLEOSBSP": "Caminho Maria Rosa - Penha",
+        "AGUA_REGULARIZAR": 34.0,
+        "ESGOTO_REGULARIZAR": 34.0,
+        "DOMIC_SBSP": 34.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          363154.9378147806,
+          7352624.44390127
+        ]
+      },
+      "properties": {
+        "TAG": "010513",
+        "NOME": "010513_Lomba da Penha (Est. Joao Batista)",
+        "MUNICIPIO": "SANTOS",
+        "SETOR_ABST": "ST-PENHA",
+        "TAG_NUCLEO": "10513.0",
+        "NUCLEOSBSP": "Lomba da Penha (Est. Joao Batista)",
+        "AGUA_REGULARIZAR": 64.0,
+        "ESGOTO_REGULARIZAR": 64.0,
+        "DOMIC_SBSP": 64.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          362984.6422872758,
+          7352310.650204451
+        ]
+      },
+      "properties": {
+        "TAG": "010462",
+        "NOME": "010462_Rua do Engenho - Saboo",
+        "MUNICIPIO": "SANTOS",
+        "SETOR_ABST": "ST-CRUZEIRO",
+        "TAG_NUCLEO": "10462.0",
+        "NUCLEOSBSP": "Rua do Engenho - Saboo",
+        "AGUA_REGULARIZAR": 9.0,
+        "ESGOTO_REGULARIZAR": 9.0,
+        "DOMIC_SBSP": 9.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          366874.4165744539,
+          7354509.287439765
+        ]
+      },
+      "properties": {
+        "TAG": "030246",
+        "NOME": "030246_Ilha Diana (Santos)",
+        "MUNICIPIO": "nan",
+        "SETOR_ABST": "nan",
+        "TAG_NUCLEO": "nan",
+        "NUCLEOSBSP": "nan",
+        "AGUA_REGULARIZAR": null,
+        "ESGOTO_REGULARIZAR": null,
+        "DOMIC_SBSP": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          369158.0093796302,
+          7354092.197460055
+        ]
+      },
+      "properties": {
+        "TAG": "030530",
+        "NOME": "030530_Monte Cabrao",
+        "MUNICIPIO": "nan",
+        "SETOR_ABST": "nan",
+        "TAG_NUCLEO": "nan",
+        "NUCLEOSBSP": "nan",
+        "AGUA_REGULARIZAR": null,
+        "ESGOTO_REGULARIZAR": null,
+        "DOMIC_SBSP": null
+      }
+    }
+  ]
+}

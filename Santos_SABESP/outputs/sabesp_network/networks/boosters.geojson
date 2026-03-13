@@ -1,0 +1,15 @@
+{
+"type": "FeatureCollection",
+"name": "boosters",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:EPSG::31983" } },
+"features": [
+{ "type": "Feature", "properties": { "cluster_id": 2, "amt_m": 8.0, "flow_ls": 0.289, "power_cv": 0.044053063999223069 }, "geometry": { "type": "Point", "coordinates": [ 361915.421981907449663, 7349299.78303228225559 ] } },
+{ "type": "Feature", "properties": { "cluster_id": 7, "amt_m": 8.0, "flow_ls": 0.03, "power_cv": 0.0045729824220646781 }, "geometry": { "type": "Point", "coordinates": [ 365376.85342762444634, 7351715.139491009525955 ] } },
+{ "type": "Feature", "properties": { "cluster_id": 15, "amt_m": 8.0, "flow_ls": 0.1158, "power_cv": 0.017651712149169663 }, "geometry": { "type": "Point", "coordinates": [ 362206.820795856998302, 7348981.545605059713125 ] } },
+{ "type": "Feature", "properties": { "cluster_id": 18, "amt_m": 8.0, "flow_ls": 0.2536, "power_cv": 0.03865694474118675 }, "geometry": { "type": "Point", "coordinates": [ 364918.121298379672226, 7351763.044356181286275 ] } },
+{ "type": "Feature", "properties": { "cluster_id": 32, "amt_m": 8.0, "flow_ls": 0.12, "power_cv": 0.018291929688258712 }, "geometry": { "type": "Point", "coordinates": [ 362058.854255925747566, 7348893.1580213252455 ] } },
+{ "type": "Feature", "properties": { "cluster_id": 35, "amt_m": 8.0, "flow_ls": 0.2972, "power_cv": 0.045303012527920745 }, "geometry": { "type": "Point", "coordinates": [ 361868.876808448811062, 7349517.576411167159677 ] } },
+{ "type": "Feature", "properties": { "cluster_id": 39, "amt_m": 8.0, "flow_ls": 0.1758, "power_cv": 0.026797676993299019 }, "geometry": { "type": "Point", "coordinates": [ 361965.626406048831996, 7349110.151608153246343 ] } },
+{ "type": "Feature", "properties": { "cluster_id": 42, "amt_m": 8.0, "flow_ls": 0.0832, "power_cv": 0.012682404583859375 }, "geometry": { "type": "Point", "coordinates": [ 365748.100507869035937, 7351899.257221114821732 ] } }
+]
+}

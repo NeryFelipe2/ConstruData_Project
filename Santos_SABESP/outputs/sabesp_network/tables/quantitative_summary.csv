@@ -1,0 +1,12 @@
+﻿metric,value
+water_main_length_by_diameter_m,"{""50"": 25142.883, ""60"": 3183.222}"
+sewer_main_length_by_diameter_m,"{""100"": 5459.848, ""150"": 3216.22, ""200"": 2527.458, ""250"": 36554.073}"
+water_ramal_total_m,37130.591
+sewer_ramal_total_m,65053.336
+manhole_count,72
+pump_count,34
+booster_count,8
+hydrometer_count,364
+excavation_volume_m3,770683.725
+backfill_volume_m3,554892.282
+restoration_area_m2,213921.157
