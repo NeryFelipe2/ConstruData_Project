@@ -1017,87 +1017,180 @@
     </div>
   </section>
 
-  <!-- ════════ SECTION: NS — NOTAS DE SERVIÇO ════════ -->
+  <!-- ════════ SECTION: NS — NOTAS DE SERVIÇO v3 ════════ -->
   <section id="section-ns" class="section">
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
-      <div class="card p-4 md:col-span-1">
-        <h3 class="text-xs text-[#64748b] uppercase tracking-wide mb-3"><i class="fa-solid fa-file-contract mr-1"></i>Nova Nota de Serviço</h3>
-        <div class="space-y-2">
-          <div><label class="text-xs text-[#64748b] block mb-1">NS Número *</label>
-            <input class="inp w-full text-xs" id="ns-num" placeholder="NS-001"></div>
-          <div class="grid grid-cols-2 gap-2">
-            <div><label class="text-xs text-[#64748b] block mb-1">PV Inicial</label>
-              <input class="inp w-full text-xs" id="ns-pvi" placeholder="PV-01"></div>
-            <div><label class="text-xs text-[#64748b] block mb-1">PV Final</label>
-              <input class="inp w-full text-xs" id="ns-pvf" placeholder="PV-02"></div>
-          </div>
-          <div class="grid grid-cols-2 gap-2">
-            <div><label class="text-xs text-[#64748b] block mb-1">Extensão (m)</label>
-              <input class="inp w-full text-xs" type="number" id="ns-ext" value="50" oninput="renderPerfilNS()"></div>
-            <div><label class="text-xs text-[#64748b] block mb-1">Diâmetro (mm)</label>
-              <select class="inp w-full text-xs" id="ns-diam">
-                <option>100</option><option>150</option><option selected>200</option><option>250</option><option>300</option>
-              </select></div>
-          </div>
-          <div class="grid grid-cols-2 gap-2">
-            <div><label class="text-xs text-[#64748b] block mb-1">Material</label>
-              <select class="inp w-full text-xs" id="ns-mat">
-                <option>PVC</option><option>PEAD</option><option>Concreto</option><option>Cerâmica</option>
-              </select></div>
-            <div><label class="text-xs text-[#64748b] block mb-1">Status</label>
-              <select class="inp w-full text-xs" id="ns-status">
-                <option value="pendente">Pendente</option>
-                <option value="em_execucao">Em Execução</option>
-                <option value="concluido">Concluído</option>
-                <option value="validado">Validado</option>
-              </select></div>
-          </div>
-          <div class="grid grid-cols-2 gap-2">
-            <div><label class="text-xs text-[#64748b] block mb-1">Cota Ini Terreno (m)</label>
-              <input class="inp w-full text-xs" type="number" id="ns-ct-ini" value="5.0" step="0.1" oninput="renderPerfilNS()"></div>
-            <div><label class="text-xs text-[#64748b] block mb-1">Cota Fin Terreno (m)</label>
-              <input class="inp w-full text-xs" type="number" id="ns-ct-fin" value="3.5" step="0.1" oninput="renderPerfilNS()"></div>
-          </div>
-          <div class="grid grid-cols-2 gap-2">
-            <div><label class="text-xs text-[#64748b] block mb-1">Prof. Ini (m)</label>
-              <input class="inp w-full text-xs" type="number" id="ns-prof-ini" value="1.2" step="0.1" oninput="renderPerfilNS()"></div>
-            <div><label class="text-xs text-[#64748b] block mb-1">Prof. Fin (m)</label>
-              <input class="inp w-full text-xs" type="number" id="ns-prof-fin" value="1.5" step="0.1" oninput="renderPerfilNS()"></div>
-          </div>
-        </div>
-        <div class="flex gap-2 mt-3">
-          <button onclick="saveNS()" class="btn btn-green flex-1 text-sm"><i class="fa-solid fa-floppy-disk mr-1"></i>Salvar NS</button>
-          <button onclick="gerarNSPDF()" class="btn btn-ghost text-sm" title="Gerar PDF"><i class="fa-solid fa-file-pdf text-red-400"></i></button>
-        </div>
-      </div>
-      <div class="md:col-span-2 space-y-4">
+    <!-- KPIs -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
+      <div class="metric-card text-center"><p class="text-xs text-[#64748b] mb-1">Total NSs</p><p class="text-2xl font-bold text-[#1e3a8a]" id="ns-kpi-total">—</p></div>
+      <div class="metric-card text-center"><p class="text-xs text-[#64748b] mb-1">Pendentes</p><p class="text-2xl font-bold text-[#b45309]" id="ns-kpi-pend">—</p></div>
+      <div class="metric-card text-center"><p class="text-xs text-[#64748b] mb-1">Extensão Total</p><p class="text-xl font-bold text-[#16a34a]" id="ns-kpi-ext">—</p></div>
+      <div class="metric-card text-center"><p class="text-xs text-[#64748b] mb-1">Em Execução</p><p class="text-2xl font-bold text-[#2563eb]" id="ns-kpi-exec">—</p></div>
+    </div>
+    <!-- Sub-tabs -->
+    <div class="sub-tabs mb-0">
+      <div class="sub-tab active" onclick="nsTab('manual',this)"><i class="fa-solid fa-pen-to-square mr-1"></i>Nova NS</div>
+      <div class="sub-tab" onclick="nsTab('dxf',this)"><i class="fa-solid fa-file-import mr-1"></i>Importar DXF</div>
+      <div class="sub-tab" onclick="nsTab('lista',this);loadNS()"><i class="fa-solid fa-list mr-1"></i>Todas NSs</div>
+    </div>
+
+    <!-- ── Tab: Nova NS (manual) ── -->
+    <div id="ns-panel-manual" class="sub-panel active">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
+        <!-- Form -->
         <div class="card p-4">
-          <h3 class="text-xs text-[#64748b] uppercase tracking-wide mb-3"><i class="fa-solid fa-chart-line mr-1"></i>Perfil Longitudinal</h3>
-          <svg id="ns-perfil-svg" class="perfil-svg" viewBox="0 0 800 180">
-            <text x="400" y="95" text-anchor="middle" fill="#475569">Preencha os dados para visualizar</text>
+          <h3 class="text-xs text-[#64748b] uppercase tracking-wide mb-3"><i class="fa-solid fa-file-contract mr-1"></i>Nova Nota de Serviço</h3>
+          <div class="space-y-2">
+            <div class="grid grid-cols-2 gap-2">
+              <div><label class="text-xs text-[#64748b] block mb-1">NS Número *</label>
+                <input class="inp w-full text-xs" id="ns-num" placeholder="NS-001"></div>
+              <div><label class="text-xs text-[#64748b] block mb-1">Status</label>
+                <select class="inp w-full text-xs" id="ns-status">
+                  <option value="pendente">Pendente</option><option value="em_execucao">Em Execução</option>
+                  <option value="concluido">Concluído</option><option value="validado">Validado</option>
+                </select></div>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div><label class="text-xs text-[#64748b] block mb-1">PV Montante</label>
+                <input class="inp w-full text-xs" id="ns-pvi" placeholder="PV-01"></div>
+              <div><label class="text-xs text-[#64748b] block mb-1">PV Jusante</label>
+                <input class="inp w-full text-xs" id="ns-pvf" placeholder="PV-02"></div>
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              <div><label class="text-xs text-[#64748b] block mb-1">Extensão (m)</label>
+                <input class="inp w-full text-xs" type="number" id="ns-ext" value="50" step="0.01" oninput="renderPerfilNS()"></div>
+              <div><label class="text-xs text-[#64748b] block mb-1">Ø (mm)</label>
+                <select class="inp w-full text-xs" id="ns-diam" onchange="renderPerfilNS()">
+                  <option>100</option><option>150</option><option selected>200</option>
+                  <option>250</option><option>300</option><option>350</option><option>400</option>
+                </select></div>
+              <div><label class="text-xs text-[#64748b] block mb-1">Material</label>
+                <select class="inp w-full text-xs" id="ns-mat" onchange="renderPerfilNS()">
+                  <option>PVC</option><option>PEAD</option><option>Concreto</option>
+                </select></div>
+            </div>
+            <p class="text-[10px] font-semibold text-[#2563eb] uppercase tracking-wide pt-1 border-t border-[#bfdbfe]">Cotas Terreno (m)</p>
+            <div class="grid grid-cols-2 gap-2">
+              <div><label class="text-xs text-[#64748b] block mb-1">C.T. Montante</label>
+                <input class="inp w-full text-xs" type="number" id="ns-ct-ini" value="5.000" step="0.001" oninput="renderPerfilNS()"></div>
+              <div><label class="text-xs text-[#64748b] block mb-1">C.T. Jusante</label>
+                <input class="inp w-full text-xs" type="number" id="ns-ct-fin" value="3.500" step="0.001" oninput="renderPerfilNS()"></div>
+            </div>
+            <p class="text-[10px] font-semibold text-[#2563eb] uppercase tracking-wide pt-1 border-t border-[#bfdbfe]">Cotas Fundo Tubo (m)</p>
+            <div class="grid grid-cols-2 gap-2">
+              <div><label class="text-xs text-[#64748b] block mb-1">C.F. Montante</label>
+                <input class="inp w-full text-xs" type="number" id="ns-cf-ini" value="3.800" step="0.001" oninput="renderPerfilNS()"></div>
+              <div><label class="text-xs text-[#64748b] block mb-1">C.F. Jusante</label>
+                <input class="inp w-full text-xs" type="number" id="ns-cf-fin" value="2.000" step="0.001" oninput="renderPerfilNS()"></div>
+            </div>
+          </div>
+          <!-- Hydraulics mini -->
+          <div id="ns-hidro-mini" class="mt-3 rounded-lg p-2 text-xs hidden" style="background:#f0f7ff;border:1px solid #bfdbfe">
+            <div class="grid grid-cols-3 gap-1 text-center">
+              <div><p class="text-[#64748b]">Dec.</p><p class="font-bold font-mono" id="ns-r-dec2">—</p></div>
+              <div><p class="text-[#64748b]">V (m/s)</p><p class="font-bold font-mono" id="ns-r-v2">—</p></div>
+              <div><p class="text-[#64748b]">NBR 9649</p><p class="font-bold" id="ns-r-nbr2">—</p></div>
+            </div>
+          </div>
+          <div class="flex gap-2 mt-3">
+            <button onclick="saveNS()" class="btn btn-green flex-1 text-xs"><i class="fa-solid fa-floppy-disk mr-1"></i>Salvar NS</button>
+            <button onclick="gerarNSPDF(null)" class="btn btn-ghost text-xs" title="PDF"><i class="fa-solid fa-file-pdf text-red-400"></i></button>
+            <button onclick="nsClear()" class="btn btn-ghost text-xs" title="Limpar"><i class="fa-solid fa-eraser"></i></button>
+          </div>
+        </div>
+        <!-- Perfil -->
+        <div class="md:col-span-2 card p-4">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="text-xs text-[#64748b] uppercase tracking-wide"><i class="fa-solid fa-chart-line mr-1"></i>Perfil Longitudinal</h3>
+            <span class="text-[10px] text-[#64748b]">NBR 9649 · SABESP NTS 022</span>
+          </div>
+          <svg id="ns-perfil-svg" class="perfil-svg w-full" viewBox="0 0 800 220" style="height:220px">
+            <text x="400" y="115" text-anchor="middle" fill="#475569" font-size="12">Preencha os dados para visualizar</text>
           </svg>
         </div>
+      </div>
+    </div>
+
+    <!-- ── Tab: Importar DXF ── -->
+    <div id="ns-panel-dxf" class="sub-panel">
+      <div class="mt-4 space-y-4">
         <div class="card p-4">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center text-xl flex-shrink-0" style="background:#dbeafe">📐</div>
+            <div>
+              <h3 class="font-semibold text-sm">Importar AutoCAD / Civil 3D — DXF</h3>
+              <p class="text-xs text-[#64748b]">Lê XDATA ProSaneamento (PH_DATIDN, PH_DATTUB) com cotas C.T. e C.F. reais · fallback geometria</p>
+            </div>
+          </div>
+          <div class="grid md:grid-cols-2 gap-4">
+            <div>
+              <label class="block w-full cursor-pointer rounded-xl border-2 border-dashed border-[#bfdbfe] p-6 text-center hover:border-[#2563eb] transition-colors" style="background:#f0f7ff"
+                ondragover="event.preventDefault()" ondrop="nsDrop(event)">
+                <i class="fa-solid fa-file-arrow-up text-3xl text-[#2563eb] mb-2 block"></i>
+                <p class="text-sm font-semibold text-[#1e293b]">Arraste o DXF aqui</p>
+                <p class="text-xs text-[#64748b]">ou clique para selecionar</p>
+                <input type="file" accept=".dxf" class="hidden" id="ns-dxf-input" onchange="nsImportDXF(this.files[0])">
+              </label>
+              <p class="text-[10px] text-[#64748b] mt-1 text-center">Civil 3D DXFOUT · pro_sane DXFEXP · AutoCAD 2004-2025</p>
+            </div>
+            <div>
+              <p class="text-xs text-[#64748b] mb-1 font-semibold uppercase tracking-wide">Log de Processamento</p>
+              <div id="ns-dxf-log" class="superlog" style="height:140px;font-size:.7rem"><span class="log-info">Aguardando arquivo DXF...</span></div>
+            </div>
+          </div>
+        </div>
+        <!-- Review table -->
+        <div id="ns-dxf-review" class="card p-4 hidden">
           <div class="flex items-center justify-between mb-3">
-            <h3 class="text-xs text-[#64748b] uppercase tracking-wide">Notas de Serviço</h3>
+            <h3 class="font-semibold text-sm"><i class="fa-solid fa-table-list mr-2 text-[#2563eb]"></i>Trechos extraídos — revise e salve</h3>
             <div class="flex gap-2">
-              <select class="inp text-xs w-32" id="ns-filter-status" onchange="loadNS()">
-                <option value="">Todos</option><option value="pendente">Pendente</option>
-                <option value="em_execucao">Em Execução</option><option value="concluido">Concluído</option>
-                <option value="validado">Validado</option>
-              </select>
-              <button onclick="loadNS()" class="btn btn-ghost text-xs"><i class="fa-solid fa-rotate-right"></i></button>
+              <button onclick="nsBulkSave()" class="btn btn-green text-xs"><i class="fa-solid fa-database mr-1"></i>Salvar Todos (<span id="ns-dxf-count">0</span>)</button>
+              <button onclick="nsBulkPDF()" class="btn btn-ghost text-xs"><i class="fa-solid fa-file-pdf text-red-400 mr-1"></i>PDF Lote</button>
             </div>
           </div>
           <div class="overflow-x-auto">
-            <table class="tbl text-xs"><thead><tr>
-              <th>NS Nº</th><th>PV Ini</th><th>PV Fin</th><th class="text-right">Ext (m)</th>
-              <th class="text-right">Ø mm</th><th>Material</th><th>Status</th><th></th>
-            </tr></thead>
-            <tbody id="ns-tbody"><tr><td colspan="8" class="text-center text-[#64748b] py-4">Carregando...</td></tr></tbody>
+            <table class="tbl text-xs">
+              <thead><tr>
+                <th>NS #</th><th>PV Mon</th><th>PV Jus</th>
+                <th class="text-right">Ext(m)</th><th class="text-right">Ø mm</th>
+                <th class="text-right">C.T.M</th><th class="text-right">C.T.J</th>
+                <th class="text-right">C.F.M</th><th class="text-right">C.F.J</th>
+                <th class="text-right">Prof</th><th class="text-right">Dec‰</th>
+                <th>Mat</th><th></th>
+              </tr></thead>
+              <tbody id="ns-dxf-tbody"></tbody>
             </table>
           </div>
-          <div class="mt-2 text-xs text-[#64748b]">Total: <span id="ns-total-ext">0</span> m · <span id="ns-count">0</span> notas</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Tab: Todas NSs ── -->
+    <div id="ns-panel-lista" class="sub-panel">
+      <div class="card p-4 mt-4">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-xs text-[#64748b] uppercase tracking-wide">Notas de Serviço</h3>
+          <div class="flex gap-2">
+            <select class="inp text-xs w-32" id="ns-filter-status" onchange="loadNS()">
+              <option value="">Todos</option><option value="pendente">Pendente</option>
+              <option value="em_execucao">Em Execução</option>
+              <option value="concluido">Concluído</option><option value="validado">Validado</option>
+            </select>
+            <button onclick="loadNS()" class="btn btn-ghost text-xs"><i class="fa-solid fa-rotate-right"></i></button>
+            <button onclick="nsExportCSV()" class="btn btn-ghost text-xs"><i class="fa-solid fa-file-csv mr-1"></i>CSV</button>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="tbl text-xs"><thead><tr>
+            <th>NS Nº</th><th>PV Mon</th><th>PV Jus</th>
+            <th class="text-right">Ext(m)</th><th class="text-right">Ø mm</th>
+            <th class="text-right">C.T.M</th><th class="text-right">C.F.M</th>
+            <th class="text-right">Prof(m)</th><th>Material</th><th>Status</th><th></th>
+          </tr></thead>
+          <tbody id="ns-tbody"><tr><td colspan="11" class="text-center text-[#64748b] py-4">Carregando...</td></tr></tbody>
+          </table>
+        </div>
+        <div class="mt-2 text-xs text-[#64748b]">
+          Total: <span id="ns-total-ext" class="font-bold">0</span> m · <span id="ns-count" class="font-bold">0</span> notas
         </div>
       </div>
     </div>
@@ -3472,176 +3565,691 @@ function nsBadge(s) {
   return `<span class="badge ${map[s] || ''}">${lbl[s] || s}</span>`;
 }
 
-function renderPerfilNS() {
-  const ext = +document.getElementById('ns-ext').value || 50;
-  const ctIni = +document.getElementById('ns-ct-ini').value || 5;
-  const ctFin = +document.getElementById('ns-ct-fin').value || 3.5;
-  const profIni = +document.getElementById('ns-prof-ini').value || 1.2;
-  const profFin = +document.getElementById('ns-prof-fin').value || 1.5;
-  const cpIni = ctIni - profIni;
-  const cpFin = ctFin - profFin;
-  const svg = document.getElementById('ns-perfil-svg');
-  if (!svg) return;
-  const W = 800, H = 170, PAD = 50;
-  const allC = [ctIni, ctFin, cpIni, cpFin];
-  const minC = Math.min(...allC) - 0.3, maxC = Math.max(...allC) + 0.3;
-  const sy = c => H - PAD - ((c - minC) / (maxC - minC)) * (H - PAD * 2);
-  const x1 = PAD, x2 = W - PAD;
-  svg.innerHTML = `
-    <line x1="${x1}" y1="${sy(ctIni)}" x2="${x2}" y2="${sy(ctFin)}" stroke="#64748b" stroke-width="2"/>
-    <line x1="${x1}" y1="${sy(cpIni)}" x2="${x2}" y2="${sy(cpFin)}" stroke="#3b82f6" stroke-width="2.5" stroke-dasharray="8,4"/>
-    <circle cx="${x1}" cy="${sy(ctIni)}" r="5" fill="#64748b"/>
-    <circle cx="${x2}" cy="${sy(ctFin)}" r="5" fill="#64748b"/>
-    <circle cx="${x1}" cy="${sy(cpIni)}" r="5" fill="#3b82f6"/>
-    <circle cx="${x2}" cy="${sy(cpFin)}" r="5" fill="#3b82f6"/>
-    <text x="${x1}" y="${sy(ctIni) - 8}" font-size="10" fill="#94a3b8">${ctIni.toFixed(2)}</text>
-    <text x="${x2 - 30}" y="${sy(ctFin) - 8}" font-size="10" fill="#94a3b8">${ctFin.toFixed(2)}</text>
-    <text x="${x1}" y="${sy(cpIni) + 16}" font-size="10" fill="#3b82f6">${cpIni.toFixed(2)}</text>
-    <text x="${x2 - 30}" y="${sy(cpFin) + 16}" font-size="10" fill="#3b82f6">${cpFin.toFixed(2)}</text>
-    <text x="${(x1 + x2) / 2}" y="${H - 5}" font-size="9" fill="#475569" text-anchor="middle">${ext}m</text>
-    <line x1="${x1}" y1="${H - PAD}" x2="${x2}" y2="${H - PAD}" stroke="#1e2d45" stroke-width="1"/>
-    <line x1="${x1}" y1="${PAD}" x2="${x1}" y2="${H - PAD}" stroke="#1e2d45" stroke-width="1"/>
-    <rect x="W-120" y="8" width="110" height="40" rx="4" fill="#020408" stroke="#1e2d45"/>
-    <line x1="${W - 108}" y1="20" x2="${W - 90}" y2="20" stroke="#64748b" stroke-width="2"/>
-    <text x="${W - 88}" y="23" font-size="9" fill="#94a3b8">Terreno</text>
-    <line x1="${W - 108}" y1="34" x2="${W - 90}" y2="34" stroke="#3b82f6" stroke-width="2" stroke-dasharray="5,3"/>
-    <text x="${W - 88}" y="37" font-size="9" fill="#94a3b8">Projeto</text>`;
+// ═══════════════════════════════════════════════════
+// NS v3 — NOTAS DE SERVIÇO (DXF XDATA + Manual)
+// ═══════════════════════════════════════════════════
+
+// ── Sub-tab switcher ──────────────────────────────
+function nsTab(name, el) {
+  document.querySelectorAll('#section-ns .sub-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('#section-ns .sub-panel').forEach(p => p.classList.remove('active'));
+  if (el) el.classList.add('active');
+  const p = document.getElementById('ns-panel-' + name);
+  if (p) p.classList.add('active');
 }
 
+// ── Manning partial-full helper ───────────────────
+function nsManning(D_mm, mat, cfm, cfj, ext_m) {
+  if (!ext_m || ext_m <= 0) return null;
+  const n   = (mat === 'PVC' || mat === 'PEAD') ? 0.011 : 0.013;
+  const D   = D_mm / 1000;
+  const I   = Math.abs(cfm - cfj) / ext_m;
+  if (I <= 0) return null;
+  const lam = 0.75;
+  const th  = 2 * Math.acos(Math.max(-1, Math.min(1, 1 - 2 * lam)));
+  const A   = ((th - Math.sin(th)) / 8) * D * D;
+  const P   = (th / 2) * D;
+  const Rh  = P > 0 ? A / P : 0;
+  const V   = (1 / n) * Math.pow(Rh, 2/3) * Math.pow(I, 0.5);
+  const Q   = V * A * 1000;
+  const tau = 9810 * Rh * I;
+  return { V: +V.toFixed(3), Q: +Q.toFixed(2), tau: +tau.toFixed(2), I: +I.toFixed(6),
+           dec_pct: +(I*100).toFixed(4), dec_pm: +(I*1000).toFixed(2),
+           ok: V >= 0.65 && V <= 5.0 && tau >= 1.0 };
+}
+
+// ── Perfil longitudinal SVG (engineering quality) ─
+function drawPerfilSVG(svgEl, pvs, dn_mm, mat, label) {
+  if (!svgEl || !pvs || pvs.length < 2) return;
+  const W = 800, H = 220;
+  const PL = 68, PR = 12, PT = 18, PB = 52;
+  const dW = W - PL - PR, dH = H - PT - PB;
+
+  const allCT = pvs.map(p => p.ct), allCF = pvs.map(p => p.cf);
+  const maxDist = pvs[pvs.length - 1].dist || 1;
+  const minC = Math.min(...allCF) - 0.4;
+  const maxC = Math.max(...allCT) + 0.4;
+  const rng  = maxC - minC || 1;
+
+  const toX  = d  => PL + (d / maxDist) * dW;
+  const toY  = c  => PT + dH - ((c - minC) / rng) * dH;
+
+  // Grid intervals
+  const rawStep = rng / 5;
+  const step = Math.pow(10, Math.floor(Math.log10(rawStep))) * (rawStep < 2 * Math.pow(10, Math.floor(Math.log10(rawStep))) ? 1 : rawStep < 5 * Math.pow(10, Math.floor(Math.log10(rawStep))) ? 2 : 5);
+  const gridStart = Math.ceil(minC / step) * step;
+
+  let out = '';
+
+  // Background + border
+  out += `<rect x="0" y="0" width="${W}" height="${H}" fill="#0f172a" rx="6"/>`;
+  out += `<rect x="${PL}" y="${PT}" width="${dW}" height="${dH}" fill="#0a1628" stroke="#1e3a5f" stroke-width="1"/>`;
+
+  // Horizontal grid + cota labels
+  for (let c = gridStart; c <= maxC + 0.01; c = Math.round((c + step) * 10000) / 10000) {
+    const gy = toY(c);
+    if (gy < PT - 1 || gy > PT + dH + 1) continue;
+    out += `<line x1="${PL}" y1="${gy}" x2="${PL + dW}" y2="${gy}" stroke="#1e3a5f" stroke-width="0.5"/>`;
+    out += `<text x="${PL - 4}" y="${gy + 4}" font-size="9" fill="#64748b" text-anchor="end">${c.toFixed(2)}</text>`;
+  }
+
+  // Terrain polygon fill
+  let terrainPts = pvs.map(p => `${toX(p.dist)},${toY(p.ct)}`).join(' ');
+  terrainPts += ` ${toX(maxDist)},${PT + dH} ${toX(0)},${PT + dH}`;
+  out += `<polygon points="${terrainPts}" fill="#78716c22" stroke="none"/>`;
+
+  // Terrain line
+  out += `<polyline points="${pvs.map(p => `${toX(p.dist)},${toY(p.ct)}`).join(' ')}" fill="none" stroke="#78716c" stroke-width="2"/>`;
+
+  // Pipe invert line (dashed blue)
+  out += `<polyline points="${pvs.map(p => `${toX(p.dist)},${toY(p.cf)}`).join(' ')}" fill="none" stroke="#3b82f6" stroke-width="2.5" stroke-dasharray="8,4"/>`;
+
+  // PV verticals + labels + markers
+  pvs.forEach((p, i) => {
+    const x = toX(p.dist);
+    const yt = toY(p.ct), yf = toY(p.cf);
+    // Vertical pipe from terrain to invert
+    out += `<line x1="${x}" y1="${yt}" x2="${x}" y2="${yf}" stroke="#475569" stroke-width="1" stroke-dasharray="3,2"/>`;
+    // PV circles
+    out += `<circle cx="${x}" cy="${yt}" r="4" fill="#78716c" stroke="#0f172a" stroke-width="1"/>`;
+    out += `<circle cx="${x}" cy="${yf}" r="4" fill="#3b82f6" stroke="#0f172a" stroke-width="1"/>`;
+    // PV name (bottom)
+    out += `<text x="${x}" y="${H - PB + 12}" font-size="9" fill="#94a3b8" text-anchor="middle" font-family="monospace">${p.name}</text>`;
+    // Distance label
+    if (i > 0) {
+      out += `<text x="${x}" y="${H - PB + 22}" font-size="8" fill="#64748b" text-anchor="middle">${p.dist.toFixed(1)}m</text>`;
+    }
+    // CT label above terrain
+    if (i === 0 || i === pvs.length - 1) {
+      const anchor = i === 0 ? 'start' : 'end';
+      out += `<text x="${x + (i===0?4:-4)}" y="${yt - 6}" font-size="9" fill="#94a3b8" text-anchor="${anchor}">CT ${p.ct.toFixed(3)}</text>`;
+      out += `<text x="${x + (i===0?4:-4)}" y="${yf + 14}" font-size="9" fill="#60a5fa" text-anchor="${anchor}">CF ${p.cf.toFixed(3)}</text>`;
+      // Depth arrow
+      const prof = +(p.ct - p.cf).toFixed(2);
+      out += `<text x="${x + (i===0?4:-4)}" y="${(yt+yf)/2 + 4}" font-size="8" fill="#f59e0b" text-anchor="${anchor}">h=${prof}m</text>`;
+    }
+  });
+
+  // Distance baseline
+  out += `<line x1="${PL}" y1="${PT+dH}" x2="${PL+dW}" y2="${PT+dH}" stroke="#334155" stroke-width="1.5"/>`;
+
+  // Legend box
+  const lx = PL + dW - 130, ly = PT + 4;
+  out += `<rect x="${lx}" y="${ly}" width="126" height="34" rx="3" fill="#0a1628" stroke="#1e3a5f"/>`;
+  out += `<line x1="${lx+6}" y1="${ly+10}" x2="${lx+22}" y2="${ly+10}" stroke="#78716c" stroke-width="2"/>`;
+  out += `<text x="${lx+26}" y="${ly+14}" font-size="9" fill="#94a3b8">Terreno</text>`;
+  out += `<line x1="${lx+6}" y1="${ly+24}" x2="${lx+22}" y2="${ly+24}" stroke="#3b82f6" stroke-width="2" stroke-dasharray="5,3"/>`;
+  out += `<text x="${lx+26}" y="${ly+28}" font-size="9" fill="#94a3b8">Proj. DN${dn_mm}mm ${mat}</text>`;
+
+  // Title
+  if (label) out += `<text x="${PL+dW/2}" y="${H-4}" font-size="9" fill="#475569" text-anchor="middle">${label}</text>`;
+
+  svgEl.innerHTML = out;
+}
+
+// ── Render perfil from manual form ───────────────
+function renderPerfilNS() {
+  const ext  = +document.getElementById('ns-ext')?.value  || 50;
+  const ctm  = +document.getElementById('ns-ct-ini')?.value || 5.0;
+  const ctj  = +document.getElementById('ns-ct-fin')?.value || 3.5;
+  const cfm  = +document.getElementById('ns-cf-ini')?.value || 3.8;
+  const cfj  = +document.getElementById('ns-cf-fin')?.value || 2.0;
+  const dn   = +document.getElementById('ns-diam')?.value   || 200;
+  const mat  = document.getElementById('ns-mat')?.value     || 'PVC';
+  const pvi  = document.getElementById('ns-pvi')?.value     || 'PV-M';
+  const pvf  = document.getElementById('ns-pvf')?.value     || 'PV-J';
+  const ns   = document.getElementById('ns-num')?.value     || '';
+  const svg  = document.getElementById('ns-perfil-svg');
+  if (!svg) return;
+
+  const pvs = [
+    { name: pvi || 'PV-M', ct: ctm, cf: cfm, dist: 0 },
+    { name: pvf || 'PV-J', ct: ctj, cf: cfj, dist: ext },
+  ];
+  drawPerfilSVG(svg, pvs, dn, mat, `${ns} · ${pvi}→${pvf} · L=${ext}m`);
+
+  // Update hydraulics
+  const hidro = nsManning(dn, mat, cfm, cfj, ext);
+  const mini  = document.getElementById('ns-hidro-mini');
+  if (mini && hidro) {
+    mini.classList.remove('hidden');
+    document.getElementById('ns-r-dec2').textContent  = hidro.dec_pm.toFixed(1) + ' ‰';
+    document.getElementById('ns-r-v2').textContent    = hidro.V + ' m/s';
+    const nbrEl = document.getElementById('ns-r-nbr2');
+    nbrEl.textContent  = hidro.ok ? '✓ OK' : '✗ NOK';
+    nbrEl.style.color  = hidro.ok ? '#16a34a' : '#dc2626';
+  }
+}
+
+// ── Save NS (manual form) ─────────────────────────
 async function saveNS() {
   const ns = document.getElementById('ns-num').value.trim();
   if (!ns) { notify('Informe o número da NS', 'warn'); return; }
+  const cfm = +document.getElementById('ns-cf-ini').value;
+  const cfj = +document.getElementById('ns-cf-fin').value;
+  const ext = +document.getElementById('ns-ext').value;
+  const dn  = +document.getElementById('ns-diam').value;
+  const mat = document.getElementById('ns-mat').value;
+  const hidro = nsManning(dn, mat, cfm, cfj, ext);
   const row = {
-    id: crypto.randomUUID(),
     ns_numero: ns,
     pv_inicial: document.getElementById('ns-pvi').value.trim(),
-    pv_final: document.getElementById('ns-pvf').value.trim(),
-    extensao_m: +document.getElementById('ns-ext').value,
-    diametro_mm: +document.getElementById('ns-diam').value,
-    material: document.getElementById('ns-mat').value,
+    pv_final:   document.getElementById('ns-pvf').value.trim(),
+    extensao_m: ext, diametro_mm: dn, material: mat,
     status: document.getElementById('ns-status').value,
-    created_at: new Date().toISOString()
+    geom_json: {
+      cota_terreno_montante: +document.getElementById('ns-ct-ini').value,
+      cota_terreno_jusante:  +document.getElementById('ns-ct-fin').value,
+      cota_fundo_montante:   cfm,
+      cota_fundo_jusante:    cfj,
+      declividade_pm: hidro?.dec_pm || 0,
+      velocidade_ms:  hidro?.V     || 0,
+    },
   };
-  if (sbClient) {
-    const { error } = await sbClient.from('notas_servico').insert([row]);
-    if (error) { notify('Erro ao salvar NS: ' + error.message, 'error'); return; }
-  } else {
-    nsData.push(row);
+  if (currentProject?.id) row.project_id = currentProject.id;
+  try {
+    if (sbClient) {
+      const { error } = await sbClient.from('notas_servico').insert([row]);
+      if (error) throw error;
+    } else { throw new Error('offline'); }
+    notify(`NS ${ns} salva ✓`, 'success');
+  } catch {
+    nsData.push({ ...row, id: Date.now() + '' });
     localStorage.setItem('ns_data', JSON.stringify(nsData));
+    notify(`NS ${ns} salva localmente`, 'info');
   }
-  notify(`NS ${ns} salva com sucesso!`, 'success');
-  document.getElementById('ns-num').value = '';
-  loadNS();
+  nsUpdateKPIs();
+  // Auto-increment NS number
+  const m = ns.match(/^(.*?)(\d+)$/);
+  if (m) document.getElementById('ns-num').value = m[1] + String(+m[2] + 1).padStart(m[2].length, '0');
 }
 
+// ── Clear form ────────────────────────────────────
+function nsClear() {
+  ['ns-num','ns-pvi','ns-pvf'].forEach(id => { const el=document.getElementById(id); if(el) el.value=''; });
+  ['ns-ext','ns-ct-ini','ns-ct-fin','ns-cf-ini','ns-cf-fin'].forEach((id,i) => {
+    const el = document.getElementById(id);
+    if (el) el.value = [50, 5.0, 3.5, 3.8, 2.0][i];
+  });
+  renderPerfilNS();
+}
+
+// ── Load NS table ─────────────────────────────────
 async function loadNS() {
-  const filter = document.getElementById('ns-filter-status').value;
+  const filter = document.getElementById('ns-filter-status')?.value || '';
   let data = [];
-  if (sbClient) {
-    let q = sbClient.from('notas_servico').select('*').order('created_at', { ascending: false });
-    if (filter) q = q.eq('status', filter);
-    const { data: d } = await q;
-    data = d || [];
-  } else {
+  try {
+    if (sbClient) {
+      let q = sbClient.from('notas_servico').select('*').order('created_at', { ascending: false });
+      if (filter) q = q.eq('status', filter);
+      const { data: d } = await q;
+      data = d || [];
+    } else throw new Error('offline');
+  } catch {
     data = nsData.filter(n => !filter || n.status === filter);
   }
   const tbody = document.getElementById('ns-tbody');
-  if (!data.length) {
-    tbody.innerHTML = '<tr><td colspan="8" class="text-center text-[#64748b] py-4">Nenhuma NS encontrada</td></tr>';
-  } else {
-    tbody.innerHTML = data.map(n => `<tr>
-      <td class="font-mono text-[#3b82f6]">${n.ns_numero}</td>
-      <td>${n.pv_inicial || '—'}</td><td>${n.pv_final || '—'}</td>
-      <td class="text-right">${n.extensao_m || '—'}</td>
-      <td class="text-right">${n.diametro_mm || '—'}</td>
-      <td>${n.material || '—'}</td>
-      <td>${nsBadge(n.status)}</td>
-      <td><button onclick="deleteNS('${n.id}')" class="text-[#ef4444] text-xs hover:opacity-70"><i class="fa-solid fa-trash"></i></button></td>
-    </tr>`).join('');
+  if (!tbody) return;
+  tbody.innerHTML = !data.length
+    ? '<tr><td colspan="11" class="text-center text-[#64748b] py-4">Nenhuma NS encontrada</td></tr>'
+    : data.map(n => {
+        const g = n.geom_json || {};
+        return `<tr class="cursor-pointer hover:bg-[#eff6ff]" onclick="nsLoadRow(${JSON.stringify(n).replace(/"/g,'&quot;')})">
+          <td class="font-mono font-bold text-[#2563eb]">${n.ns_numero}</td>
+          <td>${n.pv_inicial||'—'}</td><td>${n.pv_final||'—'}</td>
+          <td class="text-right">${n.extensao_m||'—'}</td>
+          <td class="text-right">${n.diametro_mm||'—'}</td>
+          <td class="text-right font-mono text-xs">${g.cota_terreno_montante!=null?g.cota_terreno_montante.toFixed(3):'—'}</td>
+          <td class="text-right font-mono text-xs">${g.cota_fundo_montante!=null?g.cota_fundo_montante.toFixed(3):'—'}</td>
+          <td class="text-right font-mono text-xs">${g.cota_terreno_montante!=null&&g.cota_fundo_montante!=null?(g.cota_terreno_montante-g.cota_fundo_montante).toFixed(2):'—'}</td>
+          <td>${n.material||'—'}</td>
+          <td>${nsBadge(n.status)}</td>
+          <td><button onclick="event.stopPropagation();deleteNS('${n.id||''}')" class="text-red-400 text-xs hover:opacity-70"><i class="fa-solid fa-trash"></i></button></td>
+        </tr>`;
+      }).join('');
+  const total = data.reduce((s, n) => s + (+n.extensao_m || 0), 0);
+  const totEl = document.getElementById('ns-total-ext');
+  const cntEl = document.getElementById('ns-count');
+  if (totEl) totEl.textContent = total.toFixed(0);
+  if (cntEl) cntEl.textContent = data.length;
+  nsUpdateKPIs(data);
+}
+
+function nsLoadRow(n) {
+  nsTab('manual', document.querySelector('#section-ns .sub-tab'));
+  const g = n.geom_json || {};
+  const set = (id, v) => { const el=document.getElementById(id); if(el&&v!=null) el.value=v; };
+  set('ns-num', n.ns_numero); set('ns-pvi', n.pv_inicial); set('ns-pvf', n.pv_final);
+  set('ns-ext', n.extensao_m); set('ns-diam', n.diametro_mm); set('ns-mat', n.material);
+  set('ns-status', n.status);
+  set('ns-ct-ini', g.cota_terreno_montante); set('ns-ct-fin', g.cota_terreno_jusante);
+  set('ns-cf-ini', g.cota_fundo_montante);   set('ns-cf-fin', g.cota_fundo_jusante);
+  renderPerfilNS();
+}
+
+async function nsUpdateKPIs(data) {
+  let d = data;
+  if (!d) {
+    try {
+      if (sbClient) { const {data:x} = await sbClient.from('notas_servico').select('*'); d = x || []; }
+      else d = nsData;
+    } catch { d = nsData; }
   }
-  const total = data.reduce((s, n) => s + (n.extensao_m || 0), 0);
-  document.getElementById('ns-total-ext').textContent = total.toFixed(0);
-  document.getElementById('ns-count').textContent = data.length;
+  const el = id => document.getElementById(id);
+  if (el('ns-kpi-total')) el('ns-kpi-total').textContent = d.length;
+  if (el('ns-kpi-pend'))  el('ns-kpi-pend').textContent  = d.filter(n=>n.status==='pendente').length;
+  if (el('ns-kpi-exec'))  el('ns-kpi-exec').textContent  = d.filter(n=>n.status==='em_execucao').length;
+  const ext = d.reduce((s,n)=>s+(+n.extensao_m||0),0);
+  if (el('ns-kpi-ext'))   el('ns-kpi-ext').textContent   = ext.toFixed(0)+' m';
 }
 
 async function deleteNS(id) {
-  if (sbClient) {
-    await sbClient.from('notas_servico').delete().eq('id', id);
-  } else {
+  if (!id) return;
+  try {
+    if (sbClient) await sbClient.from('notas_servico').delete().eq('id', id);
+    else throw new Error('offline');
+  } catch {
     nsData = nsData.filter(n => n.id !== id);
     localStorage.setItem('ns_data', JSON.stringify(nsData));
   }
   loadNS();
 }
 
-async function gerarNSPDF() {
-  const ns   = document.getElementById('ns-num').value.trim() || 'NS-001';
-  const pvi  = document.getElementById('ns-pvi').value.trim() || 'PV-01';
-  const pvf  = document.getElementById('ns-pvf').value.trim() || 'PV-02';
-  const ext  = document.getElementById('ns-ext').value || '0';
-  const diam = document.getElementById('ns-diam').value || '200';
-  const mat  = document.getElementById('ns-mat').value || 'PVC';
-  const cti  = document.getElementById('ns-ct-ini').value || '5.0';
-  const ctf  = document.getElementById('ns-ct-fin').value || '3.5';
-  const pi   = document.getElementById('ns-prof-ini').value || '1.2';
-  const pf   = document.getElementById('ns-prof-fin').value || '1.5';
+// ── NS CSV Export ─────────────────────────────────
+async function nsExportCSV() {
+  let data = [];
+  try { if(sbClient){const{data:d}=await sbClient.from('notas_servico').select('*');data=d||[];}else throw 0; } catch { data=nsData; }
+  const hdr = 'NS;PV_Mon;PV_Jus;Ext_m;DN_mm;CT_M;CT_J;CF_M;CF_J;Prof_m;Dec_pm;Material;Status';
+  const rows = data.map(n=>{const g=n.geom_json||{};return[n.ns_numero,n.pv_inicial,n.pv_final,n.extensao_m,n.diametro_mm,g.cota_terreno_montante??'',g.cota_terreno_jusante??'',g.cota_fundo_montante??'',g.cota_fundo_jusante??'',g.cota_terreno_montante!=null&&g.cota_fundo_montante!=null?+(g.cota_terreno_montante-g.cota_fundo_montante).toFixed(3):'',g.declividade_pm??'',n.material,n.status].join(';');});
+  const blob=new Blob([[hdr,...rows].join('\n')],{type:'text/csv'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='notas_servico.csv';a.click();
+}
 
-  // Tenta buscar dados hidráulicos do backend
-  let hidro = { velocidade_ms: '—', vazao_ls: '—', tensao_trativa_pa: '—', nbr9649_ok: null };
-  const res = await apiPost('/api/ns/gerar', {
-    ns_numero: ns, pv_inicial: pvi, pv_final: pvf,
-    extensao_m: +ext, diametro_mm: +diam, material: mat,
-    cota_terreno_ini: +cti, cota_terreno_fin: +ctf,
-    profundidade_ini: +pi, profundidade_fin: +pf
-  });
-  if (res && res.hidraulica) hidro = res.hidraulica;
-
-  const w = window.open('', '_blank', 'width=800,height=600');
-  w.document.write(`<!DOCTYPE html><html lang="pt-BR"><head>
-  <meta charset="UTF-8"><title>NS ${ns}</title>
-  <style>
-    body{font-family:Arial,sans-serif;margin:0;padding:24px;color:#1a1a1a;font-size:13px}
-    .header{border-bottom:3px solid #003087;padding-bottom:12px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:flex-end}
-    .logo{font-size:18px;font-weight:700;color:#003087}
-    .sub{font-size:11px;color:#666}
-    table{width:100%;border-collapse:collapse;margin-bottom:16px}
-    th{background:#003087;color:#fff;padding:6px 10px;text-align:left;font-size:11px}
-    td{border:1px solid #ddd;padding:6px 10px;font-size:12px}
-    tr:nth-child(even) td{background:#f5f8ff}
-    .ok{color:#16a34a;font-weight:700} .nok{color:#dc2626;font-weight:700}
-    .footer{margin-top:24px;border-top:1px solid #ddd;padding-top:8px;font-size:10px;color:#999;display:flex;justify-content:space-between}
-    @media print{body{padding:0}}
-  </style></head><body>
-  <div class="header">
-    <div><div class="logo">SABESP — Nota de Serviço</div>
-    <div class="sub">ConstruData Platform v2.0 · Gerado em ${new Date().toLocaleString('pt-BR')}</div></div>
-    <div style="font-size:22px;font-weight:700;color:#003087">${ns}</div>
-  </div>
+// ── NS PDF (single) ───────────────────────────────
+function gerarNSPDF(rowData) {
+  const ns   = rowData?.ns_numero  || document.getElementById('ns-num')?.value  || 'NS-001';
+  const pvi  = rowData?.pv_inicial || document.getElementById('ns-pvi')?.value  || 'PV-01';
+  const pvf  = rowData?.pv_final   || document.getElementById('ns-pvf')?.value  || 'PV-02';
+  const ext  = rowData?.extensao_m || document.getElementById('ns-ext')?.value  || '0';
+  const diam = rowData?.diametro_mm|| document.getElementById('ns-diam')?.value || '200';
+  const mat  = rowData?.material   || document.getElementById('ns-mat')?.value  || 'PVC';
+  const g    = rowData?.geom_json  || {};
+  const ctm  = g.cota_terreno_montante ?? +document.getElementById('ns-ct-ini')?.value ?? 0;
+  const ctj  = g.cota_terreno_jusante  ?? +document.getElementById('ns-ct-fin')?.value ?? 0;
+  const cfm  = g.cota_fundo_montante   ?? +document.getElementById('ns-cf-ini')?.value ?? 0;
+  const cfj  = g.cota_fundo_jusante    ?? +document.getElementById('ns-cf-fin')?.value ?? 0;
+  const hidro = nsManning(+diam, mat, cfm, cfj, +ext) || {};
+  const now  = new Date().toLocaleString('pt-BR');
+  const w = window.open('', '_blank', 'width=820,height=650');
+  w.document.write(`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>NS ${ns}</title>
+  <style>body{font-family:Arial,sans-serif;margin:0;padding:24px;color:#1a1a1a;font-size:13px}
+  .header{border-bottom:3px solid #003087;padding-bottom:12px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:flex-end}
+  .logo{font-size:18px;font-weight:700;color:#003087}.sub{font-size:11px;color:#666}
+  table{width:100%;border-collapse:collapse;margin-bottom:16px}
+  th{background:#003087;color:#fff;padding:6px 10px;text-align:left;font-size:11px}
+  td{border:1px solid #ddd;padding:6px 10px;font-size:12px}tr:nth-child(even) td{background:#f5f8ff}
+  .ok{color:#16a34a;font-weight:700}.nok{color:#dc2626;font-weight:700}
+  .footer{margin-top:24px;border-top:1px solid #ddd;padding-top:8px;font-size:10px;color:#999;display:flex;justify-content:space-between}
+  @media print{body{padding:0}}</style></head><body>
+  <div class="header"><div><div class="logo">SABESP — Nota de Serviço</div>
+  <div class="sub">ConstruData Platform v2.0 · ${now}</div></div>
+  <div style="font-size:22px;font-weight:700;color:#003087">${ns}</div></div>
   <table><thead><tr><th colspan="4">Dados do Trecho</th></tr></thead><tbody>
-    <tr><td><b>Trecho</b></td><td>${pvi} → ${pvf}</td><td><b>Extensão</b></td><td>${ext} m</td></tr>
-    <tr><td><b>Diâmetro</b></td><td>DN ${diam} mm</td><td><b>Material</b></td><td>${mat}</td></tr>
-    <tr><td><b>Cota Terreno Ini</b></td><td>${cti} m</td><td><b>Cota Terreno Fin</b></td><td>${ctf} m</td></tr>
-    <tr><td><b>Prof. Inicial</b></td><td>${pi} m</td><td><b>Prof. Final</b></td><td>${pf} m</td></tr>
-    <tr><td><b>Cota PV Ini</b></td><td>${(+cti - +pi).toFixed(3)} m</td><td><b>Cota PV Fin</b></td><td>${(+ctf - +pf).toFixed(3)} m</td></tr>
+  <tr><td><b>Trecho</b></td><td>${pvi} → ${pvf}</td><td><b>Extensão</b></td><td>${(+ext).toFixed(2)} m</td></tr>
+  <tr><td><b>Diâmetro</b></td><td>DN ${diam} mm</td><td><b>Material</b></td><td>${mat}</td></tr>
+  <tr><td><b>C.T. Montante</b></td><td>${ctm.toFixed(3)} m</td><td><b>C.T. Jusante</b></td><td>${ctj.toFixed(3)} m</td></tr>
+  <tr><td><b>C.F. Montante</b></td><td>${cfm.toFixed(3)} m</td><td><b>C.F. Jusante</b></td><td>${cfj.toFixed(3)} m</td></tr>
+  <tr><td><b>Prof. Montante</b></td><td>${(ctm-cfm).toFixed(3)} m</td><td><b>Prof. Jusante</b></td><td>${(ctj-cfj).toFixed(3)} m</td></tr>
+  <tr><td><b>Declividade</b></td><td>${hidro.dec_pm?.toFixed(2)||'—'} ‰</td><td><b>Decl. %</b></td><td>${hidro.dec_pct?.toFixed(4)||'—'} %</td></tr>
   </tbody></table>
-  <table><thead><tr><th colspan="4">Verificação Hidráulica (Manning — NBR 9649)</th></tr></thead><tbody>
-    <tr><td><b>Velocidade</b></td><td>${hidro.velocidade_ms} m/s</td><td><b>Vazão</b></td><td>${hidro.vazao_ls} L/s</td></tr>
-    <tr><td><b>Tensão Trativa</b></td><td>${hidro.tensao_trativa_pa} Pa</td>
-    <td><b>NBR 9649</b></td>
-    <td class="${hidro.nbr9649_ok===true?'ok':hidro.nbr9649_ok===false?'nok':''}">${hidro.nbr9649_ok===true?'✓ CONFORME':hidro.nbr9649_ok===false?'✗ NÃO CONFORME':'—'}</td></tr>
+  <table><thead><tr><th colspan="4">Verificação Hidráulica — Manning (NBR 9649)</th></tr></thead><tbody>
+  <tr><td><b>Velocidade</b></td><td>${hidro.V||'—'} m/s</td><td><b>Vazão (lâm. 75%)</b></td><td>${hidro.Q||'—'} L/s</td></tr>
+  <tr><td><b>Tensão Trativa</b></td><td>${hidro.tau||'—'} Pa</td><td><b>NBR 9649</b></td>
+  <td class="${hidro.ok===true?'ok':'nok'}">${hidro.ok===true?'✓ CONFORME':'✗ NÃO CONFORME'}</td></tr>
   </tbody></table>
   <table><thead><tr><th colspan="4">Assinaturas</th></tr></thead><tbody>
-    <tr style="height:48px">
-      <td><b>Responsável Técnico</b><br><br>___________________________</td>
-      <td><b>Fiscal SABESP</b><br><br>___________________________</td>
-      <td><b>Encarregado</b><br><br>___________________________</td>
-      <td><b>Data</b><br><br>___________________________</td>
-    </tr>
-  </tbody></table>
-  <div class="footer"><span>ConstruData Platform v2.0 — SABESP</span><span>${ns} · ${pvi}→${pvf}</span></div>
-  <script>window.onload=()=>{window.print()}<\/script>
-  </body></html>`);
+  <tr style="height:48px">
+  <td><b>Responsável Técnico</b><br><br>___________________________</td>
+  <td><b>Fiscal SABESP</b><br><br>___________________________</td>
+  <td><b>Encarregado</b><br><br>___________________________</td>
+  <td><b>Data</b><br><br>___________________________</td>
+  </tr></tbody></table>
+  <div class="footer"><span>ConstruData Platform v2.0 — SABESP · NTS 022</span><span>${ns} · ${pvi}→${pvf}</span></div>
+  <script>window.onload=()=>window.print()<\/script></body></html>`);
   w.document.close();
+}
+
+// ════════════════════════════════════════════════════
+// DXF PARSER — ProSaneamento XDATA (ported from NS V3)
+// Reads: PH_DATIDN (C.T., C.F., P.F.), PH_DATTUB (DN, handles)
+// Fallback: geometry layer scan for pipe lines
+// ════════════════════════════════════════════════════
+function parseDXFForNS(text) {
+  const lines = text.split(/\r?\n/);
+  const total = lines.length;
+  let i = 0;
+  const pvs = [], tubos = [];
+
+  const readCode = () => {
+    if (i >= total - 1) return null;
+    const code = parseInt(lines[i].trim(), 10);
+    const value = lines[i+1]?.trim() ?? '';
+    i += 2;
+    return { code, value };
+  };
+  const peek = () => i < total ? parseInt(lines[i].trim(), 10) : -1;
+  const skipXDATA = () => { while (i < total && peek() !== 0 && peek() !== 1001) readCode(); };
+
+  // Find ENTITIES
+  while (i < total && lines[i].trim() !== 'ENTITIES') i++;
+  i++;
+
+  while (i < total) {
+    const pair = readCode();
+    if (!pair) break;
+    if (pair.code === 0 && pair.value === 'ENDSEC') break;
+
+    // ── INSERT (PV blocks) ──────────────────────
+    if (pair.code === 0 && pair.value === 'INSERT') {
+      const pv = { handle:'', layer:'', x:0, y:0, z:0, blockName:'',
+        idnGroups:[], cnxType:'', cnxDN:'', cnxDepths:[], cnxCotaTer:0, nomeRua:'' };
+      while (i < total && peek() !== 0) {
+        const p = readCode(); if (!p) break;
+        if (p.code===5) pv.handle=p.value;
+        else if (p.code===8) pv.layer=p.value;
+        else if (p.code===2) pv.blockName=p.value;
+        else if (p.code===10) pv.x=parseFloat(p.value)||0;
+        else if (p.code===20) pv.y=parseFloat(p.value)||0;
+        else if (p.code===30) pv.z=parseFloat(p.value)||0;
+        else if (p.code===1001 && p.value==='PH_DATIDN') {
+          while (i < total && peek()!==0 && peek()!==1001) {
+            const xp = readCode(); if (!xp) break;
+            if (xp.code===1002 && xp.value==='{') {
+              const grp = {value:0, label:''};
+              while (i < total && peek()!==1002 && peek()!==0 && peek()!==1001) {
+                const gp = readCode(); if (!gp) break;
+                if (gp.code===1040) grp.value = parseFloat(gp.value)||0;
+                else if (gp.code===1000 && !grp.label) grp.label = gp.value.trim();
+              }
+              if (peek()===1002) readCode(); // closing }
+              if (grp.label) pv.idnGroups.push(grp);
+            }
+          }
+        }
+        else if (p.code===1001 && p.value==='PH_DATCNX') {
+          while (i < total && peek()!==0 && peek()!==1001) {
+            const xp = readCode(); if (!xp) break;
+            if (xp.code===1000 && !pv.cnxType) pv.cnxType=xp.value;
+            else if (xp.code===1000 && !pv.cnxDN) pv.cnxDN=xp.value;
+            else if (xp.code===1040) pv.cnxDepths.push(parseFloat(xp.value)||0);
+          }
+          if (pv.cnxDepths.length>0) pv.cnxCotaTer=pv.cnxDepths[pv.cnxDepths.length-1];
+        }
+        else if (p.code===1001 && p.value==='PS_DATRUA') {
+          while (i < total && peek()!==0 && peek()!==1001) {
+            const xp=readCode(); if(!xp) break;
+            if (xp.code===1000 && !pv.nomeRua) pv.nomeRua=xp.value;
+          }
+        }
+        else if (p.code===1001) skipXDATA();
+      }
+      if (pv.idnGroups.length>0 || pv.cnxType) pvs.push(pv);
+    }
+
+    // ── LWPOLYLINE (tubos) ──────────────────────
+    else if (pair.code===0 && pair.value==='LWPOLYLINE') {
+      const tubo = { handle:'', layer:'', vertices:[], material:'', dn:'', dnNum:0,
+        nomeRua:'', handleMontante:'', handleJusante:'' };
+      while (i < total && peek()!==0) {
+        const p = readCode(); if (!p) break;
+        if (p.code===5) tubo.handle=p.value;
+        else if (p.code===8) tubo.layer=p.value;
+        else if (p.code===10) {
+          const vx=parseFloat(p.value)||0, vy=(peek()===20?(()=>{const r=readCode();return parseFloat(r?.value)||0;})():0);
+          tubo.vertices.push({x:vx, y:vy});
+        }
+        else if (p.code===1001 && p.value==='PH_DATTUB') {
+          const s1000=[], n1040=[], h1005=[];
+          while (i < total && peek()!==0 && peek()!==1001) {
+            const xp=readCode(); if(!xp) break;
+            if (xp.code===1000) s1000.push(xp.value);
+            else if (xp.code===1040) n1040.push(parseFloat(xp.value)||0);
+            else if (xp.code===1005) h1005.push(xp.value);
+          }
+          if (s1000.length>0) tubo.material=s1000[0];
+          for (const s of s1000) { const n=parseInt(s); if(n>=50&&n<=3000){tubo.dn=s;tubo.dnNum=n;break;} }
+          if (!tubo.dnNum) for (const n of n1040) { if(n>=50&&n<=3000){tubo.dnNum=n;tubo.dn=String(n);break;} }
+          if (h1005.length>=2) { tubo.handleMontante=h1005[0]; tubo.handleJusante=h1005[1]; }
+        }
+        else if (p.code===1001 && p.value==='PS_DATRUA') {
+          while (i < total && peek()!==0 && peek()!==1001) {
+            const xp=readCode(); if(!xp) break;
+            if (xp.code===1000 && !tubo.nomeRua) tubo.nomeRua=xp.value;
+          }
+        }
+        else if (p.code===1001) skipXDATA();
+      }
+      if (tubo.layer.toUpperCase().includes('TUBO') || tubo.handleMontante) tubos.push(tubo);
+    }
+  }
+
+  // Build PV map handle→info
+  const pvMap = new Map();
+  for (const raw of pvs) {
+    let pvNum=0, ct=0, cf=0, pf=0;
+    for (const g of raw.idnGroups) {
+      const lbl = g.label.toUpperCase().trim();
+      if (lbl.startsWith('P.I')) pvNum=g.value;
+      else if (lbl.startsWith('C.T')) ct=g.value;
+      else if (lbl.startsWith('C.F')) cf=g.value;
+      else if (lbl.startsWith('P.F')) pf=g.value;
+    }
+    if (ct===0 && raw.cnxCotaTer!==0) ct=raw.cnxCotaTer;
+    const type = raw.cnxType||'PV';
+    const name = pvNum>0 ? `${type}-${pvNum}` : `${type}-${raw.handle.slice(-4)}`;
+    pvMap.set(raw.handle, { name, x:raw.x, y:raw.y, ct, cf,
+      prof: pf||(ct&&cf?Math.abs(ct-cf):0), type, nomeRua:raw.nomeRua });
+  }
+
+  // Build trechos
+  const trechos = [];
+  for (const tubo of tubos) {
+    const pvM = pvMap.get(tubo.handleMontante);
+    const pvJ = pvMap.get(tubo.handleJusante);
+    if (!pvM && !pvJ && !tubo.handleMontante) continue;
+    let ext = 0;
+    for (let j=0;j<tubo.vertices.length-1;j++) {
+      const v1=tubo.vertices[j], v2=tubo.vertices[j+1];
+      ext += Math.sqrt((v2.x-v1.x)**2+(v2.y-v1.y)**2);
+    }
+    const dn = tubo.dnNum>3&&tubo.dnNum<=3000 ? tubo.dnNum : 200;
+    const ctm=pvM?.ct||0, ctj=pvJ?.ct||0, cfm=pvM?.cf||0, cfj=pvJ?.cf||0;
+    const dec = ext>0&&cfm&&cfj ? Math.abs(cfm-cfj)/ext*1000 : 0;
+    trechos.push({
+      montante: pvM?.name||`PT-${tubo.handle.slice(-4)}A`,
+      jusante:  pvJ?.name||`PT-${tubo.handle.slice(-4)}B`,
+      extensao: Math.round(ext*100)/100, dn,
+      material: tubo.material||'PVC',
+      ctm, ctj, cfm, cfj,
+      prof: pvM?.prof||Math.abs(ctm-cfm)||0,
+      dec_pm: Math.round(dec*100)/100,
+      nomeRua: tubo.nomeRua||pvM?.nomeRua||pvJ?.nomeRua||'',
+    });
+  }
+
+  // Fallback: geometry scan if no XDATA found
+  if (trechos.length === 0) {
+    const PIPE_RE = /TUBO|REDE|COLETOR|ESGOTO|PIPE|SEWER|RAMAL/i;
+    i = 0;
+    while (i < total) {
+      if (lines[i].trim()==='0' && lines[i+1]?.trim()==='LWPOLYLINE') {
+        i += 2;
+        let layer='', vertices=[];
+        while (i < total && lines[i].trim()!=='0') {
+          const c=parseInt(lines[i].trim(),10), v=lines[i+1]?.trim()||'';
+          i += 2;
+          if (c===8) layer=v;
+          else if (c===10) {
+            const x=parseFloat(v)||0;
+            const y=lines[i]?.trim()==='20' ? (i+=2, parseFloat(lines[i-1].trim())||0) : 0;
+            vertices.push({x,y});
+          }
+        }
+        if (PIPE_RE.test(layer) && vertices.length>=2) {
+          let ext=0;
+          for (let j=0;j<vertices.length-1;j++) { const v1=vertices[j],v2=vertices[j+1]; ext+=Math.sqrt((v2.x-v1.x)**2+(v2.y-v1.y)**2); }
+          if (ext>=0.5) trechos.push({ montante:`PT-${trechos.length+1}M`, jusante:`PT-${trechos.length+1}J`,
+            extensao:Math.round(ext*100)/100, dn:200, material:'PVC', ctm:0,ctj:0,cfm:0,cfj:0, prof:0, dec_pm:0, nomeRua:layer });
+        }
+      } else i++;
+    }
+  }
+
+  return { pvCount: pvMap.size, tuboCount: tubos.length, trechos };
+}
+
+// ── DXF import handler ────────────────────────────
+let _nsDXFTrechos = [];
+
+function nsDrop(ev) {
+  ev.preventDefault();
+  const f = ev.dataTransfer?.files?.[0];
+  if (f) nsImportDXF(f);
+}
+
+function nsImportDXF(file) {
+  if (!file) return;
+  nsDXFLog(`Lendo ${file.name} (${(file.size/1024).toFixed(1)} KB)...`, 'info');
+  document.getElementById('ns-dxf-review')?.classList.add('hidden');
+  const reader = new FileReader();
+  reader.onload = e => {
+    const text = e.target.result;
+    nsDXFLog('Escaneando XDATA ProSaneamento (PH_DATIDN, PH_DATTUB, PH_DATCNX)...', 'info');
+    try {
+      const { pvCount, tuboCount, trechos } = parseDXFForNS(text);
+      nsDXFLog(`✓ ${pvCount} PVs · ${tuboCount} tubos · ${trechos.length} trechos extraídos`, trechos.length>0?'ok':'warn');
+      if (pvCount===0 && tuboCount===0) nsDXFLog('⚠ XDATA ProSaneamento não encontrado — usando fallback geométrico', 'warn');
+      const withCotas = trechos.filter(t=>t.ctm||t.cfm).length;
+      nsDXFLog(`Cotas C.T./C.F.: ${withCotas}/${trechos.length} trechos`, 'info');
+      _nsDXFTrechos = trechos;
+      nsPreviewDXF(trechos);
+    } catch(err) {
+      nsDXFLog(`ERRO: ${err.message}`, 'err');
+    }
+  };
+  reader.readAsText(file, 'utf-8');
+}
+
+function nsDXFLog(msg, level='info') {
+  const log = document.getElementById('ns-dxf-log');
+  if (!log) return;
+  const cls = {ok:'log-ok',warn:'log-warn',err:'log-err',info:'log-info'}[level]||'log-info';
+  const ts = new Date().toLocaleTimeString('pt-BR');
+  log.innerHTML = `<span class="${cls}">&gt; [${ts}] ${msg}</span>\n` + log.innerHTML;
+}
+
+function nsPreviewDXF(trechos) {
+  const review = document.getElementById('ns-dxf-review');
+  const tbody  = document.getElementById('ns-dxf-tbody');
+  const cnt    = document.getElementById('ns-dxf-count');
+  if (!review||!tbody) return;
+  if (!trechos.length) { review.classList.add('hidden'); return; }
+  cnt.textContent = trechos.length;
+  review.classList.remove('hidden');
+  tbody.innerHTML = trechos.map((t, i) => {
+    const nsNum = `NS-DXF-${String(i+1).padStart(3,'0')}`;
+    return `<tr id="ns-dxf-row-${i}">
+      <td><input class="inp w-20 text-xs" value="${nsNum}" onchange="_nsDXFTrechos[${i}]._nsNum=this.value"></td>
+      <td class="font-mono text-xs">${t.montante}</td>
+      <td class="font-mono text-xs">${t.jusante}</td>
+      <td class="text-right font-mono text-xs">${t.extensao.toFixed(2)}</td>
+      <td class="text-right font-mono text-xs">${t.dn}</td>
+      <td class="text-right font-mono text-xs ${t.ctm?'':'text-[#f59e0b]'}">${t.ctm?t.ctm.toFixed(3):'—'}</td>
+      <td class="text-right font-mono text-xs ${t.ctj?'':'text-[#f59e0b]'}">${t.ctj?t.ctj.toFixed(3):'—'}</td>
+      <td class="text-right font-mono text-xs ${t.cfm?'':'text-[#f59e0b]'}">${t.cfm?t.cfm.toFixed(3):'—'}</td>
+      <td class="text-right font-mono text-xs ${t.cfj?'':'text-[#f59e0b]'}">${t.cfj?t.cfj.toFixed(3):'—'}</td>
+      <td class="text-right font-mono text-xs">${t.prof?t.prof.toFixed(2):'—'}</td>
+      <td class="text-right font-mono text-xs">${t.dec_pm?t.dec_pm.toFixed(2):'—'}</td>
+      <td class="text-xs">${t.material}</td>
+      <td><button onclick="nsOpenFromDXF(${i})" class="text-[#2563eb] text-xs hover:opacity-70" title="Abrir no formulário"><i class="fa-solid fa-pen"></i></button></td>
+    </tr>`;
+  }).join('');
+}
+
+async function nsBulkSave() {
+  const trechos = _nsDXFTrechos;
+  if (!trechos.length) { notify('Nenhum trecho para salvar', 'warn'); return; }
+  let saved = 0, failed = 0;
+  for (let i=0; i<trechos.length; i++) {
+    const t = trechos[i];
+    const nsNum = t._nsNum || `NS-DXF-${String(i+1).padStart(3,'0')}`;
+    const hidro = nsManning(t.dn, t.material, t.cfm, t.cfj, t.extensao);
+    const row = {
+      ns_numero: nsNum, pv_inicial: t.montante, pv_final: t.jusante,
+      extensao_m: t.extensao, diametro_mm: t.dn, material: t.material, status: 'pendente',
+      geom_json: { cota_terreno_montante:t.ctm, cota_terreno_jusante:t.ctj,
+        cota_fundo_montante:t.cfm, cota_fundo_jusante:t.cfj,
+        declividade_pm:t.dec_pm, velocidade_ms:hidro?.V||0 },
+    };
+    if (currentProject?.id) row.project_id = currentProject.id;
+    try {
+      if (sbClient) { const{error}=await sbClient.from('notas_servico').insert([row]); if(error) throw error; }
+      else throw new Error('offline');
+      saved++;
+    } catch {
+      nsData.push({...row, id: Date.now()+i+''});
+      localStorage.setItem('ns_data', JSON.stringify(nsData));
+      saved++;
+    }
+  }
+  notify(`${saved} NSs salvas · ${failed} erros`, saved>0?'success':'error');
+  nsUpdateKPIs();
+  _nsDXFTrechos = [];
+  document.getElementById('ns-dxf-review')?.classList.add('hidden');
+}
+
+function nsBulkPDF() {
+  const trechos = _nsDXFTrechos;
+  if (!trechos.length) return;
+  const now = new Date().toLocaleString('pt-BR');
+  const rows = trechos.map((t,i)=>{
+    const nsNum = t._nsNum||`NS-DXF-${String(i+1).padStart(3,'0')}`;
+    const h = nsManning(t.dn,t.material,t.cfm,t.cfj,t.extensao)||{};
+    return `<tr><td>${nsNum}</td><td>${t.montante}</td><td>${t.jusante}</td>
+      <td>${t.extensao.toFixed(2)}</td><td>${t.dn}</td><td>${t.material}</td>
+      <td>${t.ctm?t.ctm.toFixed(3):'—'}</td><td>${t.ctj?t.ctj.toFixed(3):'—'}</td>
+      <td>${t.cfm?t.cfm.toFixed(3):'—'}</td><td>${t.cfj?t.cfj.toFixed(3):'—'}</td>
+      <td>${t.dec_pm?t.dec_pm.toFixed(2):'—'}</td>
+      <td>${h.V||'—'}</td><td class="${h.ok===true?'ok':'nok'}">${h.ok===true?'✓':'✗'}</td></tr>`;
+  }).join('');
+  const w = window.open('','_blank','width=1100,height=700');
+  w.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>NSs Importadas</title>
+  <style>body{font-family:Arial,sans-serif;padding:20px;font-size:11px}
+  h2{color:#003087;border-bottom:2px solid #003087;padding-bottom:6px}
+  table{width:100%;border-collapse:collapse}th{background:#003087;color:#fff;padding:4px 6px;font-size:10px}
+  td{border:1px solid #ddd;padding:4px 6px}tr:nth-child(even)td{background:#f5f8ff}
+  .ok{color:#16a34a;font-weight:700}.nok{color:#dc2626;font-weight:700}
+  @media print{body{padding:0}}</style></head><body>
+  <h2>SABESP — Notas de Serviço Importadas (${trechos.length})</h2>
+  <p style="color:#666;font-size:10px">ConstruData Platform v2.0 · ${now}</p>
+  <table><thead><tr><th>NS#</th><th>PV Mon</th><th>PV Jus</th><th>Ext(m)</th><th>DN</th><th>Mat</th>
+  <th>CT.M</th><th>CT.J</th><th>CF.M</th><th>CF.J</th><th>Dec‰</th><th>V(m/s)</th><th>NBR</th></tr></thead>
+  <tbody>${rows}</tbody></table>
+  <script>window.onload=()=>window.print()<\/script></body></html>`);
+  w.document.close();
+}
+
+function nsOpenFromDXF(i) {
+  const t = _nsDXFTrechos[i];
+  if (!t) return;
+  nsTab('manual', document.querySelector('#section-ns .sub-tab'));
+  const nsNum = t._nsNum||`NS-DXF-${String(i+1).padStart(3,'0')}`;
+  const set = (id,v) => { const el=document.getElementById(id); if(el&&v!=null) el.value=v; };
+  set('ns-num', nsNum); set('ns-pvi', t.montante); set('ns-pvf', t.jusante);
+  set('ns-ext', t.extensao); set('ns-diam', t.dn); set('ns-mat', t.material);
+  set('ns-ct-ini', t.ctm||''); set('ns-ct-fin', t.ctj||'');
+  set('ns-cf-ini', t.cfm||''); set('ns-cf-fin', t.cfj||'');
+  renderPerfilNS();
 }
 
 // ═══════════════════════════════════════════════════
@@ -4783,7 +5391,7 @@ function nav(name) {
   if (subEl) subEl.textContent = subs[name] || 'ConstruData v2.0 · SABESP';
   // Lazy inits
   if (name === 'nucleos') setTimeout(initGISMap, 100);
-  if (name === 'ns') { loadNS(); setTimeout(renderPerfilNS, 100); }
+  if (name === 'ns') { nsUpdateKPIs(); loadNS(); setTimeout(renderPerfilNS, 80); }
   if (name === 'rdo') { renderRDO(); document.getElementById('rdo-data').value = new Date().toISOString().slice(0,10); }
   if (name === 'lps') { lpsRender(); document.getElementById('lps-new-semana').value = getISOWeek(new Date()); }
   if (name === 'prosane') { psNSCalc(); psDimCalc(); }
