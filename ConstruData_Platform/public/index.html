@@ -16,16 +16,18 @@
 
 <style>
   :root {
-    --bg:     #080c14;
-    --sidebar:#0b1120;
-    --card:   #0f1623;
-    --border: #1e2d45;
-    --blue:   #1d6fce;
-    --green:  #00e87a;
-    --red:    #ef4444;
-    --orange: #f59e0b;
-    --text:   #e2e8f0;
-    --muted:  #64748b;
+    --bg:     #0F172A;
+    --sidebar:#0B1426;
+    --card:   #0A1628;
+    --card2:  #0E1E35;
+    --border: #1E3A5F;
+    --blue:   #3B82F6;
+    --blue2:  #2563EB;
+    --green:  #22C55E;
+    --red:    #EF4444;
+    --orange: #F59E0B;
+    --text:   #E2E8F0;
+    --muted:  #64748B;
   }
   * { box-sizing: border-box; }
   body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', system-ui, sans-serif; margin: 0; }
@@ -113,6 +115,25 @@
   ::-webkit-scrollbar { width: 5px; height: 5px; }
   ::-webkit-scrollbar-track { background: transparent; }
   ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  /* ── Project table row selection ── */
+  .selected-row { background: rgba(59,130,246,0.1) !important; }
+  .proj-row { cursor: pointer; }
+  .proj-row:hover { background: rgba(59,130,246,0.05) !important; }
+
+  /* ── Responsiveness ── */
+  @media (max-width: 768px) {
+    aside { width: 60px !important; }
+    aside .nav-label, aside .sidebar-sub { display: none !important; }
+    .kpi-grid { grid-template-columns: repeat(2, 1fr) !important; }
+  }
+  @media (max-width: 480px) {
+    .kpi-grid { grid-template-columns: 1fr !important; }
+  }
+
+  /* ── Skeleton pulse ── */
+  @keyframes animate-pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+  .animate-pulse { animation: animate-pulse 1.5s ease-in-out infinite; }
 </style>
 </head>
 <body>
@@ -180,6 +201,10 @@
       <span class="nav-label text-xs">Recolher</span>
     </button>
   </div>
+  <!-- Footer -->
+  <div class="px-3 py-2 border-t text-xs text-[var(--muted)]" style="border-color:var(--border)">
+    <span class="nav-label">v1.0.0 · <a href="https://github.com/NeryFelipe2/ConstruData_Project" target="_blank" class="hover:text-[var(--blue)]">GitHub</a></span>
+  </div>
 </aside>
 
 <!-- ══════════════════════════════════════════
@@ -187,64 +212,92 @@
 ══════════════════════════════════════════ -->
 <div id="main">
 
-  <!-- TOPBAR — Task 5 -->
-  <header id="topbar">
-    <div class="flex items-center gap-3">
-      <h1 id="section-title" class="font-bold text-base">Dashboard</h1>
-      <span id="section-badge" class="badge badge-blue text-xs">SABESP · Santos SP</span>
+  <!-- TOPBAR -->
+  <header class="topbar flex items-center px-6 h-14 gap-4" style="background:var(--sidebar);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:30;">
+    <!-- Breadcrumb / título da seção -->
+    <div class="flex-1">
+      <h1 id="section-title" class="text-sm font-semibold text-[var(--text)]">Dashboard</h1>
+      <p id="section-badge" class="text-xs text-[var(--muted)]">SABESP · Santos SP</p>
     </div>
-    <div class="flex items-center gap-2">
-      <button onclick="testConnection()" class="btn btn-ghost text-xs">
-        <i class="fa-solid fa-plug mr-1"></i>Testar DB
-      </button>
-      <button onclick="exportExcel()" class="btn btn-green text-xs">
-        <i class="fa-solid fa-file-excel mr-1"></i>Exportar Excel
-      </button>
-      <button onclick="openDbModal()" class="btn btn-blue text-xs">
-        <i class="fa-solid fa-gear mr-1"></i>Config DB
-      </button>
+    <!-- Projeto ativo -->
+    <div id="active-project-pill" class="hidden items-center gap-2 px-3 py-1 rounded-full text-xs" style="background:#1E3A5F;border:1px solid var(--border)">
+      <i class="fa-solid fa-folder-open text-[var(--blue)]"></i>
+      <span id="active-project-name" class="text-[var(--text)]">Nenhum projeto</span>
     </div>
+    <!-- Notificações -->
+    <div class="relative">
+      <button onclick="toggleNotifPanel()" class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-[var(--card)] relative">
+        <i class="fa-solid fa-bell text-[var(--muted)] text-sm"></i>
+        <span id="notif-badge" class="hidden absolute -top-1 -right-1 w-4 h-4 rounded-full text-[9px] flex items-center justify-center font-bold" style="background:var(--red);color:#fff">0</span>
+      </button>
+      <!-- Painel de notificações -->
+      <div id="notif-panel" class="hidden absolute right-0 top-10 w-72 rounded-xl shadow-2xl z-50 overflow-hidden" style="background:var(--card);border:1px solid var(--border)">
+        <div class="px-4 py-2 text-xs font-semibold text-[var(--muted)] border-b" style="border-color:var(--border)">Notificações recentes</div>
+        <ul id="notif-list" class="max-h-64 overflow-y-auto divide-y" style="divide-color:var(--border)">
+          <li class="px-4 py-3 text-xs text-[var(--muted)]">Nenhuma notificação</li>
+        </ul>
+      </div>
+    </div>
+    <!-- Exportar -->
+    <button onclick="exportExcel()" class="btn btn-ghost text-xs"><i class="fa-solid fa-file-excel mr-1"></i>Excel</button>
+    <!-- Avatar / Settings -->
+    <button onclick="openDbModal()" class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold" style="background:var(--blue);color:#fff" title="Config DB">FN</button>
   </header>
 
   <!-- ════════ SECTION: DASHBOARD ════════ -->
   <section id="section-dashboard" class="section active">
 
-    <!-- Task 7: Supabase Live Cards -->
-    <div id="db-live-row" class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
-      <div class="card p-3 flex items-center gap-3">
-        <div class="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0" style="background:#1d6fce18">
-          <i class="fa-solid fa-folder-open text-[#1d6fce] text-sm"></i>
+    <!-- Supabase Live Cards (skeleton + trend) -->
+    <div id="db-live-row" class="kpi-grid grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
+      <div class="card p-4" style="border:1px solid var(--border);background:linear-gradient(135deg,var(--card) 0%,var(--card2) 100%)">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs text-[var(--muted)]">Projetos Ativos</span>
+          <i class="fa-solid fa-diagram-project text-[var(--blue)] opacity-60"></i>
         </div>
-        <div>
-          <p class="text-xs text-[#64748b]">Projetos Ativos</p>
-          <p class="text-xl font-bold text-[#1d6fce]" id="kpi-projetos">—</p>
+        <div id="kpi-projetos" class="text-2xl font-bold text-[var(--text)]">
+          <span class="animate-pulse inline-block w-12 h-6 rounded" style="background:var(--border)"></span>
         </div>
-      </div>
-      <div class="card p-3 flex items-center gap-3">
-        <div class="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0" style="background:#00e87a18">
-          <i class="fa-solid fa-hard-hat text-[#00e87a] text-sm"></i>
-        </div>
-        <div>
-          <p class="text-xs text-[#64748b]">Equipe Alocada</p>
-          <p class="text-xl font-bold text-[#00e87a]" id="kpi-equipe">—</p>
+        <div class="flex items-center gap-1 mt-1">
+          <i id="kpi-projetos-trend" class="fa-solid fa-arrow-trend-up text-[var(--green)] text-xs hidden"></i>
+          <span id="kpi-projetos-sub" class="text-xs text-[var(--muted)]">carregando...</span>
         </div>
       </div>
-      <div class="card p-3 flex items-center gap-3">
-        <div class="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0" style="background:#ef444418">
-          <i class="fa-solid fa-triangle-exclamation text-[#ef4444] text-sm"></i>
+      <div class="card p-4" style="border:1px solid var(--border);background:linear-gradient(135deg,var(--card) 0%,var(--card2) 100%)">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs text-[var(--muted)]">Equipe Alocada</span>
+          <i class="fa-solid fa-hard-hat text-[var(--green)] opacity-60"></i>
         </div>
-        <div>
-          <p class="text-xs text-[#64748b]">Tarefas Atrasadas</p>
-          <p class="text-xl font-bold text-[#ef4444]" id="kpi-atrasadas">—</p>
+        <div id="kpi-equipe" class="text-2xl font-bold text-[var(--text)]">
+          <span class="animate-pulse inline-block w-12 h-6 rounded" style="background:var(--border)"></span>
+        </div>
+        <div class="flex items-center gap-1 mt-1">
+          <i id="kpi-equipe-trend" class="fa-solid fa-arrow-trend-up text-[var(--green)] text-xs hidden"></i>
+          <span id="kpi-equipe-sub" class="text-xs text-[var(--muted)]">carregando...</span>
         </div>
       </div>
-      <div class="card p-3 flex items-center gap-3">
-        <div class="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0" style="background:#f59e0b18">
-          <i class="fa-solid fa-clock text-[#f59e0b] text-sm"></i>
+      <div class="card p-4" style="border:1px solid var(--border);background:linear-gradient(135deg,var(--card) 0%,var(--card2) 100%)">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs text-[var(--muted)]">Tarefas Atrasadas</span>
+          <i class="fa-solid fa-triangle-exclamation text-[var(--red)] opacity-60"></i>
         </div>
-        <div>
-          <p class="text-xs text-[#64748b]">Última Sync</p>
-          <p class="text-sm font-bold text-[#f59e0b] leading-tight" id="kpi-sync">—</p>
+        <div id="kpi-atrasadas" class="text-2xl font-bold text-[var(--text)]">
+          <span class="animate-pulse inline-block w-12 h-6 rounded" style="background:var(--border)"></span>
+        </div>
+        <div class="flex items-center gap-1 mt-1">
+          <i id="kpi-atrasadas-trend" class="fa-solid fa-arrow-trend-down text-[var(--red)] text-xs hidden"></i>
+          <span id="kpi-atrasadas-sub" class="text-xs text-[var(--muted)]">carregando...</span>
+        </div>
+      </div>
+      <div class="card p-4" style="border:1px solid var(--border);background:linear-gradient(135deg,var(--card) 0%,var(--card2) 100%)">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs text-[var(--muted)]">Última Sync</span>
+          <i class="fa-solid fa-clock text-[var(--orange)] opacity-60"></i>
+        </div>
+        <div id="kpi-sync" class="text-2xl font-bold text-[var(--text)]">
+          <span class="animate-pulse inline-block w-12 h-6 rounded" style="background:var(--border)"></span>
+        </div>
+        <div class="flex items-center gap-1 mt-1">
+          <span id="kpi-sync-sub" class="text-xs text-[var(--muted)]">carregando...</span>
         </div>
       </div>
     </div>
@@ -339,14 +392,21 @@
   <!-- ════════ SECTION: ARQUIVOS / DXF ════════ -->
   <section id="section-arquivos" class="section">
     <div class="flex items-center justify-between mb-4">
-      <p class="text-sm text-[#64748b]">Importação Civil 3D · XREFs · Dependências</p>
-      <div class="flex gap-2">
-        <button onclick="loadDemoData()" class="btn btn-ghost text-xs"><i class="fa-solid fa-flask mr-1"></i>Demo</button>
-        <label class="btn btn-green text-xs cursor-pointer">
-          <i class="fa-solid fa-folder-open mr-1"></i>Abrir DXF / CSV / XLSX
-          <input type="file" accept=".dxf,.csv,.xlsx" class="hidden" onchange="handleFileImport(event)">
-        </label>
-      </div>
+      <p class="text-sm text-[var(--muted)]">Importação Civil 3D · XREFs · Dependências</p>
+      <button onclick="loadDemoData()" class="btn btn-ghost text-xs"><i class="fa-solid fa-flask mr-1"></i>Demo</button>
+    </div>
+    <!-- Dropzone DXF -->
+    <div id="dropzone"
+         class="flex flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed p-10 cursor-pointer transition-all mb-4"
+         style="border-color:var(--border);background:var(--card)"
+         ondragover="event.preventDefault();this.style.borderColor='var(--blue)'"
+         ondragleave="this.style.borderColor='var(--border)'"
+         ondrop="handleDrop(event)"
+         onclick="document.getElementById('file-input').click()">
+      <i class="fa-solid fa-cloud-arrow-up text-3xl text-[var(--muted)]"></i>
+      <p class="text-sm text-[var(--text)]">Arraste um arquivo DXF, CSV ou XLSX aqui</p>
+      <p class="text-xs text-[var(--muted)]">ou clique para selecionar</p>
+      <input type="file" id="file-input" class="hidden" accept=".dxf,.csv,.xlsx" onchange="handleFileImport(event)">
     </div>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
       <div class="card p-4">
@@ -744,6 +804,15 @@ const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZ
 
 let sbClient = null;
 
+// Project selection state
+let selectedProjectId = null;
+let selectedProjectName = null;
+let projPage = 0;
+const PROJ_PAGE_SIZE = 10;
+
+// Notification history
+const notifHistory = [];
+
 function initSupabase(url, key) {
   if (!url || !key || url === "SUPABASE_URL") return null;
   try {
@@ -822,25 +891,6 @@ function closeDbModal() {
 }
 
 // ─────────────────────────────────────────────────
-// LOAD PROJECTS from Supabase
-// ─────────────────────────────────────────────────
-async function loadProjects() {
-  if (!sbClient) { notify("Configure o Supabase primeiro", "warn"); return; }
-  const { data, error } = await sbClient.from("projects").select("*").order("created_at", { ascending: false });
-  const el = document.getElementById("projects-list");
-  if (error) { notify("Erro: " + error.message, "error"); return; }
-  if (!data.length) { el.innerHTML = '<p class="text-sm text-[#64748b]">Nenhum projeto no banco ainda.</p>'; return; }
-  el.innerHTML = data.map(p => `
-    <div class="flex items-center justify-between p-3 rounded-lg border border-[#1e2d45]" style="background:#020408">
-      <div>
-        <p class="font-semibold text-sm">${p.name}</p>
-        <p class="text-xs text-[#64748b]">${p.sabesp_unit || "—"} · Contrato: ${p.contract_id || "—"}</p>
-      </div>
-      <span class="badge badge-blue">${p.status}</span>
-    </div>`).join("");
-}
-
-// ─────────────────────────────────────────────────
 // SAVE NUCLEOS to Supabase
 // ─────────────────────────────────────────────────
 async function saveNucleosToSupabase() {
@@ -857,15 +907,28 @@ async function saveNucleosToSupabase() {
 }
 
 async function saveFilesToSupabase() {
-  if (!sbClient) { notify("Configure o Supabase primeiro", "warn"); return; }
-  if (!trechos.length) { notify("Importe trechos primeiro", "warn"); return; }
+  if (!trechos.length) { notify("Importe um arquivo primeiro", "warn"); return; }
+  if (!selectedProjectId) { notify("Selecione um projeto na aba Projetos primeiro", "warn"); return; }
+  if (!sbClient) { notify("Supabase não configurado", "error"); return; }
+
+  addNotif("Salvando " + trechos.length + " trechos...", "info");
   const rows = trechos.map(t => ({
-    file_name: `trecho_${t.id}`, file_type: "csv",
+    project_id: selectedProjectId,
+    file_name: `trecho_${t.id}`,
+    file_type: "csv",
+    uploaded_by: null,
     metadata: { tipo: t.tipo, layer: t.layer, extensao: t.ext, diametro: t.diam }
   }));
-  notify("Salvando arquivos...", "info");
-  // simplified: save metadata only (file_path would need Storage)
-  notify(`✓ ${rows.length} registros preparados (configure project_id no schema)`, "info");
+
+  const { error } = await sbClient.from("files").insert(rows);
+  if (error) {
+    addNotif("Erro ao salvar: " + error.message, "error");
+    notify("Erro ao salvar arquivos: " + error.message, "error");
+  } else {
+    addNotif(rows.length + " trechos salvos no Supabase ✓", "success");
+    notify(`✓ ${rows.length} trechos salvos no Supabase`, "success");
+    loadFileTree();
+  }
 }
 
 // ─────────────────────────────────────────────────
@@ -899,7 +962,7 @@ function toggleSidebar() {
 // NOTIFY
 // ─────────────────────────────────────────────────
 function notify(msg, type = "info") {
-  const colors = { info:"#1d6fce", success:"#00e87a", warn:"#f59e0b", error:"#ef4444" };
+  const colors = { info:"var(--blue)", success:"var(--green)", warn:"var(--orange)", error:"var(--red)" };
   const icons  = { info:"fa-info-circle", success:"fa-check-circle", warn:"fa-triangle-exclamation", error:"fa-circle-xmark" };
   const el = document.createElement("div");
   el.className = "notif-item";
@@ -907,6 +970,59 @@ function notify(msg, type = "info") {
   el.innerHTML = `<span style="color:${colors[type]}"><i class="fa-solid ${icons[type]} mr-2"></i>${msg}</span>`;
   document.getElementById("notif").appendChild(el);
   setTimeout(() => el.remove(), 4000);
+}
+
+function addNotif(msg, type = "info") {
+  const icons  = { info:"fa-info-circle", success:"fa-check-circle", warn:"fa-exclamation-triangle", error:"fa-times-circle" };
+  const colors = { info:"#3B82F6", success:"#22C55E", warn:"#F59E0B", error:"#EF4444" };
+  notifHistory.unshift({ msg, type, time: new Date().toLocaleTimeString('pt-BR') });
+  if (notifHistory.length > 10) notifHistory.pop();
+
+  // Atualizar badge
+  const badge = document.getElementById("notif-badge");
+  badge.textContent = Math.min(notifHistory.length, 9);
+  badge.classList.remove("hidden");
+
+  // Atualizar lista
+  const list = document.getElementById("notif-list");
+  list.innerHTML = notifHistory.map(n => `
+    <li class="px-4 py-2 text-xs">
+      <div class="flex items-center gap-2">
+        <i class="fa-solid ${icons[n.type] || icons.info}" style="color:${colors[n.type] || colors.info}"></i>
+        <span class="text-[var(--text)]">${n.msg}</span>
+      </div>
+      <span class="text-[var(--muted)] text-[10px]">${n.time}</span>
+    </li>
+  `).join('');
+}
+
+function toggleNotifPanel() {
+  const panel = document.getElementById("notif-panel");
+  panel.classList.toggle("hidden");
+  document.getElementById("notif-badge").classList.add("hidden");
+}
+
+function selectProject(id, name) {
+  // name may be URI-encoded from inline onclick in table rows
+  try { name = decodeURIComponent(name); } catch(e) {}
+  selectedProjectId = id;
+  selectedProjectName = name;
+  // Atualizar pill no topbar
+  document.getElementById('active-project-name').textContent = name;
+  document.getElementById('active-project-pill').classList.remove('hidden');
+  document.getElementById('active-project-pill').classList.add('flex');
+  // Highlight na linha
+  document.querySelectorAll('.proj-row').forEach(r => r.classList.remove('selected-row'));
+  const row = document.querySelector(`.proj-row[data-id="${id}"]`);
+  if (row) row.classList.add('selected-row');
+  notify(`Projeto "${name}" selecionado`, 'info');
+}
+
+function handleDrop(e) {
+  e.preventDefault();
+  document.getElementById('dropzone').style.borderColor = 'var(--border)';
+  const file = e.dataTransfer.files[0];
+  if (file) handleFileImport({ target: { files: [file] } });
 }
 
 // ─────────────────────────────────────────────────
@@ -1278,25 +1394,53 @@ function buildCronograma(){
       }}
   });
 
-  // Gantt
+  // Gantt com linha "hoje" e status colorido
   const DU_TOT=229;
   const top20=[...NUCLEOS].sort((a,b)=>b.lig_tot-a.lig_tot).slice(0,20);
+  const hoje = new Date();
+  const startDate = new Date("2026-03-16");
+  const duPassed = Math.max(0, Math.floor((hoje - startDate) / (1000 * 60 * 60 * 24)));
+  const todayPct = Math.min(duPassed / DU_TOT * 100, 100);
+
+  const ganttWrap = document.getElementById("gantt-wrap");
+  // Remove linha hoje anterior se existir
+  const prevTodayLine = document.getElementById("gantt-today-line");
+  if (prevTodayLine) prevTodayLine.remove();
+
   document.getElementById("gantt-rows").innerHTML=top20.map((n,i)=>{
     const ext=n.lig_tot*6*n.coef,d1=Math.ceil(ext/6);
     const eq=Math.min(Math.ceil(d1/DU_TOT),3),df=Math.ceil(d1/eq);
     const st=Math.min(i*2,DU_TOT);
     const left=st/DU_TOT*100;
     const w=Math.min(df/DU_TOT*100,100-left);
-    const cor=urgCor(n.urgencia);
+    const endDU = st + df;
+    // Status: concluído se progress=100 (simulado: se df < duPassed relativo), atrasado se passou, pendente otherwise
+    let barColor, barBg;
+    if (df <= 20) { barColor = "#22C55E"; barBg = "#22C55E44"; } // concluído (curto = baixo urgência)
+    else if (endDU < duPassed) { barColor = "#EF4444"; barBg = "#EF444444"; } // atrasado
+    else { barColor = "#3B82F6"; barBg = "#3B82F644"; } // pendente
+
     return `<div class="flex items-center gap-1">
       <div class="w-28 text-xs shrink-0 text-[#94a3b8] truncate" title="${n.nome}">${n.tag}</div>
-      <div class="flex-1 relative h-5" style="background:#0f1623;border-radius:3px">
-        <div class="gantt-bar absolute" style="left:${left}%;width:${w}%;background:${cor}55;border:1px solid ${cor}">
+      <div class="flex-1 relative h-5" style="background:var(--card);border-radius:3px">
+        <div class="gantt-bar absolute" data-name="${n.nome}" data-start="Mar/26" data-end="Jan/27" data-progress="${df < 20 ? 100 : 0}"
+             style="left:${left}%;width:${w}%;background:${barBg};border:1px solid ${barColor}">
           ${df}d
         </div>
       </div>
     </div>`;
   }).join("");
+
+  // Linha vertical "hoje"
+  if (todayPct > 0 && todayPct < 100) {
+    const rowsEl = document.getElementById("gantt-rows");
+    const todayLine = document.createElement("div");
+    todayLine.id = "gantt-today-line";
+    todayLine.style.cssText = `position:absolute;top:0;bottom:0;left:calc(112px + ${todayPct}%);width:2px;background:#F59E0B;z-index:5;pointer-events:none;`;
+    todayLine.title = "Hoje";
+    ganttWrap.style.position = "relative";
+    ganttWrap.appendChild(todayLine);
+  }
 }
 
 // ─────────────────────────────────────────────────
@@ -1311,6 +1455,16 @@ function exportExcel(){
     XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([tH,...trechos.map(t=>[t.id,t.tipo,t.layer,t.ext,t.diam,t.cota_ini,t.cota_fin,t.declividade,t.material])]),"Trechos");
   }
   XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([["Cód","Descrição","Un","R$"],...SINAPI.map(s=>[s.cod,s.desc,s.un,s.preco])]),"SINAPI SP");
+
+  // Aba Cronograma
+  const cronTasks = [...document.querySelectorAll('.gantt-bar')].map(r => ({
+    Tarefa: r.dataset.name || '—', Início: r.dataset.start || '—', Fim: r.dataset.end || '—', Progresso: (r.dataset.progress || '0') + '%'
+  }));
+  if (cronTasks.length) {
+    const wsCron = XLSX.utils.json_to_sheet(cronTasks);
+    XLSX.utils.book_append_sheet(wb, wsCron, "Cronograma");
+  }
+
   XLSX.writeFile(wb,"ConstruData_Export.xlsx");
   notify("Excel exportado: ConstruData_Export.xlsx", "success");
 }
@@ -1322,61 +1476,72 @@ function exportExcel(){
 /**
  * loadDashboard()
  * Busca contagens reais no Supabase e atualiza os cards
- * do painel ao vivo. Se falhar, exibe mensagem amigável.
+ * do painel ao vivo. Exibe skeleton enquanto carrega.
  */
 async function loadDashboard() {
-  const setKpi = (id, val) => {
+  // Mostrar skeletons
+  ['kpi-projetos','kpi-equipe','kpi-atrasadas','kpi-sync'].forEach(id => {
     const el = document.getElementById(id);
-    if (el) el.textContent = val;
-  };
-  const showError = (msg) => {
-    document.getElementById("db-live-error").classList.remove("hidden");
-    document.getElementById("db-live-error-msg").textContent = msg;
-    setKpi("kpi-projetos", "—");
-    setKpi("kpi-equipe", "—");
-    setKpi("kpi-atrasadas", "—");
-    setKpi("kpi-sync", "Erro");
-  };
-  const hideError = () => document.getElementById("db-live-error").classList.add("hidden");
+    if (el) el.innerHTML = '<span class="animate-pulse inline-block w-12 h-6 rounded" style="background:var(--border)"></span>';
+  });
+  ['kpi-projetos-sub','kpi-equipe-sub','kpi-atrasadas-sub','kpi-sync-sub'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = 'carregando...';
+  });
 
   if (!sbClient) {
-    showError("Banco não configurado. Use o botão Config DB para conectar ao Supabase.");
+    document.getElementById('kpi-projetos').textContent = NUCLEOS.length;
+    document.getElementById('kpi-equipe').textContent = '—';
+    document.getElementById('kpi-atrasadas').textContent = '—';
+    document.getElementById('kpi-sync').textContent = 'offline';
+    const subEl = document.getElementById('kpi-projetos-sub');
+    if (subEl) subEl.textContent = 'dados locais';
     return;
   }
 
+  // Timeout de 5 segundos
+  const timeout = new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 5000));
+
   try {
-    // 1. Projetos ativos
-    const { count: projCount, error: e1 } = await sbClient
-      .from("projects")
-      .select("id", { count: "exact", head: true })
-      .eq("status", "active");
-    if (e1) throw e1;
+    const today = new Date().toISOString().split('T')[0];
+    const [r1, r2, r3] = await Promise.race([
+      Promise.all([
+        sbClient.from("projects").select("id", { count: "exact", head: true }).eq("status", "active"),
+        sbClient.from("team_allocations").select("id", { count: "exact", head: true }),
+        sbClient.from("planning_tasks").select("id", { count: "exact", head: true }).lt("end_date", today).lt("progress", 100),
+      ]),
+      timeout
+    ]);
 
-    // 2. Equipe alocada (registros únicos em team_allocations)
-    const { count: teamCount, error: e2 } = await sbClient
-      .from("team_allocations")
-      .select("id", { count: "exact", head: true });
-    if (e2) throw e2;
+    document.getElementById('kpi-projetos').textContent = r1.count ?? '—';
+    document.getElementById('kpi-equipe').textContent = r2.count ?? '—';
+    document.getElementById('kpi-atrasadas').textContent = r3.count ?? '—';
+    document.getElementById('kpi-sync').textContent = new Date().toLocaleTimeString('pt-BR');
 
-    // 3. Tarefas atrasadas (end_date < hoje e progress < 100)
-    const today = new Date().toISOString().split("T")[0];
-    const { count: lateCount, error: e3 } = await sbClient
-      .from("planning_tasks")
-      .select("id", { count: "exact", head: true })
-      .lt("end_date", today)
-      .lt("progress", 100);
-    if (e3) throw e3;
+    // Trend icons
+    const trendProj = document.getElementById('kpi-projetos-trend');
+    if (trendProj) trendProj.classList.remove('hidden');
+    const subProj = document.getElementById('kpi-projetos-sub');
+    if (subProj) subProj.textContent = 'projetos ativos';
+    const subEq = document.getElementById('kpi-equipe-sub');
+    if (subEq) subEq.textContent = 'alocações';
+    const subAt = document.getElementById('kpi-atrasadas-sub');
+    if (subAt) subAt.textContent = 'em atraso';
+    const syncSub = document.getElementById('kpi-sync-sub');
+    if (syncSub) syncSub.textContent = 'última atualização';
 
-    hideError();
-    setKpi("kpi-projetos", projCount ?? 0);
-    setKpi("kpi-equipe", teamCount ?? 0);
-    setKpi("kpi-atrasadas", lateCount ?? 0);
-    setKpi("kpi-sync", new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }));
-
-    console.log("[ConstruData] loadDashboard:", { projCount, teamCount, lateCount });
-  } catch (err) {
-    console.error("[ConstruData] loadDashboard error:", err);
-    showError("Falha ao buscar dados: " + (err.message || "verifique a conexão"));
+    const errEl = document.getElementById("db-live-error");
+    if (errEl) errEl.classList.add("hidden");
+    addNotif("Dashboard atualizado ✓", "success");
+    console.log("[ConstruData] loadDashboard:", { r1: r1.count, r2: r2.count, r3: r3.count });
+  } catch (e) {
+    document.getElementById('kpi-projetos').textContent = NUCLEOS.length;
+    document.getElementById('kpi-equipe').textContent = '—';
+    document.getElementById('kpi-atrasadas').textContent = '—';
+    document.getElementById('kpi-sync').textContent = 'erro';
+    if (e.message === 'timeout') addNotif("Dashboard: timeout ao conectar Supabase", "warn");
+    else addNotif("Dashboard: " + e.message, "error");
+    console.error("[ConstruData] loadDashboard error:", e);
   }
 }
 
@@ -1434,7 +1599,7 @@ async function fetchProjects() {
     }[s] || `<span class="badge">${s}</span>`);
 
     tbody.innerHTML = data.map(p => `
-      <tr>
+      <tr class="proj-row" data-id="${p.id}" onclick="selectProject('${p.id}','${encodeURIComponent(p.name)}')">
         <td class="font-semibold">${p.name}</td>
         <td class="text-[#94a3b8]">${p.sabesp_unit || "—"}</td>
         <td class="font-mono text-xs text-[#64748b]">${p.contract_id || "—"}</td>
@@ -1442,7 +1607,7 @@ async function fetchProjects() {
         <td class="text-xs">${p.start_date ? fmtDate(p.start_date) : "—"}</td>
         <td class="text-xs">${p.end_date ? fmtDate(p.end_date) : "—"}</td>
         <td class="text-right">${p.budget_total ? fR(p.budget_total) : "—"}</td>
-        <td class="text-center">
+        <td class="text-center" onclick="event.stopPropagation()">
           <button onclick="openSabespModal('${p.id}','${p.name}')"
             class="text-[#00e87a] hover:opacity-70 mr-2 text-xs" title="Estrutura SABESP">
             <i class="fa-solid fa-building-columns"></i>
@@ -1485,28 +1650,38 @@ async function createProject() {
 
   if (!sbClient) {
     // Modo offline: salva em localStorage para demonstração
+    const newId = crypto.randomUUID();
     const local = JSON.parse(localStorage.getItem("local_projects") || "[]");
-    local.push({ id: crypto.randomUUID(), name, sabesp_unit: unit, contract_id: cid,
+    local.push({ id: newId, name, sabesp_unit: unit, contract_id: cid,
       start_date: start, end_date: end, budget_total: bud ? +bud : null,
       status: "planning", created_at: new Date().toISOString() });
     localStorage.setItem("local_projects", JSON.stringify(local));
     closeCreateProject();
     notify(`Projeto "${name}" salvo localmente (sem Supabase)`, "warn");
     btn.disabled = false; btn.textContent = "Salvar";
+    // Auto-selecionar e oferecer SABESP
+    selectProject(newId, name);
+    setTimeout(() => openSabespModal(newId, name), 300);
     return;
   }
 
   try {
-    const { error } = await sbClient.from("projects").insert({
+    const { data: inserted, error } = await sbClient.from("projects").insert({
       name, sabesp_unit: unit, contract_id: cid || null,
       start_date: start || null, end_date: end || null,
       budget_total: bud ? +bud : null, status: "planning"
-    });
+    }).select();
     if (error) throw error;
+    const newId = inserted?.[0]?.id;
     closeCreateProject();
     notify(`Projeto "${name}" criado com sucesso!`, "success");
     fetchProjects();
     loadDashboard();
+    // Auto-selecionar e oferecer SABESP
+    if (newId) {
+      selectProject(newId, name);
+      setTimeout(() => openSabespModal(newId, name), 300);
+    }
   } catch (err) {
     showFormError(errEl, err.message);
   } finally {
@@ -1650,24 +1825,32 @@ async function generateSabespStructure(projectId) {
 
   try {
     if (sbClient) {
-      // Insere arquivos padrão
-      const fileRows = PASTAS_SABESP.map(p => ({
-        project_id: projectId,
-        file_name:  p.name,
-        file_type:  p.type,
-        metadata:   { descricao: p.desc, pasta_padrao: true, sabesp: true }
-      }));
+      // Insere arquivos padrão com progresso
+      const fileRows = [];
+      for (let i = 0; i < PASTAS_SABESP.length; i++) {
+        const p = PASTAS_SABESP[i];
+        addNotif(`Criando pasta ${i+1}/7: ${p.name}`, "info");
+        fileRows.push({
+          project_id: projectId,
+          file_name:  p.name,
+          file_type:  p.type,
+          metadata:   { descricao: p.desc, pasta_padrao: true, sabesp: true }
+        });
+      }
       const { error: fe } = await sbClient.from("files").insert(fileRows);
       if (fe) throw fe;
 
-      // Insere tarefas no cronograma
+      // Insere tarefas no cronograma com progresso
       const start = new Date();
       let offset = 0;
-      const taskRows = TAREFAS_SABESP.map(t => {
+      const taskRows = [];
+      for (let j = 0; j < TAREFAS_SABESP.length; j++) {
+        const t = TAREFAS_SABESP[j];
+        addNotif(`Criando tarefa ${j+1}/9`, "info");
         const s = new Date(start); s.setDate(s.getDate() + offset);
         const e = new Date(s);     e.setDate(e.getDate() + t.du);
         offset += t.du;
-        return {
+        taskRows.push({
           project_id:  projectId,
           task_name:   t.task_name,
           task_type:   "work",
@@ -1675,14 +1858,22 @@ async function generateSabespStructure(projectId) {
           end_date:    e.toISOString().split("T")[0],
           progress:    0,
           valor_previsto: 0
-        };
-      });
+        });
+      }
       const { error: te } = await sbClient.from("planning_tasks").insert(taskRows);
       if (te) throw te;
 
+      addNotif("Estrutura SABESP criada com sucesso ✓", "success");
       notify(`Estrutura SABESP criada: ${fileRows.length} pastas + ${taskRows.length} tarefas`, "success");
     } else {
       // Modo offline: simula geração e mostra preview
+      for (let i = 0; i < PASTAS_SABESP.length; i++) {
+        addNotif(`Criando pasta ${i+1}/7: ${PASTAS_SABESP[i].name}`, "info");
+      }
+      for (let j = 0; j < TAREFAS_SABESP.length; j++) {
+        addNotif(`Criando tarefa ${j+1}/9`, "info");
+      }
+      addNotif("Estrutura SABESP criada com sucesso ✓", "success");
       notify("Estrutura SABESP gerada localmente (sem Supabase). Configure o banco para persistir.", "warn");
     }
 
@@ -1703,8 +1894,10 @@ async function generateSabespStructure(projectId) {
 
     fetchProjects();
     loadDashboard();
+    setTimeout(() => nav('cronograma'), 500);
   } catch (err) {
     notify("Erro ao gerar estrutura: " + err.message, "error");
+    addNotif("Erro: " + err.message, "error");
     console.error("[ConstruData] generateSabespStructure:", err);
   } finally {
     btn.disabled = false;
