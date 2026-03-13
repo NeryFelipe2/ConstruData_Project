@@ -131,12 +131,24 @@
 
   /* ── Responsiveness ── */
   @media (max-width: 768px) {
-    aside { width: 60px !important; }
-    aside .nav-label, aside .sidebar-sub { display: none !important; }
+    aside { width: 60px !important; transition: width .2s; }
+    aside.mobile-open { width: 240px !important; position: fixed; z-index: 100; height: 100vh; }
+    aside.mobile-open .nav-label,
+    aside.mobile-open .sidebar-title,
+    aside.mobile-open .sidebar-sub { display: flex !important; }
+    aside:not(.mobile-open) .nav-label,
+    aside:not(.mobile-open) .sidebar-title,
+    aside:not(.mobile-open) .sidebar-sub { display: none !important; }
+    #hamburger-btn { display: flex !important; }
     .kpi-grid { grid-template-columns: repeat(2, 1fr) !important; }
+    .px-6 { padding-left: 1rem !important; padding-right: 1rem !important; }
+    .card { padding: 12px !important; }
   }
   @media (max-width: 480px) {
     .kpi-grid { grid-template-columns: 1fr !important; }
+    .grid-cols-2 { grid-template-columns: 1fr !important; }
+    .grid-cols-3 { grid-template-columns: 1fr !important; }
+    header.topbar { padding-left: 12px !important; padding-right: 12px !important; }
   }
 
   /* ── Skeleton pulse ── */
@@ -281,7 +293,7 @@
   </div>
   <!-- Footer -->
   <div class="px-3 py-2 border-t text-xs text-[var(--muted)]" style="border-color:var(--border)">
-    <span class="nav-label">v1.0.0 · <a href="https://github.com/NeryFelipe2/ConstruData_Project" target="_blank" class="hover:text-[var(--blue)]">GitHub</a></span>
+    <span class="nav-label">v2.0.0 · <a href="https://github.com/NeryFelipe2/ConstruData_Project" target="_blank" class="hover:text-[var(--blue)]">GitHub</a></span>
   </div>
 </aside>
 
@@ -292,6 +304,10 @@
 
   <!-- TOPBAR -->
   <header class="topbar flex items-center px-6 h-14 gap-4" style="background:var(--sidebar);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:30;">
+    <!-- Hamburger (mobile) -->
+    <button id="hamburger-btn" onclick="toggleSidebar()" class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-[var(--card)]" style="display:none" aria-label="Menu">
+      <i class="fa-solid fa-bars text-[var(--muted)] text-sm"></i>
+    </button>
     <!-- Breadcrumb / título da seção -->
     <div class="flex-1">
       <h1 id="section-title" class="text-sm font-semibold text-[var(--text)]">Dashboard</h1>
@@ -909,7 +925,10 @@
               <input class="inp w-full text-xs" type="number" id="ns-prof-fin" value="1.5" step="0.1" oninput="renderPerfilNS()"></div>
           </div>
         </div>
-        <button onclick="saveNS()" class="btn btn-green w-full mt-3 text-sm"><i class="fa-solid fa-floppy-disk mr-1"></i>Salvar NS</button>
+        <div class="flex gap-2 mt-3">
+          <button onclick="saveNS()" class="btn btn-green flex-1 text-sm"><i class="fa-solid fa-floppy-disk mr-1"></i>Salvar NS</button>
+          <button onclick="gerarNSPDF()" class="btn btn-ghost text-sm" title="Gerar PDF"><i class="fa-solid fa-file-pdf text-red-400"></i></button>
+        </div>
       </div>
       <div class="md:col-span-2 space-y-4">
         <div class="card p-4">
@@ -1395,10 +1414,26 @@ const SINAPI=[
 const SUPABASE_URL = "https://vblfdikfobsirwpdnybw.supabase.co";   // ← substitua aqui
 const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZibGZkaWtmb2JzaXJ3cGRueWJ3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzMzNzAwODIsImV4cCI6MjA4ODk0NjA4Mn0.GOx3HoMh3P2Zzxz8BxNsfQBfXwsNZNQsdVc3nJaqRy4";   // ← substitua aqui
 
-// Backend FastAPI — altere para a URL do Railway/Render após o deploy
-// Ex: "https://construdata-api.up.railway.app"
-// Deixe vazio ("") para usar apenas cálculos client-side (modo offline)
-const API_BASE = localStorage.getItem("construdata_api_base") || "";
+// Backend FastAPI — usa paths relativos no Vercel (serverless na mesma URL)
+// Configure a URL absoluta do Render no modal Config DB se necessário.
+let API_BASE = localStorage.getItem("construdata_api_base") || "";
+
+// Helper: POST para o backend com fallback silencioso
+async function apiPost(path, body) {
+  const url = API_BASE ? `${API_BASE}${path}` : path;
+  try {
+    const r = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body)
+    });
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    return await r.json();
+  } catch (e) {
+    console.warn(`[API] ${path} indisponível (${e.message}) — modo offline`);
+    return null;
+  }
+}
 
 let sbClient = null;
 
@@ -1555,12 +1590,26 @@ function nav(id) {
 
 let sidebarCollapsed = false;
 function toggleSidebar() {
-  sidebarCollapsed = !sidebarCollapsed;
-  document.getElementById("sidebar").classList.toggle("collapsed", sidebarCollapsed);
-  document.getElementById("main").classList.toggle("expanded", sidebarCollapsed);
-  document.getElementById("collapse-icon").className = sidebarCollapsed
-    ? "fa-solid fa-chevron-right" : "fa-solid fa-chevron-left";
+  const isMobile = window.innerWidth <= 768;
+  const sidebar = document.getElementById("sidebar");
+  if (isMobile) {
+    sidebar.classList.toggle("mobile-open");
+  } else {
+    sidebarCollapsed = !sidebarCollapsed;
+    sidebar.classList.toggle("collapsed", sidebarCollapsed);
+    document.getElementById("main").classList.toggle("expanded", sidebarCollapsed);
+    const icon = document.getElementById("collapse-icon");
+    if (icon) icon.className = sidebarCollapsed ? "fa-solid fa-chevron-right" : "fa-solid fa-chevron-left";
+  }
 }
+// Fecha sidebar mobile ao clicar em seção
+document.addEventListener("click", e => {
+  if (window.innerWidth > 768) return;
+  const sidebar = document.getElementById("sidebar");
+  if (sidebar.classList.contains("mobile-open") && !sidebar.contains(e.target) && !document.getElementById("hamburger-btn").contains(e.target)) {
+    sidebar.classList.remove("mobile-open");
+  }
+});
 
 // ─────────────────────────────────────────────────
 // NOTIFY
@@ -2852,6 +2901,76 @@ async function deleteNS(id) {
     localStorage.setItem('ns_data', JSON.stringify(nsData));
   }
   loadNS();
+}
+
+async function gerarNSPDF() {
+  const ns   = document.getElementById('ns-num').value.trim() || 'NS-001';
+  const pvi  = document.getElementById('ns-pvi').value.trim() || 'PV-01';
+  const pvf  = document.getElementById('ns-pvf').value.trim() || 'PV-02';
+  const ext  = document.getElementById('ns-ext').value || '0';
+  const diam = document.getElementById('ns-diam').value || '200';
+  const mat  = document.getElementById('ns-mat').value || 'PVC';
+  const cti  = document.getElementById('ns-ct-ini').value || '5.0';
+  const ctf  = document.getElementById('ns-ct-fin').value || '3.5';
+  const pi   = document.getElementById('ns-prof-ini').value || '1.2';
+  const pf   = document.getElementById('ns-prof-fin').value || '1.5';
+
+  // Tenta buscar dados hidráulicos do backend
+  let hidro = { velocidade_ms: '—', vazao_ls: '—', tensao_trativa_pa: '—', nbr9649_ok: null };
+  const res = await apiPost('/api/ns/gerar', {
+    ns_numero: ns, pv_inicial: pvi, pv_final: pvf,
+    extensao_m: +ext, diametro_mm: +diam, material: mat,
+    cota_terreno_ini: +cti, cota_terreno_fin: +ctf,
+    profundidade_ini: +pi, profundidade_fin: +pf
+  });
+  if (res && res.hidraulica) hidro = res.hidraulica;
+
+  const w = window.open('', '_blank', 'width=800,height=600');
+  w.document.write(`<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8"><title>NS ${ns}</title>
+  <style>
+    body{font-family:Arial,sans-serif;margin:0;padding:24px;color:#1a1a1a;font-size:13px}
+    .header{border-bottom:3px solid #003087;padding-bottom:12px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:flex-end}
+    .logo{font-size:18px;font-weight:700;color:#003087}
+    .sub{font-size:11px;color:#666}
+    table{width:100%;border-collapse:collapse;margin-bottom:16px}
+    th{background:#003087;color:#fff;padding:6px 10px;text-align:left;font-size:11px}
+    td{border:1px solid #ddd;padding:6px 10px;font-size:12px}
+    tr:nth-child(even) td{background:#f5f8ff}
+    .ok{color:#16a34a;font-weight:700} .nok{color:#dc2626;font-weight:700}
+    .footer{margin-top:24px;border-top:1px solid #ddd;padding-top:8px;font-size:10px;color:#999;display:flex;justify-content:space-between}
+    @media print{body{padding:0}}
+  </style></head><body>
+  <div class="header">
+    <div><div class="logo">SABESP — Nota de Serviço</div>
+    <div class="sub">ConstruData Platform v2.0 · Gerado em ${new Date().toLocaleString('pt-BR')}</div></div>
+    <div style="font-size:22px;font-weight:700;color:#003087">${ns}</div>
+  </div>
+  <table><thead><tr><th colspan="4">Dados do Trecho</th></tr></thead><tbody>
+    <tr><td><b>Trecho</b></td><td>${pvi} → ${pvf}</td><td><b>Extensão</b></td><td>${ext} m</td></tr>
+    <tr><td><b>Diâmetro</b></td><td>DN ${diam} mm</td><td><b>Material</b></td><td>${mat}</td></tr>
+    <tr><td><b>Cota Terreno Ini</b></td><td>${cti} m</td><td><b>Cota Terreno Fin</b></td><td>${ctf} m</td></tr>
+    <tr><td><b>Prof. Inicial</b></td><td>${pi} m</td><td><b>Prof. Final</b></td><td>${pf} m</td></tr>
+    <tr><td><b>Cota PV Ini</b></td><td>${(+cti - +pi).toFixed(3)} m</td><td><b>Cota PV Fin</b></td><td>${(+ctf - +pf).toFixed(3)} m</td></tr>
+  </tbody></table>
+  <table><thead><tr><th colspan="4">Verificação Hidráulica (Manning — NBR 9649)</th></tr></thead><tbody>
+    <tr><td><b>Velocidade</b></td><td>${hidro.velocidade_ms} m/s</td><td><b>Vazão</b></td><td>${hidro.vazao_ls} L/s</td></tr>
+    <tr><td><b>Tensão Trativa</b></td><td>${hidro.tensao_trativa_pa} Pa</td>
+    <td><b>NBR 9649</b></td>
+    <td class="${hidro.nbr9649_ok===true?'ok':hidro.nbr9649_ok===false?'nok':''}">${hidro.nbr9649_ok===true?'✓ CONFORME':hidro.nbr9649_ok===false?'✗ NÃO CONFORME':'—'}</td></tr>
+  </tbody></table>
+  <table><thead><tr><th colspan="4">Assinaturas</th></tr></thead><tbody>
+    <tr style="height:48px">
+      <td><b>Responsável Técnico</b><br><br>___________________________</td>
+      <td><b>Fiscal SABESP</b><br><br>___________________________</td>
+      <td><b>Encarregado</b><br><br>___________________________</td>
+      <td><b>Data</b><br><br>___________________________</td>
+    </tr>
+  </tbody></table>
+  <div class="footer"><span>ConstruData Platform v2.0 — SABESP</span><span>${ns} · ${pvi}→${pvf}</span></div>
+  <script>window.onload=()=>{window.print()}<\/script>
+  </body></html>`);
+  w.document.close();
 }
 
 // ═══════════════════════════════════════════════════
