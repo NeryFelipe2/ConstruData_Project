@@ -1,0 +1,1795 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ConstruData — Gestão Civil + SABESP</title>
+
+<!-- Task 5: CDNs -->
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
+<script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
+
+<!-- Task 6: Supabase SDK -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+
+<style>
+  :root {
+    --bg:     #080c14;
+    --sidebar:#0b1120;
+    --card:   #0f1623;
+    --border: #1e2d45;
+    --blue:   #1d6fce;
+    --green:  #00e87a;
+    --red:    #ef4444;
+    --orange: #f59e0b;
+    --text:   #e2e8f0;
+    --muted:  #64748b;
+  }
+  * { box-sizing: border-box; }
+  body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', system-ui, sans-serif; margin: 0; }
+
+  /* ── Sidebar ── */
+  #sidebar {
+    width: 240px; min-height: 100vh; background: var(--sidebar);
+    border-right: 1px solid var(--border);
+    position: fixed; top: 0; left: 0; z-index: 40;
+    display: flex; flex-direction: column;
+    transition: width .2s;
+  }
+  #sidebar.collapsed { width: 60px; }
+  #sidebar.collapsed .nav-label,
+  #sidebar.collapsed .sidebar-title,
+  #sidebar.collapsed .sidebar-sub { display: none; }
+  .nav-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 16px; cursor: pointer; border-radius: 8px;
+    margin: 2px 8px; font-size: .875rem; color: var(--muted);
+    transition: all .15s;
+  }
+  .nav-item:hover  { background: #ffffff0a; color: var(--text); }
+  .nav-item.active { background: #1d6fce22; color: var(--blue); border-left: 3px solid var(--blue); }
+  .nav-item i { width: 18px; text-align: center; font-size: .9rem; flex-shrink: 0; }
+
+  /* ── Layout ── */
+  #main { margin-left: 240px; min-height: 100vh; transition: margin-left .2s; }
+  #main.expanded { margin-left: 60px; }
+
+  /* ── Topbar ── */
+  #topbar {
+    position: sticky; top: 0; z-index: 30;
+    background: #080c14cc; backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px; height: 56px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+
+  /* ── Sections ── */
+  .section { display: none; padding: 24px; }
+  .section.active { display: block; }
+
+  /* ── Cards ── */
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; }
+  .metric-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+
+  /* ── Buttons ── */
+  .btn  { border-radius: 8px; padding: 7px 16px; cursor: pointer; font-size: .875rem; transition: opacity .15s; border: none; }
+  .btn-blue  { background: var(--blue);  color: #fff; }
+  .btn-green { background: var(--green); color: #000; font-weight: 600; }
+  .btn-ghost { background: transparent; color: var(--muted); border: 1px solid var(--border); }
+  .btn:hover { opacity: .85; }
+
+  /* ── Inputs ── */
+  .inp { background: #0a1020; border: 1px solid var(--border); color: var(--text); border-radius: 8px; padding: 8px 12px; font-size: .875rem; }
+  .inp:focus { outline: none; border-color: var(--blue); }
+
+  /* ── Badges ── */
+  .badge { border-radius: 6px; padding: 2px 10px; font-size: .72rem; font-weight: 600; }
+  .badge-critico { background: #ef444418; color: #ef4444; border: 1px solid #ef444435; }
+  .badge-alto    { background: #f59e0b18; color: #f59e0b; border: 1px solid #f59e0b35; }
+  .badge-medio   { background: #eab30818; color: #eab308; border: 1px solid #eab30835; }
+  .badge-baixo   { background: #22c55e18; color: #22c55e; border: 1px solid #22c55e35; }
+  .badge-blue    { background: #1d6fce18; color: #1d6fce; border: 1px solid #1d6fce35; }
+
+  /* ── Table ── */
+  .tbl { width: 100%; font-size: .8rem; border-collapse: collapse; }
+  .tbl th { color: var(--muted); font-weight: 500; padding: 8px 6px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
+  .tbl td { padding: 7px 6px; border-bottom: 1px solid #1e2d4555; }
+  .tbl tr:hover td { background: #ffffff05; }
+
+  /* ── DXF log ── */
+  .dxf-log { background: #020408; border: 1px solid var(--border); border-radius: 8px; font-family: monospace; font-size: .75rem; color: #00e87a; max-height: 220px; overflow-y: auto; padding: 12px; }
+
+  /* ── Gantt ── */
+  .gantt-bar { height: 20px; border-radius: 3px; display: flex; align-items: center; padding: 0 6px; font-size: .68rem; font-weight: 600; color: #fff; min-width: 30px; }
+
+  /* ── Notif ── */
+  #notif { position: fixed; bottom: 20px; right: 20px; z-index: 999; max-width: 340px; display: flex; flex-direction: column; gap: 8px; }
+  .notif-item { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 12px 16px; font-size: .82rem; box-shadow: 0 4px 20px #00000060; animation: slideIn .3s ease; }
+  @keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+  .pulse { animation: pulse 2s infinite; }
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     SIDEBAR — Task 5
+══════════════════════════════════════════ -->
+<aside id="sidebar">
+  <!-- Logo -->
+  <div class="p-4 border-b border-[#1e2d45] flex items-center gap-3">
+    <div class="w-8 h-8 rounded-lg flex items-center justify-center text-white font-bold text-sm flex-shrink-0"
+         style="background:linear-gradient(135deg,#1d6fce,#00e87a)">CD</div>
+    <div class="sidebar-title">
+      <p class="font-bold text-sm leading-none">ConstruData</p>
+      <p class="text-[10px] text-[#64748b]">Civil 3D + SABESP</p>
+    </div>
+  </div>
+
+  <!-- DB Status -->
+  <div class="px-3 py-2">
+    <div id="db-pill" class="flex items-center gap-2 text-xs px-3 py-1.5 rounded-full cursor-pointer"
+         style="background:#0f1623;border:1px solid #1e2d45" onclick="openDbModal()">
+      <span id="db-dot" class="w-2 h-2 rounded-full bg-yellow-400 pulse flex-shrink-0"></span>
+      <span id="db-label" class="nav-label text-yellow-400">Supabase offline</span>
+    </div>
+  </div>
+
+  <!-- Nav -->
+  <nav class="flex-1 py-2 overflow-y-auto">
+    <p class="sidebar-sub px-4 py-1 text-[10px] text-[#64748b] uppercase tracking-wider">Principal</p>
+    <div class="nav-item active" onclick="nav('dashboard')" data-section="dashboard">
+      <i class="fa-solid fa-chart-line"></i><span class="nav-label">Dashboard</span>
+    </div>
+    <div class="nav-item" onclick="nav('projetos')" data-section="projetos">
+      <i class="fa-solid fa-folder-open"></i><span class="nav-label">Projetos</span>
+    </div>
+
+    <p class="sidebar-sub px-4 pt-4 pb-1 text-[10px] text-[#64748b] uppercase tracking-wider">Engenharia</p>
+    <div class="nav-item" onclick="nav('arquivos')" data-section="arquivos">
+      <i class="fa-solid fa-file-code"></i><span class="nav-label">Arquivos / DXF</span>
+    </div>
+    <div class="nav-item" onclick="nav('hidraulica')" data-section="hidraulica">
+      <i class="fa-solid fa-water"></i><span class="nav-label">Hidráulica</span>
+    </div>
+    <div class="nav-item" onclick="nav('orcamento')" data-section="orcamento">
+      <i class="fa-solid fa-calculator"></i><span class="nav-label">Orçamento / BDI</span>
+    </div>
+
+    <p class="sidebar-sub px-4 pt-4 pb-1 text-[10px] text-[#64748b] uppercase tracking-wider">SABESP</p>
+    <div class="nav-item" onclick="nav('nucleos')" data-section="nucleos">
+      <i class="fa-solid fa-map-pin"></i><span class="nav-label">Núcleos Santos</span>
+    </div>
+    <div class="nav-item" onclick="nav('equipe')" data-section="equipe">
+      <i class="fa-solid fa-hard-hat"></i><span class="nav-label">Equipes</span>
+    </div>
+    <div class="nav-item" onclick="nav('cronograma')" data-section="cronograma">
+      <i class="fa-solid fa-calendar-days"></i><span class="nav-label">Cronograma</span>
+    </div>
+  </nav>
+
+  <!-- Collapse btn -->
+  <div class="p-3 border-t border-[#1e2d45]">
+    <button onclick="toggleSidebar()" class="nav-item w-full justify-center">
+      <i id="collapse-icon" class="fa-solid fa-chevron-left"></i>
+      <span class="nav-label text-xs">Recolher</span>
+    </button>
+  </div>
+</aside>
+
+<!-- ══════════════════════════════════════════
+     MAIN LAYOUT
+══════════════════════════════════════════ -->
+<div id="main">
+
+  <!-- TOPBAR — Task 5 -->
+  <header id="topbar">
+    <div class="flex items-center gap-3">
+      <h1 id="section-title" class="font-bold text-base">Dashboard</h1>
+      <span id="section-badge" class="badge badge-blue text-xs">SABESP · Santos SP</span>
+    </div>
+    <div class="flex items-center gap-2">
+      <button onclick="testConnection()" class="btn btn-ghost text-xs">
+        <i class="fa-solid fa-plug mr-1"></i>Testar DB
+      </button>
+      <button onclick="exportExcel()" class="btn btn-green text-xs">
+        <i class="fa-solid fa-file-excel mr-1"></i>Exportar Excel
+      </button>
+      <button onclick="openDbModal()" class="btn btn-blue text-xs">
+        <i class="fa-solid fa-gear mr-1"></i>Config DB
+      </button>
+    </div>
+  </header>
+
+  <!-- ════════ SECTION: DASHBOARD ════════ -->
+  <section id="section-dashboard" class="section active">
+
+    <!-- Task 7: Supabase Live Cards -->
+    <div id="db-live-row" class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
+      <div class="card p-3 flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0" style="background:#1d6fce18">
+          <i class="fa-solid fa-folder-open text-[#1d6fce] text-sm"></i>
+        </div>
+        <div>
+          <p class="text-xs text-[#64748b]">Projetos Ativos</p>
+          <p class="text-xl font-bold text-[#1d6fce]" id="kpi-projetos">—</p>
+        </div>
+      </div>
+      <div class="card p-3 flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0" style="background:#00e87a18">
+          <i class="fa-solid fa-hard-hat text-[#00e87a] text-sm"></i>
+        </div>
+        <div>
+          <p class="text-xs text-[#64748b]">Equipe Alocada</p>
+          <p class="text-xl font-bold text-[#00e87a]" id="kpi-equipe">—</p>
+        </div>
+      </div>
+      <div class="card p-3 flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0" style="background:#ef444418">
+          <i class="fa-solid fa-triangle-exclamation text-[#ef4444] text-sm"></i>
+        </div>
+        <div>
+          <p class="text-xs text-[#64748b]">Tarefas Atrasadas</p>
+          <p class="text-xl font-bold text-[#ef4444]" id="kpi-atrasadas">—</p>
+        </div>
+      </div>
+      <div class="card p-3 flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0" style="background:#f59e0b18">
+          <i class="fa-solid fa-clock text-[#f59e0b] text-sm"></i>
+        </div>
+        <div>
+          <p class="text-xs text-[#64748b]">Última Sync</p>
+          <p class="text-sm font-bold text-[#f59e0b] leading-tight" id="kpi-sync">—</p>
+        </div>
+      </div>
+    </div>
+    <div id="db-live-error" class="hidden mb-4 p-3 rounded-lg border border-[#ef444440] text-sm text-[#ef4444]" style="background:#ef444410">
+      <i class="fa-solid fa-circle-xmark mr-2"></i><span id="db-live-error-msg"></span>
+      <button onclick="loadDashboard()" class="ml-3 underline text-xs">Tentar novamente</button>
+    </div>
+
+    <!-- KPIs SABESP (fixos) -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+      <div class="metric-card">
+        <p class="text-xs text-[#64748b] mb-1"><i class="fa-solid fa-map-pin mr-1"></i>Núcleos Santos SP</p>
+        <p class="text-3xl font-bold text-[#1d6fce]">83</p>
+        <p class="text-xs text-[#64748b] mt-1">Se Liga na Rede</p>
+      </div>
+      <div class="metric-card">
+        <p class="text-xs text-[#64748b] mb-1"><i class="fa-solid fa-link mr-1"></i>Total Ligações</p>
+        <p class="text-3xl font-bold text-[#00e87a]">24.748</p>
+        <p class="text-xs text-[#64748b] mt-1">Água + Esgoto</p>
+      </div>
+      <div class="metric-card">
+        <p class="text-xs text-[#64748b] mb-1"><i class="fa-solid fa-sack-dollar mr-1"></i>Custo Total</p>
+        <p class="text-3xl font-bold text-[#f59e0b]">R$ 137,6M</p>
+        <p class="text-xs text-[#64748b] mt-1">Inc. BDI 25%</p>
+      </div>
+      <div class="metric-card">
+        <p class="text-xs text-[#64748b] mb-1"><i class="fa-solid fa-calendar mr-1"></i>Prazo</p>
+        <p class="text-3xl font-bold">229 DU</p>
+        <p class="text-xs text-[#64748b] mt-1">Mar/26 → Jan/27</p>
+      </div>
+    </div>
+    <!-- Charts row -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+      <div class="card p-4"><h3 class="text-xs text-[#64748b] mb-3 uppercase tracking-wide">Urgência por Núcleo — Top 20</h3><canvas id="ch-urgencia" height="260"></canvas></div>
+      <div class="card p-4"><h3 class="text-xs text-[#64748b] mb-3 uppercase tracking-wide">Distribuição de Urgência</h3><canvas id="ch-dist" height="260"></canvas></div>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="card p-4"><h3 class="text-xs text-[#64748b] mb-3 uppercase tracking-wide">Top 8 — Custo (R$M)</h3><canvas id="ch-custo" height="220"></canvas></div>
+      <div class="card p-4"><h3 class="text-xs text-[#64748b] mb-3 uppercase tracking-wide">Top 8 — Eficiência</h3><canvas id="ch-efic" height="220"></canvas></div>
+      <div class="card p-4"><h3 class="text-xs text-[#64748b] mb-3 uppercase tracking-wide">Curva S — Desembolso</h3><canvas id="ch-curvas" height="220"></canvas></div>
+    </div>
+  </section>
+
+  <!-- ════════ SECTION: PROJETOS (Task 8 CRUD) ════════ -->
+  <section id="section-projetos" class="section">
+    <!-- Toolbar -->
+    <div class="flex flex-wrap items-center gap-2 mb-4">
+      <input class="inp text-xs w-52" id="proj-search" placeholder="Buscar projeto..." oninput="fetchProjects()">
+      <select class="inp text-xs w-36" id="proj-status-filter" onchange="fetchProjects()">
+        <option value="">Todos status</option>
+        <option value="planning">Planejamento</option>
+        <option value="active">Ativo</option>
+        <option value="paused">Pausado</option>
+        <option value="completed">Concluído</option>
+      </select>
+      <div class="ml-auto flex gap-2">
+        <button onclick="fetchProjects()" class="btn btn-ghost text-xs"><i class="fa-solid fa-rotate-right mr-1"></i>Atualizar</button>
+        <!-- Task 9: Importar Estrutura SABESP -->
+        <button onclick="openSabespModal()" class="btn btn-ghost text-xs" style="border-color:#00e87a55;color:#00e87a">
+          <i class="fa-solid fa-building-columns mr-1"></i>Estrutura SABESP
+        </button>
+        <button onclick="openCreateProject()" class="btn btn-blue text-xs"><i class="fa-solid fa-plus mr-1"></i>Novo Projeto</button>
+      </div>
+    </div>
+
+    <!-- Tabela CRUD (Task 8) -->
+    <div class="card p-4">
+      <div id="proj-error" class="hidden mb-3 p-3 rounded-lg border border-[#ef444440] text-sm text-[#ef4444]" style="background:#ef444410">
+        <i class="fa-solid fa-circle-xmark mr-2"></i><span id="proj-error-msg"></span>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="tbl" id="proj-table">
+          <thead><tr>
+            <th>Nome</th><th>Unidade SABESP</th><th>Contrato</th>
+            <th class="text-center">Status</th><th>Início</th><th>Fim</th>
+            <th class="text-right">Orçamento</th><th class="text-center">Ações</th>
+          </tr></thead>
+          <tbody id="proj-tbody">
+            <tr><td colspan="8" class="text-center py-6 text-[#64748b]">
+              <i class="fa-solid fa-circle-notch fa-spin mr-2"></i>Carregando projetos...
+            </td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div id="proj-empty" class="hidden text-center py-8 text-[#64748b]">
+        <i class="fa-solid fa-folder-open text-3xl mb-2 block"></i>
+        Nenhum projeto encontrado. <button onclick="openCreateProject()" class="underline text-[#1d6fce]">Criar o primeiro.</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ SECTION: ARQUIVOS / DXF ════════ -->
+  <section id="section-arquivos" class="section">
+    <div class="flex items-center justify-between mb-4">
+      <p class="text-sm text-[#64748b]">Importação Civil 3D · XREFs · Dependências</p>
+      <div class="flex gap-2">
+        <button onclick="loadDemoData()" class="btn btn-ghost text-xs"><i class="fa-solid fa-flask mr-1"></i>Demo</button>
+        <label class="btn btn-green text-xs cursor-pointer">
+          <i class="fa-solid fa-folder-open mr-1"></i>Abrir DXF / CSV / XLSX
+          <input type="file" accept=".dxf,.csv,.xlsx" class="hidden" onchange="handleFileImport(event)">
+        </label>
+      </div>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+      <div class="card p-4">
+        <h3 class="text-xs text-[#64748b] uppercase tracking-wide mb-2">Log de Leitura DXF</h3>
+        <div class="dxf-log" id="dxf-log">Aguardando arquivo DXF, CSV ou XLSX...<br>· LINE / LWPOLYLINE / POLYLINE → trechos<br>· INSERT com atributos → PVs e câmaras<br>· Camadas configuráveis (ES-*, AG-*, DR-*)</div>
+      </div>
+      <div class="card p-4">
+        <h3 class="text-xs text-[#64748b] uppercase tracking-wide mb-2">Configuração de Camadas Civil 3D</h3>
+        <div class="space-y-2 text-sm">
+          <div class="flex gap-2"><span class="w-24 text-[#64748b] text-xs pt-2">Esgoto</span><input class="inp flex-1 text-xs" value="ESGOTO;ES-*;COLETOR*" id="ly-es"></div>
+          <div class="flex gap-2"><span class="w-24 text-[#64748b] text-xs pt-2">Água</span><input class="inp flex-1 text-xs" value="AGUA;AG-*;ADUTORA*" id="ly-ag"></div>
+          <div class="flex gap-2"><span class="w-24 text-[#64748b] text-xs pt-2">Drenagem</span><input class="inp flex-1 text-xs" value="DRENAGEM;DR-*;GALERIA*" id="ly-dr"></div>
+          <div class="flex gap-2"><span class="w-24 text-[#64748b] text-xs pt-2">PV/Câmara</span><input class="inp flex-1 text-xs" value="PV;CV;POCO*;CAMARA*" id="ly-pv"></div>
+        </div>
+        <button onclick="saveFilesToSupabase()" class="btn btn-blue text-xs w-full mt-3"><i class="fa-solid fa-cloud-upload-alt mr-1"></i>Salvar trechos no Supabase</button>
+      </div>
+    </div>
+    <!-- Task 8: Árvore de Dependências (XREF Tree) -->
+    <div class="card p-4 mb-4">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-xs text-[#64748b] uppercase tracking-wide"><i class="fa-solid fa-diagram-project mr-1"></i>Árvore de Vínculos (XREFs / Dependências)</h3>
+        <button onclick="loadFileTree()" class="btn btn-ghost text-xs"><i class="fa-solid fa-rotate-right mr-1"></i>Carregar do Supabase</button>
+      </div>
+      <div id="file-tree" class="text-sm" style="font-family:monospace;min-height:60px">
+        <p class="text-[#64748b] text-xs">Clique em "Carregar do Supabase" para ver vínculos entre arquivos.</p>
+      </div>
+    </div>
+    <div class="card p-4">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-xs text-[#64748b] uppercase tracking-wide">Trechos Importados</h3>
+        <span id="trecho-count" class="text-xs text-[#64748b]">0 trechos</span>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="tbl"><thead><tr>
+          <th>ID</th><th>Tipo</th><th>Camada</th><th class="text-right">Ext (m)</th>
+          <th class="text-right">Ø mm</th><th class="text-right">Cota Ini</th><th class="text-right">Cota Fin</th>
+          <th class="text-right">Dec %</th><th>Material</th><th class="text-center">NBR</th>
+        </tr></thead>
+        <tbody id="trechos-tbody"></tbody></table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ SECTION: HIDRÁULICA ════════ -->
+  <section id="section-hidraulica" class="section">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="card p-4">
+        <h3 class="text-xs text-[#64748b] uppercase tracking-wide mb-3">Calculadora Manning-Strickler</h3>
+        <div class="grid grid-cols-2 gap-3 text-sm">
+          <div><label class="text-xs text-[#64748b] block mb-1">Diâmetro (mm)</label>
+            <select class="inp w-full text-xs" id="h-diam"><option>100</option><option>150</option><option selected>200</option><option>250</option><option>300</option><option>400</option><option>500</option></select></div>
+          <div><label class="text-xs text-[#64748b] block mb-1">Declividade (%)</label>
+            <input class="inp w-full text-xs" type="number" id="h-dec" value="0.5" step="0.01"></div>
+          <div><label class="text-xs text-[#64748b] block mb-1">Manning (n)</label>
+            <select class="inp w-full text-xs" id="h-n"><option value="0.011">PVC 0.011</option><option value="0.013" selected>Concreto 0.013</option><option value="0.015">Cerâmica 0.015</option><option value="0.010">PEAD 0.010</option></select></div>
+          <div><label class="text-xs text-[#64748b] block mb-1">Lâmina (%Ø)</label>
+            <input class="inp w-full text-xs" type="number" id="h-lam" value="75"></div>
+          <div><label class="text-xs text-[#64748b] block mb-1">Tipo de rede</label>
+            <select class="inp w-full text-xs" id="h-tipo"><option value="ES">Esgoto NBR 9649</option><option value="AG">Água NBR 12212</option><option value="DR">Drenagem NBR 10844</option></select></div>
+        </div>
+        <button onclick="calcManning()" class="btn btn-blue w-full mt-3 text-sm"><i class="fa-solid fa-calculator mr-1"></i>Calcular</button>
+        <div id="h-result" class="hidden mt-3 p-3 rounded-lg border border-[#1e2d45] text-xs" style="background:#020408">
+          <div class="grid grid-cols-2 gap-1">
+            <span class="text-[#64748b]">Velocidade:</span><span id="r-v" class="font-bold text-right">-</span>
+            <span class="text-[#64748b]">Vazão:</span><span id="r-q" class="font-bold text-right">-</span>
+            <span class="text-[#64748b]">Raio Hidr.:</span><span id="r-rh" class="font-bold text-right">-</span>
+            <span class="text-[#64748b]">Regime:</span><span id="r-reg" class="font-bold text-right">-</span>
+          </div>
+          <div id="r-nbr" class="mt-2 p-2 rounded text-xs"></div>
+        </div>
+      </div>
+      <div class="card p-4">
+        <h3 class="text-xs text-[#64748b] uppercase tracking-wide mb-3">Limites NBR 9649 — Esgoto Sanitário</h3>
+        <table class="tbl text-xs">
+          <thead><tr><th>Parâmetro</th><th class="text-center">Mín</th><th class="text-center">Máx</th><th>Un</th></tr></thead>
+          <tbody>
+            <tr><td>Velocidade</td><td class="text-center">0,65</td><td class="text-center">5,00</td><td>m/s</td></tr>
+            <tr><td>Lâmina d'água</td><td class="text-center">—</td><td class="text-center">75</td><td>% Ø</td></tr>
+            <tr><td>Declividade mín</td><td class="text-center">0,50</td><td class="text-center">—</td><td>%</td></tr>
+            <tr><td>Cobertura mín</td><td class="text-center">0,65</td><td class="text-center">—</td><td>m</td></tr>
+            <tr><td>Diâmetro mín</td><td class="text-center">150</td><td class="text-center">—</td><td>mm</td></tr>
+          </tbody>
+        </table>
+        <button onclick="calcAllTrechos()" class="btn btn-ghost text-xs w-full mt-4"><i class="fa-solid fa-bolt mr-1"></i>Calcular todos os trechos importados</button>
+        <div class="overflow-x-auto mt-3 max-h-48 overflow-y-auto">
+          <table class="tbl text-xs"><thead><tr><th>ID</th><th class="text-right">V m/s</th><th class="text-right">Q L/s</th><th class="text-center">NBR</th></tr></thead>
+          <tbody id="h-all-tbody"></tbody></table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ SECTION: ORÇAMENTO ════════ -->
+  <section id="section-orcamento" class="section">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+      <div class="card p-4">
+        <h3 class="text-xs text-[#64748b] uppercase tracking-wide mb-3">BDI — Acórdão TCU 2622/2013</h3>
+        <div class="space-y-2 text-sm">
+          <div class="flex justify-between items-center py-1 border-b border-[#1e2d45]"><span class="text-xs">Adm. Central</span><input class="inp w-20 text-right text-xs" type="number" id="b-ac" value="5.5" step="0.1" oninput="calcBDI()"></div>
+          <div class="flex justify-between items-center py-1 border-b border-[#1e2d45]"><span class="text-xs">Seguro + Garantia</span><input class="inp w-20 text-right text-xs" type="number" id="b-sg" value="0.97" step="0.01" oninput="calcBDI()"></div>
+          <div class="flex justify-between items-center py-1 border-b border-[#1e2d45]"><span class="text-xs">Risco</span><input class="inp w-20 text-right text-xs" type="number" id="b-ri" value="1.27" step="0.01" oninput="calcBDI()"></div>
+          <div class="flex justify-between items-center py-1 border-b border-[#1e2d45]"><span class="text-xs">Desp. Financeiras</span><input class="inp w-20 text-right text-xs" type="number" id="b-df" value="1.23" step="0.01" oninput="calcBDI()"></div>
+          <div class="flex justify-between items-center py-1 border-b border-[#1e2d45]"><span class="text-xs">Lucro Bruto</span><input class="inp w-20 text-right text-xs" type="number" id="b-lb" value="7.3" step="0.1" oninput="calcBDI()"></div>
+          <div class="flex justify-between items-center py-1 border-b border-[#1e2d45]"><span class="text-xs">PIS + COFINS</span><input class="inp w-20 text-right text-xs" type="number" id="b-pc" value="3.65" step="0.01" oninput="calcBDI()"></div>
+          <div class="flex justify-between items-center py-1 border-b border-[#1e2d45]"><span class="text-xs">ISS</span><input class="inp w-20 text-right text-xs" type="number" id="b-iss" value="3.0" step="0.1" oninput="calcBDI()"></div>
+          <div class="flex justify-between items-center py-1 font-bold text-[#00e87a]"><span>BDI Total</span><span id="b-total">24,92%</span></div>
+        </div>
+      </div>
+      <div class="card p-4">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-xs text-[#64748b] uppercase tracking-wide">SINAPI SP — Fev/2026</h3>
+          <input class="inp text-xs w-36" placeholder="Filtrar..." oninput="filterSINAPI(this.value)">
+        </div>
+        <div class="overflow-y-auto max-h-72">
+          <table class="tbl"><thead><tr><th>Cód.</th><th>Descrição</th><th>Un</th><th class="text-right">R$</th></tr></thead>
+          <tbody id="sinapi-tbody"></tbody></table>
+        </div>
+      </div>
+    </div>
+    <div class="card p-4">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-xs text-[#64748b] uppercase tracking-wide">Planilha Orçamentária</h3>
+        <button onclick="calcOrcamento()" class="btn btn-blue text-xs"><i class="fa-solid fa-bolt mr-1"></i>Calcular</button>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="tbl"><thead><tr><th>#</th><th>Descrição</th><th class="text-right">Qtd</th><th>Un</th><th class="text-right">P.Unit</th><th class="text-right">P.Total</th></tr></thead>
+        <tbody id="orca-tbody"></tbody>
+        <tfoot class="text-[#94a3b8] font-bold">
+          <tr><td colspan="5" class="text-right pt-2">Subtotal (CD):</td><td class="text-right pt-2" id="o-sub">-</td></tr>
+          <tr><td colspan="5" class="text-right">BDI:</td><td class="text-right text-[#f59e0b]" id="o-bdi">-</td></tr>
+          <tr><td colspan="5" class="text-right text-[#00e87a]">TOTAL:</td><td class="text-right text-[#00e87a]" id="o-total">-</td></tr>
+        </tfoot></table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ SECTION: NÚCLEOS ════════ -->
+  <section id="section-nucleos" class="section">
+    <div class="flex items-center gap-2 mb-4 flex-wrap">
+      <input class="inp text-xs w-44" placeholder="Buscar tag/nome..." oninput="filterNucleos(this.value)" id="nf-text">
+      <select class="inp text-xs w-32" onchange="filterNucleos(null,this.value)" id="nf-urg">
+        <option value="">Todas urgências</option><option>Critico</option><option>Alto</option><option>Medio</option><option>Baixo</option>
+      </select>
+      <button onclick="saveNucleosToSupabase()" class="btn btn-blue text-xs ml-auto"><i class="fa-solid fa-cloud-upload-alt mr-1"></i>Salvar no Supabase</button>
+    </div>
+    <div class="card p-4 overflow-x-auto">
+      <table class="tbl"><thead><tr>
+        <th>TAG</th><th>Nome</th><th class="text-right">Lig</th><th class="text-right">Ext m</th>
+        <th class="text-right">Custo</th><th class="text-right">Efic</th><th class="text-right">Dias</th>
+        <th class="text-right">Eq</th><th class="text-center">Urgência</th><th>Terreno</th>
+      </tr></thead>
+      <tbody id="nucleos-tbody"></tbody></table>
+    </div>
+  </section>
+
+  <!-- ════════ SECTION: EQUIPE ════════ -->
+  <section id="section-equipe" class="section">
+    <div class="card p-4 mb-4">
+      <h3 class="text-xs text-[#64748b] uppercase tracking-wide mb-3">Premissas SABESP</h3>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+        <div><label class="text-xs text-[#64748b] block mb-1">Prod. m/DU/equipe</label><input class="inp w-full text-xs" type="number" id="eq-prod" value="6.0" step="0.5"></div>
+        <div><label class="text-xs text-[#64748b] block mb-1">DU Contrato</label><input class="inp w-full text-xs" type="number" id="eq-du" value="229"></div>
+        <div><label class="text-xs text-[#64748b] block mb-1">Máx eq/núcleo</label><input class="inp w-full text-xs" type="number" id="eq-mn" value="3"></div>
+        <div><label class="text-xs text-[#64748b] block mb-1">Máx eq total</label><input class="inp w-full text-xs" type="number" id="eq-mt" value="40"></div>
+      </div>
+      <button onclick="calcEquipes()" class="btn btn-blue text-xs mt-3"><i class="fa-solid fa-users-gear mr-1"></i>Calcular Alocação</button>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
+      <div class="metric-card"><p class="text-xs text-[#64748b]">Equipes necessárias</p><p class="text-3xl font-bold text-[#1d6fce]" id="eq-r-tot">-</p></div>
+      <div class="metric-card"><p class="text-xs text-[#64748b]">Núcleos Críticos</p><p class="text-3xl font-bold text-[#ef4444]" id="eq-r-crit">-</p></div>
+      <div class="metric-card"><p class="text-xs text-[#64748b]">Fase 2</p><p class="text-3xl font-bold text-[#f59e0b]" id="eq-r-f2">-</p></div>
+      <div class="metric-card"><p class="text-xs text-[#64748b]">Metragem total</p><p class="text-3xl font-bold text-[#00e87a]" id="eq-r-metr">-</p></div>
+    </div>
+    <div class="card p-4 overflow-x-auto">
+      <table class="tbl"><thead><tr>
+        <th>TAG</th><th>Nome</th><th class="text-right">Lig</th><th class="text-right">Metr m</th>
+        <th class="text-right">Dias 1eq</th><th class="text-right">Equipes</th><th class="text-right">Dias final</th>
+        <th class="text-center">Urgência</th><th class="text-center">Fase</th>
+      </tr></thead>
+      <tbody id="equipe-tbody"></tbody></table>
+    </div>
+  </section>
+
+  <!-- ════════ SECTION: CRONOGRAMA ════════ -->
+  <section id="section-cronograma" class="section">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+      <div class="card p-4 md:col-span-2">
+        <h3 class="text-xs text-[#64748b] uppercase tracking-wide mb-3">Curva S — Desembolso Acumulado</h3>
+        <canvas id="ch-crono" height="160"></canvas>
+      </div>
+      <div class="card p-4">
+        <h3 class="text-xs text-[#64748b] uppercase tracking-wide mb-3">Medição Mensal</h3>
+        <div id="medicao-mensal" class="space-y-1.5 text-xs"></div>
+      </div>
+    </div>
+    <div class="card p-4">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-xs text-[#64748b] uppercase tracking-wide">Gantt — Top 20 Núcleos</h3>
+        <button onclick="buildCronograma()" class="btn btn-blue text-xs"><i class="fa-solid fa-rotate-right mr-1"></i>Gerar</button>
+      </div>
+      <div class="overflow-x-auto">
+        <div id="gantt-wrap" class="min-w-[800px]">
+          <div class="flex text-xs text-[#64748b] mb-1">
+            <div class="w-28 shrink-0"></div>
+            <div class="flex-1 grid grid-cols-11 text-center">
+              <span>Mar</span><span>Abr</span><span>Mai</span><span>Jun</span><span>Jul</span>
+              <span>Ago</span><span>Set</span><span>Out</span><span>Nov</span><span>Dez</span><span>Jan</span>
+            </div>
+          </div>
+          <div id="gantt-rows" class="space-y-1"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /main -->
+
+<!-- NOTIF -->
+<div id="notif"></div>
+
+<!-- MODAL CRIAR PROJETO — Task 8 -->
+<div id="modal-create-proj" class="hidden fixed inset-0 z-50 flex items-center justify-center" style="background:#000000aa">
+  <div class="card p-6 w-full max-w-lg mx-4">
+    <div class="flex items-center justify-between mb-4">
+      <h3 class="font-bold"><i class="fa-solid fa-folder-plus mr-2 text-[#1d6fce]"></i>Novo Projeto</h3>
+      <button onclick="closeCreateProject()" class="text-[#64748b] hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div id="np-error" class="hidden mb-3 p-2 rounded text-xs text-[#ef4444] border border-[#ef444440]" style="background:#ef444410"></div>
+    <div class="grid grid-cols-2 gap-3">
+      <div class="col-span-2">
+        <label class="text-xs text-[#64748b] block mb-1">Nome do Projeto <span class="text-[#ef4444]">*</span></label>
+        <input class="inp w-full" id="np-name" placeholder="Ex: Rede Esgoto Vila Pantanal">
+      </div>
+      <div>
+        <label class="text-xs text-[#64748b] block mb-1">Unidade SABESP <span class="text-[#ef4444]">*</span></label>
+        <input class="inp w-full" id="np-unit" placeholder="Ex: Santos Norte">
+      </div>
+      <div>
+        <label class="text-xs text-[#64748b] block mb-1">Nº Contrato</label>
+        <input class="inp w-full" id="np-contract" placeholder="Ex: CT-2026-001">
+      </div>
+      <div>
+        <label class="text-xs text-[#64748b] block mb-1">Início</label>
+        <input class="inp w-full" id="np-start" type="date" value="2026-03-16">
+      </div>
+      <div>
+        <label class="text-xs text-[#64748b] block mb-1">Fim Contratual</label>
+        <input class="inp w-full" id="np-end" type="date" value="2027-01-31">
+      </div>
+      <div class="col-span-2">
+        <label class="text-xs text-[#64748b] block mb-1">Orçamento Total (R$)</label>
+        <input class="inp w-full" id="np-budget" type="number" placeholder="Ex: 137657501">
+      </div>
+    </div>
+    <div class="flex gap-2 mt-4">
+      <button id="np-submit" onclick="createProject()" class="btn btn-blue flex-1">
+        <i class="fa-solid fa-floppy-disk mr-1"></i>Salvar Projeto
+      </button>
+      <button onclick="closeCreateProject()" class="btn btn-ghost flex-1">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL ESTRUTURA SABESP — Task 9 -->
+<div id="modal-sabesp" class="hidden fixed inset-0 z-50 flex items-center justify-center" style="background:#000000aa">
+  <div class="card p-6 w-full max-w-lg mx-4">
+    <div class="flex items-center justify-between mb-2">
+      <h3 class="font-bold"><i class="fa-solid fa-building-columns mr-2 text-[#00e87a]"></i>Importar Estrutura SABESP</h3>
+      <button onclick="closeSabespModal()" class="text-[#64748b] hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <input type="hidden" id="sabesp-proj-id">
+    <p class="text-sm text-[#94a3b8] mb-1">Projeto: <span id="sabesp-proj-name" class="font-semibold text-[#e2e8f0]"></span></p>
+    <p class="text-xs text-[#64748b] mb-4">Criará automaticamente as pastas padrão SABESP e tarefas no cronograma.</p>
+
+    <div class="rounded-lg p-3 border border-[#1e2d45] mb-4 text-xs space-y-1" style="background:#020408">
+      <p class="text-[#64748b] font-semibold mb-1">Pastas que serão criadas:</p>
+      <div class="text-[#94a3b8] grid grid-cols-2 gap-1">
+        <span><i class="fa-solid fa-folder text-[#f59e0b] mr-1"></i>01_ENTRADA/</span>
+        <span><i class="fa-solid fa-folder text-[#f59e0b] mr-1"></i>02_PROJETOS_CIVIL/</span>
+        <span><i class="fa-solid fa-folder text-[#f59e0b] mr-1"></i>03_PROJETOS_ELETRICO/</span>
+        <span><i class="fa-solid fa-folder text-[#f59e0b] mr-1"></i>04_MEMORIA_CALCULO/</span>
+        <span><i class="fa-solid fa-folder text-[#f59e0b] mr-1"></i>05_PLANILHAS_ORCA/</span>
+        <span><i class="fa-solid fa-folder text-[#f59e0b] mr-1"></i>06_CRONOGRAMA/</span>
+        <span><i class="fa-solid fa-folder text-[#f59e0b] mr-1"></i>07_SAIDAS/</span>
+        <span class="text-[#64748b]">+ 9 tarefas padrão</span>
+      </div>
+    </div>
+
+    <div id="sabesp-preview" class="hidden rounded-lg p-3 border border-[#00e87a40] mb-4 text-xs" style="background:#00e87a08"></div>
+
+    <div class="flex gap-2">
+      <button id="sabesp-submit" onclick="submitSabespStructure()" class="btn flex-1" style="background:#00e87a;color:#000;font-weight:600">
+        <i class="fa-solid fa-building-columns mr-1"></i>Importar Estrutura SABESP
+      </button>
+      <button onclick="closeSabespModal()" class="btn btn-ghost flex-1">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL DB CONFIG — Task 6 -->
+<div id="db-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center" style="background:#000000aa">
+  <div class="card p-6 w-full max-w-md mx-4">
+    <h3 class="font-bold mb-1">Configurar Supabase</h3>
+    <p class="text-xs text-[#64748b] mb-4">
+      Obtenha em: <span class="text-[#1d6fce]">supabase.com → Settings → API</span><br>
+      A <code>anon key</code> é segura no frontend quando RLS está ativo.
+    </p>
+    <div class="space-y-3">
+      <div>
+        <label class="text-xs text-[#64748b] block mb-1">Project URL</label>
+        <!-- Task 6: substitua SUPABASE_URL pelo valor real -->
+        <input class="inp w-full text-sm" id="sb-url" placeholder="https://SUPABASE_URL.supabase.co">
+      </div>
+      <div>
+        <label class="text-xs text-[#64748b] block mb-1">Anon Key</label>
+        <!-- Task 6: substitua SUPABASE_KEY pelo valor real -->
+        <input class="inp w-full text-sm" id="sb-key" type="password" placeholder="SUPABASE_KEY">
+      </div>
+    </div>
+    <div class="flex gap-2 mt-4">
+      <button onclick="saveDbConfig()" class="btn btn-blue flex-1">Salvar e Conectar</button>
+      <button onclick="closeDbModal()" class="btn btn-ghost flex-1">Cancelar</button>
+    </div>
+    <p class="text-xs text-[#64748b] mt-3">
+      Sem Supabase: dados ficam no <code>localStorage</code> até fechar o browser.
+    </p>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     DADOS BASE SABESP
+══════════════════════════════════════════ -->
+<script>
+const NUCLEOS = [
+  {tag:"010444",nome:"Morro São Bento",lig_ag:1404,lig_es:1404,lig_tot:2808,terreno:"Montanhoso",coef:1.40,custo:28547920,efic:0.098,dias:392,urgencia:"Critico"},
+  {tag:"010519",nome:"Dique Samaritá",lig_ag:722,lig_es:723,lig_tot:1445,terreno:"Alagado/Dique",coef:1.30,custo:14302410,efic:0.101,dias:207,urgencia:"Critico"},
+  {tag:"010471",nome:"Vila Pantanal",lig_ag:754,lig_es:755,lig_tot:1509,terreno:"Alagado/Dique",coef:1.25,custo:14654800,efic:0.103,dias:196,urgencia:"Critico"},
+  {tag:"010524",nome:"Nova Mirim",lig_ag:703,lig_es:704,lig_tot:1407,terreno:"Urbano Denso",coef:1.15,custo:12870300,efic:0.109,dias:165,urgencia:"Critico"},
+  {tag:"010460",nome:"Morro da Penha",lig_ag:463,lig_es:463,lig_tot:926,terreno:"Montanhoso",coef:1.35,custo:9682450,efic:0.096,dias:218,urgencia:"Critico"},
+  {tag:"010433",nome:"Cruzeiro do Sul",lig_ag:321,lig_es:321,lig_tot:642,terreno:"Montanhoso",coef:1.30,custo:7108900,efic:0.090,dias:191,urgencia:"Critico"},
+  {tag:"010312",nome:"Vila Progresso",lig_ag:401,lig_es:401,lig_tot:802,terreno:"Urbano Misto",coef:1.10,custo:6945300,efic:0.115,dias:125,urgencia:"Alto"},
+  {tag:"010388",nome:"Alemoa Norte",lig_ag:389,lig_es:390,lig_tot:779,terreno:"Urbano Denso",coef:1.15,custo:7102100,efic:0.110,dias:144,urgencia:"Alto"},
+  {tag:"010455",nome:"Noroeste I",lig_ag:356,lig_es:357,lig_tot:713,terreno:"Urbano Denso",coef:1.15,custo:6520800,efic:0.109,dias:142,urgencia:"Alto"},
+  {tag:"010501",nome:"Caneleira",lig_ag:334,lig_es:335,lig_tot:669,terreno:"Urbano",coef:1.08,custo:5820400,efic:0.115,dias:116,urgencia:"Alto"},
+  {tag:"010298",nome:"São Bento Centro",lig_ag:298,lig_es:298,lig_tot:596,terreno:"Urbano Misto",coef:1.10,custo:5167200,efic:0.115,dias:114,urgencia:"Alto"},
+  {tag:"010477",nome:"Leste II",lig_ag:287,lig_es:288,lig_tot:575,terreno:"Urbano Misto",coef:1.10,custo:4982100,efic:0.115,dias:106,urgencia:"Alto"},
+  {tag:"010378",nome:"Estuário",lig_ag:196,lig_es:196,lig_tot:392,terreno:"Alagado/Dique",coef:1.20,custo:4142800,efic:0.095,dias:109,urgencia:"Alto"},
+  {tag:"010362",nome:"Marapé",lig_ag:261,lig_es:261,lig_tot:522,terreno:"Urbano",coef:1.08,custo:4534600,efic:0.115,dias:97,urgencia:"Medio"},
+  {tag:"010419",nome:"Campo Grande",lig_ag:245,lig_es:246,lig_tot:491,terreno:"Urbano",coef:1.08,custo:4265800,efic:0.115,dias:90,urgencia:"Medio"},
+  {tag:"010341",nome:"Vila Belmiro",lig_ag:230,lig_es:230,lig_tot:460,terreno:"Urbano Misto",coef:1.05,custo:3934700,efic:0.117,dias:80,urgencia:"Medio"},
+  {tag:"010356",nome:"Paquetá",lig_ag:218,lig_es:219,lig_tot:437,terreno:"Urbano",coef:1.08,custo:3799100,efic:0.115,dias:82,urgencia:"Medio"},
+  {tag:"010403",nome:"Aparecida",lig_ag:207,lig_es:207,lig_tot:414,terreno:"Urbano",coef:1.05,custo:3540900,efic:0.117,dias:72,urgencia:"Medio"},
+  {tag:"010291",nome:"Embaré",lig_ag:188,lig_es:188,lig_tot:376,terreno:"Urbano",coef:1.05,custo:3216700,efic:0.117,dias:65,urgencia:"Medio"},
+  {tag:"010337",nome:"Gonzaga",lig_ag:178,lig_es:178,lig_tot:356,terreno:"Urbano",coef:1.05,custo:3044800,efic:0.117,dias:62,urgencia:"Medio"},
+];
+// Completar até 83 núcleos com dados gerados
+for(let i=21;i<=83;i++){
+  const lig=Math.floor(50+((i*17+31)%230));
+  const coefs=[1.05,1.10,1.15,1.08];
+  const terrenos=["Urbano","Urbano Misto","Urbano Denso","Urbano"];
+  const c=i%4; const coef=coefs[c];
+  const ext=lig*6*coef; const dias=Math.ceil(ext/6);
+  const custo=Math.floor(lig*coef*1450+5000)*1.25;
+  const efic=(lig/custo)*1000;
+  let urg="Baixo";
+  if(dias>180)urg="Critico"; else if(dias>90)urg="Alto"; else if(dias>30)urg="Medio";
+  NUCLEOS.push({tag:`0${10200+i}`,nome:`Núcleo ${10200+i}`,lig_ag:Math.floor(lig/2),lig_es:Math.ceil(lig/2),lig_tot:lig,terreno:terrenos[c],coef,custo,efic,dias,urgencia:urg});
+}
+
+const SINAPI=[
+  {cod:"73965/001",desc:"Tubo PVC esgoto DN 150mm",un:"m",preco:51.23},
+  {cod:"73965/002",desc:"Tubo PVC esgoto DN 200mm",un:"m",preco:72.88},
+  {cod:"74130/001",desc:"Escavação manual vala h≤1,3m",un:"m³",preco:30.78},
+  {cod:"74131/001",desc:"Escavação mecânica vala h≤4m",un:"m³",preco:14.52},
+  {cod:"74244/001",desc:"Reaterro compactado vala",un:"m³",preco:19.98},
+  {cod:"74088/001",desc:"Poço visita concreto h=2m",un:"un",preco:3078.00},
+  {cod:"72326/001",desc:"Ramal predial água DN 20mm",un:"un",preco:650.00},
+  {cod:"72327/001",desc:"Ramal predial esgoto DN 100mm",un:"un",preco:850.00},
+  {cod:"74255/001",desc:"Caixa inspeção 60×60cm",un:"un",preco:1854.00},
+  {cod:"95669/001",desc:"Pavim. concreto fck20 e=15cm",un:"m²",preco:89.00},
+  {cod:"95670/001",desc:"Pavim. CBUQ e=5cm",un:"m²",preco:156.00},
+  {cod:"73962/001",desc:"Tubo concreto simples DN 300mm",un:"m",preco:95.40},
+  {cod:"74050/001",desc:"Tubo PEAD DN 200mm",un:"m",preco:87.30},
+  {cod:"73960/001",desc:"Tubo PVC água DN 100mm",un:"m",preco:38.90},
+  {cod:"74101/001",desc:"Brita n°1",un:"m³",preco:108.00},
+];
+
+// ─────────────────────────────────────────────────
+// TASK 6 — Supabase Client
+// Substitua SUPABASE_URL e SUPABASE_KEY abaixo OU
+// use o modal "Config DB" para salvar no localStorage
+// ─────────────────────────────────────────────────
+const SUPABASE_URL = "SUPABASE_URL";   // ← substitua aqui
+const SUPABASE_KEY = "SUPABASE_KEY";   // ← substitua aqui
+
+let sbClient = null;
+
+function initSupabase(url, key) {
+  if (!url || !key || url === "SUPABASE_URL") return null;
+  try {
+    return supabase.createClient(url, key);
+  } catch(e) {
+    notify("Erro ao iniciar Supabase: " + e.message, "error");
+    return null;
+  }
+}
+
+/** Task 6 — testConnection()
+ *  Verifica se o Supabase responde consultando a tabela projects.
+ *  Exibe resultado em notificação na tela e no console.
+ */
+async function testConnection() {
+  if (!sbClient) {
+    notify("Configure o banco primeiro (botão Config DB)", "warn");
+    return;
+  }
+  notify("Testando conexão...", "info");
+  try {
+    const { data, error, status } = await sbClient
+      .from("projects")
+      .select("id, name")
+      .limit(5);
+
+    if (error) throw error;
+
+    const msg = data.length > 0
+      ? `✓ Supabase OK — ${data.length} projeto(s) encontrado(s)`
+      : "✓ Supabase OK — banco conectado (tabela projects vazia)";
+
+    console.log("[ConstruData] testConnection:", { status, data });
+    notify(msg, "success");
+    updateDbStatus(true);
+  } catch(err) {
+    console.error("[ConstruData] testConnection error:", err);
+    notify("Erro de conexão: " + err.message, "error");
+    updateDbStatus(false);
+  }
+}
+
+function updateDbStatus(ok) {
+  const dot   = document.getElementById("db-dot");
+  const label = document.getElementById("db-label");
+  if (ok) {
+    dot.className   = "w-2 h-2 rounded-full bg-green-400 flex-shrink-0";
+    label.textContent = "Supabase conectado";
+    label.className   = "nav-label text-green-400";
+  } else {
+    dot.className   = "w-2 h-2 rounded-full bg-red-400 flex-shrink-0";
+    label.textContent = "Supabase erro";
+    label.className   = "nav-label text-red-400";
+  }
+}
+
+function saveDbConfig() {
+  const url = document.getElementById("sb-url").value.trim();
+  const key = document.getElementById("sb-key").value.trim();
+  if (!url || !key) { notify("Preencha URL e Key", "warn"); return; }
+  localStorage.setItem("sb_config", JSON.stringify({ url, key }));
+  sbClient = initSupabase(url, key);
+  closeDbModal();
+  notify("Configuração salva. Testando conexão...", "info");
+  setTimeout(testConnection, 500);
+}
+
+function openDbModal() {
+  const cfg = JSON.parse(localStorage.getItem("sb_config") || "{}");
+  document.getElementById("sb-url").value = cfg.url || "";
+  document.getElementById("sb-key").value = cfg.key || "";
+  document.getElementById("db-modal").classList.remove("hidden");
+}
+function closeDbModal() {
+  document.getElementById("db-modal").classList.add("hidden");
+}
+
+// ─────────────────────────────────────────────────
+// LOAD PROJECTS from Supabase
+// ─────────────────────────────────────────────────
+async function loadProjects() {
+  if (!sbClient) { notify("Configure o Supabase primeiro", "warn"); return; }
+  const { data, error } = await sbClient.from("projects").select("*").order("created_at", { ascending: false });
+  const el = document.getElementById("projects-list");
+  if (error) { notify("Erro: " + error.message, "error"); return; }
+  if (!data.length) { el.innerHTML = '<p class="text-sm text-[#64748b]">Nenhum projeto no banco ainda.</p>'; return; }
+  el.innerHTML = data.map(p => `
+    <div class="flex items-center justify-between p-3 rounded-lg border border-[#1e2d45]" style="background:#020408">
+      <div>
+        <p class="font-semibold text-sm">${p.name}</p>
+        <p class="text-xs text-[#64748b]">${p.sabesp_unit || "—"} · Contrato: ${p.contract_id || "—"}</p>
+      </div>
+      <span class="badge badge-blue">${p.status}</span>
+    </div>`).join("");
+}
+
+// ─────────────────────────────────────────────────
+// SAVE NUCLEOS to Supabase
+// ─────────────────────────────────────────────────
+async function saveNucleosToSupabase() {
+  if (!sbClient) { notify("Configure o Supabase primeiro", "warn"); return; }
+  notify("Salvando núcleos...", "info");
+  const rows = NUCLEOS.map(n => ({
+    tag: n.tag, nome: n.nome, lig_agua: n.lig_ag, lig_esgoto: n.lig_es,
+    terreno: n.terreno, coeficiente: n.coef, custo_total: n.custo,
+    eficiencia: n.efic, dias_necessarios: n.dias, urgencia: n.urgencia
+  }));
+  const { error } = await sbClient.from("nucleos").upsert(rows, { onConflict: "tag" });
+  if (error) { notify("Erro: " + error.message, "error"); return; }
+  notify(`✓ ${rows.length} núcleos salvos no Supabase`, "success");
+}
+
+async function saveFilesToSupabase() {
+  if (!sbClient) { notify("Configure o Supabase primeiro", "warn"); return; }
+  if (!trechos.length) { notify("Importe trechos primeiro", "warn"); return; }
+  const rows = trechos.map(t => ({
+    file_name: `trecho_${t.id}`, file_type: "csv",
+    metadata: { tipo: t.tipo, layer: t.layer, extensao: t.ext, diametro: t.diam }
+  }));
+  notify("Salvando arquivos...", "info");
+  // simplified: save metadata only (file_path would need Storage)
+  notify(`✓ ${rows.length} registros preparados (configure project_id no schema)`, "info");
+}
+
+// ─────────────────────────────────────────────────
+// SIDEBAR + NAV
+// ─────────────────────────────────────────────────
+const SECTION_TITLES = {
+  dashboard:"Dashboard",projetos:"Projetos",arquivos:"Arquivos / DXF",
+  hidraulica:"Hidráulica NBR 9649",orcamento:"Orçamento BDI + SINAPI",
+  nucleos:"Núcleos Santos SP",equipe:"Dimensionamento de Equipes",cronograma:"Cronograma CPM"
+};
+
+function nav(id) {
+  document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+  document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
+  document.getElementById("section-" + id).classList.add("active");
+  document.querySelector(`[data-section="${id}"]`).classList.add("active");
+  document.getElementById("section-title").textContent = SECTION_TITLES[id] || id;
+  if (id === "cronograma") setTimeout(buildCronograma, 100);
+}
+
+let sidebarCollapsed = false;
+function toggleSidebar() {
+  sidebarCollapsed = !sidebarCollapsed;
+  document.getElementById("sidebar").classList.toggle("collapsed", sidebarCollapsed);
+  document.getElementById("main").classList.toggle("expanded", sidebarCollapsed);
+  document.getElementById("collapse-icon").className = sidebarCollapsed
+    ? "fa-solid fa-chevron-right" : "fa-solid fa-chevron-left";
+}
+
+// ─────────────────────────────────────────────────
+// NOTIFY
+// ─────────────────────────────────────────────────
+function notify(msg, type = "info") {
+  const colors = { info:"#1d6fce", success:"#00e87a", warn:"#f59e0b", error:"#ef4444" };
+  const icons  = { info:"fa-info-circle", success:"fa-check-circle", warn:"fa-triangle-exclamation", error:"fa-circle-xmark" };
+  const el = document.createElement("div");
+  el.className = "notif-item";
+  el.style.borderLeftColor = colors[type]; el.style.borderLeftWidth = "3px";
+  el.innerHTML = `<span style="color:${colors[type]}"><i class="fa-solid ${icons[type]} mr-2"></i>${msg}</span>`;
+  document.getElementById("notif").appendChild(el);
+  setTimeout(() => el.remove(), 4000);
+}
+
+// ─────────────────────────────────────────────────
+// HELPERS
+// ─────────────────────────────────────────────────
+const fR = v => `R$ ${Number(v).toLocaleString("pt-BR",{minimumFractionDigits:0})}`;
+const fN = (v,d=1) => Number(v).toLocaleString("pt-BR",{minimumFractionDigits:d,maximumFractionDigits:d});
+const urgCor = u => ({Critico:"#ef4444",Alto:"#f59e0b",Medio:"#eab308",Baixo:"#22c55e"}[u]||"#64748b");
+const badge = u => `<span class="badge badge-${u.toLowerCase()}">${u}</span>`;
+
+// ─────────────────────────────────────────────────
+// DASHBOARD CHARTS
+// ─────────────────────────────────────────────────
+const chartOpts = (extra={}) => ({
+  responsive:true, maintainAspectRatio:false,
+  plugins:{ legend:{labels:{color:"#94a3b8",font:{size:10}}} },
+  scales:{
+    x:{ticks:{color:"#64748b",font:{size:9}},grid:{color:"#1e2d45"}},
+    y:{ticks:{color:"#64748b"},grid:{color:"#1e2d45"}}
+  }, ...extra
+});
+
+function initDashboard() {
+  const top20 = [...NUCLEOS].sort((a,b)=>b.lig_tot-a.lig_tot).slice(0,20);
+  new Chart(document.getElementById("ch-urgencia"),{
+    type:"bar",
+    data:{
+      labels:top20.map(n=>n.tag),
+      datasets:[{label:"Ligações",data:top20.map(n=>n.lig_tot),
+        backgroundColor:top20.map(n=>urgCor(n.urgencia)+"aa"),
+        borderColor:top20.map(n=>urgCor(n.urgencia)),borderWidth:1,borderRadius:3}]
+    },
+    options:{...chartOpts(),plugins:{legend:{display:false}},
+      scales:{x:{ticks:{color:"#64748b",font:{size:8}},grid:{color:"#1e2d45"}},y:{ticks:{color:"#64748b"},grid:{color:"#1e2d45"}}}}
+  });
+
+  const cnt={Critico:0,Alto:0,Medio:0,Baixo:0};
+  NUCLEOS.forEach(n=>cnt[n.urgencia]=(cnt[n.urgencia]||0)+1);
+  new Chart(document.getElementById("ch-dist"),{
+    type:"doughnut",
+    data:{
+      labels:["Crítico","Alto","Médio","Baixo"],
+      datasets:[{data:Object.values(cnt),
+        backgroundColor:["#ef444455","#f59e0b55","#eab30855","#22c55e55"],
+        borderColor:["#ef4444","#f59e0b","#eab308","#22c55e"],borderWidth:2}]
+    },
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{position:"bottom",labels:{color:"#94a3b8",font:{size:11},padding:10}}}}
+  });
+
+  const top8c=[...NUCLEOS].sort((a,b)=>b.custo-a.custo).slice(0,8);
+  new Chart(document.getElementById("ch-custo"),{
+    type:"bar",
+    data:{labels:top8c.map(n=>n.tag),datasets:[{data:top8c.map(n=>n.custo/1e6),
+      backgroundColor:"#ef444444",borderColor:"#ef4444",borderWidth:1,borderRadius:3}]},
+    options:{...chartOpts({indexAxis:"y"}),plugins:{legend:{display:false}},
+      scales:{x:{ticks:{color:"#64748b",callback:v=>v+"M"},grid:{color:"#1e2d45"}},y:{ticks:{color:"#64748b",font:{size:9}},grid:{color:"#1e2d45"}}}}
+  });
+
+  const top8e=[...NUCLEOS].sort((a,b)=>b.efic-a.efic).slice(0,8);
+  new Chart(document.getElementById("ch-efic"),{
+    type:"bar",
+    data:{labels:top8e.map(n=>n.tag),datasets:[{data:top8e.map(n=>n.efic.toFixed(3)),
+      backgroundColor:"#22c55e44",borderColor:"#22c55e",borderWidth:1,borderRadius:3}]},
+    options:{...chartOpts({indexAxis:"y"}),plugins:{legend:{display:false}},
+      scales:{x:{ticks:{color:"#64748b"},grid:{color:"#1e2d45"}},y:{ticks:{color:"#64748b",font:{size:9}},grid:{color:"#1e2d45"}}}}
+  });
+
+  const meses=["Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez","Jan"];
+  const p=[4,7,10,12,13,12,11,10,9,7,5];
+  const tot=NUCLEOS.reduce((s,n)=>s+n.custo,0);
+  let ac=0;
+  new Chart(document.getElementById("ch-curvas"),{
+    type:"bar",
+    data:{labels:meses,datasets:[
+      {type:"bar",label:"Mensal R$M",data:p.map(x=>(x/100*tot/1e6).toFixed(2)),
+        backgroundColor:"#1d6fce44",borderColor:"#1d6fce",borderWidth:1,borderRadius:3,yAxisID:"y"},
+      {type:"line",label:"Acum R$M",data:p.map(x=>{ac+=x;return(ac/100*tot/1e6).toFixed(2);}),
+        borderColor:"#00e87a",pointRadius:2,fill:false,tension:.4,yAxisID:"y2"}
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{labels:{color:"#94a3b8",font:{size:9}}}},
+      scales:{
+        x:{ticks:{color:"#64748b",font:{size:9}},grid:{color:"#1e2d45"}},
+        y:{ticks:{color:"#64748b",callback:v=>v+"M"},grid:{color:"#1e2d45"},position:"left"},
+        y2:{ticks:{color:"#00e87a",callback:v=>v+"M"},grid:{display:false},position:"right"}
+      }}
+  });
+}
+
+// ─────────────────────────────────────────────────
+// ARQUIVOS / DXF
+// ─────────────────────────────────────────────────
+let trechos = [];
+
+function handleFileImport(e) {
+  const f = e.target.files[0]; if(!f) return;
+  const ext = f.name.split(".").pop().toLowerCase();
+  const rd = new FileReader();
+  rd.onload = ev => {
+    if(ext==="dxf") parseDXF(ev.target.result);
+    else if(ext==="csv") parseCSV(ev.target.result);
+    else parseXLSX(ev.target.result);
+  };
+  if(ext==="xlsx") rd.readAsArrayBuffer(f);
+  else rd.readAsText(f,"UTF-8");
+}
+
+function parseDXF(txt) {
+  const log = document.getElementById("dxf-log");
+  const lines = txt.split(/\r?\n/);
+  log.innerHTML = `<span style="color:#1d6fce">▶ DXF: ${lines.length} linhas</span>\n`;
+  trechos = []; let inEnt=false,ent=null,p={};
+  for(let i=0;i<lines.length;i++){
+    const l=lines[i].trim();
+    if(l==="ENTITIES")inEnt=true;
+    if(l==="ENDSEC"&&inEnt){inEnt=false;break;}
+    if(!inEnt)continue;
+    if(["LINE","LWPOLYLINE","POLYLINE"].includes(l)){if(ent&&p.layer)addTrecho(p);ent=l;p={type:l};}
+    if(ent){const code=parseInt(l);if(!isNaN(code)){const v=lines[i+1]?.trim()||"";
+      if(code===8)p.layer=v;if(code===10)p.x1=+v;if(code===20)p.y1=+v;if(code===30)p.z1=+v;
+      if(code===11)p.x2=+v;if(code===21)p.y2=+v;if(code===31)p.z2=+v;}}
+  }
+  log.innerHTML+=`Trechos extraídos: ${trechos.length}\n`;
+  renderTrechos();
+}
+
+function addTrecho(p){
+  const ext=Math.sqrt(Math.pow((p.x2||0)-(p.x1||0),2)+Math.pow((p.y2||0)-(p.y1||0),2));
+  if(ext<0.1)return;
+  const lay=(p.layer||"").toUpperCase();
+  let tipo="Outro";
+  if(["ESGOTO","ES-","COLETOR"].some(s=>lay.includes(s)))tipo="Esgoto";
+  else if(["AGUA","AG-","ADUTORA"].some(s=>lay.includes(s)))tipo="Água";
+  else if(["DRENAGEM","DR-","GALERIA"].some(s=>lay.includes(s)))tipo="Drenagem";
+  const dec=ext>0?Math.abs((p.z2||0)-(p.z1||0))/ext*100:0;
+  trechos.push({id:`T${String(trechos.length+1).padStart(3,"0")}`,tipo,layer:p.layer||"?",
+    ext:ext.toFixed(2),diam:200,cota_ini:(p.z1||0).toFixed(2),cota_fin:(p.z2||0).toFixed(2),
+    declividade:dec.toFixed(3),material:"PVC"});
+}
+
+function parseCSV(txt){
+  const ls=txt.trim().split(/\r?\n/),h=ls[0].split(/[,;]/).map(x=>x.trim().toLowerCase());
+  trechos=[];
+  for(let i=1;i<ls.length;i++){
+    const c=ls[i].split(/[,;]/);if(c.length<3)continue;
+    const r={};h.forEach((k,j)=>r[k]=c[j]?.trim());
+    trechos.push({id:`T${String(i).padStart(3,"0")}`,tipo:r.tipo||"Esgoto",layer:r.layer||"-",
+      ext:parseFloat(r.extensao||r.ext||0).toFixed(2),diam:parseInt(r.diametro||200),
+      cota_ini:parseFloat(r.cota_ini||0).toFixed(2),cota_fin:parseFloat(r.cota_fin||0).toFixed(2),
+      declividade:parseFloat(r.declividade||0).toFixed(3),material:r.material||"PVC"});
+  }
+  document.getElementById("dxf-log").innerHTML=`CSV: ${trechos.length} trechos\n`;
+  renderTrechos();
+}
+
+function parseXLSX(buf){
+  const wb=XLSX.read(buf,{type:"array"}),ws=wb.Sheets[wb.SheetNames[0]];
+  trechos=XLSX.utils.sheet_to_json(ws).map((row,i)=>({
+    id:`T${String(i+1).padStart(3,"0")}`,tipo:row["Tipo"]||"Esgoto",layer:row["Camada"]||"-",
+    ext:parseFloat(row["Extensao"]||0).toFixed(2),diam:parseInt(row["Diametro"]||200),
+    cota_ini:parseFloat(row["CotaIni"]||0).toFixed(2),cota_fin:parseFloat(row["CotaFin"]||0).toFixed(2),
+    declividade:parseFloat(row["Declividade"]||0).toFixed(3),material:row["Material"]||"PVC"
+  }));
+  document.getElementById("dxf-log").innerHTML=`Excel: ${trechos.length} trechos\n`;
+  renderTrechos();
+}
+
+function loadDemoData(){
+  trechos=[];
+  const tipos=["Esgoto","Esgoto","Esgoto","Água","Drenagem"],lys=["ES-001","ES-002","ES-003","AG-001","DR-001"];
+  for(let i=0;i<25;i++){
+    const ext=(50+Math.random()*150).toFixed(2);
+    const ci=(3+Math.random()*2).toFixed(2);
+    const dec=(0.3+Math.random()*1.5).toFixed(3);
+    const cf=(+ci - +ext*+dec/100).toFixed(2);
+    trechos.push({id:`T${String(i+1).padStart(3,"0")}`,tipo:tipos[i%5],layer:lys[i%5],ext,diam:[150,200,200,250,300][i%5],cota_ini:ci,cota_fin:cf,declividade:dec,material:"PVC"});
+  }
+  document.getElementById("dxf-log").innerHTML=`<span style="color:#00e87a">DEMO: 25 trechos (5 tipos)</span>\n`;
+  renderTrechos();
+  notify("Demo carregado: 25 trechos", "success");
+}
+
+function renderTrechos(){
+  document.getElementById("trecho-count").textContent=`${trechos.length} trechos`;
+  document.getElementById("trechos-tbody").innerHTML=trechos.map(t=>{
+    const ok=+t.declividade>=0.5&&+t.declividade<=15;
+    return `<tr><td class="font-mono text-[#1d6fce]">${t.id}</td><td>${t.tipo}</td><td class="text-[#64748b]">${t.layer}</td>
+      <td class="text-right">${(+t.ext).toFixed(1)}</td><td class="text-right">${t.diam}</td>
+      <td class="text-right font-mono text-xs">${t.cota_ini}</td><td class="text-right font-mono text-xs">${t.cota_fin}</td>
+      <td class="text-right ${ok?"text-green-400":"text-red-400"}">${t.declividade}</td>
+      <td>${t.material}</td><td class="text-center">${ok?"✓":"⚠"}</td></tr>`;
+  }).join("");
+}
+
+// ─────────────────────────────────────────────────
+// HIDRÁULICA
+// ─────────────────────────────────────────────────
+function calcManning(){
+  const D=+document.getElementById("h-diam").value/1000;
+  const I=+document.getElementById("h-dec").value/100;
+  const n=+document.getElementById("h-n").value;
+  const lp=+document.getElementById("h-lam").value/100;
+  const tipo=document.getElementById("h-tipo").value;
+  const theta=2*Math.acos(1-2*lp);
+  const A=((theta-Math.sin(theta))/8)*D*D;
+  const P=theta/2*D;
+  const Rh=A/P;
+  const V=(1/n)*Math.pow(Rh,2/3)*Math.pow(I,.5);
+  const Q=V*A*1000;
+  const Re=V*D/1e-6;
+  document.getElementById("r-v").textContent=`${V.toFixed(3)} m/s`;
+  document.getElementById("r-q").textContent=`${Q.toFixed(2)} L/s`;
+  document.getElementById("r-rh").textContent=`${(Rh*100).toFixed(1)} cm`;
+  document.getElementById("r-reg").textContent=Re<2300?"Laminar":Re<4000?"Transição":"Turbulento";
+  let ok=true, msgs=[];
+  if(tipo==="ES"){
+    if(V<0.65){msgs.push("⚠ V < 0,65 m/s (auto-limpeza)");ok=false;}
+    if(V>5.0){msgs.push("⚠ V > 5,0 m/s (erosão)");ok=false;}
+    if(lp>0.75){msgs.push("⚠ Lâmina > 75%");ok=false;}
+    if(I*100<0.5){msgs.push("⚠ Dec < 0,5%");ok=false;}
+  }
+  const r=document.getElementById("r-nbr");
+  r.innerHTML=ok?'<span class="text-green-400">✓ Dentro dos limites normativos</span>':'<span class="text-red-400">'+msgs.join(" · ")+'</span>';
+  r.style.background=ok?"#22c55e15":"#ef444415";
+  document.getElementById("h-result").classList.remove("hidden");
+}
+
+function calcAllTrechos(){
+  if(!trechos.length){loadDemoData();}
+  const tbody=document.getElementById("h-all-tbody");
+  tbody.innerHTML=trechos.map(t=>{
+    const D=t.diam/1000,I=+t.declividade/100,n=0.013,lp=0.75;
+    const theta=2*Math.acos(1-2*lp);
+    const A=((theta-Math.sin(theta))/8)*D*D,P=theta/2*D,Rh=A/P;
+    const V=(1/n)*Math.pow(Rh,2/3)*Math.pow(I,.5);
+    const Q=V*A*1000;
+    const ok=V>=0.65&&V<=5&&I*100>=0.5;
+    return `<tr><td class="font-mono text-[#1d6fce]">${t.id}</td>
+      <td class="text-right ${ok?"text-green-400":"text-red-400"}">${V.toFixed(3)}</td>
+      <td class="text-right">${Q.toFixed(1)}</td>
+      <td class="text-center">${ok?'<span class="badge badge-baixo">OK</span>':'<span class="badge badge-critico">NOK</span>'}</td></tr>`;
+  }).join("");
+}
+
+// ─────────────────────────────────────────────────
+// ORÇAMENTO + BDI
+// ─────────────────────────────────────────────────
+function calcBDI(){
+  const v=(id)=>+document.getElementById(id).value;
+  const num=(1+v("b-ac")/100)*(1+v("b-sg")/100)*(1+v("b-ri")/100)*(1+v("b-df")/100)*(1+v("b-lb")/100);
+  const den=1-(v("b-pc")+v("b-iss"))/100;
+  document.getElementById("b-total").textContent=`${((num/den-1)*100).toFixed(2)}%`;
+}
+
+function calcOrcamento(){
+  if(!trechos.length)loadDemoData();
+  const ext=trechos.reduce((s,t)=>s++t.ext,0);
+  const bdi=parseFloat(document.getElementById("b-total").textContent)||25;
+  const items=[
+    {d:"Escavação mecânica vala",q:ext*0.75*1.75,u:"m³",p:14.52},
+    {d:"Assentamento tubo PVC DN200",q:ext,u:"m",p:72.88},
+    {d:"Poços de visita concreto",q:Math.ceil(ext/16),u:"un",p:3078},
+    {d:"Ramais prediais água",q:Math.floor(ext/6*0.5),u:"un",p:650},
+    {d:"Ramais prediais esgoto",q:Math.floor(ext/6*0.5),u:"un",p:850},
+    {d:"Reaterro compactado",q:ext*0.75*1.75*0.72,u:"m³",p:19.98},
+    {d:"Recomposição pavimento concreto",q:ext*1.2,u:"m²",p:89},
+  ];
+  let sub=0;
+  document.getElementById("orca-tbody").innerHTML=items.map((it,i)=>{
+    const tot=it.q*it.p;sub+=tot;
+    return `<tr><td>${i+1}</td><td>${it.d}</td><td class="text-right">${fN(it.q,1)}</td><td>${it.u}</td>
+      <td class="text-right">${fN(it.p,2)}</td><td class="text-right font-mono">${fR(tot)}</td></tr>`;
+  }).join("");
+  const bdiV=sub*bdi/100;
+  document.getElementById("o-sub").textContent=fR(sub);
+  document.getElementById("o-bdi").textContent=`${fR(bdiV)} (${bdi.toFixed(1)}%)`;
+  document.getElementById("o-total").textContent=fR(sub+bdiV);
+}
+
+function filterSINAPI(q){
+  document.getElementById("sinapi-tbody").innerHTML=SINAPI
+    .filter(s=>!q||s.desc.toLowerCase().includes(q.toLowerCase())||s.cod.includes(q))
+    .map(s=>`<tr><td class="font-mono text-[#64748b] text-xs">${s.cod}</td><td class="text-xs">${s.desc}</td>
+      <td class="text-xs text-[#64748b]">${s.un}</td><td class="text-right font-bold">R$ ${fN(s.preco,2)}</td></tr>`).join("");
+}
+
+// ─────────────────────────────────────────────────
+// NÚCLEOS
+// ─────────────────────────────────────────────────
+function renderNucleos(lista){
+  document.getElementById("nucleos-tbody").innerHTML=lista.map(n=>`<tr>
+    <td class="font-mono text-[#1d6fce]">${n.tag}</td><td class="text-[#94a3b8]">${n.nome}</td>
+    <td class="text-right">${n.lig_tot}</td><td class="text-right">${Math.round(n.lig_tot*6*n.coef)}</td>
+    <td class="text-right">${fR(n.custo)}</td><td class="text-right text-[#00e87a]">${n.efic.toFixed(3)}</td>
+    <td class="text-right">${n.dias}</td><td class="text-right">${Math.min(Math.ceil(n.dias/229),3)}</td>
+    <td class="text-center">${badge(n.urgencia)}</td><td class="text-[#64748b] text-xs">${n.terreno}</td>
+  </tr>`).join("");
+}
+
+function filterNucleos(q, urg){
+  if(q===null) q = document.getElementById("nf-text").value;
+  if(urg===undefined) urg = document.getElementById("nf-urg").value;
+  renderNucleos(NUCLEOS.filter(n=>
+    (!q||(n.tag.includes(q)||n.nome.toLowerCase().includes(q.toLowerCase())))&&
+    (!urg||n.urgencia===urg)
+  ));
+}
+
+// ─────────────────────────────────────────────────
+// EQUIPES
+// ─────────────────────────────────────────────────
+function calcEquipes(){
+  const PROD=+document.getElementById("eq-prod").value;
+  const DU=+document.getElementById("eq-du").value;
+  const MN=+document.getElementById("eq-mn").value;
+  const sorted=[...NUCLEOS].sort((a,b)=>b.lig_tot-a.lig_tot);
+  let totEq=0,crit=0,fase2=0,metr=0;
+  document.getElementById("equipe-tbody").innerHTML=sorted.map(n=>{
+    const ext=n.lig_tot*6*n.coef;
+    const d1=Math.ceil(ext/PROD);
+    const eq=Math.min(Math.ceil(d1/DU),MN);
+    const df=Math.ceil(d1/eq);
+    const f2=Math.ceil(d1/DU)>MN;
+    if(f2)fase2++; if(n.urgencia==="Critico")crit++; metr+=ext; totEq=Math.max(totEq,eq);
+    return `<tr><td class="font-mono text-[#1d6fce]">${n.tag}</td><td class="text-[#94a3b8] text-xs">${n.nome.slice(0,20)}</td>
+      <td class="text-right">${n.lig_tot}</td><td class="text-right">${Math.round(ext)}</td>
+      <td class="text-right">${d1}</td><td class="text-right font-bold text-[#1d6fce]">${eq}</td>
+      <td class="text-right ${df>DU?"text-red-400":"text-green-400"}">${df}</td>
+      <td class="text-center">${badge(n.urgencia)}</td>
+      <td class="text-center">${f2?'<span class="badge badge-alto">F2</span>':'<span class="badge badge-baixo">F1</span>'}</td></tr>`;
+  }).join("");
+  document.getElementById("eq-r-tot").textContent=Math.min(totEq*3,+document.getElementById("eq-mt").value);
+  document.getElementById("eq-r-crit").textContent=crit;
+  document.getElementById("eq-r-f2").textContent=fase2;
+  document.getElementById("eq-r-metr").textContent=fN(metr/1000,1)+"k";
+}
+
+// ─────────────────────────────────────────────────
+// CRONOGRAMA
+// ─────────────────────────────────────────────────
+let cronoChartInst=null;
+function buildCronograma(){
+  const meses=["Mar/26","Abr/26","Mai/26","Jun/26","Jul/26","Ago/26","Set/26","Out/26","Nov/26","Dez/26","Jan/27"];
+  const pesos=[4,7,10,12,13,12,11,10,9,7,5];
+  const tot=NUCLEOS.reduce((s,n)=>s+n.custo,0);
+  let ac=0;
+  const mensal=pesos.map(p=>(p/100*tot/1e6).toFixed(2));
+  const curva=pesos.map(p=>{ac+=p;return(ac/100*tot/1e6).toFixed(2);});
+
+  document.getElementById("medicao-mensal").innerHTML=meses.map((m,i)=>`
+    <div><div class="flex justify-between text-[#94a3b8]"><span>${m}</span><span class="font-bold">R$ ${fN(+mensal[i],1)}M</span></div>
+    <div class="mt-0.5 h-1.5 rounded-full" style="background:#1e2d45"><div class="h-full rounded-full" style="width:${pesos[i]/13*100}%;background:${pesos[i]>=12?"#1d6fce":pesos[i]>=9?"#22c55e":"#64748b"}"></div></div>
+    </div>`).join("");
+
+  if(cronoChartInst)cronoChartInst.destroy();
+  cronoChartInst=new Chart(document.getElementById("ch-crono"),{
+    type:"bar",
+    data:{labels:meses,datasets:[
+      {type:"bar",label:"Mensal R$M",data:mensal,backgroundColor:"#1d6fce44",borderColor:"#1d6fce",borderWidth:1,borderRadius:3,yAxisID:"y"},
+      {type:"line",label:"Acum R$M",data:curva,borderColor:"#00e87a",pointRadius:2,fill:false,tension:.4,yAxisID:"y2"}
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{labels:{color:"#94a3b8",font:{size:10}}}},
+      scales:{
+        x:{ticks:{color:"#64748b",font:{size:9}},grid:{color:"#1e2d45"}},
+        y:{ticks:{color:"#64748b",callback:v=>v+"M"},grid:{color:"#1e2d45"},position:"left"},
+        y2:{ticks:{color:"#00e87a",callback:v=>v+"M"},grid:{display:false},position:"right"}
+      }}
+  });
+
+  // Gantt
+  const DU_TOT=229;
+  const top20=[...NUCLEOS].sort((a,b)=>b.lig_tot-a.lig_tot).slice(0,20);
+  document.getElementById("gantt-rows").innerHTML=top20.map((n,i)=>{
+    const ext=n.lig_tot*6*n.coef,d1=Math.ceil(ext/6);
+    const eq=Math.min(Math.ceil(d1/DU_TOT),3),df=Math.ceil(d1/eq);
+    const st=Math.min(i*2,DU_TOT);
+    const left=st/DU_TOT*100;
+    const w=Math.min(df/DU_TOT*100,100-left);
+    const cor=urgCor(n.urgencia);
+    return `<div class="flex items-center gap-1">
+      <div class="w-28 text-xs shrink-0 text-[#94a3b8] truncate" title="${n.nome}">${n.tag}</div>
+      <div class="flex-1 relative h-5" style="background:#0f1623;border-radius:3px">
+        <div class="gantt-bar absolute" style="left:${left}%;width:${w}%;background:${cor}55;border:1px solid ${cor}">
+          ${df}d
+        </div>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+// ─────────────────────────────────────────────────
+// EXPORT EXCEL
+// ─────────────────────────────────────────────────
+function exportExcel(){
+  const wb=XLSX.utils.book_new();
+  const nucH=["TAG","Nome","Lig","Ext m","Custo","Efic","Dias","Urgência"];
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([nucH,...NUCLEOS.map(n=>[n.tag,n.nome,n.lig_tot,Math.round(n.lig_tot*6*n.coef),n.custo,n.efic.toFixed(3),n.dias,n.urgencia])]),"Núcleos");
+  if(trechos.length){
+    const tH=["ID","Tipo","Camada","Ext m","Ø mm","Cota Ini","Cota Fin","Dec %","Material"];
+    XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([tH,...trechos.map(t=>[t.id,t.tipo,t.layer,t.ext,t.diam,t.cota_ini,t.cota_fin,t.declividade,t.material])]),"Trechos");
+  }
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([["Cód","Descrição","Un","R$"],...SINAPI.map(s=>[s.cod,s.desc,s.un,s.preco])]),"SINAPI SP");
+  XLSX.writeFile(wb,"ConstruData_Export.xlsx");
+  notify("Excel exportado: ConstruData_Export.xlsx", "success");
+}
+
+// ═══════════════════════════════════════════════════
+// TASK 7 — DASHBOARD LOGIC (Supabase live counts)
+// ═══════════════════════════════════════════════════
+
+/**
+ * loadDashboard()
+ * Busca contagens reais no Supabase e atualiza os cards
+ * do painel ao vivo. Se falhar, exibe mensagem amigável.
+ */
+async function loadDashboard() {
+  const setKpi = (id, val) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = val;
+  };
+  const showError = (msg) => {
+    document.getElementById("db-live-error").classList.remove("hidden");
+    document.getElementById("db-live-error-msg").textContent = msg;
+    setKpi("kpi-projetos", "—");
+    setKpi("kpi-equipe", "—");
+    setKpi("kpi-atrasadas", "—");
+    setKpi("kpi-sync", "Erro");
+  };
+  const hideError = () => document.getElementById("db-live-error").classList.add("hidden");
+
+  if (!sbClient) {
+    showError("Banco não configurado. Use o botão Config DB para conectar ao Supabase.");
+    return;
+  }
+
+  try {
+    // 1. Projetos ativos
+    const { count: projCount, error: e1 } = await sbClient
+      .from("projects")
+      .select("id", { count: "exact", head: true })
+      .eq("status", "active");
+    if (e1) throw e1;
+
+    // 2. Equipe alocada (registros únicos em team_allocations)
+    const { count: teamCount, error: e2 } = await sbClient
+      .from("team_allocations")
+      .select("id", { count: "exact", head: true });
+    if (e2) throw e2;
+
+    // 3. Tarefas atrasadas (end_date < hoje e progress < 100)
+    const today = new Date().toISOString().split("T")[0];
+    const { count: lateCount, error: e3 } = await sbClient
+      .from("planning_tasks")
+      .select("id", { count: "exact", head: true })
+      .lt("end_date", today)
+      .lt("progress", 100);
+    if (e3) throw e3;
+
+    hideError();
+    setKpi("kpi-projetos", projCount ?? 0);
+    setKpi("kpi-equipe", teamCount ?? 0);
+    setKpi("kpi-atrasadas", lateCount ?? 0);
+    setKpi("kpi-sync", new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }));
+
+    console.log("[ConstruData] loadDashboard:", { projCount, teamCount, lateCount });
+  } catch (err) {
+    console.error("[ConstruData] loadDashboard error:", err);
+    showError("Falha ao buscar dados: " + (err.message || "verifique a conexão"));
+  }
+}
+
+// ═══════════════════════════════════════════════════
+// TASK 8 — CRUD LOGIC (Projects + File Tree)
+// ═══════════════════════════════════════════════════
+
+/** fetchProjects()
+ *  Lista projetos com busca por nome e filtro de status.
+ *  Popula a tabela #proj-tbody.
+ */
+async function fetchProjects() {
+  const search = document.getElementById("proj-search").value.trim();
+  const statusFilter = document.getElementById("proj-status-filter").value;
+  const tbody = document.getElementById("proj-tbody");
+  const empty = document.getElementById("proj-empty");
+  const errEl = document.getElementById("proj-error");
+
+  // Modo offline: sem Supabase, mostra aviso
+  if (!sbClient) {
+    tbody.innerHTML = `<tr><td colspan="8" class="text-center py-6 text-[#64748b]">
+      <i class="fa-solid fa-plug-circle-xmark mr-2"></i>
+      Configure o Supabase para gerenciar projetos.
+    </td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = `<tr><td colspan="8" class="text-center py-4 text-[#64748b]">
+    <i class="fa-solid fa-circle-notch fa-spin mr-2"></i>Carregando...
+  </td></tr>`;
+
+  try {
+    let q = sbClient.from("projects").select("*").order("created_at", { ascending: false });
+    if (statusFilter) q = q.eq("status", statusFilter);
+    if (search) q = q.ilike("name", `%${search}%`);
+
+    const { data, error } = await q;
+    if (error) throw error;
+
+    errEl.classList.add("hidden");
+
+    if (!data.length) {
+      tbody.innerHTML = "";
+      empty.classList.remove("hidden");
+      return;
+    }
+    empty.classList.add("hidden");
+
+    const statusBadge = s => ({
+      planning: '<span class="badge badge-medio">Planejamento</span>',
+      active:   '<span class="badge badge-baixo">Ativo</span>',
+      paused:   '<span class="badge badge-alto">Pausado</span>',
+      completed:'<span class="badge badge-blue">Concluído</span>',
+      cancelled:'<span class="badge badge-critico">Cancelado</span>',
+    }[s] || `<span class="badge">${s}</span>`);
+
+    tbody.innerHTML = data.map(p => `
+      <tr>
+        <td class="font-semibold">${p.name}</td>
+        <td class="text-[#94a3b8]">${p.sabesp_unit || "—"}</td>
+        <td class="font-mono text-xs text-[#64748b]">${p.contract_id || "—"}</td>
+        <td class="text-center">${statusBadge(p.status)}</td>
+        <td class="text-xs">${p.start_date ? fmtDate(p.start_date) : "—"}</td>
+        <td class="text-xs">${p.end_date ? fmtDate(p.end_date) : "—"}</td>
+        <td class="text-right">${p.budget_total ? fR(p.budget_total) : "—"}</td>
+        <td class="text-center">
+          <button onclick="openSabespModal('${p.id}','${p.name}')"
+            class="text-[#00e87a] hover:opacity-70 mr-2 text-xs" title="Estrutura SABESP">
+            <i class="fa-solid fa-building-columns"></i>
+          </button>
+          <button onclick="deleteProject('${p.id}','${p.name}')"
+            class="text-[#ef4444] hover:opacity-70 text-xs" title="Excluir">
+            <i class="fa-solid fa-trash"></i>
+          </button>
+        </td>
+      </tr>`).join("");
+  } catch (err) {
+    console.error("[ConstruData] fetchProjects error:", err);
+    errEl.classList.remove("hidden");
+    document.getElementById("proj-error-msg").textContent = err.message;
+    tbody.innerHTML = "";
+  }
+}
+
+/** createProject()
+ *  Valida e insere novo projeto no Supabase.
+ *  Task 9: não permite salvar sem nome ou unidade.
+ */
+async function createProject() {
+  const name  = document.getElementById("np-name").value.trim();
+  const unit  = document.getElementById("np-unit").value.trim();
+  const cid   = document.getElementById("np-contract").value.trim();
+  const start = document.getElementById("np-start").value;
+  const end   = document.getElementById("np-end").value;
+  const bud   = document.getElementById("np-budget").value;
+  const errEl = document.getElementById("np-error");
+
+  // Task 9: Validação
+  if (!name) { showFormError(errEl, "O nome do projeto é obrigatório."); return; }
+  if (!unit) { showFormError(errEl, "A unidade SABESP é obrigatória."); return; }
+  if (name.length < 3) { showFormError(errEl, "Nome muito curto (mínimo 3 caracteres)."); return; }
+  errEl.classList.add("hidden");
+
+  const btn = document.getElementById("np-submit");
+  btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin mr-1"></i>Salvando...';
+
+  if (!sbClient) {
+    // Modo offline: salva em localStorage para demonstração
+    const local = JSON.parse(localStorage.getItem("local_projects") || "[]");
+    local.push({ id: crypto.randomUUID(), name, sabesp_unit: unit, contract_id: cid,
+      start_date: start, end_date: end, budget_total: bud ? +bud : null,
+      status: "planning", created_at: new Date().toISOString() });
+    localStorage.setItem("local_projects", JSON.stringify(local));
+    closeCreateProject();
+    notify(`Projeto "${name}" salvo localmente (sem Supabase)`, "warn");
+    btn.disabled = false; btn.textContent = "Salvar";
+    return;
+  }
+
+  try {
+    const { error } = await sbClient.from("projects").insert({
+      name, sabesp_unit: unit, contract_id: cid || null,
+      start_date: start || null, end_date: end || null,
+      budget_total: bud ? +bud : null, status: "planning"
+    });
+    if (error) throw error;
+    closeCreateProject();
+    notify(`Projeto "${name}" criado com sucesso!`, "success");
+    fetchProjects();
+    loadDashboard();
+  } catch (err) {
+    showFormError(errEl, err.message);
+  } finally {
+    btn.disabled = false; btn.innerHTML = '<i class="fa-solid fa-floppy-disk mr-1"></i>Salvar Projeto';
+  }
+}
+
+/** deleteProject()
+ *  Remove projeto após confirmação.
+ */
+async function deleteProject(id, name) {
+  if (!confirm(`Excluir o projeto "${name}"?\n\nEssa ação não pode ser desfeita.`)) return;
+
+  if (!sbClient) {
+    // offline: remove do localStorage
+    const local = JSON.parse(localStorage.getItem("local_projects") || "[]");
+    localStorage.setItem("local_projects", JSON.stringify(local.filter(p => p.id !== id)));
+    notify(`Projeto "${name}" removido (local)`, "info");
+    return;
+  }
+
+  try {
+    const { error } = await sbClient.from("projects").delete().eq("id", id);
+    if (error) throw error;
+    notify(`Projeto "${name}" excluído.`, "success");
+    fetchProjects();
+    loadDashboard();
+  } catch (err) {
+    notify("Erro ao excluir: " + err.message, "error");
+  }
+}
+
+/** loadFileTree()
+ *  Task 8: Busca file_relationships no Supabase e renderiza
+ *  como árvore visual (Pai → Filhos).
+ */
+async function loadFileTree() {
+  const el = document.getElementById("file-tree");
+  if (!sbClient) {
+    el.innerHTML = `<p class="text-xs text-[#64748b]">Conecte o Supabase para ver a árvore de vínculos.</p>`;
+    return;
+  }
+
+  el.innerHTML = `<span class="text-[#64748b] text-xs"><i class="fa-solid fa-circle-notch fa-spin mr-1"></i>Carregando vínculos...</span>`;
+
+  try {
+    const { data, error } = await sbClient
+      .from("file_relationships")
+      .select(`
+        id, rel_type,
+        parent:files!parent_file_id(id, file_name, file_type),
+        child:files!child_file_id(id, file_name, file_type)
+      `);
+    if (error) throw error;
+
+    if (!data.length) {
+      el.innerHTML = `<p class="text-xs text-[#64748b]">Nenhum vínculo entre arquivos. Importe arquivos e defina relações.</p>`;
+      return;
+    }
+
+    // Agrupa por arquivo pai
+    const tree = {};
+    data.forEach(r => {
+      const pName = r.parent?.file_name || r.parent_file_id;
+      if (!tree[pName]) tree[pName] = { type: r.parent?.file_type, children: [] };
+      tree[pName].children.push({
+        name: r.child?.file_name || r.child_file_id,
+        type: r.child?.file_type,
+        rel: r.rel_type
+      });
+    });
+
+    const typeIcon = t => ({
+      dxf:"fa-pen-ruler",dwg:"fa-pen-ruler",xlsx:"fa-file-excel",
+      csv:"fa-file-csv",pdf:"fa-file-pdf",ifc:"fa-cubes",other:"fa-file"
+    }[t] || "fa-file");
+
+    const relColor = r => ({
+      xref:"#1d6fce", data_source:"#00e87a", exports_to:"#f59e0b",
+      references:"#94a3b8", overlay:"#a78bfa"
+    }[r] || "#64748b");
+
+    el.innerHTML = Object.entries(tree).map(([parent, info]) => `
+      <div class="mb-2">
+        <div class="flex items-center gap-2 text-[#e2e8f0]">
+          <i class="fa-solid ${typeIcon(info.type)} text-[#1d6fce] text-xs"></i>
+          <span class="font-semibold text-xs">${parent}</span>
+          <span class="text-[10px] text-[#64748b]">.${info.type || "?"}</span>
+        </div>
+        ${info.children.map(c => `
+          <div class="flex items-center gap-2 ml-5 mt-0.5">
+            <span class="text-[#64748b]">└─</span>
+            <i class="fa-solid ${typeIcon(c.type)} text-xs" style="color:${relColor(c.rel)}"></i>
+            <span class="text-xs text-[#94a3b8]">${c.name}</span>
+            <span class="text-[10px] px-1.5 py-0.5 rounded" style="background:${relColor(c.rel)}22;color:${relColor(c.rel)}">${c.rel}</span>
+          </div>`).join("")}
+      </div>`).join("");
+  } catch (err) {
+    el.innerHTML = `<p class="text-xs text-[#ef4444]">Erro: ${err.message}</p>`;
+  }
+}
+
+// ═══════════════════════════════════════════════════
+// TASK 9 — SABESP AUTOMATION
+// ═══════════════════════════════════════════════════
+
+/**
+ * generateSabespStructure(projectId)
+ * Insere automaticamente a estrutura padrão SABESP:
+ * - Pastas: 01_ENTRADA, 02_PROJETOS_CIVIL, 03_PROJETOS_ELETRICO,
+ *           04_MEMORIA_CALCULO, 05_PLANILHAS, 06_CRONOGRAMA, 07_SAIDAS
+ * - Arquivos modelo associados a cada pasta
+ * - Tarefas padrão no cronograma
+ */
+async function generateSabespStructure(projectId) {
+  const PASTAS_SABESP = [
+    { name:"01_ENTRADA",           type:"dxf",  desc:"Arquivos de entrada (DXF/DWG do cliente)"   },
+    { name:"02_PROJETOS_CIVIL",    type:"dwg",  desc:"Projetos de engenharia civil"                },
+    { name:"03_PROJETOS_ELETRICO", type:"dwg",  desc:"Projetos elétricos e instrumentação"         },
+    { name:"04_MEMORIA_CALCULO",   type:"xlsx", desc:"Memórias de cálculo hidráulico e estrutural" },
+    { name:"05_PLANILHAS_ORCA",    type:"xlsx", desc:"Planilhas orçamentárias (BDI + SINAPI)"      },
+    { name:"06_CRONOGRAMA",        type:"xlsx", desc:"Cronograma físico-financeiro"                },
+    { name:"07_SAIDAS",            type:"pdf",  desc:"Relatórios e saídas finais"                  },
+  ];
+
+  const TAREFAS_SABESP = [
+    { task_name:"Levantamento e Cadastro",           du: 20 },
+    { task_name:"Projeto Executivo Civil",           du: 45 },
+    { task_name:"Projeto Hidráulico (Manning/NBR)",  du: 30 },
+    { task_name:"Planilha Orçamentária (BDI/SINAPI)",du: 15 },
+    { task_name:"Cronograma Físico-Financeiro",      du: 10 },
+    { task_name:"Memorial Descritivo",               du: 10 },
+    { task_name:"Análise e Aprovação SABESP",        du: 30 },
+    { task_name:"Execução de Obra",                  du: 150 },
+    { task_name:"Comissionamento e Entrega",         du: 20 },
+  ];
+
+  const btn = document.getElementById("sabesp-submit");
+  btn.disabled = true;
+  btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin mr-1"></i>Gerando estrutura...';
+
+  try {
+    if (sbClient) {
+      // Insere arquivos padrão
+      const fileRows = PASTAS_SABESP.map(p => ({
+        project_id: projectId,
+        file_name:  p.name,
+        file_type:  p.type,
+        metadata:   { descricao: p.desc, pasta_padrao: true, sabesp: true }
+      }));
+      const { error: fe } = await sbClient.from("files").insert(fileRows);
+      if (fe) throw fe;
+
+      // Insere tarefas no cronograma
+      const start = new Date();
+      let offset = 0;
+      const taskRows = TAREFAS_SABESP.map(t => {
+        const s = new Date(start); s.setDate(s.getDate() + offset);
+        const e = new Date(s);     e.setDate(e.getDate() + t.du);
+        offset += t.du;
+        return {
+          project_id:  projectId,
+          task_name:   t.task_name,
+          task_type:   "work",
+          start_date:  s.toISOString().split("T")[0],
+          end_date:    e.toISOString().split("T")[0],
+          progress:    0,
+          valor_previsto: 0
+        };
+      });
+      const { error: te } = await sbClient.from("planning_tasks").insert(taskRows);
+      if (te) throw te;
+
+      notify(`Estrutura SABESP criada: ${fileRows.length} pastas + ${taskRows.length} tarefas`, "success");
+    } else {
+      // Modo offline: simula geração e mostra preview
+      notify("Estrutura SABESP gerada localmente (sem Supabase). Configure o banco para persistir.", "warn");
+    }
+
+    // Mostra preview na UI
+    const preview = document.getElementById("sabesp-preview");
+    preview.innerHTML = `
+      <p class="text-xs font-semibold text-[#00e87a] mb-2">✓ Estrutura criada com sucesso</p>
+      <div class="space-y-1">
+        ${PASTAS_SABESP.map(p => `
+          <div class="flex items-center gap-2 text-xs">
+            <i class="fa-solid fa-folder text-[#f59e0b]"></i>
+            <span class="text-[#e2e8f0] font-mono">${p.name}/</span>
+            <span class="text-[#64748b]">${p.desc}</span>
+          </div>`).join("")}
+      </div>
+      <p class="text-xs text-[#64748b] mt-2">${TAREFAS_SABESP.length} tarefas adicionadas ao cronograma</p>`;
+    preview.classList.remove("hidden");
+
+    fetchProjects();
+    loadDashboard();
+  } catch (err) {
+    notify("Erro ao gerar estrutura: " + err.message, "error");
+    console.error("[ConstruData] generateSabespStructure:", err);
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = '<i class="fa-solid fa-building-columns mr-1"></i>Importar Estrutura SABESP';
+  }
+}
+
+// ── Modais helpers ────────────────────────────────
+function openCreateProject() {
+  document.getElementById("modal-create-proj").classList.remove("hidden");
+  document.getElementById("np-name").focus();
+}
+function closeCreateProject() {
+  document.getElementById("modal-create-proj").classList.add("hidden");
+  ["np-name","np-unit","np-contract","np-start","np-end","np-budget"].forEach(id => {
+    document.getElementById(id).value = "";
+  });
+  document.getElementById("np-error").classList.add("hidden");
+}
+
+function openSabespModal(projId, projName) {
+  const modal = document.getElementById("modal-sabesp");
+  modal.classList.remove("hidden");
+  document.getElementById("sabesp-proj-id").value  = projId  || "";
+  document.getElementById("sabesp-proj-name").textContent = projName || "Selecione um projeto";
+  document.getElementById("sabesp-preview").classList.add("hidden");
+  document.getElementById("sabesp-preview").innerHTML = "";
+}
+function closeSabespModal() {
+  document.getElementById("modal-sabesp").classList.add("hidden");
+}
+function submitSabespStructure() {
+  const projId   = document.getElementById("sabesp-proj-id").value;
+  const projName = document.getElementById("sabesp-proj-name").textContent;
+  // Task 9: validação antes de gerar
+  if (!projId) {
+    notify("Selecione um projeto antes de importar a estrutura.", "warn");
+    return;
+  }
+  generateSabespStructure(projId);
+}
+
+function showFormError(el, msg) {
+  el.textContent = msg;
+  el.classList.remove("hidden");
+  el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+const fmtDate = s => {
+  if (!s) return "—";
+  const [y,m,d] = s.split("-");
+  return `${d}/${m}/${y}`;
+};
+
+// ─────────────────────────────────────────────────
+// INIT
+// ─────────────────────────────────────────────────
+window.addEventListener("DOMContentLoaded", () => {
+  // Task 6 — tenta iniciar Supabase com config salva
+  const cfg = JSON.parse(localStorage.getItem("sb_config") || "{}");
+  if (cfg.url && cfg.key) {
+    sbClient = initSupabase(cfg.url, cfg.key);
+    if (sbClient) {
+      updateDbStatus(true);
+      // testConnection silencioso no init
+      sbClient.from("projects").select("id").limit(1)
+        .then(({error}) => { if(error) updateDbStatus(false); });
+    }
+  }
+  // Ou inicializa com constantes hardcoded (se preenchidas acima)
+  if (!sbClient && SUPABASE_URL !== "SUPABASE_URL") {
+    sbClient = initSupabase(SUPABASE_URL, SUPABASE_KEY);
+    if (sbClient) updateDbStatus(true);
+  }
+
+  initDashboard();
+  filterSINAPI();
+  renderNucleos(NUCLEOS);
+  calcEquipes();
+  calcBDI();
+  calcOrcamento();
+  buildCronograma();
+  loadDashboard();   // Task 7: popula cards ao vivo
+  fetchProjects();   // Task 8: carrega tabela de projetos
+});
+</script>
+</body>
+</html>
