@@ -303,7 +303,7 @@
       <div class="ml-auto flex gap-2">
         <button onclick="fetchProjects()" class="btn btn-ghost text-xs"><i class="fa-solid fa-rotate-right mr-1"></i>Atualizar</button>
         <!-- Task 9: Importar Estrutura SABESP -->
-        <button onclick="openSabespModal()" class="btn btn-ghost text-xs" style="border-color:#00e87a55;color:#00e87a">
+        <button onclick="openSabespModal('','Selecione um projeto')" class="btn btn-ghost text-xs" style="border-color:#00e87a55;color:#00e87a">
           <i class="fa-solid fa-building-columns mr-1"></i>Estrutura SABESP
         </button>
         <button onclick="openCreateProject()" class="btn btn-blue text-xs"><i class="fa-solid fa-plus mr-1"></i>Novo Projeto</button>
@@ -1164,7 +1164,7 @@ function calcBDI(){
 
 function calcOrcamento(){
   if(!trechos.length)loadDemoData();
-  const ext=trechos.reduce((s,t)=>s++t.ext,0);
+  const ext=trechos.reduce((s,t)=>s+t.ext,0);
   const bdi=parseFloat(document.getElementById("b-total").textContent)||25;
   const items=[
     {d:"Escavação mecânica vala",q:ext*0.75*1.75,u:"m³",p:14.52},
@@ -1777,7 +1777,10 @@ window.addEventListener("DOMContentLoaded", () => {
   // Ou inicializa com constantes hardcoded (se preenchidas acima)
   if (!sbClient && SUPABASE_URL !== "SUPABASE_URL") {
     sbClient = initSupabase(SUPABASE_URL, SUPABASE_KEY);
-    if (sbClient) updateDbStatus(true);
+    if (sbClient) {
+      sbClient.from("projects").select("id").limit(1)
+        .then(({error}) => updateDbStatus(!error));
+    }
   }
 
   initDashboard();
