@@ -329,6 +329,9 @@
     <div class="nav-item" onclick="nav('cronograma')" data-section="cronograma">
       <i class="fa-solid fa-calendar-days"></i><span class="nav-label">Cronograma</span>
     </div>
+    <div class="nav-item" onclick="nav('planejamento')" data-section="planejamento">
+      <i class="fa-solid fa-diagram-project"></i><span class="nav-label">Planejamento</span>
+    </div>
     <div class="nav-item" onclick="nav('prosane')" data-section="prosane">
       <i class="fa-solid fa-drafting-compass"></i><span class="nav-label">pro_sane — CAD</span>
     </div>
@@ -1713,6 +1716,136 @@
     </div>
   </section>
 
+  <!-- ════════ SECTION: PLANEJAMENTO ════════ -->
+  <section id="section-planejamento" class="section">
+    <!-- KPIs -->
+    <div class="kpi-grid grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
+      <div class="metric-card"><div class="text-xs text-[var(--muted)] mb-1">Núcleos</div><div id="plan-kpi-n" class="text-2xl font-bold text-[var(--blue)]">0</div></div>
+      <div class="metric-card"><div class="text-xs text-[var(--muted)] mb-1">Total Ligações</div><div id="plan-kpi-lig" class="text-2xl font-bold">0</div></div>
+      <div class="metric-card"><div class="text-xs text-[var(--muted)] mb-1">Custo Total</div><div id="plan-kpi-custo" class="text-2xl font-bold text-[var(--green)]">R$ 0</div></div>
+      <div class="metric-card"><div class="text-xs text-[var(--muted)] mb-1">Prazo c/ Equipes</div><div id="plan-kpi-prazo" class="text-2xl font-bold">0d</div></div>
+    </div>
+    <!-- Sub-tabs -->
+    <div class="sub-tabs">
+      <span class="sub-tab active" onclick="planTab('entrada',this)"><i class="fa-solid fa-table-list mr-1"></i>Entrada de Dados</span>
+      <span class="sub-tab" onclick="planTab('resultado',this)"><i class="fa-solid fa-chart-bar mr-1"></i>Resultado</span>
+      <span class="sub-tab" onclick="planTab('cronograma',this)"><i class="fa-solid fa-calendar-days mr-1"></i>Cronograma</span>
+      <span class="sub-tab" onclick="planTab('mapa',this)"><i class="fa-solid fa-map mr-1"></i>Mapa</span>
+    </div>
+
+    <!-- TAB: Entrada de Dados -->
+    <div id="plan-panel-entrada" class="sub-panel active">
+      <div class="card p-4 mb-4">
+        <h3 class="text-xs text-[var(--muted)] uppercase tracking-wide mb-3"><i class="fa-solid fa-sliders mr-1 text-[var(--blue)]"></i>Parâmetros de Cálculo</h3>
+        <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
+          <div><label class="text-xs text-[var(--muted)]">m / ligação</label><input id="param-m-lig" class="inp w-full mt-1" type="number" value="6" step="0.1" min="1"></div>
+          <div><label class="text-xs text-[var(--muted)]">Prod m/dia</label><input id="param-prod" class="inp w-full mt-1" type="number" value="6" step="0.5" min="1"></div>
+          <div><label class="text-xs text-[var(--muted)]">Nº Equipes</label><input id="param-equipes" class="inp w-full mt-1" type="number" value="3" min="1" max="20"></div>
+          <div><label class="text-xs text-[var(--muted)]">Data Início</label><input id="param-data-ini" class="inp w-full mt-1" type="date" value="2026-03-16"></div>
+          <div><label class="text-xs text-[var(--muted)]">BDI %</label><input id="param-bdi" class="inp w-full mt-1" type="number" value="25" min="0" max="60"></div>
+        </div>
+      </div>
+      <div class="card p-4 mb-4">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-xs text-[var(--muted)] uppercase tracking-wide"><i class="fa-solid fa-plus-circle mr-1 text-[var(--blue)]"></i>Adicionar Núcleo</h3>
+          <div class="flex gap-2 flex-wrap">
+            <button onclick="planImportNucleos()" class="btn btn-ghost text-xs"><i class="fa-solid fa-database mr-1"></i>Carregar Base (83)</button>
+            <button onclick="document.getElementById('plan-shp-in').click()" class="btn btn-ghost text-xs"><i class="fa-solid fa-map mr-1"></i>Importar SHP</button>
+            <input id="plan-shp-in" type="file" accept=".zip" class="hidden" onchange="planImportSHP(event)">
+            <button onclick="document.getElementById('plan-dxf-in').click()" class="btn btn-ghost text-xs"><i class="fa-solid fa-file-code mr-1"></i>Importar DXF</button>
+            <input id="plan-dxf-in" type="file" accept=".dxf" class="hidden" onchange="planImportDXF(event)">
+          </div>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-3">
+          <div><label class="text-xs text-[var(--muted)]">TAG</label><input id="pn-tag" class="inp w-full mt-1" type="text" placeholder="010444"></div>
+          <div><label class="text-xs text-[var(--muted)]">Nome</label><input id="pn-nome" class="inp w-full mt-1" type="text" placeholder="Morro São Bento"></div>
+          <div><label class="text-xs text-[var(--muted)]">Lig. Água</label><input id="pn-lig-ag" class="inp w-full mt-1" type="number" value="0" min="0"></div>
+          <div><label class="text-xs text-[var(--muted)]">Lig. Esgoto</label><input id="pn-lig-es" class="inp w-full mt-1" type="number" value="0" min="0"></div>
+          <div><label class="text-xs text-[var(--muted)]">Tipo Terreno</label>
+            <select id="pn-terreno" class="inp w-full mt-1">
+              <option>Urbano</option><option>Urbano Misto</option><option>Urbano Denso</option>
+              <option>Montanhoso</option><option>Alagado/Dique</option><option>Plano</option>
+            </select>
+          </div>
+          <div><label class="text-xs text-[var(--muted)]">Coef (0=auto)</label><input id="pn-coef" class="inp w-full mt-1" type="number" value="0" step="0.01" min="0"></div>
+          <div><label class="text-xs text-[var(--muted)]">Cidade/UE</label><input id="pn-cidade" class="inp w-full mt-1" type="text" placeholder="Santos"></div>
+          <div class="flex items-end"><button onclick="planAddNucleo()" class="btn btn-blue w-full"><i class="fa-solid fa-plus mr-1"></i>Adicionar</button></div>
+        </div>
+      </div>
+      <div class="card p-4">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-xs text-[var(--muted)] uppercase tracking-wide">Núcleos Cadastrados — <span id="plan-n-count">0</span></h3>
+          <div class="flex gap-2">
+            <button onclick="planCalc()" class="btn btn-green"><i class="fa-solid fa-bolt mr-1"></i>Calcular Planejamento</button>
+            <button onclick="planClear()" class="btn btn-ghost text-xs"><i class="fa-solid fa-trash mr-1"></i>Limpar</button>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="tbl">
+            <thead><tr><th>TAG</th><th>Nome</th><th>Lig Ag</th><th>Lig Es</th><th>Terreno</th><th>Coef</th><th>Cidade</th><th></th></tr></thead>
+            <tbody id="plan-entry-tbody"><tr><td colspan="8" class="text-center text-[var(--muted)] py-6 text-sm">Nenhum núcleo. Clique em <b>Carregar Base</b> ou adicione manualmente.</td></tr></tbody>
+          </table>
+        </div>
+        <div id="plan-import-log" class="superlog mt-3 hidden"></div>
+      </div>
+    </div>
+
+    <!-- TAB: Resultado -->
+    <div id="plan-panel-resultado" class="sub-panel">
+      <div class="card p-4">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-xs text-[var(--muted)] uppercase tracking-wide">Resultado do Cálculo</h3>
+          <div class="flex gap-2">
+            <button onclick="planExportCSV()" class="btn btn-ghost text-xs"><i class="fa-solid fa-download mr-1"></i>CSV</button>
+            <button onclick="window.print()" class="btn btn-ghost text-xs"><i class="fa-solid fa-print mr-1"></i>Imprimir</button>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="tbl">
+            <thead><tr><th>TAG</th><th>Nome</th><th>Lig</th><th>Ext m</th><th>m Real</th><th>N°PVs</th><th>Dias</th><th>Custo</th><th>R$/m</th><th>R$/lig</th><th>Urgência</th></tr></thead>
+            <tbody id="plan-result-tbody"><tr><td colspan="11" class="text-center text-[var(--muted)] py-6">Calcule o planejamento primeiro.</td></tr></tbody>
+            <tfoot><tr id="plan-result-tfoot" class="font-bold text-xs" style="background:#f0f7ff"></tr></tfoot>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: Cronograma -->
+    <div id="plan-panel-cronograma" class="sub-panel">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+        <div class="card p-4 md:col-span-2">
+          <h3 class="text-xs text-[var(--muted)] uppercase tracking-wide mb-3">Curva S — Desembolso Acumulado</h3>
+          <canvas id="plan-ch-curvas" height="160"></canvas>
+        </div>
+        <div class="card p-4">
+          <h3 class="text-xs text-[var(--muted)] uppercase tracking-wide mb-3">Distribuição Urgência</h3>
+          <canvas id="plan-ch-urg" height="160"></canvas>
+        </div>
+      </div>
+      <div class="card p-4">
+        <h3 class="text-xs text-[var(--muted)] uppercase tracking-wide mb-3">Gantt — Alocação por Equipes</h3>
+        <div class="overflow-x-auto"><div id="plan-gantt" class="min-w-[800px] text-xs"></div></div>
+      </div>
+    </div>
+
+    <!-- TAB: Mapa -->
+    <div id="plan-panel-mapa" class="sub-panel">
+      <div class="card p-4">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-xs text-[var(--muted)] uppercase tracking-wide">Mapa de Urgência dos Núcleos</h3>
+          <span class="text-xs text-[var(--muted)]">Tamanho do marcador proporcional ao nº de ligações</span>
+        </div>
+        <div id="plan-map" style="height:420px;border-radius:10px;border:1px solid var(--border);"></div>
+        <div class="flex gap-3 mt-3 text-xs flex-wrap">
+          <span><span class="inline-block w-3 h-3 rounded-full mr-1" style="background:#dc2626"></span>Crítico</span>
+          <span><span class="inline-block w-3 h-3 rounded-full mr-1" style="background:#d97706"></span>Alto</span>
+          <span><span class="inline-block w-3 h-3 rounded-full mr-1" style="background:#ca8a04"></span>Médio</span>
+          <span><span class="inline-block w-3 h-3 rounded-full mr-1" style="background:#16a34a"></span>Baixo</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ════════ SECTION: IA — CANTEIRO ════════ -->
   <section id="section-ia" class="section">
     <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
@@ -2147,7 +2280,10 @@ async function saveFilesToSupabase() {
 const SECTION_TITLES = {
   dashboard:"Dashboard",projetos:"Projetos",arquivos:"Arquivos / DXF",
   hidraulica:"Hidráulica NBR 9649",orcamento:"Orçamento BDI + SINAPI",
-  nucleos:"Núcleos Santos SP",equipe:"Dimensionamento de Equipes",cronograma:"Cronograma CPM"
+  nucleos:"Núcleos Santos SP",equipe:"Dimensionamento de Equipes",cronograma:"Cronograma CPM",
+  planejamento:"Planejamento de Obras — Entrada de Dados → Resultado → Cronograma → Mapa",
+  ns:"Notas de Serviço",rdo:"RDO — Relatório Diário",lps:"LPS — Last Planner System",
+  bim:"BIM & IFC",prosane:"pro_sane — Biblioteca CAD",ia:"IA — Detecção Canteiro"
 };
 
 function nav(id) {
@@ -2157,6 +2293,7 @@ function nav(id) {
   document.querySelector(`[data-section="${id}"]`).classList.add("active");
   document.getElementById("section-title").textContent = SECTION_TITLES[id] || id;
   if (id === "cronograma") setTimeout(buildCronograma, 100);
+  if (id === "planejamento") setTimeout(planRenderEntryTable, 100);
 }
 
 let sidebarCollapsed = false;
@@ -2678,6 +2815,430 @@ function buildCronograma(){
     ganttWrap.style.position = "relative";
     ganttWrap.appendChild(todayLine);
   }
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// MÓDULO PLANEJAMENTO — port de sabesp_santos.py calcular()
+// ═══════════════════════════════════════════════════════════════════
+
+// Parâmetros padrão SABESP (espelham sabesp_santos.py P dict)
+const PLAN_P_DEFAULT = {
+  m_lig:6, prod:6, bdi:0.25, larg:0.75, prof:1.75, fator_pv:16,
+  tubo_m:200.12, escav:30.78, reat:19.98, pv_un:3078,
+  ram_ag:650, ram_es:850, caixa:1854, pavim:98, mobiliz:5000,
+  urg_b:30, urg_m:90, urg_a:180, du_mes:22
+};
+
+// Coeficientes por tipo de terreno (TERRENO dict do Python)
+const TERRENO_C = {
+  "Montanhoso":1.40,"Alagado/Dique":1.30,"Urbano Denso":1.15,
+  "Urbano Misto":1.10,"Urbano":1.08,"Plano":1.05
+};
+
+let nucleosData = [];  // working set (editable)
+let nucleosCalc = [];  // calculated results
+
+function getPlanParams() {
+  try {
+    return {
+      m_lig: +document.getElementById('param-m-lig').value || 6,
+      prod:  +document.getElementById('param-prod').value  || 6,
+      bdi:   (+document.getElementById('param-bdi').value  || 25) / 100,
+      nEq:   +document.getElementById('param-equipes').value || 3,
+      dIni:  document.getElementById('param-data-ini').value || '2026-03-16'
+    };
+  } catch(e) { return {m_lig:6,prod:6,bdi:0.25,nEq:3,dIni:'2026-03-16'}; }
+}
+
+// Core calculation — port of sabesp_santos.py calcular()
+function calcularNucleo(n) {
+  const P = {...PLAN_P_DEFAULT};
+  try {
+    P.m_lig = +document.getElementById('param-m-lig').value || 6;
+    P.prod   = +document.getElementById('param-prod').value  || 6;
+    P.bdi    = (+document.getElementById('param-bdi').value  || 25) / 100;
+  } catch(e) {}
+
+  const la = +(n.lig_ag || 0), le = +(n.lig_es || 0), lt = la + le;
+  if (lt === 0) return {...n, dias:0, custo:0, urgencia:'Sem dados', ext_tot:0, metro_real:0, n_pvs:0};
+
+  const coef = (n.coef && n.coef > 0) ? +n.coef : (TERRENO_C[n.terreno] || 1.10);
+  const ea = la * P.m_lig, ee = le * P.m_lig, et = ea + ee;
+  const mr = et * coef;
+  const ve = mr * P.larg * P.prof, vr = ve * 0.72;
+  const npv = Math.max(1, Math.round(et / P.fator_pv));
+  const ap = mr * 1.20;
+
+  const ca   = ea  * P.tubo_m;
+  const ces  = ee  * P.tubo_m;
+  const cev  = ve  * P.escav;
+  const cre  = vr  * P.reat;
+  const cpv  = npv * P.pv_un;
+  const cra  = la  * P.ram_ag;
+  const cres = le  * P.ram_es;
+  const cki  = lt  * P.caixa * 0.5;
+  const cpav = ap  * P.pavim;
+  const sub  = ca+ces+cev+cre+cpv+cra+cres+cki+cpav+P.mobiliz;
+  const tot  = sub * (1 + P.bdi);
+  const dias = mr / P.prod;
+
+  let urg;
+  if      (dias <= P.urg_b) urg = 'Baixo';
+  else if (dias <= P.urg_m) urg = 'Medio';
+  else if (dias <= P.urg_a) urg = 'Alto';
+  else                      urg = 'Critico';
+
+  const r = v => Math.round(v*10)/10;
+  const r2= v => Math.round(v*100)/100;
+  return {...n,
+    coef: r2(coef),
+    ext_ag: r(ea), ext_es: r(ee), ext_tot: r(et),
+    metro_real: r(mr), n_pvs: npv,
+    custo: Math.round(tot),
+    custo_m: r2(mr>0 ? tot/mr : 0),
+    custo_lig: r2(lt>0 ? tot/lt : 0),
+    efic: Math.round(lt/(tot||1)*1e7)/1e4,
+    dias: r(dias),
+    semanas: r(dias/5),
+    meses: r(dias/P.du_mes),
+    urgencia: urg
+  };
+}
+
+function planTab(name, el) {
+  document.querySelectorAll('#section-planejamento .sub-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('#section-planejamento .sub-panel').forEach(p=>p.classList.remove('active'));
+  if (el) el.classList.add('active');
+  const panel = document.getElementById('plan-panel-'+name);
+  if (panel) panel.classList.add('active');
+  if (name === 'mapa') setTimeout(planRenderMapa, 250);
+}
+
+// Load hardcoded NUCLEOS base into nucleosData
+function planImportNucleos() {
+  nucleosData = NUCLEOS.map(n => ({
+    tag: n.tag, nome: n.nome,
+    lig_ag: n.lig_ag, lig_es: n.lig_es,
+    terreno: n.terreno || 'Urbano',
+    coef: n.coef || 0,
+    cidade: n.cidade || 'Santos'
+  }));
+  planRenderEntryTable();
+  notify('✅ ' + nucleosData.length + ' núcleos carregados da base padrão', 'ok');
+}
+
+function planAddNucleo() {
+  const tag  = document.getElementById('pn-tag').value.trim();
+  const nome = document.getElementById('pn-nome').value.trim();
+  if (!tag || !nome) { notify('Preencha TAG e Nome', 'warn'); return; }
+  nucleosData.push({
+    tag, nome,
+    lig_ag: +document.getElementById('pn-lig-ag').value || 0,
+    lig_es: +document.getElementById('pn-lig-es').value || 0,
+    terreno: document.getElementById('pn-terreno').value,
+    coef: +document.getElementById('pn-coef').value || 0,
+    cidade: document.getElementById('pn-cidade').value.trim()
+  });
+  planRenderEntryTable();
+  ['pn-tag','pn-nome','pn-cidade'].forEach(id => { document.getElementById(id).value=''; });
+  document.getElementById('pn-lig-ag').value = 0;
+  document.getElementById('pn-lig-es').value = 0;
+}
+
+function planRemoveNucleo(i) { nucleosData.splice(i,1); planRenderEntryTable(); }
+
+function planRenderEntryTable() {
+  const tb = document.getElementById('plan-entry-tbody');
+  const cnt = document.getElementById('plan-n-count');
+  if (cnt) cnt.textContent = nucleosData.length;
+  if (!nucleosData.length) {
+    tb.innerHTML = '<tr><td colspan="8" class="text-center text-[var(--muted)] py-6">Nenhum núcleo. Clique em <b>Carregar Base</b> ou adicione manualmente.</td></tr>';
+    return;
+  }
+  tb.innerHTML = nucleosData.map((n,i) => `<tr>
+    <td class="font-mono text-xs">${n.tag}</td>
+    <td>${n.nome}</td>
+    <td class="text-right">${n.lig_ag||0}</td>
+    <td class="text-right">${n.lig_es||0}</td>
+    <td>${n.terreno||'—'}</td>
+    <td class="text-right font-mono">${n.coef||'auto'}</td>
+    <td>${n.cidade||'—'}</td>
+    <td><button onclick="planRemoveNucleo(${i})" class="text-red-400 hover:text-red-600 text-xs px-1"><i class="fa-solid fa-times"></i></button></td>
+  </tr>`).join('');
+}
+
+function planCalc() {
+  if (!nucleosData.length) { notify('Nenhum núcleo. Use "Carregar Base" primeiro.','warn'); return; }
+  nucleosCalc = nucleosData.map(n => calcularNucleo(n));
+  planRenderKPIs();
+  planRenderResultado();
+  planRenderCronograma();
+  // Switch to resultado tab
+  planTab('resultado', document.querySelectorAll('#section-planejamento .sub-tab')[1]);
+  notify('✅ Planejamento calculado para ' + nucleosCalc.length + ' núcleos', 'ok');
+}
+
+function planRenderKPIs() {
+  const ativos = nucleosCalc.filter(n => (n.lig_ag||0)+(n.lig_es||0) > 0);
+  const sumLig   = ativos.reduce((s,n)=>s+(n.lig_ag||0)+(n.lig_es||0),0);
+  const sumCusto = ativos.reduce((s,n)=>s+(n.custo||0),0);
+  const {nEq, dIni} = getPlanParams();
+
+  // Greedy team allocation for total prazo
+  const urgOrder = {Critico:0,Alto:1,Medio:2,Baixo:3,'Sem dados':4};
+  const sorted = [...ativos].sort((a,b)=>(urgOrder[a.urgencia]??4)-(urgOrder[b.urgencia]??4)||b.dias-a.dias);
+  let teamEnd = new Array(nEq).fill(0);
+  sorted.forEach(n => { const m = teamEnd.indexOf(Math.min(...teamEnd)); teamEnd[m] += (n.dias||0); });
+  const maxDias = Math.max(...teamEnd, 0);
+
+  document.getElementById('plan-kpi-n').textContent = ativos.length;
+  document.getElementById('plan-kpi-lig').textContent = fN(sumLig,0);
+  document.getElementById('plan-kpi-custo').textContent = 'R$ ' + fN(sumCusto/1e6,1) + 'M';
+  document.getElementById('plan-kpi-prazo').textContent = Math.ceil(maxDias) + 'd (' + nEq + ' eq)';
+}
+
+function planRenderResultado() {
+  const tb = document.getElementById('plan-result-tbody');
+  const urgOrder = {Critico:0,Alto:1,Medio:2,Baixo:3,'Sem dados':4};
+  const sorted = [...nucleosCalc].sort((a,b)=>(urgOrder[a.urgencia]??4)-(urgOrder[b.urgencia]??4)||(b.lig_ag||0)+(b.lig_es||0)-((a.lig_ag||0)+(a.lig_es||0)));
+  const urgBadge = u => {
+    const map = {Critico:'critico',Alto:'alto',Medio:'medio',Baixo:'baixo','Sem dados':'pendente'};
+    return `<span class="badge badge-${map[u]||'pendente'}">${u||'—'}</span>`;
+  };
+  tb.innerHTML = sorted.map(n => `<tr>
+    <td class="font-mono text-xs">${n.tag}</td>
+    <td class="max-w-[140px] truncate" title="${n.nome}">${n.nome}</td>
+    <td class="text-right">${(n.lig_ag||0)+(n.lig_es||0)}</td>
+    <td class="text-right">${fN(n.ext_tot||0,0)}</td>
+    <td class="text-right">${fN(n.metro_real||0,0)}</td>
+    <td class="text-right">${n.n_pvs||0}</td>
+    <td class="text-right">${fN(n.dias||0,1)}</td>
+    <td class="text-right font-semibold">R$ ${fN(n.custo||0,0)}</td>
+    <td class="text-right text-[var(--muted)]">${fN(n.custo_m||0,0)}</td>
+    <td class="text-right text-[var(--muted)]">${fN(n.custo_lig||0,0)}</td>
+    <td>${urgBadge(n.urgencia)}</td>
+  </tr>`).join('');
+
+  const sumLig   = nucleosCalc.reduce((s,n)=>s+(n.lig_ag||0)+(n.lig_es||0),0);
+  const sumExt   = nucleosCalc.reduce((s,n)=>s+(n.ext_tot||0),0);
+  const sumMR    = nucleosCalc.reduce((s,n)=>s+(n.metro_real||0),0);
+  const sumCusto = nucleosCalc.reduce((s,n)=>s+(n.custo||0),0);
+  document.getElementById('plan-result-tfoot').innerHTML = `
+    <td colspan="2" class="text-[var(--muted)]">Total (${nucleosCalc.length})</td>
+    <td class="text-right">${fN(sumLig,0)}</td>
+    <td class="text-right">${fN(sumExt,0)}</td>
+    <td class="text-right">${fN(sumMR,0)}</td>
+    <td></td>
+    <td></td>
+    <td class="text-right text-[var(--blue)]">R$ ${fN(sumCusto,0)}</td>
+    <td colspan="3"></td>`;
+}
+
+function planRenderCronograma() {
+  const {nEq, dIni} = getPlanParams();
+  const urgOrder = {Critico:0,Alto:1,Medio:2,Baixo:3,'Sem dados':4};
+  const ativos = nucleosCalc.filter(n => (n.dias||0) > 0);
+  const sorted = [...ativos].sort((a,b)=>(urgOrder[a.urgencia]??4)-(urgOrder[b.urgencia]??4)||b.dias-a.dias);
+
+  // Greedy multi-team allocation
+  let teamEnd = new Array(nEq).fill(0);
+  const tasks = sorted.map(n => {
+    const mi = teamEnd.indexOf(Math.min(...teamEnd));
+    const gStart = teamEnd[mi];
+    teamEnd[mi] += (n.dias||0);
+    return {...n, gStart, gEnd: teamEnd[mi], team: mi+1};
+  });
+  const totalDias = Math.max(...teamEnd, 1);
+
+  // Today line
+  const startDate = new Date(dIni);
+  const hoje = new Date();
+  const duPassed = Math.max(0, (hoje - startDate) / 86400000);
+  const todayPct = Math.min(duPassed / totalDias * 100, 100);
+
+  const barColors = ['#3B82F6','#10B981','#F59E0B','#EF4444','#8B5CF6','#EC4899'];
+  const ganttEl = document.getElementById('plan-gantt');
+
+  // Month header
+  const nMeses = Math.ceil(totalDias / 22);
+  const mLabels = [];
+  const sd = new Date(dIni);
+  for (let i = 0; i < nMeses; i++) {
+    const d = new Date(sd); d.setMonth(d.getMonth()+i);
+    mLabels.push(d.toLocaleString('pt-BR',{month:'short',year:'2-digit'}));
+  }
+
+  ganttEl.innerHTML = `
+    <div class="flex text-[10px] text-[var(--muted)] mb-1">
+      <div class="w-32 shrink-0"></div>
+      <div class="flex-1 flex justify-between">${mLabels.map((m,i)=>`<span style="left:${i/nMeses*100}%">${m}</span>`).join('')}</div>
+    </div>
+    ${tasks.map(t => {
+      const left = (t.gStart/totalDias*100).toFixed(2);
+      const w    = (t.dias/totalDias*100).toFixed(2);
+      const bc   = barColors[(t.team-1) % barColors.length];
+      return `<div class="flex items-center gap-1 mb-1">
+        <div class="w-32 text-[10px] shrink-0 text-[var(--muted)] truncate" title="${t.nome}">${t.tag} <span class="opacity-60">E${t.team}</span></div>
+        <div class="flex-1 relative h-5 rounded" style="background:#f0f7ff">
+          <div class="gantt-bar absolute" data-name="${t.nome}" data-start="${dIni}" data-end="${Math.ceil(t.gEnd)}d"
+               style="left:${left}%;width:${w}%;background:${bc}44;border:1px solid ${bc};color:${bc}">
+            ${Math.ceil(t.dias)}d
+          </div>
+        </div>
+      </div>`;
+    }).join('')}
+    ${todayPct>0 && todayPct<100 ? `<div style="position:relative;height:0"><div style="position:absolute;top:-${tasks.length*24+16}px;left:calc(128px + ${todayPct.toFixed(1)}%);height:${tasks.length*24+16}px;width:2px;background:#F59E0B;z-index:5;pointer-events:none" title="Hoje"></div></div>` : ''}
+  `;
+
+  // Curva S
+  const labels = Array.from({length:nMeses}, (_,i) => mLabels[i]);
+  const mensal = labels.map((_,i) => {
+    const di = i*22, df = (i+1)*22;
+    return tasks.reduce((s,t) => {
+      const ov = Math.max(0, Math.min(df,t.gEnd) - Math.max(di,t.gStart));
+      return s + (ov / Math.max(t.gEnd-t.gStart,1)) * (t.custo||0);
+    }, 0);
+  });
+  let ac=0; const curva = mensal.map(v=>{ac+=v;return ac;});
+  const totC = ac || 1;
+
+  const cv = document.getElementById('plan-ch-curvas');
+  Chart.getChart(cv)?.destroy();
+  new Chart(cv, {
+    type:'bar',
+    data:{labels, datasets:[
+      {type:'bar',label:'Mensal R$M',data:mensal.map(v=>(v/1e6).toFixed(2)),
+        backgroundColor:'#1d6fce44',borderColor:'#1d6fce',borderWidth:1,borderRadius:3,yAxisID:'y'},
+      {type:'line',label:'Acum %',data:curva.map(v=>(v/totC*100).toFixed(1)),
+        borderColor:'#22c55e',pointRadius:2,fill:false,tension:.4,yAxisID:'y2'}
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{labels:{color:'#64748b',font:{size:9}}}},
+      scales:{
+        x:{ticks:{color:'#64748b',font:{size:8}},grid:{color:'#e0eeff'}},
+        y:{ticks:{color:'#64748b',callback:v=>v+'M'},grid:{color:'#e0eeff'},position:'left'},
+        y2:{ticks:{color:'#22c55e',callback:v=>v+'%'},grid:{display:false},position:'right',max:100}
+      }}
+  });
+
+  // Urgência donut
+  const cnt={Critico:0,Alto:0,Medio:0,Baixo:0,'Sem dados':0};
+  nucleosCalc.forEach(n=>cnt[n.urgencia]=(cnt[n.urgencia]||0)+1);
+  const cu = document.getElementById('plan-ch-urg');
+  Chart.getChart(cu)?.destroy();
+  new Chart(cu, {
+    type:'doughnut',
+    data:{labels:['Crítico','Alto','Médio','Baixo','S/dados'],
+      datasets:[{data:[cnt.Critico,cnt.Alto,cnt.Medio,cnt.Baixo,cnt['Sem dados']],
+        backgroundColor:['#fee2e2','#fef3c7','#fef9c3','#dcfce7','#f1f5f9'],
+        borderColor:['#ef4444','#f59e0b','#eab308','#22c55e','#cbd5e1'],borderWidth:2}]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{position:'bottom',labels:{color:'#64748b',font:{size:10},padding:6}}}}
+  });
+}
+
+function planRenderMapa() {
+  const mapEl = document.getElementById('plan-map');
+  if (!mapEl) return;
+  if (window._planMap) { try { window._planMap.remove(); } catch(e){} window._planMap = null; }
+
+  window._planMap = L.map('plan-map').setView([-23.96,-46.33],12);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+    {attribution:'© OpenStreetMap',maxZoom:19}).addTo(window._planMap);
+
+  const data = nucleosCalc.length ? nucleosCalc : nucleosData.map(n=>calcularNucleo(n));
+  if (!data.length) { notify('Carregue e calcule os núcleos primeiro','warn'); return; }
+
+  const urgColors = {Critico:'#dc2626',Alto:'#d97706',Medio:'#ca8a04',Baixo:'#16a34a','Sem dados':'#94a3b8'};
+  const bounds = [];
+  data.forEach((n,i) => {
+    // Distribui marcadores em grid sintético até ter coords reais do SHP
+    const row = Math.floor(i/10), col = i%10;
+    const lat = -23.90 - row*0.015;
+    const lng = -46.43 + col*0.015;
+    bounds.push([lat,lng]);
+    const lt = (n.lig_ag||0)+(n.lig_es||0);
+    const col2 = urgColors[n.urgencia] || '#94a3b8';
+    L.circleMarker([lat,lng], {
+      radius: Math.min(5 + Math.sqrt(lt)*0.25, 22),
+      color: col2, fillColor: col2, fillOpacity:0.75, weight:2
+    }).addTo(window._planMap)
+      .bindPopup(`<b>${n.tag} — ${n.nome}</b><br>Lig: ${lt}<br>Custo: R$ ${fN(n.custo||0,0)}<br>Prazo: ${fN(n.dias||0,1)} dias<br><b>${n.urgencia||'—'}</b>`);
+  });
+  if (bounds.length) window._planMap.fitBounds(bounds,{padding:[20,20]});
+}
+
+function planClear() {
+  if (!confirm('Limpar todos os núcleos cadastrados?')) return;
+  nucleosData = []; nucleosCalc = [];
+  planRenderEntryTable();
+  document.getElementById('plan-result-tbody').innerHTML = '<tr><td colspan="11" class="text-center text-[var(--muted)] py-4">Nenhum resultado.</td></tr>';
+  document.getElementById('plan-gantt').innerHTML = '';
+  notify('Lista limpa','warn');
+}
+
+function planExportCSV() {
+  if (!nucleosCalc.length) { notify('Calcule o planejamento primeiro','warn'); return; }
+  const hdr = ['TAG','Nome','Lig Agua','Lig Esgoto','Lig Total','Terreno','Coef','Ext m','Metro Real','NPVs','Dias','Semanas','Custo R$','R$/m','R$/lig','Urgencia'];
+  const rows = nucleosCalc.map(n => [
+    n.tag, n.nome, n.lig_ag||0, n.lig_es||0, (n.lig_ag||0)+(n.lig_es||0),
+    n.terreno, n.coef||0, n.ext_tot||0, n.metro_real||0, n.n_pvs||0,
+    n.dias||0, n.semanas||0, n.custo||0, n.custo_m||0, n.custo_lig||0, n.urgencia||''
+  ]);
+  const csv = [hdr,...rows].map(r=>r.map(v=>`"${v}"`).join(';')).join('\n');
+  const blob = new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href=url; a.download='planejamento_construdata.csv';
+  a.click(); URL.revokeObjectURL(url);
+}
+
+async function planImportDXF(evt) {
+  const file = evt.target.files[0]; if(!file) return;
+  evt.target.value='';
+  const logEl = document.getElementById('plan-import-log');
+  logEl.classList.remove('hidden'); logEl.innerHTML='';
+  const logL = (msg,cls='') => { logEl.innerHTML+=`<div class="${cls}">${msg}</div>`; logEl.scrollTop=logEl.scrollHeight; };
+  logL('[DXF] Lendo '+file.name+'...','log-info');
+  try {
+    const text = await file.text();
+    const res = parseDXFForNS(text);
+    const pvCount = res.pvCount || 0;
+    if (pvCount===0) { logL('[WARN] Nenhum PV encontrado no DXF — verificar XDATA ou camadas','log-warn'); return; }
+    const ligEst = Math.max(2, Math.round(pvCount * 8));
+    const tag = file.name.replace(/\.dxf$/i,'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8) || 'DXF001';
+    nucleosData.push({tag, nome:file.name.replace(/\.dxf$/i,''), lig_ag:Math.ceil(ligEst/2), lig_es:Math.floor(ligEst/2), terreno:'Urbano', coef:0, cidade:''});
+    planRenderEntryTable();
+    logL(`[OK] ${pvCount} PVs detectados → estimativa ${ligEst} ligações (8 lig/PV)`, 'log-ok');
+    logL('[INFO] Ajuste lig_ag/lig_es manualmente se necessário','log-info');
+  } catch(e) { logL('[ERR] '+e.message,'log-err'); }
+}
+
+async function planImportSHP(evt) {
+  const file = evt.target.files[0]; if(!file) return;
+  evt.target.value='';
+  const logEl = document.getElementById('plan-import-log');
+  logEl.classList.remove('hidden'); logEl.innerHTML='';
+  const logL = (msg,cls='') => { logEl.innerHTML+=`<div class="${cls}">${msg}</div>`; logEl.scrollTop=logEl.scrollHeight; };
+  logL('[SHP] Processando '+file.name+'...','log-info');
+  try {
+    const buf = await file.arrayBuffer();
+    const geo = await shp(buf);
+    const features = geo.type==='FeatureCollection' ? geo.features : [geo];
+    let added=0;
+    features.forEach(f => {
+      const p = f.properties||{};
+      const la = +(p.LIG_AGUA||p.lig_agua||p.LIGACOES_A||p.LIG_AG||0);
+      const le = +(p.LIG_ESG ||p.lig_esg ||p.LIGACOES_E||p.LIG_ES||0);
+      const lt = +(p.LIG_TOTAL||p.lig_total||la+le);
+      const tag = String(p.TAG||p.SETOR||p.FID||added+1).slice(0,8);
+      const nome = String(p.NOME||p.NAME||p.SETOR||tag);
+      if (!la && !le) return;
+      nucleosData.push({tag, nome, lig_ag:la||Math.ceil(lt/2), lig_es:le||Math.floor(lt/2), terreno:'Urbano', coef:0, cidade:String(p.CIDADE||p.MUNICIPIO||'')});
+      added++;
+    });
+    planRenderEntryTable();
+    logL(`[OK] SHP importado: ${added} núcleos com ligações (de ${features.length} feições)`, 'log-ok');
+  } catch(e) { logL('[ERR] '+e.message,'log-err'); }
 }
 
 // ─────────────────────────────────────────────────
