@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ConstruData v16 · Guia de Deploy · Supabase + Vercel</title>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        :root {
+            --bg: #0f0f0f;
+            --bg2: #141414;
+            --sf: #1a1a1a;
+            --sf2: #1f1f1f;
+            --bd: #252525;
+            --tx: #eeeeee;
+            --mu: #555;
+            --blue: #1d6fce;
+            --cyan: #0891b2;
+            --green: #059669;
+            --orange: #d97706;
+            --red: #dc2626;
+            --yellow: #ca8a04;
+            --acc: #6366f1;
+            --acc2: #818cf8;
+            --rdo: #e11d48;
+            --rdo2: #fb7185;
+            --mono: "Consolas", "Courier New", monospace;
+        }
+        body {
+            font-family: var(--mono);
+            background: var(--bg);
+            color: var(--tx);
+            display: flex;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        ::-webkit-scrollbar { width: 4px; height: 4px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: #2a2a2a; }
+
+        /* SIDEBAR */
+        .sb {
+            width: 240px;
+            min-width: 240px;
+            background: #0a0a0a;
+            border-right: 1px solid #181818;
+            position: fixed;
+            top: 0; bottom: 0; left: 0;
+            z-index: 100;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+        .sb-head {
+            padding: 16px 14px;
+            border-bottom: 1px solid #181818;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .sb-logo {
+            width: 32px; height: 32px;
+            background: linear-gradient(135deg, var(--acc), var(--cyan));
+            border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 900; font-size: 14px; color: #fff;
+        }
+        .sb-title { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; color: #ccc; }
+        .sb-sub { font-size: 7px; color: var(--mu); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 2px; }
+        .sb-section { padding: 10px 12px 4px; font-size: 7px; color: #444; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; }
+
+        .sb-i {
+            display: flex; align-items: center; gap: 8px;
+            padding: 8px 14px;
+            font-size: 9px; color: #666;
+            cursor: pointer;
+            border-left: 2px solid transparent;
+            transition: all 0.15s;
+            text-decoration: none;
+        }
+        .sb-i:hover { color: var(--acc2); background: rgba(99, 102, 241, 0.04); }
+        .sb-i.act { color: var(--acc2); border-left-color: var(--acc); background: rgba(99, 102, 241, 0.06); }
+        .sb-i svg { width: 14px; height: 14px; flex-shrink: 0; }
+        .sb-badge { font-size: 6px; background: var(--green); color: #fff; padding: 1px 5px; letter-spacing: 0.06em; margin-left: auto; border-radius: 2px; }
+
+        /* MAIN */
+        .main { margin-left: 240px; flex: 1; min-width: 0; }
+        .topbar {
+            height: 42px;
+            background: var(--bg2);
+            border-bottom: 1px solid #1a1a1a;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 18px;
+            position: sticky; top: 0; z-index: 50;
+        }
+        .topbar-title { font-size: 11px; font-weight: 700; letter-spacing: 0.04em; }
+        .topbar-badge {
+            font-size: 7px; padding: 2px 8px;
+            border-radius: 3px; letter-spacing: 0.08em;
+            font-weight: 700;
+        }
+        .badge-online { background: rgba(5, 150, 105, 0.15); color: var(--green); border: 1px solid rgba(5, 150, 105, 0.3); }
+        .badge-ver { background: rgba(99, 102, 241, 0.12); color: var(--acc2); border: 1px solid rgba(99, 102, 241, 0.2); }
+
+        .content { padding: 20px 24px; max-width: 1100px; }
+
+        /* HERO BANNER */
+        .hero {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.08), rgba(8, 145, 178, 0.06));
+            border: 1px solid rgba(99, 102, 241, 0.15);
+            padding: 24px 28px;
+            margin-bottom: 20px;
+        }
+        .hero h1 { font-size: 14px; font-weight: 700; letter-spacing: 0.06em; color: #fff; }
+        .hero p { font-size: 8px; color: var(--mu); letter-spacing: 0.06em; margin-top: 6px; }
+
+        /* STATUS CARDS */
+        .status-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+        .status-card {
+            background: var(--sf);
+            border: 1px solid var(--bd);
+            padding: 14px 16px;
+            text-align: center;
+        }
+        .status-card .val { font-size: 16px; font-weight: 700; }
+        .status-card .lbl { font-size: 7px; color: var(--mu); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 4px; }
+        .val-green { color: var(--green); }
+        .val-blue { color: var(--blue); }
+        .val-cyan { color: var(--cyan); }
+        .val-orange { color: var(--orange); }
+        .val-acc { color: var(--acc2); }
+
+        /* STEP SECTIONS */
+        .step-section {
+            background: var(--sf);
+            border: 1px solid var(--bd);
+            margin-bottom: 14px;
+        }
+        .step-header {
+            display: flex; align-items: center; gap: 12px;
+            padding: 14px 18px;
+            border-bottom: 1px solid var(--bd);
+            cursor: pointer;
+            user-select: none;
+        }
+        .step-header:hover { background: rgba(99, 102, 241, 0.03); }
+        .step-num {
+            width: 28px; height: 28px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 11px; font-weight: 700;
+            border-radius: 6px;
+            flex-shrink: 0;
+        }
+        .step-num-supa { background: rgba(5, 150, 105, 0.15); color: var(--green); border: 1px solid rgba(5, 150, 105, 0.3); }
+        .step-num-vercel { background: rgba(99, 102, 241, 0.12); color: var(--acc2); border: 1px solid rgba(99, 102, 241, 0.2); }
+        .step-num-config { background: rgba(217, 119, 6, 0.12); color: var(--orange); border: 1px solid rgba(217, 119, 6, 0.2); }
+        .step-num-test { background: rgba(8, 145, 178, 0.12); color: var(--cyan); border: 1px solid rgba(8, 145, 178, 0.2); }
+
+        .step-title { font-size: 10px; font-weight: 700; letter-spacing: 0.04em; }
+        .step-sub { font-size: 7px; color: var(--mu); margin-top: 2px; }
+        .step-toggle { margin-left: auto; color: var(--mu); font-size: 10px; transition: transform 0.2s; }
+        .step-toggle.open { transform: rotate(180deg); }
+
+        .step-body { padding: 16px 18px; display: none; }
+        .step-body.show { display: block; }
+        .step-body p { font-size: 9px; color: #bbb; line-height: 1.7; margin-bottom: 10px; }
+        .step-body strong { color: #fff; }
+        .step-body ul, .step-body ol { padding-left: 20px; margin-bottom: 12px; }
+        .step-body li { font-size: 9px; color: #bbb; line-height: 1.8; }
+
+        /* CODE BLOCKS */
+        .code-block {
+            background: #0d0d0d;
+            border: 1px solid #222;
+            padding: 12px 14px;
+            margin: 10px 0;
+            overflow-x: auto;
+            position: relative;
+        }
+        .code-block code {
+            font-family: var(--mono);
+            font-size: 8.5px;
+            color: #c9d1d9;
+            line-height: 1.7;
+            white-space: pre;
+        }
+        .code-block .cmd { color: var(--green); }
+        .code-block .comment { color: #555; }
+        .code-block .str { color: var(--cyan); }
+        .code-block .key { color: var(--orange); }
+        .code-block .val { color: var(--acc2); }
+        .code-copy {
+            position: absolute; top: 6px; right: 8px;
+            background: #222; border: 1px solid #333; color: #888;
+            padding: 2px 8px; font-size: 7px; cursor: pointer;
+            font-family: var(--mono); letter-spacing: 0.06em;
+        }
+        .code-copy:hover { color: #fff; border-color: var(--acc); }
+
+        /* SUBSTEPS */
+        .substep {
+            display: flex; gap: 10px;
+            padding: 10px 0;
+            border-bottom: 1px solid #1a1a1a;
+        }
+        .substep:last-child { border-bottom: none; }
+        .substep-num {
+            width: 20px; height: 20px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 8px; font-weight: 700;
+            border-radius: 50%;
+            background: rgba(99, 102, 241, 0.08);
+            color: var(--acc2);
+            border: 1px solid rgba(99, 102, 241, 0.15);
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .substep-content { flex: 1; }
+        .substep-title { font-size: 9px; font-weight: 700; color: #ddd; margin-bottom: 4px; }
+        .substep-desc { font-size: 8px; color: #888; line-height: 1.6; }
+
+        /* WARNING / INFO BOXES */
+        .info-box {
+            padding: 10px 14px;
+            margin: 10px 0;
+            font-size: 8px;
+            line-height: 1.6;
+            display: flex; align-items: flex-start; gap: 8px;
+        }
+        .info-box svg { width: 14px; height: 14px; flex-shrink: 0; margin-top: 1px; }
+        .info-warn { background: rgba(217, 119, 6, 0.08); border: 1px solid rgba(217, 119, 6, 0.2); color: var(--orange); }
+        .info-tip { background: rgba(5, 150, 105, 0.08); border: 1px solid rgba(5, 150, 105, 0.2); color: var(--green); }
+        .info-note { background: rgba(99, 102, 241, 0.08); border: 1px solid rgba(99, 102, 241, 0.15); color: var(--acc2); }
+
+        /* PROGRESS CHECKLIST */
+        .checklist { margin: 12px 0; }
+        .check-item {
+            display: flex; align-items: center; gap: 8px;
+            padding: 6px 0;
+            font-size: 8.5px; color: #888;
+            cursor: pointer;
+        }
+        .check-item:hover { color: #bbb; }
+        .check-box {
+            width: 14px; height: 14px;
+            border: 1px solid #333;
+            border-radius: 3px;
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+            transition: all 0.15s;
+        }
+        .check-item.done .check-box { background: var(--green); border-color: var(--green); }
+        .check-item.done .check-box::after { content: "✓"; font-size: 9px; color: #fff; }
+        .check-item.done { color: var(--green); text-decoration: line-through; }
+
+        /* ARCHITECTURE DIAGRAM */
+        .arch-diagram {
+            background: #0d0d0d;
+            border: 1px solid #222;
+            padding: 20px;
+            margin: 14px 0;
+            text-align: center;
+        }
+        .arch-row {
+            display: flex; justify-content: center; align-items: center; gap: 16px;
+            margin: 8px 0;
+        }
+        .arch-box {
+            padding: 8px 16px;
+            font-size: 8px; font-weight: 700;
+            letter-spacing: 0.06em;
+            border-radius: 4px;
+        }
+        .arch-vercel { background: rgba(99, 102, 241, 0.12); color: var(--acc2); border: 1px solid rgba(99, 102, 241, 0.25); }
+        .arch-supa { background: rgba(5, 150, 105, 0.12); color: var(--green); border: 1px solid rgba(5, 150, 105, 0.25); }
+        .arch-flask { background: rgba(217, 119, 6, 0.12); color: var(--orange); border: 1px solid rgba(217, 119, 6, 0.25); }
+        .arch-arrow { color: #444; font-size: 12px; }
+        .arch-label { font-size: 7px; color: #555; letter-spacing: 0.08em; }
+
+        /* TABLE */
+        .env-table { width: 100%; border-collapse: collapse; margin: 10px 0; }
+        .env-table th { font-size: 7px; color: var(--mu); letter-spacing: 0.1em; text-transform: uppercase; text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--bd); }
+        .env-table td { font-size: 8px; padding: 6px 10px; border-bottom: 1px solid #1a1a1a; color: #bbb; }
+        .env-table td:first-child { color: var(--cyan); font-weight: 700; }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .sb { display: none; }
+            .main { margin-left: 0; }
+            .status-row { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav class="sb">
+    <div class="sb-head">
+        <div class="sb-logo">C</div>
+        <div>
+            <div class="sb-title">CONSTRUDATA</div>
+            <div class="sb-sub">Deploy Guide</div>
+        </div>
+    </div>
+
+    <div class="sb-section">Navegação</div>
+    <a class="sb-i act" href="#overview" onclick="scrollToSection('overview')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        Visão Geral
+    </a>
+    <a class="sb-i" href="#supabase" onclick="scrollToSection('supabase')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        Supabase
+        <span class="sb-badge" style="background: var(--green);">DB</span>
+    </a>
+    <a class="sb-i" href="#vercel" onclick="scrollToSection('vercel')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12,2 22,20 2,20"/></svg>
+        Vercel
+        <span class="sb-badge" style="background: var(--acc);">FRONT</span>
+    </a>
+    <a class="sb-i" href="#backend-deploy" onclick="scrollToSection('backend-deploy')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><circle cx="6" cy="6" r="1"/><circle cx="6" cy="18" r="1"/></svg>
+        Backend Deploy
+        <span class="sb-badge" style="background: var(--orange);">API</span>
+    </a>
+    <a class="sb-i" href="#env-vars" onclick="scrollToSection('env-vars')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+        Variáveis de Ambiente
+    </a>
+    <a class="sb-i" href="#checklist" onclick="scrollToSection('checklist')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+        Checklist Final
+    </a>
+
+    <div class="sb-section">Links Úteis</div>
+    <a class="sb-i" href="https://supabase.com/dashboard" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15,3 21,3 21,9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        Supabase Dashboard
+    </a>
+    <a class="sb-i" href="https://vercel.com/dashboard" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15,3 21,3 21,9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        Vercel Dashboard
+    </a>
+    <a class="sb-i" href="https://render.com/dashboard" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15,3 21,3 21,9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        Render Dashboard
+    </a>
+</nav>
+
+<!-- MAIN CONTENT -->
+<div class="main">
+    <div class="topbar">
+        <span class="topbar-title">Deploy Guide</span>
+        <div style="display: flex; gap: 8px; align-items: center;">
+            <span class="topbar-badge badge-online">◉ GUIA INTERATIVO</span>
+            <span class="topbar-badge badge-ver">V16.0</span>
+        </div>
+    </div>
+
+    <div class="content">
+        <!-- HERO -->
+        <div class="hero" id="overview">
+            <h1>CONSTRUDATA V16 · DEPLOY GUIDE</h1>
+            <p>Supabase (Banco de Dados) + Vercel (Frontend React) + Render/Railway (Backend Flask) · Passo a passo completo</p>
+        </div>
+
+        <!-- STATUS OVERVIEW -->
+        <div class="status-row">
+            <div class="status-card">
+                <div class="val val-green">Supabase</div>
+                <div class="lbl">Banco de Dados</div>
+            </div>
+            <div class="status-card">
+                <div class="val val-acc">Vercel</div>
+                <div class="lbl">Frontend React</div>
+            </div>
+            <div class="status-card">
+                <div class="val val-orange">Render</div>
+                <div class="lbl">Backend Flask</div>
+            </div>
+            <div class="status-card">
+                <div class="val val-cyan">100%</div>
+                <div class="lbl">Offline → Online</div>
+            </div>
+        </div>
+
+        <!-- ARCHITECTURE -->
+        <div class="step-section">
+            <div class="step-header" onclick="toggleStep(this)">
+                <div class="step-num step-num-config">⚡</div>
+                <div>
+                    <div class="step-title">ARQUITETURA DO DEPLOY</div>
+                    <div class="step-sub">Como os serviços se conectam</div>
+                </div>
+                <span class="step-toggle">▼</span>
+            </div>
+            <div class="step-body show">
+                <div class="arch-diagram">
+                    <div class="arch-label">USUÁRIO (BROWSER)</div>
+                    <div style="color: #444; font-size: 10px;">↓</div>
+                    <div class="arch-row">
+                        <div class="arch-box arch-vercel">VERCEL<br><span style="font-weight:400;font-size:7px;">React + Vite (Frontend)</span></div>
+                    </div>
+                    <div class="arch-row">
+                        <span class="arch-arrow">↙</span>
+                        <span style="font-size:7px;color:#555;">API calls</span>
+                        <span class="arch-arrow">↘</span>
+                    </div>
+                    <div class="arch-row">
+                        <div class="arch-box arch-flask">RENDER / RAILWAY<br><span style="font-weight:400;font-size:7px;">Flask API (Backend)</span></div>
+                        <span class="arch-arrow">⟷</span>
+                        <div class="arch-box arch-supa">SUPABASE<br><span style="font-weight:400;font-size:7px;">PostgreSQL + Storage</span></div>
+                    </div>
+                </div>
+                <div class="info-box info-note">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                    <span>Atualmente o ConstruData usa armazenamento local (JSON em /data/). Este guia mostra como migrar para Supabase (PostgreSQL) e fazer deploy na nuvem.</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== SUPABASE ==================== -->
+        <div id="supabase"></div>
+
+        <div class="step-section">
+            <div class="step-header" onclick="toggleStep(this)">
+                <div class="step-num step-num-supa">1</div>
+                <div>
+                    <div class="step-title">SUPABASE · CRIAR CONTA E PROJETO</div>
+                    <div class="step-sub">Banco de dados PostgreSQL na nuvem (gratuito)</div>
+                </div>
+                <span class="step-toggle">▼</span>
+            </div>
+            <div class="step-body show">
+                <div class="substep">
+                    <div class="substep-num">1</div>
+                    <div class="substep-content">
+                        <div class="substep-title">Acessar o Supabase</div>
+                        <div class="substep-desc">
+                            Acesse <strong style="color:#4ade80;">https://supabase.com</strong> e clique em <strong>"Start your project"</strong>.
+                            <br>Faça login com sua conta GitHub (recomendado) ou email.
+                        </div>
+                    </div>
+                </div>
+                <div class="substep">
+                    <div class="substep-num">2</div>
+                    <div class="substep-content">
+                        <div class="substep-title">Criar novo projeto</div>
+                        <div class="substep-desc">
+                            Clique em <strong>"New Project"</strong>. Preencha:
+                            <br>• <strong>Name:</strong> <span style="color:var(--cyan);">construdata-v16</span>
+                            <br>• <strong>Database Password:</strong> Gere uma senha forte (salve em lugar seguro!)
+                            <br>• <strong>Region:</strong> <span style="color:var(--cyan);">South America (São Paulo)</span> — menor latência para BR
+                            <br>• <strong>Plan:</strong> Free (500MB DB, 1GB Storage, 50K auth users)
+                        </div>
+                    </div>
+                </div>
+                <div class="substep">
+                    <div class="substep-num">3</div>
+                    <div class="substep-content">
+                        <div class="substep-title">Aguardar criação (~2 min)</div>
+                        <div class="substep-desc">
+                            O Supabase vai provisionar seu banco PostgreSQL. Enquanto isso, anote as credenciais em <strong>Settings → API</strong>:
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-box info-warn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                    <span><strong>IMPORTANTE:</strong> Nunca exponha a <strong>service_role key</strong> no frontend! Use apenas a <strong>anon key</strong> no cliente. A service_role vai no backend.</span>
+                </div>
+
+                <table class="env-table">
+                    <thead>
+                        <tr><th>Variável</th><th>Onde encontrar</th><th>Usar em</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>SUPABASE_URL</td><td>Settings → API → Project URL</td><td>Frontend + Backend</td></tr>
+                        <tr><td>SUPABASE_ANON_KEY</td><td>Settings → API → anon/public</td><td>Frontend</td></tr>
+                        <tr><td>SUPABASE_SERVICE_KEY</td><td>Settings → API → service_role</td><td>Backend (secreto!)</td></tr>
+                        <tr><td>DATABASE_URL</td><td>Settings → Database → Connection string</td><td>Backend</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="step-section">
+            <div class="step-header" onclick="toggleStep(this)">
+                <div class="step-num step-num-supa">2</div>
+                <div>
+                    <div class="step-title">SUPABASE · CRIAR TABELAS</div>
+                    <div class="step-sub">Estrutura do banco para trechos, RDOs e configurações</div>
+                </div>
+                <span class="step-toggle">▼</span>
+            </div>
+            <div class="step-body show">
+                <p>Vá em <strong>SQL Editor</strong> (ícone no menu lateral do Supabase) e execute o SQL abaixo para criar as tabelas:</p>
+
+                <div class="code-block">
+                    <button class="code-copy" onclick="copyCode(this)">COPIAR</button>
+                    <code><span class="comment">-- ============================================</span>
+<span class="comment">-- ConstruData v16 · Schema Supabase</span>
+<span class="comment">-- ============================================</span>
+
+<span class="comment">-- 1. Configurações do projeto</span>
+<span class="key">CREATE TABLE</span> <span class="val">config</span> (
+    <span class="val">id</span>          <span class="str">UUID</span> <span class="key">DEFAULT</span> gen_random_uuid() <span class="key">PRIMARY KEY</span>,
+    <span class="val">projeto</span>     <span class="str">TEXT</span> <span class="key">NOT NULL DEFAULT</span> <span class="str">'ConstruData v16'</span>,
+    <span class="val">empresa</span>     <span class="str">TEXT</span>,
+    <span class="val">contrato</span>    <span class="str">TEXT</span>,
+    <span class="val">municipio</span>   <span class="str">TEXT</span>,
+    <span class="val">data_json</span>   <span class="str">JSONB</span> <span class="key">DEFAULT</span> <span class="str">'{}'</span>,
+    <span class="val">created_at</span>  <span class="str">TIMESTAMPTZ</span> <span class="key">DEFAULT</span> now(),
+    <span class="val">updated_at</span>  <span class="str">TIMESTAMPTZ</span> <span class="key">DEFAULT</span> now()
+);
+
+<span class="comment">-- 2. Trechos (rede de esgoto)</span>
+<span class="key">CREATE TABLE</span> <span class="val">trechos</span> (
+    <span class="val">id</span>              <span class="str">UUID</span> <span class="key">DEFAULT</span> gen_random_uuid() <span class="key">PRIMARY KEY</span>,
+    <span class="val">trecho</span>          <span class="str">TEXT</span> <span class="key">NOT NULL</span>,
+    <span class="val">pv_montante</span>     <span class="str">TEXT</span>,
+    <span class="val">pv_jusante</span>      <span class="str">TEXT</span>,
+    <span class="val">extensao</span>        <span class="str">NUMERIC</span>,
+    <span class="val">diametro</span>        <span class="str">NUMERIC</span>,
+    <span class="val">profundidade_m</span>  <span class="str">NUMERIC</span>,
+    <span class="val">profundidade_j</span>  <span class="str">NUMERIC</span>,
+    <span class="val">cota_terreno_m</span>  <span class="str">NUMERIC</span>,
+    <span class="val">cota_terreno_j</span>  <span class="str">NUMERIC</span>,
+    <span class="val">cota_coletor_m</span>  <span class="str">NUMERIC</span>,
+    <span class="val">cota_coletor_j</span>  <span class="str">NUMERIC</span>,
+    <span class="val">declividade</span>     <span class="str">NUMERIC</span>,
+    <span class="val">vazao</span>           <span class="str">NUMERIC</span>,
+    <span class="val">material</span>        <span class="str">TEXT</span> <span class="key">DEFAULT</span> <span class="str">'PVC'</span>,
+    <span class="val">data_json</span>       <span class="str">JSONB</span> <span class="key">DEFAULT</span> <span class="str">'{}'</span>,
+    <span class="val">created_at</span>      <span class="str">TIMESTAMPTZ</span> <span class="key">DEFAULT</span> now()
+);
+
+<span class="comment">-- 3. RDOs (Relatório Diário de Obra)</span>
+<span class="key">CREATE TABLE</span> <span class="val">rdos</span> (
+    <span class="val">id</span>              <span class="str">UUID</span> <span class="key">DEFAULT</span> gen_random_uuid() <span class="key">PRIMARY KEY</span>,
+    <span class="val">numero</span>          <span class="str">INTEGER</span>,
+    <span class="val">data</span>            <span class="str">DATE</span>,
+    <span class="val">descricao</span>       <span class="str">TEXT</span>,
+    <span class="val">trechos_exec</span>    <span class="str">TEXT[]</span>,
+    <span class="val">equipe</span>          <span class="str">JSONB</span>,
+    <span class="val">clima</span>           <span class="str">TEXT</span>,
+    <span class="val">observacoes</span>     <span class="str">TEXT</span>,
+    <span class="val">data_json</span>       <span class="str">JSONB</span> <span class="key">DEFAULT</span> <span class="str">'{}'</span>,
+    <span class="val">created_at</span>      <span class="str">TIMESTAMPTZ</span> <span class="key">DEFAULT</span> now()
+);
+
+<span class="comment">-- 4. Ordens de Serviço</span>
+<span class="key">CREATE TABLE</span> <span class="val">ordens_servico</span> (
+    <span class="val">id</span>              <span class="str">UUID</span> <span class="key">DEFAULT</span> gen_random_uuid() <span class="key">PRIMARY KEY</span>,
+    <span class="val">numero_os</span>       <span class="str">TEXT</span>,
+    <span class="val">tipo</span>            <span class="str">TEXT</span>,
+    <span class="val">status</span>          <span class="str">TEXT</span> <span class="key">DEFAULT</span> <span class="str">'pendente'</span>,
+    <span class="val">trechos</span>         <span class="str">TEXT[]</span>,
+    <span class="val">data_emissao</span>    <span class="str">DATE</span>,
+    <span class="val">data_conclusao</span>  <span class="str">DATE</span>,
+    <span class="val">data_json</span>       <span class="str">JSONB</span> <span class="key">DEFAULT</span> <span class="str">'{}'</span>,
+    <span class="val">created_at</span>      <span class="str">TIMESTAMPTZ</span> <span class="key">DEFAULT</span> now()
+);
+
+<span class="comment">-- 5. Ligações Prediais</span>
+<span class="key">CREATE TABLE</span> <span class="val">ligacoes_prediais</span> (
+    <span class="val">id</span>              <span class="str">UUID</span> <span class="key">DEFAULT</span> gen_random_uuid() <span class="key">PRIMARY KEY</span>,
+    <span class="val">trecho_ref</span>      <span class="str">TEXT</span>,
+    <span class="val">endereco</span>        <span class="str">TEXT</span>,
+    <span class="val">tipo</span>            <span class="str">TEXT</span>,
+    <span class="val">status</span>          <span class="str">TEXT</span> <span class="key">DEFAULT</span> <span class="str">'pendente'</span>,
+    <span class="val">data_json</span>       <span class="str">JSONB</span> <span class="key">DEFAULT</span> <span class="str">'{}'</span>,
+    <span class="val">created_at</span>      <span class="str">TIMESTAMPTZ</span> <span class="key">DEFAULT</span> now()
+);
+
+<span class="comment">-- Índices para performance</span>
+<span class="key">CREATE INDEX</span> idx_trechos_nome <span class="key">ON</span> trechos(trecho);
+<span class="key">CREATE INDEX</span> idx_rdos_data <span class="key">ON</span> rdos(data);
+<span class="key">CREATE INDEX</span> idx_os_status <span class="key">ON</span> ordens_servico(status);
+
+<span class="comment">-- RLS (Row Level Security) - habilitar para segurança</span>
+<span class="key">ALTER TABLE</span> trechos <span class="key">ENABLE ROW LEVEL SECURITY</span>;
+<span class="key">ALTER TABLE</span> rdos <span class="key">ENABLE ROW LEVEL SECURITY</span>;
+<span class="key">ALTER TABLE</span> config <span class="key">ENABLE ROW LEVEL SECURITY</span>;
+<span class="key">ALTER TABLE</span> ordens_servico <span class="key">ENABLE ROW LEVEL SECURITY</span>;
+<span class="key">ALTER TABLE</span> ligacoes_prediais <span class="key">ENABLE ROW LEVEL SECURITY</span>;
+
+<span class="comment">-- Policy: permitir leitura/escrita (ajuste conforme necessário)</span>
+<span class="key">CREATE POLICY</span> <span class="str">"Allow all for authenticated"</span> <span class="key">ON</span> trechos
+    <span class="key">FOR ALL USING</span> (true) <span class="key">WITH CHECK</span> (true);
+<span class="key">CREATE POLICY</span> <span class="str">"Allow all for authenticated"</span> <span class="key">ON</span> rdos
+    <span class="key">FOR ALL USING</span> (true) <span class="key">WITH CHECK</span> (true);
+<span class="key">CREATE POLICY</span> <span class="str">"Allow all for authenticated"</span> <span class="key">ON</span> config
+    <span class="key">FOR ALL USING</span> (true) <span class="key">WITH CHECK</span> (true);
+<span class="key">CREATE POLICY</span> <span class="str">"Allow all for authenticated"</span> <span class="key">ON</span> ordens_servico
+    <span class="key">FOR ALL USING</span> (true) <span class="key">WITH CHECK</span> (true);
+<span class="key">CREATE POLICY</span> <span class="str">"Allow all for authenticated"</span> <span class="key">ON</span> ligacoes_prediais
+    <span class="key">FOR ALL USING</span> (true) <span class="key">WITH CHECK</span> (true);</code>
+                </div>
+
+                <div class="info-box info-tip">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22,4 12,14.01 9,11.01"/></svg>
+                    <span><strong>DICA:</strong> Após executar, vá em <strong>Table Editor</strong> no menu lateral para verificar que as 5 tabelas foram criadas.</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="step-section">
+            <div class="step-header" onclick="toggleStep(this)">
+                <div class="step-num step-num-supa">3</div>
+                <div>
+                    <div class="step-title">SUPABASE · STORAGE (Uploads)</div>
+                    <div class="step-sub">Bucket para arquivos DXF, CSV, Excel</div>
+                </div>
+                <span class="step-toggle">▼</span>
+            </div>
+            <div class="step-body show">
+                <div class="substep">
+                    <div class="substep-num">1</div>
+                    <div class="substep-content">
+                        <div class="substep-title">Criar bucket de uploads</div>
+                        <div class="substep-desc">
+                            Vá em <strong>Storage</strong> no menu lateral → <strong>"New bucket"</strong>
+                            <br>• <strong>Name:</strong> <span style="color:var(--cyan);">construdata-uploads</span>
+                            <br>• <strong>Public:</strong> Não (privado)
+                            <br>• <strong>File size limit:</strong> 50MB
+                            <br>• <strong>Allowed MIME types:</strong> application/dxf, text/csv, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+                        </div>
+                    </div>
+                </div>
+                <div class="substep">
+                    <div class="substep-num">2</div>
+                    <div class="substep-content">
+                        <div class="substep-title">Criar bucket de exports</div>
+                        <div class="substep-desc">
+                            Crie outro bucket:
+                            <br>• <strong>Name:</strong> <span style="color:var(--cyan);">construdata-exports</span>
+                            <br>• <strong>Public:</strong> Não
+                            <br>Aqui ficam os Excel/CSV gerados pelo backend.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== VERCEL ==================== -->
+        <div id="vercel"></div>
+
+        <div class="step-section">
+            <div class="step-header" onclick="toggleStep(this)">
+                <div class="step-num step-num-vercel">4</div>
+                <div>
+                    <div class="step-title">VERCEL · DEPLOY DO FRONTEND</div>
+                    <div class="step-sub">React + Vite → Vercel (gratuito)</div>
+                </div>
+                <span class="step-toggle">▼</span>
+            </div>
+            <div class="step-body show">
+                <div class="substep">
+                    <div class="substep-num">1</div>
+                    <div class="substep-content">
+                        <div class="substep-title">Criar conta na Vercel</div>
+                        <div class="substep-desc">
+                            Acesse <strong style="color:var(--acc2);">https://vercel.com</strong> → <strong>"Sign Up"</strong>
+                            <br>Use sua conta <strong>GitHub</strong> para login (facilita o deploy automático).
+                        </div>
+                    </div>
+                </div>
+                <div class="substep">
+                    <div class="substep-num">2</div>
+                    <div class="substep-content">
+                        <div class="substep-title">Importar repositório</div>
+                        <div class="substep-desc">
+                            No dashboard, clique <strong>"Add New..." → "Project"</strong>
+                            <br>Selecione o repositório <strong style="color:var(--cyan);">ConstruData_Project</strong> do GitHub.
+                        </div>
+                    </div>
+                </div>
+                <div class="substep">
+                    <div class="substep-num">3</div>
+                    <div class="substep-content">
+                        <div class="substep-title">Configurar o build</div>
+                        <div class="substep-desc">
+                            Na tela de configuração, ajuste:
+                        </div>
+                    </div>
+                </div>
+
+                <div class="code-block">
+                    <button class="code-copy" onclick="copyCode(this)">COPIAR</button>
+                    <code><span class="comment"># Configurações do projeto na Vercel:</span>
+
+<span class="key">Framework Preset:</span>  <span class="val">Vite</span>
+<span class="key">Root Directory:</span>    <span class="val">frontend</span>        <span class="comment">← IMPORTANTE! Não é a raiz</span>
+<span class="key">Build Command:</span>     <span class="cmd">npm run build</span>
+<span class="key">Output Directory:</span>  <span class="val">dist</span>
+<span class="key">Install Command:</span>   <span class="cmd">npm install</span>
+<span class="key">Node.js Version:</span>   <span class="val">18.x</span></code>
+                </div>
+
+                <div class="info-box info-warn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                    <span><strong>ATENÇÃO:</strong> O <strong>Root Directory</strong> deve ser <span style="color:#fff;">frontend</span>, não a raiz do repositório! O Vercel precisa achar o package.json do React.</span>
+                </div>
+
+                <div class="substep">
+                    <div class="substep-num">4</div>
+                    <div class="substep-content">
+                        <div class="substep-title">Adicionar variáveis de ambiente</div>
+                        <div class="substep-desc">
+                            Antes de clicar Deploy, vá em <strong>"Environment Variables"</strong> e adicione:
+                        </div>
+                    </div>
+                </div>
+
+                <div class="code-block">
+                    <button class="code-copy" onclick="copyCode(this)">COPIAR</button>
+                    <code><span class="key">VITE_SUPABASE_URL</span>=<span class="str">https://xxxxx.supabase.co</span>
+<span class="key">VITE_SUPABASE_ANON_KEY</span>=<span class="str">eyJhbGciOi...</span>
+<span class="key">VITE_API_URL</span>=<span class="str">https://seu-backend.onrender.com</span></code>
+                </div>
+
+                <div class="info-box info-note">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                    <span>No Vite, variáveis de ambiente acessíveis no frontend devem começar com <strong>VITE_</strong>. Use <code style="background:#222;padding:1px 4px;">import.meta.env.VITE_SUPABASE_URL</code> no código.</span>
+                </div>
+
+                <div class="substep">
+                    <div class="substep-num">5</div>
+                    <div class="substep-content">
+                        <div class="substep-title">Deploy!</div>
+                        <div class="substep-desc">
+                            Clique <strong>"Deploy"</strong>. A Vercel vai:
+                            <br>1. Clonar o repo
+                            <br>2. Instalar dependências (<code>npm install</code>)
+                            <br>3. Rodar o build (<code>tsc && vite build</code>)
+                            <br>4. Gerar o URL: <strong style="color:var(--acc2);">construdata-v16.vercel.app</strong>
+                            <br><br>Cada push no GitHub faz deploy automático!
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="step-section">
+            <div class="step-header" onclick="toggleStep(this)">
+                <div class="step-num step-num-vercel">5</div>
+                <div>
+                    <div class="step-title">VERCEL · CONFIGURAR REWRITES (API PROXY)</div>
+                    <div class="step-sub">Redirecionar /api/* para o backend</div>
+                </div>
+                <span class="step-toggle">▼</span>
+            </div>
+            <div class="step-body show">
+                <p>Crie um arquivo <strong style="color:#fff;">vercel.json</strong> na pasta <strong>frontend/</strong> para redirecionar chamadas de API:</p>
+
+                <div class="code-block">
+                    <button class="code-copy" onclick="copyCode(this)">COPIAR</button>
+                    <code>{
+  <span class="key">"rewrites"</span>: [
+    {
+      <span class="key">"source"</span>: <span class="str">"/api/:path*"</span>,
+      <span class="key">"destination"</span>: <span class="str">"https://seu-backend.onrender.com/api/:path*"</span>
+    }
+  ]
+}</code>
+                </div>
+
+                <div class="info-box info-tip">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22,4 12,14.01 9,11.01"/></svg>
+                    <span><strong>ALTERNATIVA:</strong> Se preferir, configure a URL do backend diretamente no <strong>api.ts</strong> do frontend via <code>VITE_API_URL</code>, sem usar rewrites.</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== BACKEND ==================== -->
+        <div id="backend-deploy"></div>
+
+        <div class="step-section">
+            <div class="step-header" onclick="toggleStep(this)">
+                <div class="step-num step-num-config">6</div>
+                <div>
+                    <div class="step-title">BACKEND · DEPLOY NO RENDER (ou Railway)</div>
+                    <div class="step-sub">Flask API na nuvem</div>
+                </div>
+                <span class="step-toggle">▼</span>
+            </div>
+            <div class="step-body show">
+                <p>O backend Flask precisa de um servidor Python. Opções gratuitas: <strong>Render</strong>, <strong>Railway</strong>, ou <strong>Fly.io</strong>.</p>
+
+                <div class="substep">
+                    <div class="substep-num">1</div>
+                    <div class="substep-content">
+                        <div class="substep-title">Preparar o backend para deploy</div>
+                        <div class="substep-desc">
+                            Adicione o <strong>gunicorn</strong> ao requirements.txt e crie um <strong>Procfile</strong>:
+                        </div>
+                    </div>
+                </div>
+
+                <div class="code-block">
+                    <button class="code-copy" onclick="copyCode(this)">COPIAR</button>
+                    <code><span class="comment"># backend/requirements.txt (atualizado para deploy)</span>
+<span class="val">Flask</span>
+<span class="val">pandas</span>
+<span class="val">openpyxl</span>
+<span class="val">gunicorn</span>
+<span class="val">supabase</span>
+<span class="val">python-dotenv</span></code>
+                </div>
+
+                <div class="code-block">
+                    <button class="code-copy" onclick="copyCode(this)">COPIAR</button>
+                    <code><span class="comment"># backend/Procfile</span>
+<span class="key">web:</span> <span class="cmd">gunicorn</span> construdata_backend:app <span class="str">--bind 0.0.0.0:$PORT</span></code>
+                </div>
+
+                <div class="substep">
+                    <div class="substep-num">2</div>
+                    <div class="substep-content">
+                        <div class="substep-title">Render: Criar Web Service</div>
+                        <div class="substep-desc">
+                            Acesse <strong style="color:var(--orange);">https://render.com</strong> → <strong>"New +" → "Web Service"</strong>
+                            <br>• Conecte seu repositório GitHub
+                            <br>• <strong>Root Directory:</strong> <span style="color:var(--cyan);">backend</span>
+                            <br>• <strong>Runtime:</strong> Python 3
+                            <br>• <strong>Build Command:</strong> <code>pip install -r requirements.txt</code>
+                            <br>• <strong>Start Command:</strong> <code>gunicorn construdata_backend:app --bind 0.0.0.0:$PORT</code>
+                            <br>• <strong>Instance:</strong> Free (750h/mês)
+                        </div>
+                    </div>
+                </div>
+
+                <div class="substep">
+                    <div class="substep-num">3</div>
+                    <div class="substep-content">
+                        <div class="substep-title">Variáveis de ambiente no Render</div>
+                        <div class="substep-desc">Vá em Environment → adicione:</div>
+                    </div>
+                </div>
+
+                <div class="code-block">
+                    <button class="code-copy" onclick="copyCode(this)">COPIAR</button>
+                    <code><span class="key">SUPABASE_URL</span>=<span class="str">https://xxxxx.supabase.co</span>
+<span class="key">SUPABASE_SERVICE_KEY</span>=<span class="str">eyJhbGciOi...</span>  <span class="comment"># service_role (secreto!)</span>
+<span class="key">DATABASE_URL</span>=<span class="str">postgresql://postgres:SENHA@db.xxxxx.supabase.co:5432/postgres</span>
+<span class="key">FLASK_ENV</span>=<span class="str">production</span>
+<span class="key">CORS_ORIGINS</span>=<span class="str">https://construdata-v16.vercel.app</span></code>
+                </div>
+
+                <div class="info-box info-warn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                    <span><strong>CORS:</strong> Configure o CORS no Flask para aceitar apenas o domínio do Vercel. No backend, atualize o header <code>Access-Control-Allow-Origin</code> com a URL do seu frontend.</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== ENV VARS ==================== -->
+        <div id="env-vars"></div>
+
+        <div class="step-section">
+            <div class="step-header" onclick="toggleStep(this)">
+                <div class="step-num step-num-config">7</div>
+                <div>
+                    <div class="step-title">VARIÁVEIS DE AMBIENTE · RESUMO</div>
+                    <div class="step-sub">Todas as env vars necessárias por serviço</div>
+                </div>
+                <span class="step-toggle">▼</span>
+            </div>
+            <div class="step-body show">
+                <p><strong>Frontend (Vercel):</strong></p>
+                <table class="env-table">
+                    <thead><tr><th>Variável</th><th>Valor</th><th>Descrição</th></tr></thead>
+                    <tbody>
+                        <tr><td>VITE_SUPABASE_URL</td><td>https://xxx.supabase.co</td><td>URL do projeto Supabase</td></tr>
+                        <tr><td>VITE_SUPABASE_ANON_KEY</td><td>eyJhbG...</td><td>Chave pública (anon)</td></tr>
+                        <tr><td>VITE_API_URL</td><td>https://xxx.onrender.com</td><td>URL do backend</td></tr>
+                    </tbody>
+                </table>
+
+                <p style="margin-top:14px;"><strong>Backend (Render):</strong></p>
+                <table class="env-table">
+                    <thead><tr><th>Variável</th><th>Valor</th><th>Descrição</th></tr></thead>
+                    <tbody>
+                        <tr><td>SUPABASE_URL</td><td>https://xxx.supabase.co</td><td>URL do projeto Supabase</td></tr>
+                        <tr><td>SUPABASE_SERVICE_KEY</td><td>eyJhbG...</td><td>Chave secreta (service_role)</td></tr>
+                        <tr><td>DATABASE_URL</td><td>postgresql://...</td><td>Connection string PostgreSQL</td></tr>
+                        <tr><td>FLASK_ENV</td><td>production</td><td>Modo de produção</td></tr>
+                        <tr><td>CORS_ORIGINS</td><td>https://xxx.vercel.app</td><td>Domínio permitido para CORS</td></tr>
+                    </tbody>
+                </table>
+
+                <div class="info-box info-tip" style="margin-top: 14px;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22,4 12,14.01 9,11.01"/></svg>
+                    <span><strong>LOCAL (.env):</strong> Para desenvolvimento local, crie um <code>.env</code> na raiz com essas variáveis. Nunca faça commit do .env!</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== OPTIONAL: Custom Domain ==================== -->
+        <div class="step-section">
+            <div class="step-header" onclick="toggleStep(this)">
+                <div class="step-num step-num-test">8</div>
+                <div>
+                    <div class="step-title">DOMÍNIO PERSONALIZADO (Opcional)</div>
+                    <div class="step-sub">Configurar construdata.com.br na Vercel</div>
+                </div>
+                <span class="step-toggle">▼</span>
+            </div>
+            <div class="step-body">
+                <div class="substep">
+                    <div class="substep-num">1</div>
+                    <div class="substep-content">
+                        <div class="substep-title">Na Vercel: Settings → Domains</div>
+                        <div class="substep-desc">
+                            Adicione seu domínio (ex: <strong style="color:var(--cyan);">construdata.com.br</strong>).
+                            A Vercel vai mostrar os registros DNS necessários.
+                        </div>
+                    </div>
+                </div>
+                <div class="substep">
+                    <div class="substep-num">2</div>
+                    <div class="substep-content">
+                        <div class="substep-title">No seu provedor DNS</div>
+                        <div class="substep-desc">
+                            Adicione os registros apontados pela Vercel:
+                            <br>• <strong>CNAME:</strong> <code>cname.vercel-dns.com</code>
+                            <br>• Ou <strong>A Record:</strong> <code>76.76.21.21</code>
+                            <br>• Propagação pode levar até 48h (normalmente &lt; 1h).
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== CHECKLIST ==================== -->
+        <div id="checklist"></div>
+
+        <div class="step-section">
+            <div class="step-header" onclick="toggleStep(this)">
+                <div class="step-num step-num-test">✓</div>
+                <div>
+                    <div class="step-title">CHECKLIST FINAL DE DEPLOY</div>
+                    <div class="step-sub">Verifique cada item antes de ir para produção</div>
+                </div>
+                <span class="step-toggle">▼</span>
+            </div>
+            <div class="step-body show">
+                <div class="checklist">
+                    <div class="check-item" onclick="toggleCheck(this)">
+                        <div class="check-box"></div>
+                        <span>Supabase: Projeto criado com região São Paulo</span>
+                    </div>
+                    <div class="check-item" onclick="toggleCheck(this)">
+                        <div class="check-box"></div>
+                        <span>Supabase: 5 tabelas criadas (config, trechos, rdos, ordens_servico, ligacoes_prediais)</span>
+                    </div>
+                    <div class="check-item" onclick="toggleCheck(this)">
+                        <div class="check-box"></div>
+                        <span>Supabase: RLS habilitado em todas as tabelas</span>
+                    </div>
+                    <div class="check-item" onclick="toggleCheck(this)">
+                        <div class="check-box"></div>
+                        <span>Supabase: Buckets de Storage criados (uploads + exports)</span>
+                    </div>
+                    <div class="check-item" onclick="toggleCheck(this)">
+                        <div class="check-box"></div>
+                        <span>Supabase: Credenciais anotadas (URL, anon key, service key)</span>
+                    </div>
+                    <div class="check-item" onclick="toggleCheck(this)">
+                        <div class="check-box"></div>
+                        <span>Vercel: Projeto importado com Root Directory = frontend</span>
+                    </div>
+                    <div class="check-item" onclick="toggleCheck(this)">
+                        <div class="check-box"></div>
+                        <span>Vercel: Variáveis VITE_* configuradas</span>
+                    </div>
+                    <div class="check-item" onclick="toggleCheck(this)">
+                        <div class="check-box"></div>
+                        <span>Vercel: Build rodando sem erros</span>
+                    </div>
+                    <div class="check-item" onclick="toggleCheck(this)">
+                        <div class="check-box"></div>
+                        <span>Vercel: vercel.json com rewrites para /api/*</span>
+                    </div>
+                    <div class="check-item" onclick="toggleCheck(this)">
+                        <div class="check-box"></div>
+                        <span>Render: Backend Flask deploy com gunicorn</span>
+                    </div>
+                    <div class="check-item" onclick="toggleCheck(this)">
+                        <div class="check-box"></div>
+                        <span>Render: Variáveis de ambiente configuradas</span>
+                    </div>
+                    <div class="check-item" onclick="toggleCheck(this)">
+                        <div class="check-box"></div>
+                        <span>CORS: Backend aceita requests do domínio Vercel</span>
+                    </div>
+                    <div class="check-item" onclick="toggleCheck(this)">
+                        <div class="check-box"></div>
+                        <span>Teste: Frontend carrega e conecta ao backend</span>
+                    </div>
+                    <div class="check-item" onclick="toggleCheck(this)">
+                        <div class="check-box"></div>
+                        <span>Teste: Upload de DXF/CSV funciona</span>
+                    </div>
+                    <div class="check-item" onclick="toggleCheck(this)">
+                        <div class="check-box"></div>
+                        <span>Teste: Dados salvam no Supabase (verificar no Table Editor)</span>
+                    </div>
+                    <div class="check-item" onclick="toggleCheck(this)">
+                        <div class="check-box"></div>
+                        <span>.env NÃO está no repositório Git</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FOOTER -->
+        <div style="text-align: center; padding: 30px 0 20px; font-size: 7px; color: #333; letter-spacing: 0.1em;">
+            CONSTRUDATA V16 · HYDRONETWORK HUB · DEPLOY GUIDE · 2026
+        </div>
+
+    </div><!-- /content -->
+</div><!-- /main -->
+
+<script>
+    // Toggle step sections
+    function toggleStep(header) {
+        const body = header.nextElementSibling;
+        const toggle = header.querySelector('.step-toggle');
+        body.classList.toggle('show');
+        toggle.classList.toggle('open');
+    }
+
+    // Toggle checklist items
+    function toggleCheck(item) {
+        item.classList.toggle('done');
+        // Save state to localStorage
+        saveChecklist();
+    }
+
+    // Copy code blocks
+    function copyCode(btn) {
+        const code = btn.parentElement.querySelector('code');
+        const text = code.textContent;
+        navigator.clipboard.writeText(text).then(() => {
+            btn.textContent = 'COPIADO!';
+            btn.style.color = '#4ade80';
+            btn.style.borderColor = '#059669';
+            setTimeout(() => {
+                btn.textContent = 'COPIAR';
+                btn.style.color = '';
+                btn.style.borderColor = '';
+            }, 2000);
+        });
+    }
+
+    // Smooth scroll to section
+    function scrollToSection(id) {
+        const el = document.getElementById(id);
+        if (el) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        // Update active sidebar item
+        document.querySelectorAll('.sb-i').forEach(i => i.classList.remove('act'));
+        event.currentTarget.classList.add('act');
+    }
+
+    // Save/Load checklist state
+    function saveChecklist() {
+        const items = document.querySelectorAll('.check-item');
+        const state = Array.from(items).map(i => i.classList.contains('done'));
+        localStorage.setItem('construdata-deploy-checklist', JSON.stringify(state));
+    }
+
+    function loadChecklist() {
+        const saved = localStorage.getItem('construdata-deploy-checklist');
+        if (saved) {
+            const state = JSON.parse(saved);
+            const items = document.querySelectorAll('.check-item');
+            state.forEach((done, i) => {
+                if (done && items[i]) items[i].classList.add('done');
+            });
+        }
+    }
+
+    loadChecklist();
+</script>
+
+</body>
+</html>
