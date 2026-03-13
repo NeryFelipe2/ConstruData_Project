@@ -739,8 +739,8 @@ const SINAPI=[
 // Substitua SUPABASE_URL e SUPABASE_KEY abaixo OU
 // use o modal "Config DB" para salvar no localStorage
 // ─────────────────────────────────────────────────
-const SUPABASE_URL = "SUPABASE_URL";   // ← substitua aqui
-const SUPABASE_KEY = "SUPABASE_KEY";   // ← substitua aqui
+const SUPABASE_URL = "https://vblfdikfobsirwpdnybw.supabase.co";   // ← substitua aqui
+const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZibGZkaWtmb2JzaXJ3cGRueWJ3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzMzNzAwODIsImV4cCI6MjA4ODk0NjA4Mn0.GOx3HoMh3P2Zzxz8BxNsfQBfXwsNZNQsdVc3nJaqRy4";   // ← substitua aqui
 
 let sbClient = null;
 
@@ -813,8 +813,8 @@ function saveDbConfig() {
 
 function openDbModal() {
   const cfg = JSON.parse(localStorage.getItem("sb_config") || "{}");
-  document.getElementById("sb-url").value = cfg.url || "";
-  document.getElementById("sb-key").value = cfg.key || "";
+  document.getElementById("sb-url").value = cfg.url || SUPABASE_URL || "";
+  document.getElementById("sb-key").value = cfg.key || SUPABASE_KEY || "";
   document.getElementById("db-modal").classList.remove("hidden");
 }
 function closeDbModal() {

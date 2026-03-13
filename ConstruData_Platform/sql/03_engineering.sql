@@ -74,7 +74,7 @@ CREATE TABLE IF NOT EXISTS planning_tasks (
   start_date      DATE        NOT NULL,
   end_date        DATE        NOT NULL,
   du              INTEGER     GENERATED ALWAYS AS
-                  (EXTRACT(EPOCH FROM (end_date::TIMESTAMP - start_date::TIMESTAMP)) / 86400)::INTEGER STORED,
+                  (end_date - start_date) STORED,
   -- Progresso
   progress        NUMERIC(5,2) DEFAULT 0
                   CHECK (progress BETWEEN 0 AND 100),
