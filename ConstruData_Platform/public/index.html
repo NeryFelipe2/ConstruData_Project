@@ -19,6 +19,8 @@
 <script src="https://unpkg.com/leaflet@1.9/dist/leaflet.js"></script>
 <!-- v2.0: shpjs (Shapefile parser) -->
 <script src="https://unpkg.com/shpjs@latest/dist/shp.js"></script>
+<!-- v2.0: Three.js (BIM 3D viewer base) -->
+<script src="https://cdn.jsdelivr.net/npm/three@0.160/build/three.min.js"></script>
 
 <style>
   :root {
@@ -1049,38 +1051,76 @@
 
   <!-- ════════ SECTION: BIM & IFC ════════ -->
   <section id="section-bim" class="section">
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+      <!-- Upload + Status -->
       <div class="card p-4">
         <h3 class="text-xs text-[#64748b] uppercase tracking-wide mb-3"><i class="fa-solid fa-cubes mr-1"></i>Upload IFC</h3>
-        <div class="border-2 border-dashed rounded-xl p-6 text-center cursor-pointer mb-3"
-             style="border-color:var(--border)" onclick="document.getElementById('bim-file').click()">
+        <div class="border-2 border-dashed rounded-xl p-5 text-center cursor-pointer mb-3 transition-all"
+             style="border-color:var(--border)"
+             ondragover="event.preventDefault();this.style.borderColor='var(--blue)'"
+             ondragleave="this.style.borderColor='var(--border)'"
+             ondrop="event.preventDefault();loadIFCFromFile(event.dataTransfer.files[0])"
+             onclick="document.getElementById('bim-file').click()">
           <i class="fa-solid fa-file-import text-2xl text-[#64748b] mb-2 block"></i>
-          <p class="text-xs text-[#64748b]">Clique ou arraste um arquivo .IFC</p>
-          <input type="file" id="bim-file" class="hidden" accept=".ifc" onchange="loadIFC(event)">
+          <p class="text-xs text-[#64748b]">Clique ou arraste um arquivo <b>.IFC</b></p>
+          <input type="file" id="bim-file" class="hidden" accept=".ifc" onchange="loadIFCFromFile(event.target.files[0])">
         </div>
-        <div id="bim-status" class="text-xs text-[#64748b]">Nenhum arquivo carregado.</div>
-        <button onclick="exportIFCcsv()" class="btn btn-ghost text-xs w-full mt-3"><i class="fa-solid fa-file-csv mr-1"></i>Exportar CSV (LOD 500)</button>
+        <div id="bim-status" class="text-xs text-[#64748b] mb-3">Nenhum arquivo carregado.</div>
+        <!-- Estatísticas rápidas -->
+        <div id="bim-stats" class="hidden space-y-1 text-xs mb-3 p-2 rounded" style="background:var(--card2)">
+          <div class="flex justify-between"><span class="text-[#64748b]">Tubulações IFC</span><span id="bim-s-pipes" class="font-bold text-[#3b82f6]">0</span></div>
+          <div class="flex justify-between"><span class="text-[#64748b]">Paredes</span><span id="bim-s-walls" class="font-bold">0</span></div>
+          <div class="flex justify-between"><span class="text-[#64748b]">Lajes</span><span id="bim-s-slabs" class="font-bold">0</span></div>
+          <div class="flex justify-between"><span class="text-[#64748b]">Total Entidades</span><span id="bim-total-el" class="font-bold text-[#22c55e]">0</span></div>
+        </div>
+        <div class="flex gap-2">
+          <button onclick="exportIFCcsv()" class="btn btn-ghost text-xs flex-1"><i class="fa-solid fa-file-csv mr-1"></i>CSV LOD500</button>
+          <button onclick="bimResetView()" class="btn btn-ghost text-xs"><i class="fa-solid fa-arrows-rotate"></i></button>
+        </div>
       </div>
+
+      <!-- Elementos por Tipo -->
       <div class="card p-4">
         <h3 class="text-xs text-[#64748b] uppercase tracking-wide mb-3">Elementos por Tipo</h3>
-        <div id="bim-types-list" class="space-y-1 max-h-72 overflow-y-auto">
+        <div id="bim-types-list" class="space-y-1 max-h-80 overflow-y-auto">
           <p class="text-xs text-[#64748b]">Faça o upload de um arquivo IFC.</p>
         </div>
-        <div class="mt-3 text-xs text-[#64748b]">Total: <span id="bim-total-el" class="font-bold text-[#e2e8f0]">0</span> elementos</div>
+      </div>
+
+      <!-- Viewer 3D Three.js -->
+      <div class="card p-0 overflow-hidden" style="min-height:320px">
+        <div class="px-3 py-2 border-b flex items-center justify-between" style="border-color:var(--border)">
+          <h3 class="text-xs text-[#64748b] uppercase tracking-wide">Viewer 3D</h3>
+          <div class="flex gap-2 text-xs text-[#64748b]">
+            <button onclick="bimViewMode('wire')" class="hover:text-white" title="Wireframe"><i class="fa-solid fa-border-all"></i></button>
+            <button onclick="bimViewMode('solid')" class="hover:text-white" title="Sólido"><i class="fa-solid fa-cube"></i></button>
+            <button onclick="bimResetView()" class="hover:text-white" title="Reset câmera"><i class="fa-solid fa-arrows-rotate"></i></button>
+          </div>
+        </div>
+        <canvas id="bim-canvas" style="width:100%;height:280px;display:block;background:#020408;cursor:grab"></canvas>
+        <p id="bim-canvas-hint" class="text-center text-xs text-[#475569] py-2">Carregue um IFC para visualizar a geometria</p>
       </div>
     </div>
+
+    <!-- Lista de Elementos -->
     <div class="card p-4">
       <div class="flex items-center justify-between mb-3">
         <h3 class="text-xs text-[#64748b] uppercase tracking-wide">Lista de Elementos</h3>
-        <input class="inp text-xs w-40" id="bim-filter" placeholder="Filtrar por tipo..." oninput="filterBIM(this.value)">
+        <div class="flex gap-2">
+          <select class="inp text-xs w-40" id="bim-type-filter" onchange="filterBIM(document.getElementById('bim-filter').value)">
+            <option value="">Todos os tipos</option>
+          </select>
+          <input class="inp text-xs w-40" id="bim-filter" placeholder="Buscar nome..." oninput="filterBIM(this.value)">
+        </div>
       </div>
       <div class="overflow-x-auto max-h-80 overflow-y-auto">
         <table class="tbl text-xs"><thead><tr>
-          <th>#</th><th>GUID</th><th>Tipo IFC</th><th>Nome</th><th>LOD</th>
+          <th>#</th><th>Seq</th><th>Tipo IFC</th><th>Nome</th><th>LOD</th>
         </tr></thead>
         <tbody id="bim-tbody"><tr><td colspan="5" class="text-center text-[#64748b] py-4">Carregue um arquivo IFC</td></tr></tbody>
         </table>
       </div>
+      <div class="mt-2 text-xs text-[#64748b]">Exibindo <span id="bim-list-count">0</span> de <span id="bim-list-total">0</span> elementos</div>
     </div>
   </section>
 
@@ -1814,10 +1854,12 @@ function calcAllTrechos(){
     const A=((theta-Math.sin(theta))/8)*D*D,P=theta/2*D,Rh=A/P;
     const V=(1/n)*Math.pow(Rh,2/3)*Math.pow(I,.5);
     const Q=V*A*1000;
-    const ok=V>=0.65&&V<=5&&I*100>=0.5;
+    const tau=9810*Rh*I;
+    const ok=V>=0.65&&V<=5&&I*100>=0.5&&tau>=1.0;
     return `<tr><td class="font-mono text-[#1d6fce]">${t.id}</td>
       <td class="text-right ${ok?"text-green-400":"text-red-400"}">${V.toFixed(3)}</td>
       <td class="text-right">${Q.toFixed(1)}</td>
+      <td class="text-right ${tau>=1.0?"text-green-400":"text-red-400"}">${tau.toFixed(2)}</td>
       <td class="text-center">${ok?'<span class="badge badge-baixo">OK</span>':'<span class="badge badge-critico">NOK</span>'}</td></tr>`;
   }).join("");
 }
@@ -2998,12 +3040,13 @@ function lpsRender() {
 }
 
 // ═══════════════════════════════════════════════════
-// v2.0 — BIM & IFC (client-side parse)
+// v2.0 — BIM & IFC (client-side parse + Three.js viewer)
 // ═══════════════════════════════════════════════════
 let bimElements = [];
+let bimScene = null, bimCamera = null, bimRenderer = null, bimAnimId = null;
+let bimWireMode = false;
 
-function loadIFC(event) {
-  const file = event.target.files[0];
+function loadIFCFromFile(file) {
   if (!file) return;
   document.getElementById('bim-status').innerHTML = '<i class="fa-solid fa-circle-notch fa-spin mr-1"></i>Parseando IFC...';
   const reader = new FileReader();
@@ -3011,52 +3054,209 @@ function loadIFC(event) {
     const text = e.target.result;
     const types = {};
     bimElements = [];
-    // Parse IFC entities (basic regex approach)
     const lines = text.split('\n');
     lines.forEach(line => {
-      const m = line.match(/#(\d+)\s*=\s*(IFC\w+)\s*\(/);
+      const m = line.match(/#(\d+)\s*=\s*(IFC\w+)\s*\(/i);
       if (m) {
         const [, id, type] = m;
-        types[type] = (types[type] || 0) + 1;
-        const nameMatch = line.match(/'([^']{3,60})'/);
+        const tu = type.toUpperCase();
+        types[tu] = (types[tu] || 0) + 1;
+        const nameMatch = line.match(/'([^']{2,60})'/);
         const name = nameMatch ? nameMatch[1] : '—';
-        bimElements.push({ seq: id, type, name, guid: `${id.slice(0, 4)}-${id.slice(0, 4)}` });
+        bimElements.push({ seq: id, type: tu, name, lod: 'LOD300' });
       }
     });
     const total = bimElements.length;
-    document.getElementById('bim-status').innerHTML = `<span class="text-[#22c55e]">✓ ${file.name} — ${total} entidades encontradas</span>`;
+    document.getElementById('bim-status').innerHTML =
+      `<span class="text-[#22c55e]">✓ ${file.name} — ${total.toLocaleString('pt-BR')} entidades</span>`;
     document.getElementById('bim-total-el').textContent = total.toLocaleString('pt-BR');
+
+    // Quick stats
+    const statsEl = document.getElementById('bim-stats');
+    if (statsEl) {
+      statsEl.classList.remove('hidden');
+      document.getElementById('bim-s-pipes').textContent = (types['IFCPIPESEGMENT'] || 0) + (types['IFCFLOWSEGMENT'] || 0);
+      document.getElementById('bim-s-walls').textContent = types['IFCWALL'] || 0;
+      document.getElementById('bim-s-slabs').textContent = types['IFCSLAB'] || 0;
+    }
+
     // Types list
     const sorted = Object.entries(types).sort((a, b) => b[1] - a[1]).slice(0, 30);
     document.getElementById('bim-types-list').innerHTML = sorted.map(([t, n]) =>
-      `<div class="ifc-type-row"><span class="text-xs font-mono text-[#3b82f6]">${t}</span><span class="text-xs font-bold">${n.toLocaleString('pt-BR')}</span></div>`
+      `<div class="ifc-type-row"><span class="text-xs font-mono text-[#3b82f6]">${t}</span>
+       <span class="text-xs font-bold">${n.toLocaleString('pt-BR')}</span></div>`
     ).join('');
+
+    // Populate type filter dropdown
+    const sel = document.getElementById('bim-type-filter');
+    if (sel) {
+      sel.innerHTML = '<option value="">Todos os tipos</option>' +
+        sorted.map(([t]) => `<option value="${t}">${t}</option>`).join('');
+    }
+
     filterBIM('');
-    if (sbClient) {
-      sbClient.from('ifc_models').insert([{ file_name: file.name, elementos_count: total, parsed_data: { types } }]);
+    bimBuild3D(types);
+
+    if (typeof sbClient !== 'undefined' && sbClient) {
+      sbClient.from('ifc_models').insert([{ file_name: file.name, elementos_count: total, parsed_data: { types } }]).then(() => {});
     }
   };
   reader.readAsText(file);
 }
 
+// alias for backwards compat
+function loadIFC(event) { loadIFCFromFile(event && event.target ? event.target.files[0] : event); }
+
 function filterBIM(q) {
-  const filtered = q ? bimElements.filter(e => e.type.toLowerCase().includes(q.toLowerCase()) || e.name.toLowerCase().includes(q.toLowerCase())) : bimElements;
+  const typeFilter = (document.getElementById('bim-type-filter') || {}).value || '';
+  let filtered = bimElements;
+  if (typeFilter) filtered = filtered.filter(e => e.type === typeFilter);
+  if (q) {
+    const ql = q.toLowerCase();
+    filtered = filtered.filter(e => e.type.toLowerCase().includes(ql) || e.name.toLowerCase().includes(ql));
+  }
+  const total = filtered.length;
   const slice = filtered.slice(0, 200);
-  document.getElementById('bim-tbody').innerHTML = slice.map((e, i) =>
-    `<tr><td class="text-[#64748b]">${i + 1}</td><td class="font-mono text-xs text-[#64748b]">#${e.seq}</td>
-     <td class="text-[#3b82f6]">${e.type}</td><td>${e.name.slice(0, 40)}</td><td class="text-[#22c55e]">LOD300</td></tr>`
+  const countEl = document.getElementById('bim-list-count');
+  const totalEl = document.getElementById('bim-list-total');
+  if (countEl) countEl.textContent = slice.length.toLocaleString('pt-BR');
+  if (totalEl) totalEl.textContent = total.toLocaleString('pt-BR');
+  document.getElementById('bim-tbody').innerHTML = slice.map((el, i) =>
+    `<tr>
+      <td class="text-[#64748b]">${i + 1}</td>
+      <td class="font-mono text-xs text-[#64748b]">#${el.seq}</td>
+      <td class="text-[#3b82f6]">${el.type}</td>
+      <td class="max-w-[120px] truncate" title="${el.name}">${el.name.slice(0, 40)}</td>
+      <td class="text-[#22c55e]">LOD300</td>
+    </tr>`
   ).join('') || '<tr><td colspan="5" class="text-center text-[#64748b] py-4">Nenhum elemento encontrado</td></tr>';
 }
 
 function exportIFCcsv() {
   if (!bimElements.length) { notify('Carregue um arquivo IFC primeiro', 'warn'); return; }
   const rows = [['#', 'Seq', 'Tipo IFC', 'Nome', 'LOD']];
-  bimElements.forEach((e, i) => rows.push([i + 1, e.seq, e.type, e.name, 'LOD300']));
+  bimElements.forEach((e, i) => rows.push([i + 1, e.seq, e.type, `"${e.name}"`, 'LOD300']));
   const csv = rows.map(r => r.join(',')).join('\n');
-  const blob = new Blob([csv], { type: 'text/csv' });
+  const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8' });
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
   a.download = 'ifc_elementos_LOD500.csv'; a.click();
-  notify('CSV exportado!', 'success');
+  notify('CSV LOD500 exportado!', 'success');
+}
+
+// ── Three.js BIM Viewer ──────────────────────────────
+function bimBuild3D(types) {
+  if (typeof THREE === 'undefined') return;
+  const canvas = document.getElementById('bim-canvas');
+  if (!canvas) return;
+  const hint = document.getElementById('bim-canvas-hint');
+  if (hint) hint.style.display = 'none';
+
+  // Destroy previous renderer
+  if (bimAnimId) { cancelAnimationFrame(bimAnimId); bimAnimId = null; }
+  if (bimRenderer) { bimRenderer.dispose(); }
+
+  const W = canvas.clientWidth || 600, H = 280;
+  canvas.width = W; canvas.height = H;
+
+  bimScene = new THREE.Scene();
+  bimScene.background = new THREE.Color(0x020408);
+  bimCamera = new THREE.PerspectiveCamera(45, W / H, 0.1, 1000);
+  bimCamera.position.set(8, 6, 10);
+  bimCamera.lookAt(0, 0, 0);
+
+  bimRenderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+  bimRenderer.setSize(W, H);
+  bimRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+  // Lights
+  bimScene.add(new THREE.AmbientLight(0xffffff, 0.6));
+  const dir = new THREE.DirectionalLight(0x3b82f6, 1.2);
+  dir.position.set(5, 10, 7);
+  bimScene.add(dir);
+
+  // Grid
+  bimScene.add(new THREE.GridHelper(20, 20, 0x1e293b, 0x1e293b));
+
+  // Build boxes from type counts
+  const TYPE_COLORS = {
+    IFCWALL: 0x64748b, IFCSLAB: 0x475569, IFCCOLUMN: 0x94a3b8,
+    IFCBEAM: 0x7c3aed, IFCPIPESEGMENT: 0x3b82f6, IFCPIPEFITTING: 0x60a5fa,
+    IFCFLOWSEGMENT: 0x2563eb, IFCSITE: 0x22c55e, IFCDOOR: 0xf59e0b,
+    IFCWINDOW: 0x06b6d4, IFCSPACE: 0x0f172a,
+  };
+  const DEFAULT_COLOR = 0x334155;
+  const GEOM_MAP = {
+    IFCWALL: [2.5, 2.5, 0.2], IFCSLAB: [3, 0.2, 3], IFCCOLUMN: [0.3, 3, 0.3],
+    IFCBEAM: [3, 0.3, 0.3], IFCPIPESEGMENT: [0.2, 0.2, 3], IFCPIPEFITTING: [0.3, 0.3, 0.3],
+    IFCFLOWSEGMENT: [0.2, 0.2, 2], IFCDOOR: [0.9, 2.1, 0.1], IFCWINDOW: [1, 1, 0.1],
+  };
+
+  let ix = 0;
+  Object.entries(types).sort((a, b) => b[1] - a[1]).slice(0, 20).forEach(([t, count]) => {
+    const dims = GEOM_MAP[t] || [0.5, 0.5, 0.5];
+    const geo = new THREE.BoxGeometry(...dims);
+    const color = TYPE_COLORS[t] || DEFAULT_COLOR;
+    const mat = bimWireMode
+      ? new THREE.MeshBasicMaterial({ color, wireframe: true })
+      : new THREE.MeshPhongMaterial({ color, transparent: true, opacity: 0.88 });
+    // Place up to 5 instances per type
+    const n = Math.min(count, 5);
+    for (let k = 0; k < n; k++) {
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.position.set(
+        (ix % 8) * 2.5 - 8,
+        dims[1] / 2,
+        Math.floor(ix / 8) * 2.5 - 4
+      );
+      bimScene.add(mesh);
+      ix++;
+    }
+  });
+
+  // Orbit (simple mouse drag)
+  let isDragging = false, lastX = 0, lastY = 0, theta = 0, phi = 0.5, radius = 16;
+  canvas.addEventListener('mousedown', ev => { isDragging = true; lastX = ev.clientX; lastY = ev.clientY; });
+  window.addEventListener('mouseup', () => { isDragging = false; });
+  canvas.addEventListener('mousemove', ev => {
+    if (!isDragging) return;
+    theta -= (ev.clientX - lastX) * 0.01;
+    phi = Math.max(0.1, Math.min(Math.PI / 2, phi - (ev.clientY - lastY) * 0.01));
+    lastX = ev.clientX; lastY = ev.clientY;
+  });
+  canvas.addEventListener('wheel', ev => {
+    radius = Math.max(4, Math.min(40, radius + ev.deltaY * 0.02));
+    ev.preventDefault();
+  }, { passive: false });
+
+  function animate() {
+    bimAnimId = requestAnimationFrame(animate);
+    bimCamera.position.set(
+      radius * Math.sin(theta) * Math.cos(phi),
+      radius * Math.sin(phi),
+      radius * Math.cos(theta) * Math.cos(phi)
+    );
+    bimCamera.lookAt(0, 1, 0);
+    bimRenderer.render(bimScene, bimCamera);
+  }
+  animate();
+}
+
+function bimResetView() {
+  if (!bimCamera) return;
+  bimCamera.position.set(8, 6, 10);
+  bimCamera.lookAt(0, 0, 0);
+  notify('Vista resetada', 'info');
+}
+
+function bimViewMode(mode) {
+  bimWireMode = mode === 'wire';
+  if (!bimScene) return;
+  bimScene.traverse(obj => {
+    if (obj.isMesh) {
+      obj.material.wireframe = bimWireMode;
+    }
+  });
+  notify(bimWireMode ? 'Modo wireframe' : 'Modo sólido', 'info');
 }
 
 // ═══════════════════════════════════════════════════
