@@ -1,0 +1,27 @@
+PRO_SANE
+R24.2
+TIT-CAD=AutoCAD 2023
+###General
+@ACAD
++C:\PRO_SANE;C:\PRO_SANE\DCL;C:\PRO_SANE\ARX\R24;
+@TemplatePath
+-C:\PRO_SANE\Template
+@QnewTemplate
+-C:\PRO_SANE\Template\Default-m.DWT
+#NoStartUpDialog
+1
+#ShowProxyDialog
+0
+#DBLCLKEDIT
+0
+#WSAUTOSAVE
+1
+###Dialogs\OpenSaveAnavDialogs
+@InitialDirectory
+-C:\PRJ_SANE\
+###Variables
+@SECURELOAD
+-0
+@TRUSTEDPATHS
++C:\PRO_SANE;C:\PRO_SANE\DCL;C:\PRO_SANE\ARX\R24;C:\PRO_SANE\ARX\R24x64;
+%%%FIM

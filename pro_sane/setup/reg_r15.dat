@@ -1,0 +1,17 @@
+PRO_SANE
+R15.0
+###General
+@ACAD
++C:\PRO_SANE;C:\PRO_SANE\DCL;C:\PRO_SANE\ARX\R15;
+@TemplatePath
+-C:\PRO_SANE\Template
+@QnewTemplate
+-C:\PRO_SANE\Template\Default-m.DWT
+#NoStartUpDialog
+1
+#ShowProxyDialog
+0
+###Dialogs\OpenSaveAnavDialogs
+@InitialDirectory
+-C:\PRJ_SANE\
+%%%FIM

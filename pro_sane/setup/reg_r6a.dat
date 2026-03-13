@@ -1,0 +1,23 @@
+PRO_SANE
+22.
+TIT-CAD=ARES Commander 2023
+REG-LM1=Graebert GmbH
+REG-LM2=ARES Commander 2023
+PATH_PF=Graebert GmbH\ARES Commander 2023\BIN\
+PATH_AD=ARES Commander Edition x64
+PROF_AD=__unnamed profile__
+EXE_CAD=ARESC.EXE
+<=FIM-VAR
+@name
+-PRO_SANE
+@support_paths
++C:\PRO_SANE;C:\PRO_SANE\DCL;C:\PRO_SANE\ARX\R6Ax64;
+@template_dwg_path
+-C:\PRO_SANE\TEMPLATE\
+@fctemplate
+-C:\PRO_SANE\Template\Default-cm.dwt
+#dblclkedit
+0
+#menubarXX
+1
+%%%FIM

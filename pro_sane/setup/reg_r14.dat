@@ -1,0 +1,14 @@
+PRO_SANE
+R14.0
+###General
+@ACAD
++C:\PRO_SANE;C:\PRO_SANE\DCL;C:\PRO_SANE\ARX\R14;
+@TemplatePath
+-C:\PRO_SANE
+@QnewTemplate
+-C:\PRO_SANE\ACAD.DWT
+#NoStartUpDialog
+1
+#ShowProxyDialog
+0
+%%%FIM

@@ -1,0 +1,108 @@
+Instação dos Softwares ProHidráulica e/ou ProElétrica para REDE
+
+1.  Conectar o HARDLOCK em um dos computadores que fazem parte da REDE.
+    Aconselha-se conectar o HardLock num computador que não esteja
+    muito sobrecarregado.
+
+2.  Criar uma pasta local no computador escolhido para conectar o
+    HardLock e descompactar o arquivo PLUG_SERV.EXE nesta pasta.
+    
+3.  Criar uma segunda pasta local no computador escolhido para
+    conectar o HardLock e compartilhar esta pasta na REDE com
+    acesso completo (poder ler, gravar, modificar e apagar).
+
+4.  Editar o arquivo PSERV.INI que se encontra na pasta criada
+    no item 2 e alterar o campo "DirCompart=" para a pasta criada
+    no item 3.
+    
+    Ex.: Se a pasta criada no item 3 foi: C:\PSERV1
+    
+         Alterar a linha do arquivo de:
+         
+         DirCompart=C:\temp\
+         
+         Para:
+         
+         DirCompart=C:\PSERV1\
+    
+5.  Instalar os Softwares ProHidráulica e/ou ProElétrica nos
+    computadores da rede em que desejar executar o(s) programa(s).
+
+6.  Em cada computador que for instalado o Software, editar o
+    arquivo ACAD.INI que se encontra na pasta: \PRO_ELET\ (para o
+    ProElétrica) ou na pasta: \PROHIDRO\ (para o ProHidráulica) e
+    alterar o campo "DirCompart=" para a localização na REDE da
+    pasta (compartilhada) criada no item 3. Se a pasta na rede foi
+    mapeada como uma unidade de rede a localização será do tipo:
+       S:\
+    e se a pasta na rede não foi mapeada, será do tipo:
+       \\SERVIDOR\C\PSERV1\
+    
+    Ex.1: Se a pasta compartilhada (criada no item 3) for:
+          S:\
+    
+          Alterar a linha do arquivo de:
+         
+          DirCompart=C:\TEMP\
+         
+          Para:
+         
+          DirCompart=S:\
+    
+    Ex.2: Se a pasta compartilhada (criada no item 3) for: 
+          \\SERVIDOR\C\PSERV1\
+          
+          Alterar a linha do arquivo de:
+         
+          DirCompart=C:\TEMP\
+         
+          Para:
+         
+          DirCompart=\\SERVIDOR\C\PSERV1\
+    
+    Após alterar o arquivo ACAD.INI, este deve ser copiado para
+    a pasta do AutoCAD (onde se encontra o arquivo ACAD.EXE)
+    geralmente esta pasta é igual a uma das seguintes:
+    C:\ARQUIVOS DE PROGRAMAS\AUTOCAD R14\
+    C:\ARQUIVOS DE PROGRAMAS\ACAD2000\
+    C:\ARQUIVOS DE PROGRAMAS\AUTOCAD 2000i\
+    C:\ARQUIVOS DE PROGRAMAS\AUTOCAD 2002\
+    C:\ARQUIVOS DE PROGRAMAS\AUTOCAD 2002Brs\
+
+    Criar uma cópia do arquivo ACAD.INI com o nome PIC4531.INI e
+    copiá-lo para as pastas abaixo:
+    Para o ProElétrica
+     C:\PRO_ELET\R14\PIC4531.INI
+     C:\PRO_ELET\R15\PIC4531.INI
+     C:\PRO_ELET\R16\PIC4531.INI
+     C:\PRO_ELET\R17\PIC4531.INI
+     C:\PRO_ELET\R18\PIC4531.INI
+     C:\PRO_ELET\R17x64\PIC4531.INI
+     C:\PRO_ELET\R18x64\PIC4531.INI
+    Para o ProHidráulica
+     C:\PROHIDRO\R14\PIC4531.INI
+     C:\PROHIDRO\R15\PIC4531.INI
+     C:\PROHIDRO\R16\PIC4531.INI
+     C:\PROHIDRO\R17\PIC4531.INI
+     C:\PROHIDRO\R18\PIC4531.INI
+     C:\PROHIDRO\R17x64\PIC4531.INI
+     C:\PROHIDRO\R18x64\PIC4531.INI
+    
+
+7.  No computador escolhido para conectar o HardLock, criar um
+    atalho do programa PSERV32.EXE em [Iniciar/Programas/Iniciar]
+    de forma que o PSERV32.EXE seja executado toda vez que o
+    Windows for iniciado. O programa PSERV32.EXE se encontra na
+    pasta criada no item 2.
+
+8.  No computador escolhido para conectar o HardLock, execute o
+    programa SetupProteq.EXE (ele se encontra na pasta criada
+    no item 2) vá teclando enter até que o computador seja
+    reiniciado.
+
+9.  Agora se o programa PSERV32.EXE estiver sendo executado no
+    computador com o HardLock, todas as máquinas da rede podem
+    rodar os softwares ProElétrica e/ou ProHidráulica.
+
+10. Para maiores esclarecimentos ou dúvidas, entre em contato com
+    o suporte técnico da MULTIPLUS.

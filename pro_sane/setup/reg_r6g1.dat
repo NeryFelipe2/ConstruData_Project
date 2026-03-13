@@ -1,0 +1,29 @@
+PRO_SANE
+Gstarsoft\GstarCAD\R24
+TIT-CAD=GstarCAD 2024
+###General
+@GCAD
++C:\PRO_SANE;C:\PRO_SANE\DCL;C:\PRO_SANE\ARX\R6G;
+@TemplatePath
+-C:\PRO_SANE\Template
+@QnewTemplate
+-C:\PRO_SANE\Template\Default-m.DWT
+#NoStartUpDialog
+1
+#ShowProxyDialog
+0
+#WSAUTOSAVE
+1
+###Config
+#ACADLSPASDOC
+1
+#DBLCLKEDIT
+0
+#WSAUTOSAVE
+1
+###Dialogs\Select Files
+@InitialDirectory
+-C:\PRJ_SANE\DIR_DWG.DWG
+#InitialFilterIndex
+0
+%%%FIM

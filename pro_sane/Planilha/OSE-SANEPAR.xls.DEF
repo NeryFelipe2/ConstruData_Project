@@ -1,0 +1,9 @@
+***Arquivo de dados
+"C:\\pro_sane\\Planilha\\OSE-SANEPAR.xlsx" 
+"6" 
+("Nome do Poço\tColuna A" "Distância (Parcial)\tColuna B" "CT - Cota do terreno\tColuna C" "I - Declividade do trecho\tColuna D" "GI - Cota da Geratriz inferior int.tubo\tColuna E" "G - Altura do Gabarito ou comp.da Cruzeta\tColuna F" "DIE - Diâmetro interno + espessura do tubo\tColuna G" "GS - Cota da Geratriz superior ext.tubo\tColuna H" "CR - Cota da Régua\tColuna I" "PGI - Profundidade da Geratriz Inferior do Tubo\tColuna J" "HR - Altura do Recobrimento\tColuna K" "AR - Altura entre piquete e a Régua\tColuna L" "=B#*SE(G#<0.7;0.7;G#+0.08)*SE(J#<1;J#;1)\tColuna M" "=B#*SE(G#<0.7;0.7;G#+0.08)*SE(J#>1;SE(J#<2;...\tColuna N" "=B#*SE(G#<0.7;0.7;G#+0.08)*SE(J#>2;SE(J#<3;...\tColuna O" "=B#*SE(G#<0.7;0.7;G#+0.08)*SE(J#>3;SE(J#<4;...\tColuna P" "=B#*SE(G#<0.7;0.7;G#+0.08)*SE(J#>4;J#-4;0)\tColuna Q" )
+((13 "A" )(3 "B" )(5 "C" )(8 "D" )(6 "E" )(10 "F" )(21 "G" "" )(15 "H" )(7 "I" )(18 "J" )(16 "K" )(17 "L" )(19 "M" "=B#*SE(G#<0.7;0.7;G#+0.08)*SE(J#<1;J#;1)" )(19 "N" "=B#*SE(G#<0.7;0.7;G#+0.08)*SE(J#>1;SE(J#<2;J#-1;1);0)" )(19 "O" "=B#*SE(G#<0.7;0.7;G#+0.08)*SE(J#>2;SE(J#<3;J#-2;1);0)" )(19 "P" "=B#*SE(G#<0.7;0.7;G#+0.08)*SE(J#>3;SE(J#<4;J#-3;1);0)" )(19 "Q" "=B#*SE(G#<0.7;0.7;G#+0.08)*SE(J#>4;J#-4;0)" ))
+"17" 
+"2" 
+"0" 
+#

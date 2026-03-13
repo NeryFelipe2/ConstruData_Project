@@ -1,0 +1,47 @@
+//
+//      AutoCAD menu file - C:\PRO_SANE\PRO_SANE.mns
+//
+
+***MENUGROUP=PRO_SANE
+
+***TOOLBARS
+**TB_PRO_SANE
+**PRO_SANE
+               [_Toolbar("Pro-Saneamento", _Top, _Show, 1, 0, 1)]
+ID_PHPRJ       [_Button("Projeto", "phprj1.bmp", "phprj2.bmp")]^C^C(if(not c:conf_ph)(if(not carrega)(progn(setq *L_CONT_SCR*(list(strcat "(carrega "(chr 34)"cfger_ph"(chr 34)")")))(inicia_carga))(carrega "cfger_ph")));(if(not STARTUP_PIC)(carrega "conf_ph"));(STARTUP_PIC);conf_ph 
+ID_PHCFG       [_Button("Configuração", "phcfg1.bmp", "phcfg2.bmp")]^C^C(if(not C:AUX_DES_PH)(if(not carrega)(progn(setq *L_CONT_SCR*(list(strcat "(carrega "(chr 34)"cfger_ph"(chr 34)")")))(inicia_carga))(carrega "cfger_ph")));AUX_DES_PH 
+               [--]
+ID_PHCNX       [_Button("Inserir Pontos", "phcnx1.bmp", "phcnx2.bmp")]^C^C(if(not c:ins_cnx)(if(not carrega)(progn(setq *L_CONT_SCR*(list(strcat "(carrega "(chr 34)"ins_cnx"(chr 34)")")))(inicia_carga))(carrega "ins_cnx")));ins_cnx 
+ID_PHTUB       [_Button("Inserir Tubos", "phtub1.bmp", "phtub2.bmp")]^C^C(if(not c:ins_tub)(if(not carrega)(progn(setq *L_CONT_SCR*(list(strcat "(carrega "(chr 34)"ins_tub"(chr 34)")")))(inicia_carga))(carrega "ins_tub")));ins_tub 
+ID_PHTCA       [_Button("Tubos e Caixas Agrupadas", "phtca1.bmp", "phtca2.bmp")]^C^C(if(not c:ins_cjt)(if(not carrega)(progn(setq *L_CONT_SCR*(list(strcat "(carrega "(chr 34)"ins_cjt"(chr 34)")")))(inicia_carga))(carrega "ins_cjt")));ins_cjt 
+ID_PHPTC       [_Button("Propriedades de Tubos e Conexões", "phptc1.bmp", "phptc2.bmp")]^C^C(if(not c:prop_tc_ph)(if(not carrega)(progn(setq *L_CONT_SCR*(list(strcat "(carrega "(chr 34)"util_ph"(chr 34)")")))(inicia_carga))(carrega "util_ph")));prop_tc_ph 
+ID_PHETB       [_Button("Especificação da Tubulação", "phetb1.bmp", "phetb2.bmp")]^C^C(if(not c:espec_tb_ph)(if(not carrega)(progn(setq *L_CONT_SCR*(list(strcat "(carrega "(chr 34)"espec_ph"(chr 34)")")))(inicia_carga))(carrega "espec_ph")));espec_tb_ph 
+ID_PHLEG       [_Button("Identificação e Legenda", "phleg1.bmp", "phleg2.bmp")]^C^C(if(not c:espec_legenda_ph)(if(not carrega)(progn(setq *L_CONT_SCR*(list(strcat "(carrega "(chr 34)"espec_ph"(chr 34)")")))(inicia_carga))(carrega "espec_ph")));espec_legenda_ph 
+ID_PHLST       [_Button("Listar Material Utilizado", "phlst1.bmp", "phlst2.bmp")]^C^C(if(not c:lst_mat)(if(not carrega)(progn(setq *L_CONT_SCR*(list(strcat "(carrega "(chr 34)"lst_mat"(chr 34)")")))(inicia_carga))(carrega "lst_mat")));lst_mat 
+ID_PHUTL       [_Button("Utilitários gerais", "phutl1.bmp", "phutl2.bmp")]^C^C(if(not c:util_ph)(if(not carrega)(progn(setq *L_CONT_SCR*(list(strcat "(carrega "(chr 34)"util_ph"(chr 34)")")))(inicia_carga))(carrega "util_ph")));util_ph 
+ID_PHPLB       [_Button("Planta Baixa", "phplb1.bmp", "phplb2.bmp")]^C^C(if(not c:pl_baixa)(if(not carrega)(progn(setq *L_CONT_SCR*(list(strcat "(carrega "(chr 34)"pl_baixa"(chr 34)")")))(inicia_carga))(carrega "pl_baixa")));pl_baixa 
+ID_PHWIZ       [_Button("Assistente de Projeto", "phwiz1.bmp", "phwiz2.bmp")]^C^C(if(not c:wizard_ph)(if(not carrega)(progn(setq *L_CONT_SCR*(list(strcat "(carrega "(chr 34)"wz_ph"(chr 34)")")))(inicia_carga))(carrega "wz_ph")));wizard_ph 
+ID_PHCLC       [_Button("Dimensionamento", "phclc1.bmp", "phclc2.bmp")]^C^C(if(not c:dimen_ph)(if(not carrega)(progn(setq *L_CONT_SCR*(list(strcat "(carrega "(chr 34)"dimen_ph"(chr 34)")")))(inicia_carga))(carrega "dimen_ph")));dimen_ph 
+ID_PICBIM      [_Button("Exportar BIM IFC", "picbim1.bmp", "picbim2.bmp")]^C^C(if(not c:bim_pic)(if(not carrega)(progn(setq *L_CONT_SCR*(list(strcat "(carrega "(chr 34)"bim_pic"(chr 34)")")))(inicia_carga))(carrega "bim_pic")));bim_pic 
+
+***HELPSTRINGS
+ID_PHPRJ       [Diálogo para gerenciamento de projetos]
+ID_PHCLC       [Dimensionamento da Tubulação]
+ID_PHCNX       [Insere Pontos]
+ID_PHLST       [Lista os Materiais Utilizados]
+ID_PHUTL       [Utilitários gerais]
+ID_PHLEG       [Identificação e Legenda]
+ID_PHIND       [Especificações da Tubulação]
+ID_PHPTC       [Propriedades de Tubos e Conexões]
+ID_PHTUB       [Insere Tubos no projeto atual]
+ID_PHTCA       [Tubos e Conexões Agrupados]
+ID_PHCFG       [Dialogo para alteração das configurações]
+ID_PHETB       [Indica Diâmetro, fluxo e inclinação]
+ID_PHLIS       [Limpa Interferência em Sobreposição]
+ID_PHPLB       [Ferramentas para desenho da Planta Baixa]
+ID_PHWIZ       [Assistente de Desenvolvimento de Projetos]
+ID_PHBIM       [Exportar BIM IFC]
+//
+//      End of AutoCAD menu file - C:\PRO_SANE\PRO_SANE.mns
+//
+

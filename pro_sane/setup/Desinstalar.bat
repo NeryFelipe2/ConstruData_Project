@@ -1,0 +1,3 @@
+reg_win.exe UNINSTALL
+cd \
+if exist DEL_TEMP_PROS.BAT DEL_TEMP_PROS.BAT

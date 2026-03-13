@@ -1,0 +1,14 @@
+PRO_SANE
+CADMultiplus
+###Config
+@Drawing
++C:\PRO_SANE\;C:\PRO_SANE\DCL\;C:\PRO_SANE\ARX\R2i\;
+@SRCHPATH
++C:\PRO_SANE\;C:\PRO_SANE\DCL\;C:\PRO_SANE\ARX\R2i\;
+@Templates
+-C:\PRO_SANE\acad.dwt
+#CURSORSIZE
+5
+#ACADLSPASDOC
+1
+%%%FIM

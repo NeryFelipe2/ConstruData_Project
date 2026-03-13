@@ -1,0 +1,617 @@
+Windows Registry Editor Version 5.00
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R24.3\ACAD-7101:416\Profiles\PRO_SANE]
+"WorkspaceNameAtProfileSave"="Desenho e anotação"
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R24.3\ACAD-7101:416\Profiles\PRO_SANE\Application Menu]
+"DocumentView"="Icons"
+"DocumentGroupBy"="Ordered"
+"DocumentListType"="RecentDocuments"
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R24.3\ACAD-7101:416\Profiles\PRO_SANE\Camera]
+"Model glyphs color"=dword:009c6630
+"Layout glyphs color"=dword:00ab7035
+"Parallel glyphs color"=dword:009c6630
+"Perspective glyphs color"=dword:009c6630
+"Model frustrum color"=dword:006666ff
+"Layout frustrum color"=dword:006666ff
+"Parallel frustrum color"=dword:006666ff
+"Perspective frustrum color"=dword:006666ff
+"Model clipping color"=dword:00f0caa6
+"Layout clipping color"=dword:00f0caa6
+"Parallel clipping color"=dword:00f0caa6
+"Perspective clipping color"=dword:00f0caa6
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R24.3\ACAD-7101:416\Profiles\PRO_SANE\Command Line Windows]
+"CmdLine.BackColor"=dword:00ffffff
+"TextWindow.ForeColor"=dword:00000000
+"TextWindow.BackColor"=dword:00c8c8c8
+"CmdLine.ForeColor"=dword:00000000
+"CmdLine.TempPromptBkColor"=dword:00666666
+"CmdLine.TempPromptTextColor"=dword:00ffffff
+"CmdLine.CmdOptKeywordColor"=dword:00ff0000
+"CmdLine.CmdOptBkColor"=dword:00d2d2d2
+"CmdLine.CmdOptHighlightedColor"=dword:00b3b3b3
+"CmdLine.FontFace"="Consolas"
+"CmdLine.FontHeight"=dword:0000000a
+"CmdLine.FontWeight"=dword:00000190
+"CmdLine.FontItalic"=dword:00000000
+"CmdLine.FontPitchAndFamily"=dword:000000eb
+"TextWindow.FontFace"="Consolas"
+"TextWindow.FontHeight"=dword:0000000a
+"TextWindow.FontWeight"=dword:00000190
+"TextWindow.FontItalic"=dword:00000000
+"TextWindow.FontPitchAndFamily"=dword:000000eb
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R24.3\ACAD-7101:416\Profiles\PRO_SANE\Dialogs]
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R24.3\ACAD-7101:416\Profiles\PRO_SANE\Dialogs\3dDwf]
+"DefaultDwfFormat"=dword:00000001
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R24.3\ACAD-7101:416\Profiles\PRO_SANE\Dialogs\AcDim:DimstyleFormat]
+"ActiveTab"=dword:00000000
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R24.3\ACAD-7101:416\Profiles\PRO_SANE\Dialogs\AcPublishDlg]
+"DefaultDwfFormat"=dword:00000001
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R24.3\ACAD-7101:416\Profiles\PRO_SANE\Dialogs\AllAnavDialogs]
+"PlacesOrder0"="History"
+"PlacesOrder0Display"="Histórico"
+"PlacesOrder0Ext"=""
+"PlacesOrder1"="Personal"
+"PlacesOrder1Display"="Documentos"
+"PlacesOrder1Ext"=""
+"PlacesOrder2"="Desktop"
+"PlacesOrder2Display"="Área de trabalho"
+"PlacesOrder2Ext"=""
+"PlacesOrder3"="C:\\Users\\felip\\OneDrive"
+"PlacesOrder3Display"="OneDrive"
+"PlacesOrder3Ext"=""
+"PlacesOrder4"=""
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R24.3\ACAD-7101:416\Profiles\PRO_SANE\Dialogs\BlockStream]
+"FavoriteSortField"="FavoriteTime"
+"FavoriteSortDirection"=dword:00000001
+"RecentSortField"="InsertTime"
+"RecentSortDirection"=dword:00000001
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R24.3\ACAD-7101:416\Profiles\PRO_SANE\Dialogs\CustomizeDialog]
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R24.3\ACAD-7101:416\Profiles\PRO_SANE\Dialogs\CustomizeDialog\TabExtensions]
+"acmgd.dll"="acmgd.dll"
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R24.3\ACAD-7101:416\Profiles\PRO_SANE\Dialogs\DrawingSettingsDialog]
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R24.3\ACAD-7101:416\Profiles\PRO_SANE\Dialogs\DrawingSettingsDialog\TabExtensions]
+"acmgd.dll"="acmgd.dll"
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R24.3\ACAD-7101:416\Profiles\PRO_SANE\Dialogs\Export Data]
+"InitialFilterIndex"=dword:00000001
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R24.3\ACAD-7101:416\Profiles\PRO_SANE\Dialogs\InsertHyperlinkDialog]
+"MaxRecentFolders"=dword:00000064
+"MaxRecentFiles"=dword:00000064
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R24.3\ACAD-7101:416\Profiles\PRO_SANE\Dialogs\LayerManager]
+"ShowModeless"="False"
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R24.3\ACAD-7101:416\Profiles\PRO_SANE\Dialogs\OpenSaveAnavDialogs]
+"InitialDirectory"="C:\\PRJ_SANE\\"
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R24.3\ACAD-7101:416\Profiles\PRO_SANE\Dialogs\OptionsDialog]
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R24.3\ACAD-7101:416\Profiles\PRO_SANE\Dialogs\OptionsDialog\TabExtensions]
+"acmgd.dll"="acmgd.dll"
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R24.3\ACAD-7101:416\Profiles\PRO_SANE\Dialogs\OptionsDialog_DisplayTab]
+"COLORSCHEME"=dword:00000000
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R24.3\ACAD-7101:416\Profiles\PRO_SANE\Dialogs\Selecionar arquivo]
+"ShellView-ColumnCount"=dword:00000005
+"ShellView-Column0"="{B725F130-47EF-101A-A5F1-02608C9EEBAC} 10"
+"ShellView-Column1"="{E77E90DF-6271-4F5B-834F-2DD1F245DDA4} 2"
+"ShellView-Column2"="{B725F130-47EF-101A-A5F1-02608C9EEBAC} 14"
+"ShellView-Column3"="{B725F130-47EF-101A-A5F1-02608C9EEBAC} 4"
+"ShellView-Column4"="{B725F130-47EF-101A-A5F1-02608C9EEBAC} 12"
+"ShellView-SortColumnsCount"=dword:00000001
+"ShellView-SortColumns0"="{B725F130-47EF-101A-A5F1-02608C9EEBAC} 14"
+"ShellView-SortColumns0Direction"=dword:ffffffff
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R24.3\ACAD-7101:416\Profiles\PRO_SANE\Drawing Recovery]
+@=""
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R24.3\ACAD-7101:416\Profiles\PRO_SANE\Drawing Recovery\Unresolved]
+@=""
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R24.3\ACAD-7101:416\Profiles\PRO_SANE\Drawing Window]
+"FontFace"="MS Sans Serif"
+"FontHeight"=dword:00000008
+"FontWeight"=dword:00000190
+"FontPitchAndFamily"=dword:00000000
+"FontItalic"=dword:00000000
+"Background"=dword:00302821
+"Layout background"=dword:00ffffff
+"Paper background"=dword:008a8a8a
+"Parallel background"=dword:00302821
+"Perspective sky zenith"=dword:002d2925
+"Perspective sky horizon"=dword:00ffe5e5
+"Perspective ground origin"=dword:002d2925
+"Perspective ground horizon"=dword:00aaa097
+"Perspective sub-surface azimuth"=dword:00666666
+"Perspective sub-surface horizon"=dword:00666666
+"BEditBackground"=dword:009e9e9e
+"Plot preview background"=dword:00ffffff
+"XhairPickboxEtc"=dword:00ffffff
+"LayoutXhairPickboxEtc"=dword:00000000
+"Parallel Xhair color"=dword:00ffffff
+"Perspective Xhair color"=dword:00ffffff
+"BEdit Xhair color"=dword:00000000
+"2D Model grid major lines color"=dword:00694f49
+"Layout grid major lines color"=dword:00eab09d
+"Parallel grid major lines color"=dword:00694f49
+"Perspective grid major lines color"=dword:00694f49
+"BEdit grid major lines color"=dword:00c8907e
+"2D Model grid minor lines color"=dword:00483732
+"Layout grid minor lines color"=dword:00eab09d
+"Parallel grid minor lines color"=dword:00483732
+"Perspective grid minor lines color"=dword:00483732
+"BEdit grid minor lines color"=dword:00c8907e
+"2D Model grid axis lines color"=dword:005d4d47
+"Layout grid axis lines color"=dword:00eab09d
+"Parallel grid axis lines color"=dword:005d4d47
+"Perspective grid axis lines color"=dword:005d4d47
+"BEdit grid axis lines color"=dword:008c8c8c
+"Autotracking vector"=dword:00808080
+"Model ATrack vector"=dword:00019801
+"Layout ATrack vector"=dword:0001cc01
+"Parallel ATrack vector"=dword:00019801
+"Perspective ATrack vector"=dword:00019801
+"BEdit ATrack vector"=dword:0001cc01
+"Control vertices hull color"=dword:003b4e8c
+"MonoVectors"=dword:00000000
+"Model Xhair use tint"=dword:00000000
+"Layout Xhair use tint"=dword:00000000
+"Parallel Xhair use tint"=dword:00000001
+"Perspective Xhair use tint"=dword:00000001
+"BEdit Xhair use tint"=dword:00000000
+"Model ATrack use tint"=dword:00000000
+"Layout ATrack use tint"=dword:00000000
+"Parallel ATrack use tint"=dword:00000000
+"Perspective ATrack use tint"=dword:00000000
+"BEdit ATrack use tint"=dword:00000000
+"2D Model grid major lines tint"=dword:00000000
+"Layout grid major lines tint"=dword:00000000
+"Parallel grid major lines tint"=dword:00000000
+"Perspective grid major lines tint"=dword:00000000
+"BEdit grid major lines tint"=dword:00000000
+"2D Model grid minor lines tint"=dword:00000000
+"Layout grid minor lines tint"=dword:00000000
+"Parallel grid minor lines tint"=dword:00000000
+"Perspective grid minor lines tint"=dword:00000000
+"BEdit grid minor lines tint"=dword:00000000
+"2D Model grid axis lines tint"=dword:00000001
+"Layout grid axis lines tint"=dword:00000000
+"Parallel grid axis lines tint"=dword:00000001
+"Perspective grid axis lines tint"=dword:00000001
+"BEdit grid axis lines tint"=dword:00000001
+"ShowTabs"=dword:00000001
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R24.3\ACAD-7101:416\Profiles\PRO_SANE\Dynamic Dimension]
+"Model Dynamic Dimension Line Color"=dword:009a9c96
+"Layout Dynamic Dimension Line color"=dword:00cccccc
+"Parallel Dynamic Dimension Line Color"=dword:009a9c96
+"Perspective Dynamic Dimension Line color"=dword:009a9c96
+"BEdit Dynamic Dimension Line color"=dword:00b4b8b8
+"Model Rubber-band Line Color"=dword:001eb4f0
+"Layout Rubber-band Line color"=dword:001eb4f0
+"Parallel Rubber-band Line Color"=dword:001eb4f0
+"Perspective Rubber-band Line color"=dword:001eb4f0
+"BEdit Rubber-band Line color"=dword:001eb4f0
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R24.3\ACAD-7101:416\Profiles\PRO_SANE\Editor Configuration]
+"EmergencyFont"="simplex.shx"
+"CustomDictionary"=hex(2):25,00,55,00,73,00,65,00,72,00,50,00,72,00,6f,00,66,\
+  00,69,00,6c,00,65,00,25,00,5c,00,41,00,70,00,70,00,44,00,61,00,74,00,61,00,\
+  5c,00,52,00,6f,00,61,00,6d,00,69,00,6e,00,67,00,5c,00,41,00,75,00,74,00,6f,\
+  00,64,00,65,00,73,00,6b,00,5c,00,41,00,75,00,74,00,6f,00,43,00,41,00,44,00,\
+  20,00,32,00,30,00,32,00,34,00,5c,00,52,00,32,00,34,00,2e,00,33,00,5c,00,70,\
+  00,74,00,62,00,5c,00,73,00,75,00,70,00,70,00,6f,00,72,00,74,00,5c,00,73,00,\
+  61,00,6d,00,70,00,6c,00,65,00,2e,00,63,00,75,00,73,00,00,00
+"FontMappingFile"=hex(2):25,00,55,00,73,00,65,00,72,00,50,00,72,00,6f,00,66,00,\
+  69,00,6c,00,65,00,25,00,5c,00,41,00,70,00,70,00,44,00,61,00,74,00,61,00,5c,\
+  00,52,00,6f,00,61,00,6d,00,69,00,6e,00,67,00,5c,00,41,00,75,00,74,00,6f,00,\
+  64,00,65,00,73,00,6b,00,5c,00,41,00,75,00,74,00,6f,00,43,00,41,00,44,00,20,\
+  00,32,00,30,00,32,00,34,00,5c,00,52,00,32,00,34,00,2e,00,33,00,5c,00,70,00,\
+  74,00,62,00,5c,00,73,00,75,00,70,00,70,00,6f,00,72,00,74,00,5c,00,61,00,63,\
+  00,61,00,64,00,2e,00,66,00,6d,00,70,00,00,00
+"XrefLoadPath"=hex(2):25,00,55,00,73,00,65,00,72,00,50,00,72,00,6f,00,66,00,69,\
+  00,6c,00,65,00,25,00,5c,00,41,00,70,00,70,00,44,00,61,00,74,00,61,00,5c,00,\
+  4c,00,6f,00,63,00,61,00,6c,00,5c,00,54,00,65,00,6d,00,70,00,5c,00,00,00
+"SaveFilePath"=hex(2):25,00,55,00,73,00,65,00,72,00,50,00,72,00,6f,00,66,00,69,\
+  00,6c,00,65,00,25,00,5c,00,41,00,70,00,70,00,44,00,61,00,74,00,61,00,5c,00,\
+  4c,00,6f,00,63,00,61,00,6c,00,5c,00,54,00,65,00,6d,00,70,00,5c,00,00,00
+"LogFilePath"=hex(2):25,00,55,00,73,00,65,00,72,00,50,00,72,00,6f,00,66,00,69,\
+  00,6c,00,65,00,25,00,5c,00,41,00,70,00,70,00,44,00,61,00,74,00,61,00,5c,00,\
+  4c,00,6f,00,63,00,61,00,6c,00,5c,00,41,00,75,00,74,00,6f,00,64,00,65,00,73,\
+  00,6b,00,5c,00,41,00,75,00,74,00,6f,00,43,00,41,00,44,00,20,00,32,00,30,00,\
+  32,00,34,00,5c,00,52,00,32,00,34,00,2e,00,33,00,5c,00,70,00,74,00,62,00,5c,\
+  00,00,00
+"ACADLspAsDoc"=dword:00000000
+"PSOUT_PrologFileName"=""
+"MainDictionary"="ptb"
+"MTextEditor"="Interno"
+"BActionColor"="7"
+"BGripObjColor"="141"
+"BParameterColor"="170"
+"BParameterFont"="Simplex.shx"
+"XCROSSHAIRLABEL"="X"
+"YCROSSHAIRLABEL"="Y"
+"ZCROSSHAIRLABEL"="Z"
+"PALCOLOR"="HSB:0,0,32"
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R24.3\ACAD-7101:416\Profiles\PRO_SANE\General]
+"PrinterConfigDir"=hex(2):25,00,55,00,73,00,65,00,72,00,50,00,72,00,6f,00,66,\
+  00,69,00,6c,00,65,00,25,00,5c,00,41,00,70,00,70,00,44,00,61,00,74,00,61,00,\
+  5c,00,52,00,6f,00,61,00,6d,00,69,00,6e,00,67,00,5c,00,41,00,75,00,74,00,6f,\
+  00,64,00,65,00,73,00,6b,00,5c,00,41,00,75,00,74,00,6f,00,43,00,41,00,44,00,\
+  20,00,32,00,30,00,32,00,34,00,5c,00,52,00,32,00,34,00,2e,00,33,00,5c,00,70,\
+  00,74,00,62,00,5c,00,70,00,6c,00,6f,00,74,00,74,00,65,00,72,00,73,00,00,00
+"PrinterDescDir"=hex(2):25,00,55,00,73,00,65,00,72,00,50,00,72,00,6f,00,66,00,\
+  69,00,6c,00,65,00,25,00,5c,00,41,00,70,00,70,00,44,00,61,00,74,00,61,00,5c,\
+  00,52,00,6f,00,61,00,6d,00,69,00,6e,00,67,00,5c,00,41,00,75,00,74,00,6f,00,\
+  64,00,65,00,73,00,6b,00,5c,00,41,00,75,00,74,00,6f,00,43,00,41,00,44,00,20,\
+  00,32,00,30,00,32,00,34,00,5c,00,52,00,32,00,34,00,2e,00,33,00,5c,00,70,00,\
+  74,00,62,00,5c,00,70,00,6c,00,6f,00,74,00,74,00,65,00,72,00,73,00,5c,00,50,\
+  00,4d,00,50,00,20,00,46,00,69,00,6c,00,65,00,73,00,00,00
+"TemplatePath"="C:\\PRO_SANE\\Template"
+"ACAD"="C:\\PRO_SANE;C:\\PRO_SANE\\DCL;C:\\PRO_SANE\\ARX\\R24x64;%UserProfile%\\AppData\\Roaming\\Autodesk\\AutoCAD 2024\\R24.3\\ptb\\support;C:\\Program Files\\Autodesk\\AutoCAD 2024\\support;C:\\Program Files\\Autodesk\\AutoCAD 2024\\support\\pt-BR;C:\\Program Files\\Autodesk\\AutoCAD 2024\\fonts;C:\\Program Files\\Autodesk\\AutoCAD 2024\\help;C:\\Program Files\\Autodesk\\AutoCAD 2024\\Express;C:\\Program Files\\Autodesk\\AutoCAD 2024\\support\\color;"
+"AlternativePageSetUpsTemplate"=hex(2):25,00,55,00,73,00,65,00,72,00,50,00,72,\
+  00,6f,00,66,00,69,00,6c,00,65,00,25,00,5c,00,41,00,70,00,70,00,44,00,61,00,\
+  74,00,61,00,5c,00,4c,00,6f,00,63,00,61,00,6c,00,5c,00,41,00,75,00,74,00,6f,\
+  00,64,00,65,00,73,00,6b,00,5c,00,41,00,75,00,74,00,6f,00,43,00,41,00,44,00,\
+  20,00,32,00,30,00,32,00,34,00,5c,00,52,00,32,00,34,00,2e,00,33,00,5c,00,70,\
+  00,74,00,62,00,5c,00,54,00,65,00,6d,00,70,00,6c,00,61,00,74,00,65,00,5c,00,\
+  53,00,68,00,65,00,65,00,74,00,53,00,65,00,74,00,73,00,5c,00,41,00,72,00,63,\
+  00,68,00,69,00,74,00,65,00,63,00,74,00,75,00,72,00,61,00,6c,00,20,00,49,00,\
+  6d,00,70,00,65,00,72,00,69,00,61,00,6c,00,2e,00,64,00,77,00,74,00,00,00
+"PrinterStyleSheetDir"=hex(2):25,00,55,00,73,00,65,00,72,00,50,00,72,00,6f,00,\
+  66,00,69,00,6c,00,65,00,25,00,5c,00,41,00,70,00,70,00,44,00,61,00,74,00,61,\
+  00,5c,00,52,00,6f,00,61,00,6d,00,69,00,6e,00,67,00,5c,00,41,00,75,00,74,00,\
+  6f,00,64,00,65,00,73,00,6b,00,5c,00,41,00,75,00,74,00,6f,00,43,00,41,00,44,\
+  00,20,00,32,00,30,00,32,00,34,00,5c,00,52,00,32,00,34,00,2e,00,33,00,5c,00,\
+  70,00,74,00,62,00,5c,00,70,00,6c,00,6f,00,74,00,74,00,65,00,72,00,73,00,5c,\
+  00,50,00,6c,00,6f,00,74,00,20,00,53,00,74,00,79,00,6c,00,65,00,73,00,00,00
+"SheetSetTemplatePath"=hex(2):25,00,55,00,73,00,65,00,72,00,50,00,72,00,6f,00,\
+  66,00,69,00,6c,00,65,00,25,00,5c,00,41,00,70,00,70,00,44,00,61,00,74,00,61,\
+  00,5c,00,4c,00,6f,00,63,00,61,00,6c,00,5c,00,41,00,75,00,74,00,6f,00,64,00,\
+  65,00,73,00,6b,00,5c,00,41,00,75,00,74,00,6f,00,43,00,41,00,44,00,20,00,32,\
+  00,30,00,32,00,34,00,5c,00,52,00,32,00,34,00,2e,00,33,00,5c,00,70,00,74,00,\
+  62,00,5c,00,54,00,65,00,6d,00,70,00,6c,00,61,00,74,00,65,00,00,00
+"ToolPalettePath"="C:\\Users\\felip\\AppData\\Roaming\\Autodesk\\AutoCAD 2024\\R24.3\\ptb\\support\\ToolPalette"
+"PlotLogPath"=hex(2):25,00,55,00,73,00,65,00,72,00,50,00,72,00,6f,00,66,00,69,\
+  00,6c,00,65,00,25,00,5c,00,41,00,70,00,70,00,44,00,61,00,74,00,61,00,5c,00,\
+  4c,00,6f,00,63,00,61,00,6c,00,5c,00,41,00,75,00,74,00,6f,00,64,00,65,00,73,\
+  00,6b,00,5c,00,41,00,75,00,74,00,6f,00,43,00,41,00,44,00,20,00,32,00,30,00,\
+  32,00,34,00,5c,00,52,00,32,00,34,00,2e,00,33,00,5c,00,70,00,74,00,62,00,5c,\
+  00,00,00
+"DGNMAPPINGPATH"=hex(2):25,00,55,00,73,00,65,00,72,00,50,00,72,00,6f,00,66,00,\
+  69,00,6c,00,65,00,25,00,5c,00,41,00,70,00,70,00,44,00,61,00,74,00,61,00,5c,\
+  00,52,00,6f,00,61,00,6d,00,69,00,6e,00,67,00,5c,00,41,00,75,00,74,00,6f,00,\
+  64,00,65,00,73,00,6b,00,5c,00,41,00,75,00,74,00,6f,00,43,00,41,00,44,00,20,\
+  00,32,00,30,00,32,00,34,00,5c,00,52,00,32,00,34,00,2e,00,33,00,5c,00,70,00,\
+  74,00,62,00,5c,00,73,00,75,00,70,00,70,00,6f,00,72,00,74,00,00,00
+"AVEMAPS"="C:\\Program Files\\Common Files\\Autodesk Shared\\Materials\\Textures\\1\\Mats"
+"ColorBookLocation"=hex(2):43,00,3a,00,5c,00,50,00,72,00,6f,00,67,00,72,00,61,\
+  00,6d,00,20,00,46,00,69,00,6c,00,65,00,73,00,5c,00,41,00,75,00,74,00,6f,00,\
+  64,00,65,00,73,00,6b,00,5c,00,41,00,75,00,74,00,6f,00,43,00,41,00,44,00,20,\
+  00,32,00,30,00,32,00,34,00,5c,00,73,00,75,00,70,00,70,00,6f,00,72,00,74,00,\
+  5c,00,63,00,6f,00,6c,00,6f,00,72,00,3b,00,25,00,55,00,73,00,65,00,72,00,50,\
+  00,72,00,6f,00,66,00,69,00,6c,00,65,00,25,00,5c,00,41,00,70,00,70,00,44,00,\
+  61,00,74,00,61,00,5c,00,52,00,6f,00,61,00,6d,00,69,00,6e,00,67,00,5c,00,41,\
+  00,75,00,74,00,6f,00,64,00,65,00,73,00,6b,00,5c,00,41,00,75,00,74,00,6f,00,\
+  43,00,41,00,44,00,20,00,32,00,30,00,32,00,34,00,5c,00,52,00,32,00,34,00,2e,\
+  00,33,00,5c,00,70,00,74,00,62,00,5c,00,73,00,75,00,70,00,70,00,6f,00,72,00,\
+  74,00,5c,00,63,00,6f,00,6c,00,6f,00,72,00,3b,00,00,00
+"DatabaseWorkSpacePath"=hex(2):25,00,55,00,73,00,65,00,72,00,50,00,72,00,6f,00,\
+  66,00,69,00,6c,00,65,00,25,00,5c,00,41,00,70,00,70,00,44,00,61,00,74,00,61,\
+  00,5c,00,52,00,6f,00,61,00,6d,00,69,00,6e,00,67,00,5c,00,41,00,75,00,74,00,\
+  6f,00,64,00,65,00,73,00,6b,00,5c,00,41,00,75,00,74,00,6f,00,43,00,41,00,44,\
+  00,20,00,32,00,30,00,32,00,34,00,5c,00,52,00,32,00,34,00,2e,00,33,00,5c,00,\
+  70,00,74,00,62,00,5c,00,44,00,61,00,74,00,61,00,20,00,4c,00,69,00,6e,00,6b,\
+  00,73,00,00,00
+"ACTRECPATH"="C:\\Users\\felip\\AppData\\Roaming\\Autodesk\\AutoCAD 2024\\R24.3\\ptb\\support\\Actions"
+"IESWEB"="C:\\ProgramData\\Autodesk\\AutoCAD 2024\\R24.3\\ptb\\WebFiles\\"
+"DwfxFormat"=dword:00000001
+"ACADDRV"="C:\\Program Files\\Autodesk\\AutoCAD 2024\\drv"
+"DefaultConfig"="Microsoft Print to PDF"
+"LastModifiedConfig"="Microsoft Print to PDF"
+"NewStyleSheet"=""
+"MRUConfig"="Microsoft Print to PDF"
+"ACADHELP"="C:\\Program Files\\Autodesk\\AutoCAD 2024\\Help\\index.html"
+"WSCURRENT"="Desenho e anotação"
+"DefaultFormatForSave"=dword:00000040
+"ACET-ACETMAIN-MENULOADED"="1"
+"NewTabPageSampleFileLoaded"=dword:00000001
+"NewTabPageLastTemplate"=hex(2):25,00,55,00,73,00,65,00,72,00,50,00,72,00,6f,\
+  00,66,00,69,00,6c,00,65,00,25,00,5c,00,41,00,70,00,70,00,44,00,61,00,74,00,\
+  61,00,5c,00,4c,00,6f,00,63,00,61,00,6c,00,5c,00,41,00,75,00,74,00,6f,00,64,\
+  00,65,00,73,00,6b,00,5c,00,41,00,75,00,74,00,6f,00,43,00,41,00,44,00,20,00,\
+  32,00,30,00,32,00,34,00,5c,00,52,00,32,00,34,00,2e,00,33,00,5c,00,70,00,74,\
+  00,62,00,5c,00,54,00,65,00,6d,00,70,00,6c,00,61,00,74,00,65,00,5c,00,61,00,\
+  63,00,61,00,64,00,69,00,73,00,6f,00,2e,00,64,00,77,00,74,00,00,00
+"ACADLOGFILE"=hex(2):25,00,55,00,73,00,65,00,72,00,50,00,72,00,6f,00,66,00,69,\
+  00,6c,00,65,00,25,00,5c,00,41,00,70,00,70,00,44,00,61,00,74,00,61,00,5c,00,\
+  4c,00,6f,00,63,00,61,00,6c,00,5c,00,41,00,75,00,74,00,6f,00,64,00,65,00,73,\
+  00,6b,00,5c,00,41,00,75,00,74,00,6f,00,43,00,41,00,44,00,20,00,32,00,30,00,\
+  32,00,34,00,5c,00,52,00,32,00,34,00,2e,00,33,00,5c,00,70,00,74,00,62,00,5c,\
+  00,61,00,63,00,61,00,64,00,2e,00,6c,00,6f,00,67,00,00,00
+"MaxDwg"=dword:00000000
+"DefaultPlotStyle"="ByLayer"
+"DefaultLayerZeroPlotStyle"="Normal"
+"LineWeightUnits"=dword:00000001
+"Coords"=dword:00000001
+"MTextJigString"="abc"
+"ProfileStorage"=hex(2):25,00,55,00,53,00,45,00,52,00,50,00,52,00,4f,00,46,00,\
+  49,00,4c,00,45,00,25,00,5c,00,61,00,70,00,70,00,64,00,61,00,74,00,61,00,5c,\
+  00,72,00,6f,00,61,00,6d,00,69,00,6e,00,67,00,5c,00,61,00,75,00,74,00,6f,00,\
+  64,00,65,00,73,00,6b,00,5c,00,61,00,75,00,74,00,6f,00,63,00,61,00,64,00,20,\
+  00,32,00,30,00,32,00,34,00,5c,00,72,00,32,00,34,00,2e,00,33,00,5c,00,70,00,\
+  74,00,62,00,5c,00,73,00,75,00,70,00,70,00,6f,00,72,00,74,00,5c,00,70,00,72,\
+  00,6f,00,66,00,69,00,6c,00,65,00,73,00,5c,00,70,00,65,00,72,00,66,00,69,00,\
+  6c,00,20,00,73,00,65,00,6d,00,20,00,6e,00,6f,00,6d,00,65,00,5c,00,70,00,72,\
+  00,6f,00,66,00,69,00,6c,00,65,00,2e,00,61,00,77,00,73,00,00,00
+"NewTabPageViewStyle"="image_text"
+"Attdia"=dword:00000001
+"Attreq"=dword:00000001
+"Blipmode"=dword:00000000
+"Delobj"=dword:00000003
+"Dragmode"=dword:00000002
+"Osmode"=dword:00001025
+"Pickstyle"=dword:00000001
+"LayerPMode"="1"
+"QnewTemplate"="C:\\PRO_SANE\\Template\\Default-m.DWT"
+"NoStartUpDialog"=dword:00000001
+"ShowProxyDialog"=dword:00000000
+"DBLCLKEDIT"=dword:00000000
+"WSAUTOSAVE"=dword:00000001
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R24.3\ACAD-7101:416\Profiles\PRO_SANE\General\TemplateMRU]
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R24.3\ACAD-7101:416\Profiles\PRO_SANE\General Configuration]
+"EnterpriseMenuFile"="."
+"MenuFile"=hex(2):25,00,55,00,73,00,65,00,72,00,50,00,72,00,6f,00,66,00,69,00,\
+  6c,00,65,00,25,00,5c,00,41,00,70,00,70,00,44,00,61,00,74,00,61,00,5c,00,52,\
+  00,6f,00,61,00,6d,00,69,00,6e,00,67,00,5c,00,41,00,75,00,74,00,6f,00,64,00,\
+  65,00,73,00,6b,00,5c,00,41,00,75,00,74,00,6f,00,43,00,41,00,44,00,20,00,32,\
+  00,30,00,32,00,34,00,5c,00,52,00,32,00,34,00,2e,00,33,00,5c,00,70,00,74,00,\
+  62,00,5c,00,73,00,75,00,70,00,70,00,6f,00,72,00,74,00,5c,00,61,00,63,00,61,\
+  00,64,00,00,00
+"TempDirectory"=hex(2):25,00,55,00,73,00,65,00,72,00,50,00,72,00,6f,00,66,00,\
+  69,00,6c,00,65,00,25,00,5c,00,41,00,70,00,70,00,44,00,61,00,74,00,61,00,5c,\
+  00,4c,00,6f,00,63,00,61,00,6c,00,5c,00,54,00,65,00,6d,00,70,00,5c,00,00,00
+"ModeBits"=dword:fffffffe
+"PlotSpoolerDirectory"=hex(2):25,00,55,00,73,00,65,00,72,00,50,00,72,00,6f,00,\
+  66,00,69,00,6c,00,65,00,25,00,5c,00,41,00,70,00,70,00,44,00,61,00,74,00,61,\
+  00,5c,00,4c,00,6f,00,63,00,61,00,6c,00,5c,00,54,00,65,00,6d,00,70,00,5c,00,\
+  00,00
+"DefaultLoginName"=""
+"IsavePercent"=dword:00000032
+"NetLocation"="http://www.autodesk.com"
+"IconFilePath"=hex(2):25,00,55,00,73,00,65,00,72,00,50,00,72,00,6f,00,66,00,69,\
+  00,6c,00,65,00,25,00,5c,00,41,00,70,00,70,00,44,00,61,00,74,00,61,00,5c,00,\
+  52,00,6f,00,61,00,6d,00,69,00,6e,00,67,00,5c,00,41,00,75,00,74,00,6f,00,64,\
+  00,65,00,73,00,6b,00,5c,00,41,00,75,00,74,00,6f,00,43,00,41,00,44,00,20,00,\
+  32,00,30,00,32,00,34,00,5c,00,52,00,32,00,34,00,2e,00,33,00,5c,00,70,00,74,\
+  00,62,00,5c,00,73,00,75,00,70,00,70,00,6f,00,72,00,74,00,5c,00,69,00,63,00,\
+  6f,00,6e,00,73,00,00,00
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R24.3\ACAD-7101:416\Profiles\PRO_SANE\Light]
+"Model glyphs color"=dword:00007dfa
+"Layout glyphs color"=dword:000066cc
+"Parallel glyphs color"=dword:00007dfa
+"Perspective glyphs color"=dword:00007dfa
+"BEdit glyphs color"=dword:000066cc
+"Model hotspot color"=dword:009dffff
+"Layout hotspot color"=dword:000057ff
+"Parallel hotspot color"=dword:009dffff
+"Perspective hotspot color"=dword:009dffff
+"BEdit hotspot color"=dword:000057ff
+"Model falloff color"=dword:000057ff
+"Layout falloff color"=dword:009dffff
+"Parallel falloff color"=dword:000057ff
+"Perspective falloff color"=dword:000057ff
+"BEdit falloff color"=dword:009dffff
+"Model start color"=dword:00f2e2b3
+"Layout start color"=dword:00f2e2b3
+"Parallel start color"=dword:00f2e2b3
+"Perspective start color"=dword:00f2e2b3
+"BEdit start color"=dword:00f2e2b3
+"Model end color"=dword:00ab7035
+"Layout end color"=dword:00ab7035
+"Parallel end color"=dword:00ab7035
+"Perspective end color"=dword:00ab7035
+"BEdit end color"=dword:00ab7035
+"Model Web color"=dword:0000ffff
+"Layout Web color"=dword:0000ffff
+"Parallel Web color"=dword:0000ffff
+"Perspective Web color"=dword:0000ffff
+"BEdit Web color"=dword:0000ffff
+"Model Web(missing file) color"=dword:000000ff
+"Layout Web(missing file) color"=dword:000000ff
+"Parallel Web(missing file) color"=dword:000000ff
+"Perspective Web(missing file) color"=dword:000000ff
+"BEdit Web(missing file) color"=dword:000000ff
+"Model Web shape color"=dword:00ffbf7f
+"Layout Web shape color"=dword:00ffbf7f
+"Parallel Web shape color"=dword:00ffbf7f
+"Perspective Web shape color"=dword:00ffbf7f
+"BEdit Web shape color"=dword:00ffbf7f
+"Model lux at distance color"=dword:00757035
+"Layout lux at distance color"=dword:00ab7035
+"Parallel lux at distance color"=dword:00757035
+"Perspective lux at distance color"=dword:00757035
+"BEdit lux at distance color"=dword:00ab7035
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R24.3\ACAD-7101:416\Profiles\PRO_SANE\Menus]
+"Group1"="CUSTOM custom"
+"pop1"="ACAD pop1"
+"Pop2"="ACAD pop2"
+"Pop3"="ACAD pop3"
+"Pop4"="ACAD pop4"
+"Pop5"="ACAD pop5"
+"Pop6"="ACAD pop6"
+"Pop7"="ACAD pop7"
+"Pop8"="ACAD pop8"
+"Pop9"="ACAD pop9"
+"Pop10"="ACAD pop10"
+"Pop11"="ACAD pop11"
+"Pop12"="ACAD pop12"
+"Pop13"="EXPRESS pop1"
+"Pop500"="ACAD pop500"
+"Pop501"="ACAD pop501"
+"Pop502"="ACAD pop502"
+"Pop503"="ACAD pop503"
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R24.3\ACAD-7101:416\Profiles\PRO_SANE\MLeader]
+"CreatedMode"=dword:00000001
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R24.3\ACAD-7101:416\Profiles\PRO_SANE\StatusBar]
+"DockAboveStatusbar"=dword:00000000
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R24.3\ACAD-7101:416\Profiles\PRO_SANE\StatusBar\Application]
+"UnitsPane"=dword:00000000
+"ShowPercentage"=dword:00000000
+"CursorCoordinatesPane"=dword:00000000
+"LineWeight"=dword:00000000
+"3DOSnapPane"=dword:00000000
+"DynamicUCSPane"=dword:00000000
+"SelectionFilterPane"=dword:00000000
+"GizmoPane"=dword:00000000
+"InferRelationshipPane"=dword:00000000
+"Paper/ModelPane"=dword:00000001
+"HardwareAccelerationPane"=dword:00000000
+"TransparencyPane"=dword:00000000
+"DynInputPane"=dword:00000000
+"QuickProperties"=dword:00000000
+"SelectionCycling"=dword:00000000
+"LockUIPane"=dword:00000000
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R24.3\ACAD-7101:416\Profiles\PRO_SANE\SysvarMonitor]
+"CMDDIA"="1"
+"FILEDIA"="1"
+"HIGHLIGHT"="1"
+"MIRRTEXT"="0"
+"PICKADD"="2"
+"PICKAUTO"="5"
+"PICKFIRST"="1"
+"SDI"="0"
+"SELECTIONPREVIEW"="3"
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R24.3\ACAD-7101:416\Profiles\PRO_SANE\Toolbars]
+"ACAD.AC_SMOOTH_MESH"="hide float 200 200 1"
+"ACAD.AC_SMOOTH_MESH_PRIMITIVES"="hide float 200 200 1"
+"ACAD.TB_DIMENSION"="hide float 100 130 1"
+"ACAD.TB_DRAW"="hide left 0 0"
+"ACAD.TB_DRAWORDER"="hide right 0 1"
+"ACAD.TB_INQUIRY"="hide float 100 170 1"
+"ACAD.TB_INSERT"="hide float 100 190 1"
+"ACAD.TB_LAYOUTS"="hide float 100 350 1"
+"ACAD.TB_MODIFY"="hide right 0 0"
+"ACAD.TB_MODIFY_II"="hide float 100 270 1"
+"ACAD.TB_OBJECT_PROPERTIES"="hide top 1 1"
+"ACAD.TB_LAYER"="hide top 0 1"
+"ACAD.TB_STYLES"="hide top 1 0"
+"ACAD.TB_OBJECT_SNAP"="hide float 100 210 1"
+"ACAD.TB_3DNAV"="hide float 100 350 1"
+"ACAD.TB_REFEDIT"="hide float 100 170 1"
+"ACAD.TB_REFERENCE"="hide float 100 370 1"
+"ACAD.TB_RENDER"="hide float 100 230 1"
+"ACAD.TB_SOLIDS"="hide float 100 250 1"
+"ACAD.TB_SOLIDS2"="hide float 100 250 1"
+"ACAD.TB_SURFACE_CREATION_FLYOUT"="hide float 0 250 1"
+"ACAD.TB_SURFACE_CREATION"="hide float 200 200 1"
+"ACAD.TB_SURFACE_Editing"="hide float 200 250 1"
+"ACAD.STANDARD_ANNOTATION"="hide top 0 0"
+"ACAD.TB_STANDARD"="hide top 0 0"
+"ACAD.TB_STANDARDS"="hide float 100 380 1"
+"ACAD.TB_TEXT"="hide float 100 320 1"
+"ACAD.TB_UCS"="hide float 100 310 1"
+"ACAD.TB_UCSII"="hide float 100 300 1"
+"ACAD.TB_WORKSPACES"="hide float -2147483648 -2147483648 1"
+"ACAD.TB_VIEWPOINT"="hide float 100 330 1"
+"ACAD.TB_VIEWPORTS"="hide float 100 350 1"
+"ACAD.TB_WEB"="hide float 100 380 1"
+"ACAD.TB_ZOOM"="hide float 100 350 1"
+"ACAD.TB_LAYER2"="hide float 310 325 1"
+"ACAD.TB_LIGHTS"="hide float 200 200 1"
+"ACAD.TB_MATMAPPING"="hide float 200 200 1"
+"ACAD.TB_VISUALSTYLE"="hide float 200 200 1"
+"ACAD.TB_ORBIT"="hide float 200 200 1"
+"ACAD.TB_CAMERA_ADJUSTMENT"="hide float 200 200 1"
+"ACAD.TB_WALKANDFLY"="hide float 200 200 1"
+"ACAD.TB_MLEADER"="hide float 200 200 1"
+"ACAD.TB_FIND_TEXT"="hide float 200 200 1"
+"ACAD.TB_MEASUREMENT_TOOLS"="hide float 200 200 1"
+"ACAD.PARAMETRIC_TOOLBAR"="hide float 200 200 1"
+"ACAD.TB_GEOMCONSTRAINT"="hide float 200 200 1"
+"ACAD.TB_DIMCONSTRAINT"="hide float 200 200 1"
+"ACAD.TB_DRAWORDER_ANNOTATION_TO_FRONT"="hide float 200 200 1"
+"ACAD.TB_GROUP"="hide float 200 300 1"
+"ACAD.Array_Toolbar"="hide float 200 200 1"
+"ACAD.TB_ARRAYEDIT"="hide float 100 170 1"
+"ACAD.TB_POINTCLOUD"="hide float 100 190 1"
+"EXPRESS.TB_EXPRESS_TOOLS_TEXT_TOOLBAR"="hide float 310 145 1"
+"EXPRESS.TB_EXPRESS_TOOLS_BLOCK_TOOLBAR"="hide float 310 205 1"
+"EXPRESS.TB_EXPRESS_TOOLS_STANDARD_TOOLBAR"="hide float 310 265 1"
+"LargeButtons"="no"
+"ToolTips"="yes"
+"ShowShortcuts"="yes"
+"ShowCommandLine"="yes"
+"ShowUserTags"="yes"
+"ShowExtended"="yes"
+"ExtendAfter"="2.000000"
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R24.3\ACAD-7101:416\Profiles\PRO_SANE\Tooltip]
+"Model color"=dword:00000000
+"Layout color"=dword:007f7f7f
+"Parallel color"=dword:00000000
+"Perspective color"=dword:00000000
+"BEdit color"=dword:007f7f7f
+"Model contour color"=dword:00000000
+"Layout contour color"=dword:00e5e5e5
+"Parallel contour color"=dword:00000000
+"Perspective contour color"=dword:00000000
+"BEdit contour color"=dword:00cfccca
+"Model bk color"=dword:00999999
+"Layout bk color"=dword:00ffffff
+"Parallel bk color"=dword:00999999
+"Perspective bk color"=dword:00999999
+"BEdit bk color"=dword:00ffffff
+"Model bk use tint"=dword:00000000
+"Layout bk use tint"=dword:00000000
+"Parallel bk use tint"=dword:00000001
+"Perspective bk use tint"=dword:00000001
+"BEdit bk use tint"=dword:00000000
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R24.3\ACAD-7101:416\Profiles\PRO_SANE\Variables]
+"TRUSTEDDOMAINS"="*.autodesk.com;*.google-analytics.com;*.virtualearth.net"
+"SECURELOAD"="0"
+"TRUSTEDPATHS"="C:\\PRO_SANE;C:\\PRO_SANE\\DCL;C:\\PRO_SANE\\ARX\\R24;C:\\PRO_SANE\\ARX\\R24x64;"
+"ACTIVITYINSIGHTSPATH"=hex(2):25,00,55,00,73,00,65,00,72,00,50,00,72,00,6f,00,\
+  66,00,69,00,6c,00,65,00,25,00,5c,00,41,00,70,00,70,00,44,00,61,00,74,00,61,\
+  00,5c,00,4c,00,6f,00,63,00,61,00,6c,00,5c,00,41,00,75,00,74,00,6f,00,64,00,\
+  65,00,73,00,6b,00,5c,00,41,00,63,00,74,00,69,00,76,00,69,00,74,00,79,00,49,\
+  00,6e,00,73,00,69,00,67,00,68,00,74,00,73,00,5c,00,43,00,6f,00,6d,00,6d,00,\
+  6f,00,6e,00,00,00
+"*CACHEDONLINEFULLNAME"="all bot"
+"*CACHEDPRODUCTNAME"="AutoCAD 2024"
+"*2DRETAINMODELEVEL"="4"
+"XCOMPAREBAKPATH"=hex(2):25,00,55,00,73,00,65,00,72,00,50,00,72,00,6f,00,66,00,\
+  69,00,6c,00,65,00,25,00,5c,00,41,00,70,00,70,00,44,00,61,00,74,00,61,00,5c,\
+  00,4c,00,6f,00,63,00,61,00,6c,00,5c,00,41,00,75,00,74,00,6f,00,64,00,65,00,\
+  73,00,6b,00,5c,00,41,00,75,00,74,00,6f,00,43,00,41,00,44,00,20,00,32,00,30,\
+  00,32,00,34,00,5c,00,52,00,32,00,34,00,2e,00,33,00,5c,00,70,00,74,00,62,00,\
+  5c,00,58,00,43,00,6f,00,6d,00,70,00,61,00,72,00,65,00,42,00,61,00,63,00,6b,\
+  00,75,00,70,00,00,00
+"*XCOMPARELASTCLEANTIME"="2025-12-30 15:32:14"
+

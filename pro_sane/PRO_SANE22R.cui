@@ -1,0 +1,451 @@
+﻿<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
+<CustSection xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <FileVersion IncrementalVersion="1" MajorVersion="0" MinorVersion="5" UserVersion="1"/>
+  <Header>
+    <CommonConfiguration>
+      <CommonItems>
+        <ModifiedRev MajorVersion="18" MinorVersion="0" UserVersion="1"/>
+      </CommonItems>
+    </CommonConfiguration>
+    <LSPFiles xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"/>
+    <WorkspaceRoot xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+      <WorkspaceConfigRoot/>
+</WorkspaceRoot>  </Header>
+  <MenuGroup DisplayName="PRO_SANE" Name="PRO_SANE" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <MacroGroup Name="PRO_SANEMacros">
+      <MenuMacro UID="ID_PHPRJ">
+        <Macro type="Any">
+          <Revision MajorVersion="16" MinorVersion="2" UserVersion="1"/>
+          <ModifiedRev MajorVersion="18" MinorVersion="0" UserVersion="1"/>
+          <Name UID="XLS_0002" xlate="true">Projeto</Name>
+          <Command>^C^C^P(if(not c:conf_ph)(if(not carrega)(progn(setq *L_CONT_SCR*(list(strcat "(carrega "(chr 34)"conf_ph"(chr 34)")")(strcat "(carrega "(chr 34)"cfger_ph"(chr 34)")")))(inicia_carga))(carrega "cfger_ph")));(if(not STARTUP_PIC)(carrega "conf_ph"));(STARTUP_PIC);conf_ph  </Command>
+          <HelpString UID="XLS_0028" xlate="true">Diálogo para gerenciamento de projetos</HelpString>
+          <SmallImage Name="phprj1.bmp"/>
+          <LargeImage Name="phprj2.bmp"/>
+      </Macro>
+    </MenuMacro>
+      <MenuMacro UID="ID_PHCFG">
+        <Macro type="Any">
+          <Revision MajorVersion="16" MinorVersion="2" UserVersion="1"/>
+          <ModifiedRev MajorVersion="18" MinorVersion="0" UserVersion="1"/>
+          <Name UID="XLS_0004" xlate="true">Configuração</Name>
+          <Command>^C^C^P(if(not C:AUX_DES_PH)(if(not carrega)(progn(setq *L_CONT_SCR*(list(strcat "(carrega "(chr 34)"conf_ph"(chr 34)")")(strcat "(carrega "(chr 34)"cfger_ph"(chr 34)")")))(inicia_carga))(carrega "cfger_ph")));AUX_DES_PH  </Command>
+          <HelpString UID="XLS_0038" xlate="true">Dialogo para alteração das configurações</HelpString>
+          <SmallImage Name="phcfg1.bmp"/>
+          <LargeImage Name="phcfg2.bmp"/>
+      </Macro>
+    </MenuMacro>
+      <MenuMacro UID="ID_PHCNX">
+        <Macro type="Any">
+          <Revision MajorVersion="16" MinorVersion="2" UserVersion="1"/>
+          <ModifiedRev MajorVersion="18" MinorVersion="0" UserVersion="1"/>
+          <Name UID="XLS_0006" xlate="true">Inserir Pontos</Name>
+          <Command>^C^C^P(if(not c:ins_cnx)(if(not carrega)(progn(setq *L_CONT_SCR*(list(strcat "(carrega "(chr 34)"conf_ph"(chr 34)")")(strcat "(carrega "(chr 34)"ins_cnx"(chr 34)")")))(inicia_carga))(carrega "ins_cnx")));ins_cnx  </Command>
+          <HelpString UID="XLS_0030" xlate="true">Insere Pontos</HelpString>
+          <SmallImage Name="phcnx1.bmp"/>
+          <LargeImage Name="phcnx2.bmp"/>
+      </Macro>
+    </MenuMacro>
+      <MenuMacro UID="ID_PHTUB">
+        <Macro type="Any">
+          <Revision MajorVersion="16" MinorVersion="2" UserVersion="1"/>
+          <ModifiedRev MajorVersion="18" MinorVersion="0" UserVersion="1"/>
+          <Name UID="XLS_0008" xlate="true">Inserir Tubos</Name>
+          <Command>^C^C^P(if(not c:ins_tub)(if(not carrega)(progn(setq *L_CONT_SCR*(list(strcat "(carrega "(chr 34)"conf_ph"(chr 34)")")(strcat "(carrega "(chr 34)"ins_tub"(chr 34)")")))(inicia_carga))(carrega "ins_tub")));ins_tub  </Command>
+          <HelpString UID="XLS_0036" xlate="true">Insere Tubos no projeto atual</HelpString>
+          <SmallImage Name="phtub1.bmp"/>
+          <LargeImage Name="phtub2.bmp"/>
+      </Macro>
+    </MenuMacro>
+      <MenuMacro UID="ID_PHTCA">
+        <Macro type="Any">
+          <Revision MajorVersion="16" MinorVersion="2" UserVersion="1"/>
+          <ModifiedRev MajorVersion="18" MinorVersion="0" UserVersion="1"/>
+          <Name UID="XLS_0010" xlate="true">Tubos e Caixas Agrupadas</Name>
+          <Command>^C^C^P(if(not c:ins_cjt)(if(not carrega)(progn(setq *L_CONT_SCR*(list(strcat "(carrega "(chr 34)"conf_ph"(chr 34)")")(strcat "(carrega "(chr 34)"ins_cjt"(chr 34)")")))(inicia_carga))(carrega "ins_cjt")));ins_cjt  </Command>
+          <HelpString UID="XLS_0037" xlate="true">Tubos e Conexões Agrupados</HelpString>
+          <SmallImage Name="phtca1.bmp"/>
+          <LargeImage Name="phtca2.bmp"/>
+      </Macro>
+    </MenuMacro>
+      <MenuMacro UID="ID_PHPTC">
+        <Macro type="Any">
+          <Revision MajorVersion="16" MinorVersion="2" UserVersion="1"/>
+          <ModifiedRev MajorVersion="18" MinorVersion="0" UserVersion="1"/>
+          <Name UID="XLS_0012" xlate="true">Propriedades de Tubos e Conexões</Name>
+          <Command>^C^C^P(if(not c:prop_tc_ph)(if(not carrega)(progn(setq *L_CONT_SCR*(list(strcat "(carrega "(chr 34)"conf_ph"(chr 34)")")(strcat "(carrega "(chr 34)"util_ph"(chr 34)")")))(inicia_carga))(carrega "util_ph")));prop_tc_ph  </Command>
+          <HelpString UID="XLS_0035" xlate="true">Propriedades de Tubos e Conexões</HelpString>
+          <SmallImage Name="phptc1.bmp"/>
+          <LargeImage Name="phptc2.bmp"/>
+      </Macro>
+    </MenuMacro>
+      <MenuMacro UID="ID_PHETB">
+        <Macro type="Any">
+          <Revision MajorVersion="16" MinorVersion="2" UserVersion="1"/>
+          <ModifiedRev MajorVersion="18" MinorVersion="0" UserVersion="1"/>
+          <Name UID="XLS_0014" xlate="true">Especificação da Tubulação</Name>
+          <Command>^C^C^P(if(not c:espec_tb_ph)(if(not carrega)(progn(setq *L_CONT_SCR*(list(strcat "(carrega "(chr 34)"conf_ph"(chr 34)")")(strcat "(carrega "(chr 34)"espec_ph"(chr 34)")")))(inicia_carga))(carrega "espec_ph")));espec_tb_ph  </Command>
+          <HelpString UID="XLS_0039" xlate="true">Indica Diâmetro, fluxo e inclinação</HelpString>
+          <SmallImage Name="phetb1.bmp"/>
+          <LargeImage Name="phetb2.bmp"/>
+      </Macro>
+    </MenuMacro>
+      <MenuMacro UID="ID_PHLEG">
+        <Macro type="Any">
+          <Revision MajorVersion="16" MinorVersion="2" UserVersion="1"/>
+          <ModifiedRev MajorVersion="18" MinorVersion="0" UserVersion="1"/>
+          <Name UID="XLS_0016" xlate="true">Identificação e Legenda</Name>
+          <Command>^C^C^P(if(not c:espec_legenda_ph)(if(not carrega)(progn(setq *L_CONT_SCR*(list(strcat "(carrega "(chr 34)"conf_ph"(chr 34)")")(strcat "(carrega "(chr 34)"espec_ph"(chr 34)")")))(inicia_carga))(carrega "espec_ph")));espec_legenda_ph  </Command>
+          <HelpString UID="XLS_0033" xlate="true">Identificação e Legenda</HelpString>
+          <SmallImage Name="phleg1.bmp"/>
+          <LargeImage Name="phleg2.bmp"/>
+      </Macro>
+    </MenuMacro>
+      <MenuMacro UID="ID_PHLST">
+        <Macro type="Any">
+          <Revision MajorVersion="16" MinorVersion="2" UserVersion="1"/>
+          <ModifiedRev MajorVersion="18" MinorVersion="0" UserVersion="1"/>
+          <Name UID="XLS_0018" xlate="true">Listar Material Utilizado</Name>
+          <Command>^C^C^P(if(not c:lst_mat)(if(not carrega)(progn(setq *L_CONT_SCR*(list(strcat "(carrega "(chr 34)"conf_ph"(chr 34)")")(strcat "(carrega "(chr 34)"lst_mat"(chr 34)")")))(inicia_carga))(carrega "lst_mat")));lst_mat  </Command>
+          <HelpString UID="XLS_0031" xlate="true">Lista os Materiais Utilizados</HelpString>
+          <SmallImage Name="phlst1.bmp"/>
+          <LargeImage Name="phlst2.bmp"/>
+      </Macro>
+    </MenuMacro>
+      <MenuMacro UID="ID_PHUTL">
+        <Macro type="Any">
+          <Revision MajorVersion="16" MinorVersion="2" UserVersion="1"/>
+          <ModifiedRev MajorVersion="18" MinorVersion="0" UserVersion="1"/>
+          <Name UID="XLS_0020" xlate="true">Utilitários gerais</Name>
+          <Command>^C^C^P(if(not c:util_ph)(if(not carrega)(progn(setq *L_CONT_SCR*(list(strcat "(carrega "(chr 34)"conf_ph"(chr 34)")")(strcat "(carrega "(chr 34)"util_ph"(chr 34)")")))(inicia_carga))(carrega "util_ph")));util_ph  </Command>
+          <HelpString UID="XLS_0032" xlate="true">Utilitários gerais</HelpString>
+          <SmallImage Name="phutl1.bmp"/>
+          <LargeImage Name="phutl2.bmp"/>
+      </Macro>
+    </MenuMacro>
+      <MenuMacro UID="ID_PHPLB">
+        <Macro type="Any">
+          <Revision MajorVersion="16" MinorVersion="2" UserVersion="1"/>
+          <ModifiedRev MajorVersion="18" MinorVersion="0" UserVersion="1"/>
+          <Name UID="XLS_0022" xlate="true">Planta Baixa</Name>
+          <Command>^C^C^P(if(not c:pl_baixa)(if(not carrega)(progn(setq *L_CONT_SCR*(list(strcat "(carrega "(chr 34)"conf_ph"(chr 34)")")(strcat "(carrega "(chr 34)"pl_baixa"(chr 34)")")))(inicia_carga))(carrega "pl_baixa")));pl_baixa  </Command>
+          <HelpString UID="XLS_0041" xlate="true">Ferramentas para desenho da Planta Baixa</HelpString>
+          <SmallImage Name="phplb1.bmp"/>
+          <LargeImage Name="phplb2.bmp"/>
+      </Macro>
+    </MenuMacro>
+      <MenuMacro UID="ID_PHWIZ">
+        <Macro type="Any">
+          <Revision MajorVersion="16" MinorVersion="2" UserVersion="1"/>
+          <ModifiedRev MajorVersion="18" MinorVersion="0" UserVersion="1"/>
+          <Name UID="XLS_0024" xlate="true">Assistente de Projeto</Name>
+          <Command>^C^C^P(if(not c:wizard_ph)(if(not carrega)(progn(setq *L_CONT_SCR*(list(strcat "(carrega "(chr 34)"conf_ph"(chr 34)")")(strcat "(carrega "(chr 34)"wz_ph"(chr 34)")")))(inicia_carga))(carrega "wz_ph")));wizard_ph  </Command>
+          <HelpString UID="XLS_0042" xlate="true">Assistente de Desenvolvimento de Projetos</HelpString>
+          <SmallImage Name="phwiz1.bmp"/>
+          <LargeImage Name="phwiz2.bmp"/>
+      </Macro>
+    </MenuMacro>
+      <MenuMacro UID="ID_PHCLC">
+        <Macro type="Any">
+          <Revision MajorVersion="16" MinorVersion="2" UserVersion="1"/>
+          <ModifiedRev MajorVersion="18" MinorVersion="0" UserVersion="1"/>
+          <Name UID="XLS_0026" xlate="true">Dimensionamento</Name>
+          <Command>^C^C^P(if(not c:dimen_ph)(if(not carrega)(progn(setq *L_CONT_SCR*(list(strcat "(carrega "(chr 34)"conf_ph"(chr 34)")")(strcat "(carrega "(chr 34)"dimen_ph"(chr 34)")")))(inicia_carga))(carrega "dimen_ph")));dimen_ph  </Command>
+          <HelpString UID="XLS_0029" xlate="true">Dimensionamento da Tubulação</HelpString>
+          <SmallImage Name="phclc1.bmp"/>
+          <LargeImage Name="phclc2.bmp"/>
+      </Macro>
+    </MenuMacro>
+      <MenuMacro UID="ID_PICBIM">
+        <Macro type="Any">
+          <Revision MajorVersion="16" MinorVersion="2" UserVersion="1"/>
+          <ModifiedRev MajorVersion="18" MinorVersion="0" UserVersion="1"/>
+          <Name UID="XLS_0026" xlate="true">Exporta IFC</Name>
+          <Command>^C^C^P(if(not c:bim_pic)(if(not carrega)(progn(setq *L_CONT_SCR*(list(strcat "(carrega "(chr 34)"conf_ph"(chr 34)")")(strcat "(carrega "(chr 34)"bim_pic"(chr 34)")")))(inicia_carga))(carrega "bim_pic")));(if(not STARTUP_PIC)(carrega "conf_pic"));(STARTUP_PIC);bim_pic  </Command>
+          <HelpString UID="XLS_0028" xlate="true">Gerar arquivo de dados para Integração com BIM IFC</HelpString>
+          <SmallImage Name="picbim1.png"/>
+          <LargeImage Name="picbim2.png"/>
+      </Macro>
+    </MenuMacro>
+  </MacroGroup>
+    <MenuRoot>
+      <AcceleratorRoot xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"/>
+      <DigitizerButtonRoot xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"/>
+      <DoubleClickRoot xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"/>
+      <ImageMenuRoot xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"/>
+      <MouseButtonRoot xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"/>
+      <OverrideRoot xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"/>
+      <PanelSetRoot xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+        <PanelSet UID="PSTU_0001"/>
+</PanelSetRoot>      <PopMenuRoot xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"/>
+      <QuickAccessToolbarRoot xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"/>
+      <QuickPropertiesRoot xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"/>
+      <RibbonRoot>
+        <RibbonPanelSourceCollection xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+          <RibbonPanelSource HiddenInEditor="false" Text="Geral" UID="RBNU_0002">
+            <ModifiedRev MajorVersion="18" MinorVersion="0" UserVersion="1"/>
+            <Name UID="XLS_0044" xlate="true">Geral</Name>
+            <RibbonRow UID="RBNU_0004">
+              <ModifiedRev MajorVersion="18" MinorVersion="0" UserVersion="1"/>
+              <RibbonRowPanel UID="RBNU_0006">
+                <ModifiedRev MajorVersion="18" MinorVersion="0" UserVersion="1"/>
+                <RibbonRow UID="RBNU_0007">
+                  <ModifiedRev MajorVersion="18" MinorVersion="0" UserVersion="1"/>
+                  <RibbonCommandButton ButtonStyle="SmallWithText" Id="AcRibbonCommandButton" KeyTip="" MenuMacroID="ID_PHPRJ" Text="" UID="RBNU_0010">
+                    <TooltipTitle UID="XLS_0045" xlate="true">Projeto</TooltipTitle>
+                    <ModifiedRev MajorVersion="18" MinorVersion="0" UserVersion="1"/>
+            </RibbonCommandButton>
+          </RibbonRow>
+                <RibbonRow UID="RBNU_0008">
+                  <ModifiedRev MajorVersion="18" MinorVersion="0" UserVersion="1"/>
+                  <RibbonCommandButton ButtonStyle="SmallWithText" Id="AcRibbonCommandButton" KeyTip="" MenuMacroID="ID_PHCFG" Text="" UID="RBNU_0011">
+                    <TooltipTitle UID="XLS_0046" xlate="true">Configuração</TooltipTitle>
+                    <ModifiedRev MajorVersion="18" MinorVersion="0" UserVersion="1"/>
+            </RibbonCommandButton>
+          </RibbonRow>
+                <RibbonRow UID="RBNU_0009">
+                  <ModifiedRev MajorVersion="18" MinorVersion="0" UserVersion="1"/>
+                  <RibbonCommandButton ButtonStyle="SmallWithText" Id="AcRibbonCommandButton" KeyTip="" MenuMacroID="ID_PHUTL" Text="Utilitários" UID="RBNU_0012">
+                    <TooltipTitle UID="XLS_0047" xlate="true">Utilitários gerais</TooltipTitle>
+                    <ModifiedRev MajorVersion="18" MinorVersion="0" UserVersion="1"/>
+            </RibbonCommandButton>
+          </RibbonRow>
+        </RibbonRowPanel>
+      </RibbonRow>
+            <RibbonPanelBreak Id="AcRibbonPanelBreak" UID="RBNU_0005">
+              <ModifiedRev MajorVersion="18" MinorVersion="0" UserVersion="1"/>
+      </RibbonPanelBreak>
+    </RibbonPanelSource>
+          <RibbonPanelSource HiddenInEditor="false" Text="Traçado" UID="RBNU_0013">
+            <ModifiedRev MajorVersion="18" MinorVersion="0" UserVersion="1"/>
+            <Name UID="XLS_0048" xlate="true">Traçado</Name>
+            <RibbonRow UID="RBNU_0015">
+              <ModifiedRev MajorVersion="18" MinorVersion="0" UserVersion="1"/>
+              <RibbonRowPanel UID="RBNU_0017">
+                <ModifiedRev MajorVersion="18" MinorVersion="0" UserVersion="1"/>
+                <RibbonRow UID="RBNU_0018">
+                  <ModifiedRev MajorVersion="18" MinorVersion="0" UserVersion="1"/>
+                  <RibbonCommandButton ButtonStyle="SmallWithText" Id="AcRibbonCommandButton" KeyTip="" MenuMacroID="ID_PHTCA" Text="Grupamentos" UID="RBNU_0023">
+                    <TooltipTitle UID="XLS_0051" xlate="true">Tubos e Caixas Agrupadas</TooltipTitle>
+                    <ModifiedRev MajorVersion="18" MinorVersion="0" UserVersion="1"/>
+            </RibbonCommandButton>
+          </RibbonRow>
+                <RibbonRow UID="RBNU_0019">
+                  <ModifiedRev MajorVersion="18" MinorVersion="0" UserVersion="1"/>
+                  <RibbonCommandButton ButtonStyle="SmallWithText" Id="AcRibbonCommandButton" KeyTip="" MenuMacroID="ID_PHCNX" Text="Pontos" UID="RBNU_0021">
+                    <TooltipTitle UID="XLS_0049" xlate="true">Inserir Pontos</TooltipTitle>
+                    <ModifiedRev MajorVersion="18" MinorVersion="0" UserVersion="1"/>
+            </RibbonCommandButton>
+          </RibbonRow>
+                <RibbonRow UID="RBNU_0020">
+                  <ModifiedRev MajorVersion="18" MinorVersion="0" UserVersion="1"/>
+                  <RibbonCommandButton ButtonStyle="SmallWithText" Id="AcRibbonCommandButton" KeyTip="" MenuMacroID="ID_PHTUB" Text="Tubos" UID="RBNU_0022">
+                    <TooltipTitle UID="XLS_0050" xlate="true">Inserir Tubos</TooltipTitle>
+                    <ModifiedRev MajorVersion="18" MinorVersion="0" UserVersion="1"/>
+            </RibbonCommandButton>
+          </RibbonRow>
+        </RibbonRowPanel>
+              <RibbonRowPanel UID="RBNU_0037">
+                <ModifiedRev MajorVersion="18" MinorVersion="0" UserVersion="1"/>
+                <RibbonRow UID="RBNU_0038">
+                  <ModifiedRev MajorVersion="18" MinorVersion="0" UserVersion="1"/>
+                  <RibbonCommandButton ButtonStyle="SmallWithText" Id="AcRibbonCommandButton" KeyTip="" MenuMacroID="ID_PHETB" Text="Indica Tubos" UID="RBNU_0042">
+                    <TooltipTitle UID="XLS_0059" xlate="true">Especificação da Tubulação</TooltipTitle>
+                    <ModifiedRev MajorVersion="18" MinorVersion="0" UserVersion="1"/>
+            </RibbonCommandButton>
+          </RibbonRow>
+                <RibbonRow UID="RBNU_0039">
+                  <ModifiedRev MajorVersion="18" MinorVersion="0" UserVersion="1"/>
+                  <RibbonCommandButton ButtonStyle="SmallWithText" Id="AcRibbonCommandButton" KeyTip="" MenuMacroID="ID_PHLEG" Text="Identificação" UID="RBNU_0041">
+                    <TooltipTitle UID="XLS_0058" xlate="true">Identificação e Legenda</TooltipTitle>
+                    <ModifiedRev MajorVersion="18" MinorVersion="0" UserVersion="1"/>
+            </RibbonCommandButton>
+          </RibbonRow>
+                <RibbonRow UID="RBNU_0040">
+                  <ModifiedRev MajorVersion="18" MinorVersion="0" UserVersion="1"/>
+                  <RibbonCommandButton ButtonStyle="SmallWithText" Id="AcRibbonCommandButton" KeyTip="" MenuMacroID="ID_PHPTC" Text="Propriedades" UID="RBNU_0034">
+                    <TooltipTitle UID="XLS_0055" xlate="true">Propriedades de Tubos e Conexões</TooltipTitle>
+                    <ModifiedRev MajorVersion="18" MinorVersion="0" UserVersion="1"/>
+            </RibbonCommandButton>
+          </RibbonRow>
+        </RibbonRowPanel>
+      </RibbonRow>
+            <RibbonPanelBreak Id="AcRibbonPanelBreak" UID="RBNU_0016">
+              <ModifiedRev MajorVersion="18" MinorVersion="0" UserVersion="1"/>
+      </RibbonPanelBreak>
+    </RibbonPanelSource>
+          <RibbonPanelSource HiddenInEditor="false" Text="Projeto" UID="RBNU_0024">
+            <ModifiedRev MajorVersion="18" MinorVersion="0" UserVersion="1"/>
+            <Name UID="XLS_0052" xlate="true">Projeto</Name>
+            <RibbonRow UID="RBNU_0026">
+              <ModifiedRev MajorVersion="18" MinorVersion="0" UserVersion="1"/>
+              <RibbonRowPanel UID="RBNU_0028">
+                <ModifiedRev MajorVersion="18" MinorVersion="0" UserVersion="1"/>
+                <RibbonRow UID="RBNU_0029">
+                  <ModifiedRev MajorVersion="18" MinorVersion="0" UserVersion="1"/>
+                  <RibbonCommandButton ButtonStyle="SmallWithText" Id="AcRibbonCommandButton" KeyTip="" MenuMacroID="ID_PHPLB" Text="Biblioteca / Pranchas" UID="RBNU_0035">
+                    <TooltipTitle UID="XLS_0056" xlate="true">Planta Baixa</TooltipTitle>
+                    <ModifiedRev MajorVersion="18" MinorVersion="0" UserVersion="1"/>
+            </RibbonCommandButton>
+          </RibbonRow>
+                <RibbonRow UID="RBNU_0030">
+                  <ModifiedRev MajorVersion="18" MinorVersion="0" UserVersion="1"/>
+                  <RibbonCommandButton ButtonStyle="SmallWithText" Id="AcRibbonCommandButton" KeyTip="" MenuMacroID="ID_PHWIZ" Text="Assistente" UID="RBNU_0033">
+                    <TooltipTitle UID="XLS_0054" xlate="true">Assistente de Projeto</TooltipTitle>
+                    <ModifiedRev MajorVersion="18" MinorVersion="0" UserVersion="1"/>
+            </RibbonCommandButton>
+                  <RibbonCommandButton ButtonStyle="SmallWithText" Id="AcRibbonCommandButton" KeyTip="" MenuMacroID="ID_PHLST" Text="Listagem" UID="RBNU_0036">
+                    <TooltipTitle UID="XLS_0057" xlate="true">Listar Material Utilizado</TooltipTitle>
+                    <ModifiedRev MajorVersion="18" MinorVersion="0" UserVersion="1"/>
+            </RibbonCommandButton>
+          </RibbonRow>
+                <RibbonRow UID="RBNU_0031">
+                  <ModifiedRev MajorVersion="18" MinorVersion="0" UserVersion="1"/>
+                  <RibbonCommandButton ButtonStyle="SmallWithText" Id="AcRibbonCommandButton" KeyTip="" MenuMacroID="ID_PHCLC" Text="" UID="RBNU_0032">
+                    <TooltipTitle UID="XLS_0053" xlate="true">Dimensionamento</TooltipTitle>
+                    <ModifiedRev MajorVersion="18" MinorVersion="0" UserVersion="1"/>
+                  </RibbonCommandButton>
+                  <RibbonCommandButton ButtonStyle="SmallWithText" Id="AcRibbonCommandButton" KeyTip="" MenuMacroID="ID_PICBIM" Text="BIM IFC" UID="RBNU_1012">
+                    <TooltipTitle UID="XLS_1045" xlate="true">Exportar BIM IFC</TooltipTitle>
+                    <ModifiedRev MajorVersion="18" MinorVersion="0" UserVersion="1"/>
+                  </RibbonCommandButton>
+                </RibbonRow>
+        </RibbonRowPanel>
+      </RibbonRow>
+            <RibbonPanelBreak Id="AcRibbonPanelBreak" UID="RBNU_0027">
+              <ModifiedRev MajorVersion="18" MinorVersion="0" UserVersion="1"/>
+      </RibbonPanelBreak>
+    </RibbonPanelSource>
+  </RibbonPanelSourceCollection>
+        <RibbonTabSourceCollection>
+          <RibbonTabSource Text="ProSaneamento" UID="RBNU_0001">
+            <ModifiedRev MajorVersion="18" MinorVersion="0" UserVersion="1"/>
+            <Name UID="XLS_0043" xlate="true">ProSaneamento</Name>
+            <RibbonPanelSourceReference PanelId="RBNU_0002" ResizeStyle="Default" UID="RBNU_0043">
+              <ModifiedRev MajorVersion="18" MinorVersion="0" UserVersion="1"/>
+      </RibbonPanelSourceReference>
+            <RibbonPanelSourceReference PanelId="RBNU_0013" ResizeStyle="Default" UID="RBNU_0044">
+              <ModifiedRev MajorVersion="18" MinorVersion="0" UserVersion="1"/>
+      </RibbonPanelSourceReference>
+            <RibbonPanelSourceReference PanelId="RBNU_0024" ResizeStyle="Default" UID="RBNU_0045">
+              <ModifiedRev MajorVersion="18" MinorVersion="0" UserVersion="1"/>
+      </RibbonPanelSourceReference>
+    </RibbonTabSource>
+  </RibbonTabSourceCollection>
+</RibbonRoot>      <RolloverTooltipRoot xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"/>
+      <ScreenMenuRoot xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"/>
+      <TabletMenuRoot xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"/>
+      <ToolPanelRoot xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"/>
+      <ToolbarRoot xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+        <Toolbar ToolbarOrient="top" ToolbarVisible="show" UID="TBU_0002" rows="1" xval="1" yval="0">
+          <ModifiedRev MajorVersion="18" MinorVersion="0" UserVersion="1"/>
+          <Alias>TB_PRO_SANE</Alias>
+          <Alias>PRO_SANE</Alias>
+          <Alias>Pro-Saneamento</Alias>
+          <Name UID="XLS_0001" xlate="true">Pro-Saneamento</Name>
+          <ToolbarButton IsSeparator="false" UID="TBBU_0001">
+            <ModifiedRev MajorVersion="18" MinorVersion="0" UserVersion="1"/>
+            <Name UID="XLS_0003" xlate="true">Projeto</Name>
+            <MenuItem>
+              <MacroRef MenuMacroID="ID_PHPRJ"/>
+      </MenuItem>
+    </ToolbarButton>
+          <ToolbarButton IsSeparator="false" UID="TBBU_0002">
+            <ModifiedRev MajorVersion="18" MinorVersion="0" UserVersion="1"/>
+            <Name UID="XLS_0005" xlate="true">Configuração</Name>
+            <MenuItem>
+              <MacroRef MenuMacroID="ID_PHCFG"/>
+      </MenuItem>
+    </ToolbarButton>
+          <ToolbarButton IsSeparator="true" UID="TBBU_0003">
+            <ModifiedRev MajorVersion="18" MinorVersion="0" UserVersion="1"/>
+    </ToolbarButton>
+          <ToolbarButton IsSeparator="false" UID="TBBU_0004">
+            <ModifiedRev MajorVersion="18" MinorVersion="0" UserVersion="1"/>
+            <Name UID="XLS_0007" xlate="true">Inserir Pontos</Name>
+            <MenuItem>
+              <MacroRef MenuMacroID="ID_PHCNX"/>
+      </MenuItem>
+    </ToolbarButton>
+          <ToolbarButton IsSeparator="false" UID="TBBU_0005">
+            <ModifiedRev MajorVersion="18" MinorVersion="0" UserVersion="1"/>
+            <Name UID="XLS_0009" xlate="true">Inserir Tubos</Name>
+            <MenuItem>
+              <MacroRef MenuMacroID="ID_PHTUB"/>
+      </MenuItem>
+    </ToolbarButton>
+          <ToolbarButton IsSeparator="false" UID="TBBU_0006">
+            <ModifiedRev MajorVersion="18" MinorVersion="0" UserVersion="1"/>
+            <Name UID="XLS_0011" xlate="true">Tubos e Caixas Agrupadas</Name>
+            <MenuItem>
+              <MacroRef MenuMacroID="ID_PHTCA"/>
+      </MenuItem>
+    </ToolbarButton>
+          <ToolbarButton IsSeparator="false" UID="TBBU_0007">
+            <ModifiedRev MajorVersion="18" MinorVersion="0" UserVersion="1"/>
+            <Name UID="XLS_0013" xlate="true">Propriedades de Tubos e Conexões</Name>
+            <MenuItem>
+              <MacroRef MenuMacroID="ID_PHPTC"/>
+      </MenuItem>
+    </ToolbarButton>
+          <ToolbarButton IsSeparator="false" UID="TBBU_0008">
+            <ModifiedRev MajorVersion="18" MinorVersion="0" UserVersion="1"/>
+            <Name UID="XLS_0015" xlate="true">Especificação da Tubulação</Name>
+            <MenuItem>
+              <MacroRef MenuMacroID="ID_PHETB"/>
+      </MenuItem>
+    </ToolbarButton>
+          <ToolbarButton IsSeparator="false" UID="TBBU_0009">
+            <ModifiedRev MajorVersion="18" MinorVersion="0" UserVersion="1"/>
+            <Name UID="XLS_0017" xlate="true">Identificação e Legenda</Name>
+            <MenuItem>
+              <MacroRef MenuMacroID="ID_PHLEG"/>
+      </MenuItem>
+    </ToolbarButton>
+          <ToolbarButton IsSeparator="false" UID="TBBU_0010">
+            <ModifiedRev MajorVersion="18" MinorVersion="0" UserVersion="1"/>
+            <Name UID="XLS_0019" xlate="true">Listar Material Utilizado</Name>
+            <MenuItem>
+              <MacroRef MenuMacroID="ID_PHLST"/>
+      </MenuItem>
+    </ToolbarButton>
+          <ToolbarButton IsSeparator="false" UID="TBBU_0011">
+            <ModifiedRev MajorVersion="18" MinorVersion="0" UserVersion="1"/>
+            <Name UID="XLS_0021" xlate="true">Utilitários gerais</Name>
+            <MenuItem>
+              <MacroRef MenuMacroID="ID_PHUTL"/>
+      </MenuItem>
+    </ToolbarButton>
+          <ToolbarButton IsSeparator="false" UID="TBBU_0012">
+            <ModifiedRev MajorVersion="18" MinorVersion="0" UserVersion="1"/>
+            <Name UID="XLS_0023" xlate="true">Planta Baixa</Name>
+            <MenuItem>
+              <MacroRef MenuMacroID="ID_PHPLB"/>
+      </MenuItem>
+    </ToolbarButton>
+          <ToolbarButton IsSeparator="false" UID="TBBU_0013">
+            <ModifiedRev MajorVersion="18" MinorVersion="0" UserVersion="1"/>
+            <Name UID="XLS_0025" xlate="true">Assistente de Projeto</Name>
+            <MenuItem>
+              <MacroRef MenuMacroID="ID_PHWIZ"/>
+      </MenuItem>
+    </ToolbarButton>
+          <ToolbarButton IsSeparator="false" UID="TBBU_0014">
+            <ModifiedRev MajorVersion="18" MinorVersion="0" UserVersion="1"/>
+            <Name UID="XLS_0027" xlate="true">Dimensionamento</Name>
+            <MenuItem>
+              <MacroRef MenuMacroID="ID_PHCLC"/>
+      </MenuItem>
+    </ToolbarButton>
+    <ToolbarButton IsSeparator="false" UID="TBBU_1014">
+            <ModifiedRev MajorVersion="18" MinorVersion="0" UserVersion="1"/>
+            <Name UID="XLS_1027" xlate="true">Exportar BIM IFC</Name>
+            <MenuItem>
+              <MacroRef MenuMacroID="ID_PICBIM"/>
+      </MenuItem>
+    </ToolbarButton>
+  </Toolbar>
+</ToolbarRoot>    </MenuRoot>
+  </MenuGroup>
+
+</CustSection>

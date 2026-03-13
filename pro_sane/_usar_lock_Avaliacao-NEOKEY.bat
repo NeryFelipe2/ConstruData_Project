@@ -1,0 +1,65 @@
+@echo off
+echo Finalize o CAD se ele estiver em execucao!!!
+echo Tecle <enter> para continuar!
+pause
+if exist ARX\R14\avx17k.arx copy ARX\R14\avx17k.arx ARX\R14\pro_pic1.arx
+if exist ARX\R15\avx17k.arx copy ARX\R15\avx17k.arx ARX\R15\pro_pic1.arx
+if exist ARX\R16\avx17k.arx copy ARX\R16\avx17k.arx ARX\R16\pro_pic1.arx
+if exist ARX\R17\avx17k.arx copy ARX\R17\avx17k.arx ARX\R17\pro_pic1.arx
+if exist ARX\R18\avx17k.arx copy ARX\R18\avx17k.arx ARX\R18\pro_pic1.arx
+if exist ARX\R17x64\avx17k.arx copy ARX\R17x64\avx17k.arx ARX\R17x64\pro_pic1.arx
+if exist ARX\R18x64\avx17k.arx copy ARX\R18x64\avx17k.arx ARX\R18x64\pro_pic1.arx
+if exist ARX\R1i\avx17k.dll copy ARX\R1i\avx17k.dll ARX\R1i\pro_pic1.dll
+if exist ARX\R2i\avx17k.dll copy ARX\R2i\avx17k.dll ARX\R2i\pro_pic1.dll
+if exist ARX\R3i\avx17k.dll copy ARX\R3i\avx17k.dll ARX\R3i\pro_pic1.dll
+if exist ARX\R19\avx17k.arx copy ARX\R19\avx17k.arx ARX\R19\pro_pic1.arx
+if exist ARX\R4i\avx17k.dll copy ARX\R4i\avx17k.dll ARX\R4i\pro_pic1.dll
+if exist ARX\R19x64\avx17k.arx copy ARX\R19x64\avx17k.arx ARX\R19x64\pro_pic1.arx
+if exist ARX\R5i\avx17k.dll copy ARX\R5i\avx17k.dll ARX\R5i\pro_pic1.dll
+if exist ARX\R20\avx17k.arx copy ARX\R20\avx17k.arx ARX\R20\pro_pic1.arx
+if exist ARX\R20x64\avx17k.arx copy ARX\R20x64\avx17k.arx ARX\R20x64\pro_pic1.arx
+if exist ARX\R21\avx17k.arx copy ARX\R21\avx17k.arx ARX\R21\pro_pic1.arx
+if exist ARX\R21x64\avx17k.arx copy ARX\R21x64\avx17k.arx ARX\R21x64\pro_pic1.arx
+if exist ARX\R22\avx17k.arx copy ARX\R22\avx17k.arx ARX\R22\pro_pic1.arx
+if exist ARX\R22x64\avx17k.arx copy ARX\R22x64\avx17k.arx ARX\R22x64\pro_pic1.arx
+if exist ARX\R23\avx17k.arx copy ARX\R23\avx17k.arx ARX\R23\pro_pic1.arx
+if exist ARX\R23x64\avx17k.arx copy ARX\R23x64\avx17k.arx ARX\R23x64\pro_pic1.arx
+if exist ARX\R24x64\avx17k.arx copy ARX\R24x64\avx17k.arx ARX\R24x64\pro_pic1.arx
+if exist ARX\R25x64\avx17k.arx copy ARX\R25x64\avx17k.arx ARX\R25x64\pro_pic1.arx
+if exist ARX\R2G\avx17k.arx copy ARX\R2G\avx17k.arx ARX\R2G\pro_pic1.arx
+if exist ARX\R2Gx64\avx17k.arx copy ARX\R2Gx64\avx17k.arx ARX\R2Gx64\pro_pic1.arx
+if exist ARX\R3G\avx17k.arx copy ARX\R3G\avx17k.arx ARX\R3G\pro_pic1.arx
+if exist ARX\R3Gx64\avx17k.arx copy ARX\R3Gx64\avx17k.arx ARX\R3Gx64\pro_pic1.arx
+if exist ARX\R4G\avx17k.arx copy ARX\R4G\avx17k.arx ARX\R4G\pro_pic1.arx
+if exist ARX\R4Gx64\avx17k.arx copy ARX\R4Gx64\avx17k.arx ARX\R4Gx64\pro_pic1.arx
+if exist ARX\R5G\avx17k.arx copy ARX\R5G\avx17k.arx ARX\R5G\pro_pic1.arx
+if exist ARX\R5Gx64\avx17k.arx copy ARX\R5Gx64\avx17k.arx ARX\R5Gx64\pro_pic1.arx
+if exist ARX\R2Z\avx17k.arx copy ARX\R2Z\avx17k.arx ARX\R2Z\pro_pic1.arx
+if exist ARX\R2Zx64\avx17k.arx copy ARX\R2Zx64\avx17k.arx ARX\R2Zx64\pro_pic1.arx
+if exist ARX\R3Z\avx17k.arx copy ARX\R3Z\avx17k.arx ARX\R3Z\pro_pic1.arx
+if exist ARX\R3Zx64\avx17k.arx copy ARX\R3Zx64\avx17k.arx ARX\R3Zx64\pro_pic1.arx
+if exist ARX\R4Z\avx17k.arx copy ARX\R4Z\avx17k.arx ARX\R4Z\pro_pic1.arx
+if exist ARX\R4Zx64\avx17k.arx copy ARX\R4Zx64\avx17k.arx ARX\R4Zx64\pro_pic1.arx
+if exist ARX\R5Z\avx17k.arx copy ARX\R5Z\avx17k.arx ARX\R5Z\pro_pic1.arx
+if exist ARX\R5Zx64\avx17k.arx copy ARX\R5Zx64\avx17k.arx ARX\R5Zx64\pro_pic1.arx
+if exist ARX\R6Z\avx17k.arx copy ARX\R6Z\avx17k.arx ARX\R6Z\pro_pic1.arx
+if exist ARX\R6Zx64\avx17k.arx copy ARX\R6Zx64\avx17k.arx ARX\R6Zx64\pro_pic1.arx
+if exist ARX\R7Zx64\avx17k.arx copy ARX\R7Zx64\avx17k.arx ARX\R7Zx64\pro_pic1.arx
+if exist ARX\R2B\avx17k.arx copy ARX\R2B\avx17k.arx ARX\R2B\pro_pic1.arx
+if exist ARX\R2Bx64\avx17k.arx copy ARX\R2Bx64\avx17k.arx ARX\R2Bx64\pro_pic1.arx
+if exist ARX\R3B\avx17k.arx copy ARX\R3B\avx17k.arx ARX\R3B\pro_pic1.arx
+if exist ARX\R3Bx64\avx17k.arx copy ARX\R3Bx64\avx17k.arx ARX\R3Bx64\pro_pic1.arx
+if exist ARX\R4B\avx17k.arx copy ARX\R4B\avx17k.arx ARX\R4B\pro_pic1.arx
+if exist ARX\R4Bx64\avx17k.arx copy ARX\R4Bx64\avx17k.arx ARX\R4Bx64\pro_pic1.arx
+if exist ARX\R5Bx64\avx17k.arx copy ARX\R5Bx64\avx17k.arx ARX\R5Bx64\pro_pic1.arx
+if exist ARX\R6Bx64\avx17k.arx copy ARX\R6Bx64\avx17k.arx ARX\R6Bx64\pro_pic1.arx
+if exist ARX\R7bx64\avx17k.arx copy ARX\R7bx64\avx17k.arx ARX\R7bx64\pro_pic1.arx
+if exist ARX\R6Gx64\avx17k.arx copy ARX\R6Gx64\avx17k.arx ARX\R6Gx64\pro_pic1.arx
+if exist ARX\R8Bx64\avx17k.arx copy ARX\R8Bx64\avx17k.arx ARX\R8Bx64\pro_pic1.arx
+if exist ARX\R9Bx64\avx17k.arx copy ARX\R9Bx64\avx17k.arx ARX\R9Bx64\pro_pic1.arx
+if exist ARX\RABx64\avx17k.arx copy ARX\RABx64\avx17k.arx ARX\RABx64\pro_pic1.arx
+if exist ARX\R6Ax64\avx17k.frx copy ARX\R6Ax64\avx17k.frx ARX\R6Ax64\pro_pic1.arx
+if exist ARX\R7Ax64\avx17k.frx copy ARX\R7Ax64\avx17k.frx ARX\R7Ax64\pro_pic1.arx
+if exist ARX\R8Ax64\avx17k.frx copy ARX\R8Ax64\avx17k.frx ARX\R8Ax64\pro_pic1.arx
+if exist ARX\R9Ax64\avx17k.frx copy ARX\R9Ax64\avx17k.frx ARX\R9Ax64\pro_pic1.arx
+pause

@@ -1,0 +1,28 @@
+PRO_SANE
+Bricsys\BricsCAD\V25x64
+TIT-CAD=BricsCAD v25
+###Config
+@SRCHPATH
++C:\PRO_SANE;C:\PRO_SANE\DCL;C:\PRO_SANE\ARX\R9B;
+@TemplatePath
+-C:\PRO_SANE\TEMPLATE\
+@SheetSetTemplatePath
+-C:\PRO_SANE\TEMPLATE\
+@BASEFILE
+-Default-cm.dwt
+#WSAUTOSAVE
+1
+#SELECTIONMODES
+2
+#ACADLSPASDOC
+1
+#DBLCLKEDIT
+0
+#PROXYNOTICE
+0
+#PROXYSHOW
+0
+###Recent Paths
+@Dwt
+-C:\PRO_SANE\Template\Default-cm.dwt
+%%%FIM

@@ -1,0 +1,11 @@
+***Arquivo de dados
+"C:\\pro_sane\\Planilha\\OSE-SANEPAR_NOVO.xls" 
+"14" 
+("Estaca\tColuna A" "Nome do Poço\tColuna B" "Distância (Acumulada)\tColuna C" "CT - Cota do terreno\tColuna D" "I - Declividade do trecho\tColuna E" "GI - Cota da Geratriz inferior int.tubo\tColuna F" "G - Altura do Gabarito ou comp.da Cruzeta\tColuna G" "DIE - Diâmetro interno + espessura do tubo\tColuna H" "GS - Cota da Geratriz superior ext.tubo\tColuna I" "=I#+G#\tColuna J" "P - Profundidade da vala\tColuna K" "=J#-D#\tColuna L" "OBS - Observação\tColuna M" "AR - Altura entre piquete e a Régua\tColuna N" "=J#-N#\tColuna AI" )
+((0 "A" "" )(13 "B" "" )(4 "C" "" )(5 "D" "" )(8 "E" "" )(6 "F" "" )(10 "G" "" )(21 "H" "" )(15 "I" "" )(19 "J" "=I#+G#" )(12 "K" "" )(19 "L" "=J#-D#" )(20 "M" "" )(17 "N" "" )(19 "AI" "=J#-N#" ))
+"20" 
+"2.5" 
+"0" 
+"D34" 
+"0" 
+#

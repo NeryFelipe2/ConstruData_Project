@@ -1,0 +1,822 @@
+Windows Registry Editor Version 5.00
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R25.1\ACAD-9100:409\Profiles\PRO_SANE]
+"IsPureAcadProfile"=dword:00000000
+"DisableObjExplodeFlattening"=dword:00000001
+"BrandingResource"="C3DBrandRes.dll"
+"DefaultWorkspace"="Civil 3D"
+"CurrentRevision[ACAD-9101]"="3"
+"CurrentRevision[ACAD-9102]"="3"
+"CurrentRevision[ACAD-9104]"="0"
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R25.1\ACAD-9100:409\Profiles\PRO_SANE\Activity Insights]
+"Common folder Key GUID"="{44EADEFC-2879-B84F-AE35-67D7DCD66FC6}"
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R25.1\ACAD-9100:409\Profiles\PRO_SANE\AeccMgr]
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R25.1\ACAD-9100:409\Profiles\PRO_SANE\AeccMgr\Options]
+"SurfacePreviews"=dword:00000000
+"AlignmentPreviews"=dword:00000000
+"CorridorPreviews"=dword:00000000
+"CorridorAssemblyPreviews"=dword:00000000
+"IntersectionPreviews"=dword:00000000
+"PipeNetworkPreviews"=dword:00000000
+"CorridorSubassemblyPreviews"=dword:00000000
+"AllowPreviews"=dword:00000000
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R25.1\ACAD-9100:409\Profiles\PRO_SANE\Application Menu]
+"BaseFile"="acAppMenu.xaml"
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R25.1\ACAD-9100:409\Profiles\PRO_SANE\AxUi]
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R25.1\ACAD-9100:409\Profiles\PRO_SANE\AxUi\Toolspace]
+"DemandLoadable"=dword:00000000
+"LastActivePaletteIndex"=dword:00000000
+"EverRun"=dword:00000001
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R25.1\ACAD-9100:409\Profiles\PRO_SANE\AxUi\Toolspace\AeccMgrPltProspector]
+"AllowOrientationChange"=dword:00000000
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R25.1\ACAD-9100:409\Profiles\PRO_SANE\AxUi\Toolspace\AxUiPltProspector]
+"Shown"=dword:00000001
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R25.1\ACAD-9100:409\Profiles\PRO_SANE\AxUi\Toolspace\AxUiPltSettings]
+"Shown"=dword:00000001
+"AllowOrientationChange"=dword:00000000
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R25.1\ACAD-9100:409\Profiles\PRO_SANE\AxUi\Toolspace\SvUiPlt]
+"Shown"=dword:00000001
+"AllowOrientationChange"=dword:00000000
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R25.1\ACAD-9100:409\Profiles\PRO_SANE\AxUi\Toolspace\ToolboxUiPlt]
+"Shown"=dword:00000001
+"AllowOrientationChange"=dword:00000000
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R25.1\ACAD-9100:409\Profiles\PRO_SANE\Defaults]
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R25.1\ACAD-9100:409\Profiles\PRO_SANE\Defaults\AecBase80]
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R25.1\ACAD-9100:409\Profiles\PRO_SANE\Defaults\AecBase80\DwgSetup]
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R25.1\ACAD-9100:409\Profiles\PRO_SANE\Defaults\AecBase80\DwgSetup\Metric]
+"LayerFile"=""
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R25.1\ACAD-9100:409\Profiles\PRO_SANE\Dialogs]
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R25.1\ACAD-9100:409\Profiles\PRO_SANE\Dialogs\3dDwf]
+"DefaultDwfFormat"=dword:00000001
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R25.1\ACAD-9100:409\Profiles\PRO_SANE\Dialogs\AcDim:DimstyleFormat]
+"ActiveTab"=dword:00000000
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R25.1\ACAD-9100:409\Profiles\PRO_SANE\Dialogs\AcPublishDlg]
+"DefaultDwfFormat"=dword:00000001
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R25.1\ACAD-9100:409\Profiles\PRO_SANE\Dialogs\AeccUiPpAlignmentEntity]
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R25.1\ACAD-9100:409\Profiles\PRO_SANE\Dialogs\AeccUiPpAlignmentEntity\CriteriaBasedColumnSettings]
+"Number"=dword:0000004b
+"Design Speed"=dword:0000005b
+"Minimum Radius"=dword:0000006e
+"Minimum Radius Table"=dword:00000096
+"Transition Length Table"=dword:00000099
+"Attainment Method"=dword:00000078
+"Curve Group Index"=dword:00000079
+"Curve Group Sub-Entity Index"=dword:000000bf
+"Type"=dword:0000004b
+"Constraint1"=dword:0000004b
+"Constraint2"=dword:0000004b
+"Tangency Constraint"=dword:000000af
+"Parameter Constraint Lock"=dword:0000006c
+"Parameter Constraint"=dword:0000004b
+"Length"=dword:0000004b
+"Radius"=dword:0000004b
+"Delta angle"=dword:0000004b
+"Start Station"=dword:0000004f
+"End Station"=dword:0000004b
+"Start Direction"=dword:0000005c
+"End Direction"=dword:00000057
+"Start Point"=dword:0000004b
+"End Point"=dword:0000004b
+"Center Point"=dword:0000004f
+"Pass Through Point1"=dword:00000087
+"Pass Through Point2"=dword:00000087
+"Pass Through Point3"=dword:00000087
+"Direction at Through Point1"=dword:000000b0
+"Direction at Through Point2"=dword:000000b0
+"Chord length"=dword:00000052
+"Chord Direction"=dword:00000064
+"Mid-Ordinate"=dword:00000053
+"External Tangent"=dword:0000006e
+"External Secant"=dword:00000066
+"PI Included Angle"=dword:00000070
+"Greater than 180"=dword:0000006c
+"PI Station"=dword:0000004b
+"Direction"=dword:0000004b
+"Minimum Spiral Length"=dword:000000b4
+"Spiral type"=dword:00000055
+"A"=dword:0000004b
+"Incurve"=dword:0000004b
+"Compound"=dword:00000056
+"Radius in"=dword:0000004b
+"Radius out"=dword:00000055
+"Total X"=dword:0000004b
+"Total Y"=dword:0000004b
+"Short tan"=dword:0000004b
+"Long tan"=dword:0000004b
+"P"=dword:0000004b
+"K"=dword:0000004b
+"Spiral Definition"=dword:00000007
+"SPI Station"=dword:00000058
+"SPI Northing"=dword:00000064
+"SPI Easting"=dword:0000005b
+"SPI Included Angle"=dword:00000095
+"Radial Point Northing"=dword:000000a8
+"Radial Point Easting"=dword:0000009f
+"PI Point"=dword:000000a5
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R25.1\ACAD-9100:409\Profiles\PRO_SANE\Dialogs\AeccUiPpAlignmentEntity\DefaultColumnSettings]
+"Number"=dword:0000004b
+"Design Speed"=dword:0000005b
+"Minimum Radius"=dword:0000006e
+"Minimum Radius Table"=dword:00000096
+"Transition Length Table"=dword:00000099
+"Attainment Method"=dword:00000078
+"Curve Group Index"=dword:00000079
+"Curve Group Sub-Entity Index"=dword:000000bf
+"Type"=dword:0000004b
+"Constraint1"=dword:0000004b
+"Constraint2"=dword:0000004b
+"Tangency Constraint"=dword:000000af
+"Parameter Constraint Lock"=dword:0000006c
+"Parameter Constraint"=dword:0000004b
+"Length"=dword:0000004b
+"Radius"=dword:0000004b
+"Delta angle"=dword:0000004b
+"Start Station"=dword:0000004f
+"End Station"=dword:0000004b
+"Start Direction"=dword:0000005c
+"End Direction"=dword:00000057
+"Start Point"=dword:0000004b
+"End Point"=dword:0000004b
+"Center Point"=dword:0000004f
+"Pass Through Point1"=dword:00000087
+"Pass Through Point2"=dword:00000087
+"Pass Through Point3"=dword:00000087
+"Direction at Through Point1"=dword:000000b0
+"Direction at Through Point2"=dword:000000b0
+"Chord length"=dword:00000052
+"Chord Direction"=dword:00000064
+"Mid-Ordinate"=dword:00000053
+"External Tangent"=dword:0000006e
+"External Secant"=dword:00000066
+"PI Included Angle"=dword:00000070
+"Greater than 180"=dword:0000006c
+"PI Station"=dword:0000004b
+"Direction"=dword:0000004b
+"Minimum Spiral Length"=dword:000000b4
+"Spiral type"=dword:00000055
+"A"=dword:0000004b
+"Incurve"=dword:0000004b
+"Compound"=dword:00000056
+"Radius in"=dword:0000004b
+"Radius out"=dword:00000055
+"Total X"=dword:0000004b
+"Total Y"=dword:0000004b
+"Short tan"=dword:0000004b
+"Long tan"=dword:0000004b
+"P"=dword:0000004b
+"K"=dword:0000004b
+"Spiral Definition"=dword:00000007
+"SPI Station"=dword:00000058
+"SPI Northing"=dword:00000064
+"SPI Easting"=dword:0000005b
+"SPI Included Angle"=dword:00000095
+"Radial Point Northing"=dword:000000a8
+"Radial Point Easting"=dword:0000009f
+"PI Point"=dword:000000a5
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R25.1\ACAD-9100:409\Profiles\PRO_SANE\Dialogs\AeccUiPpProfileSubEntity]
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R25.1\ACAD-9100:409\Profiles\PRO_SANE\Dialogs\AeccUiPpProfileSubEntity\CriteriaBasedColumnSettings]
+"Type"=dword:0000004b
+"Tangency Constraint"=dword:000000af
+"Constraint Type Desc"=dword:000000ab
+"Length"=dword:0000004b
+"Total Curve Length"=dword:0000004b
+"Grade"=dword:0000004b
+"K Value"=dword:0000004b
+"Profile Curve Radius"=dword:000000a3
+"Profile Curve Type"=dword:00000093
+"High/Low Point Station"=dword:000000b4
+"High/Low Point Elevation"=dword:000000c5
+"Through point 1 Station"=dword:000000b9
+"Through point 1 Elevation"=dword:000000ca
+"Through point 2 Station"=dword:000000b9
+"Through point 2 Elevation"=dword:000000ca
+"Through Point 3 Station"=dword:000000ba
+"Through Point 3 Elevation"=dword:000000cb
+"Grade at Through Point1"=dword:000000c3
+"Grade at Through Point2"=dword:000000c3
+"Start Station"=dword:00000065
+"Start Elevation"=dword:00000076
+"End Station"=dword:0000005c
+"End Elevation"=dword:0000006d
+"Grade In"=dword:0000004b
+"Grade Out"=dword:00000053
+"Grade Change"=dword:00000074
+"PVI Station"=dword:00000058
+"PVI Elevation"=dword:00000069
+"M Value"=dword:0000004b
+"Tangent Offset at PVI"=dword:000000ab
+"Asymmetric Length 1"=dword:000000a7
+"Asymmetric Length 2"=dword:000000a7
+"Vertical Curve Table"=dword:000000a1
+"Design Speed"=dword:0000006e
+"Minimum K for Stopping Sight Distance"=dword:00000132
+"Minimum K for Passing Sight Distance"=dword:0000012a
+"Minimum K for Headlight Sight Distance"=dword:00000137
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R25.1\ACAD-9100:409\Profiles\PRO_SANE\Dialogs\AeccUiPpProfileSubEntity\DefaultColumnSettings]
+"Type"=dword:0000004b
+"Tangency Constraint"=dword:000000af
+"Constraint Type Desc"=dword:000000ab
+"Length"=dword:0000004b
+"Total Curve Length"=dword:0000004b
+"Grade"=dword:0000004b
+"K Value"=dword:0000004b
+"Profile Curve Radius"=dword:000000a3
+"Profile Curve Type"=dword:00000093
+"High/Low Point Station"=dword:000000b4
+"High/Low Point Elevation"=dword:000000c5
+"Through point 1 Station"=dword:000000b9
+"Through point 1 Elevation"=dword:000000ca
+"Through point 2 Station"=dword:000000b9
+"Through point 2 Elevation"=dword:000000ca
+"Through Point 3 Station"=dword:000000ba
+"Through Point 3 Elevation"=dword:000000cb
+"Grade at Through Point1"=dword:000000c3
+"Grade at Through Point2"=dword:000000c3
+"Start Station"=dword:00000065
+"Start Elevation"=dword:00000076
+"End Station"=dword:0000005c
+"End Elevation"=dword:0000006d
+"Grade In"=dword:0000004b
+"Grade Out"=dword:00000053
+"Grade Change"=dword:00000074
+"PVI Station"=dword:00000058
+"PVI Elevation"=dword:00000069
+"M Value"=dword:0000004b
+"Tangent Offset at PVI"=dword:000000ab
+"Asymmetric Length 1"=dword:000000a7
+"Asymmetric Length 2"=dword:000000a7
+"Vertical Curve Table"=dword:000000a1
+"Design Speed"=dword:0000006e
+"Minimum K for Stopping Sight Distance"=dword:00000132
+"Minimum K for Passing Sight Distance"=dword:0000012a
+"Minimum K for Headlight Sight Distance"=dword:00000137
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R25.1\ACAD-9100:409\Profiles\PRO_SANE\Dialogs\AeccUiPpVAlignmentEntity]
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R25.1\ACAD-9100:409\Profiles\PRO_SANE\Dialogs\AeccUiPpVAlignmentEntity\CriteriaBasedColumnSettings]
+"PVI Station"=dword:00000058
+"PVI Elevation"=dword:00000069
+"Grade In"=dword:0000004b
+"Grade Out"=dword:00000053
+"A (Grade Change)"=dword:0000008e
+"Profile Curve Type"=dword:00000093
+"K Value"=dword:0000004b
+"Sub-Entity Type"=dword:0000007d
+"Profile Curve Length"=dword:000000a4
+"Curve Radius"=dword:0000006b
+"Asymmetric Length 1"=dword:000000a7
+"Asymmetric Length 2"=dword:000000a7
+"Vertical Curve Table"=dword:000000a1
+"Design Speed"=dword:0000006e
+"Minimum K for Stopping Sight Distance"=dword:00000132
+"Minimum K for Passing Sight Distance"=dword:0000012a
+"Minimum K for Headlight Sight Distance"=dword:00000137
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R25.1\ACAD-9100:409\Profiles\PRO_SANE\Dialogs\AeccUiPpVAlignmentEntity\DefaultColumnSettings]
+"PVI Station"=dword:00000058
+"PVI Elevation"=dword:00000069
+"Grade In"=dword:0000004b
+"Grade Out"=dword:00000053
+"A (Grade Change)"=dword:0000008e
+"Profile Curve Type"=dword:00000093
+"K Value"=dword:0000004b
+"Sub-Entity Type"=dword:0000007d
+"Profile Curve Length"=dword:000000a4
+"Curve Radius"=dword:0000006b
+"Asymmetric Length 1"=dword:000000a7
+"Asymmetric Length 2"=dword:000000a7
+"Vertical Curve Table"=dword:000000a1
+"Design Speed"=dword:0000006e
+"Minimum K for Stopping Sight Distance"=dword:00000132
+"Minimum K for Passing Sight Distance"=dword:0000012a
+"Minimum K for Headlight Sight Distance"=dword:00000137
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R25.1\ACAD-9100:409\Profiles\PRO_SANE\Dialogs\AxUiMgrItem]
+"SvUiPlt:SvUiMgrView:Tree"=".,"
+"AeccMgrPltProspector:Master View:Tree"=".,OpenDrawings,DataShortcuts[],OpenDrawings.Drawing1"
+"AxUiPltSettings:Master View:Tree"=".,Drawing1"
+"ToolBoxUiPlt:ToolBoxUiMgrView:Tree"=".,"
+"AeccMgrPltProspector:Active Drawing View:Tree"=""
+"AxUiPltSettings:Active Drawing Settings View:Tree"=""
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R25.1\ACAD-9100:409\Profiles\PRO_SANE\Dialogs\AxUiMgrSplitterWnd]
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R25.1\ACAD-9100:409\Profiles\PRO_SANE\Dialogs\AxUiMgrSplitterWnd\Prospector]
+"DynaViewSplitterY"=dword:00000064
+"DynaViewSplitterX"=dword:00000064
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R25.1\ACAD-9100:409\Profiles\PRO_SANE\Dialogs\AxUiMgrSplitterWnd\Prospector:Active Drawing View]
+"DynaViewSplitterY"=dword:00000064
+"DynaViewSplitterX"=dword:00000064
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R25.1\ACAD-9100:409\Profiles\PRO_SANE\Dialogs\AxUiMgrSplitterWnd\Prospector:Master View]
+"DynaViewSplitterY"=dword:00000064
+"DynaViewSplitterX"=dword:00000064
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R25.1\ACAD-9100:409\Profiles\PRO_SANE\Dialogs\AxUiMgrSplitterWnd\Settings]
+"DynaViewSplitterY"=dword:00000064
+"DynaViewSplitterX"=dword:00000064
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R25.1\ACAD-9100:409\Profiles\PRO_SANE\Dialogs\AxUiMgrSplitterWnd\Settings:Active Drawing Settings View]
+"DynaViewSplitterY"=dword:00000064
+"DynaViewSplitterX"=dword:00000064
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R25.1\ACAD-9100:409\Profiles\PRO_SANE\Dialogs\AxUiMgrSplitterWnd\Settings:Master View]
+"DynaViewSplitterY"=dword:00000064
+"DynaViewSplitterX"=dword:00000064
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R25.1\ACAD-9100:409\Profiles\PRO_SANE\Dialogs\AxUiMgrSplitterWnd\Survey]
+"DynaViewSplitterY"=dword:00000064
+"DynaViewSplitterX"=dword:00000064
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R25.1\ACAD-9100:409\Profiles\PRO_SANE\Dialogs\AxUiMgrSplitterWnd\Survey:SvUiMgrView]
+"DynaViewSplitterY"=dword:00000064
+"DynaViewSplitterX"=dword:00000064
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R25.1\ACAD-9100:409\Profiles\PRO_SANE\Dialogs\AxUiMgrSplitterWnd\Toolbox]
+"DynaViewSplitterY"=dword:00000064
+"DynaViewSplitterX"=dword:00000064
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R25.1\ACAD-9100:409\Profiles\PRO_SANE\Dialogs\AxUiMgrSplitterWnd\Toolbox:ToolBoxUiMgrView]
+"DynaViewSplitterY"=dword:00000064
+"DynaViewSplitterX"=dword:00000064
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R25.1\ACAD-9100:409\Profiles\PRO_SANE\Dialogs\AxUiMgrViewDialogBar]
+"AxUiMgrTreeViewFrame:AxUiMgrSplitterWnd:AxUiMgrFrameWnd:SvUiPlt:AxUiPltSetToolspace:CAdUiDockBar:CMainFrame"="SvUiMgrView"
+"AxUiMgrTreeViewFrame:AxUiMgrSplitterWnd:AxUiMgrFrameWnd:ToolBoxUiPlt:AxUiPltSetToolspace:CAdUiDockBar:CMainFrame"="ToolBoxUiMgrView"
+"AxUiMgrTreeViewFrame:AxUiMgrSplitterWnd:AxUiMgrFrameWnd:AeccMgrPltProspector:AxUiPltSetToolspace:CAdUiDockBar:CMainFrame"="Active Drawing View"
+"AxUiMgrTreeViewFrame:AxUiMgrSplitterWnd:AxUiMgrFrameWnd:AxUiPltSettings:AxUiPltSetToolspace:CAdUiDockBar:CMainFrame"="Active Drawing Settings View"
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R25.1\ACAD-9100:409\Profiles\PRO_SANE\Dialogs\BlockStream]
+"FavoriteSortField"="FavoriteTime"
+"FavoriteSortDirection"=dword:00000001
+"RecentSortField"="InsertTime"
+"RecentSortDirection"=dword:00000001
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R25.1\ACAD-9100:409\Profiles\PRO_SANE\Dialogs\CustomizeDialog]
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R25.1\ACAD-9100:409\Profiles\PRO_SANE\Dialogs\CustomizeDialog\TabExtensions]
+"acmgd.dll"="acmgd.dll"
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R25.1\ACAD-9100:409\Profiles\PRO_SANE\Dialogs\DrawingSettingsDialog]
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R25.1\ACAD-9100:409\Profiles\PRO_SANE\Dialogs\DrawingSettingsDialog\TabExtensions]
+"acmgd.dll"="acmgd.dll"
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R25.1\ACAD-9100:409\Profiles\PRO_SANE\Dialogs\Export Data]
+"InitialFilterIndex"=dword:00000001
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R25.1\ACAD-9100:409\Profiles\PRO_SANE\Dialogs\InsertHyperlinkDialog]
+"MaxRecentFolders"=dword:00000064
+"MaxRecentFiles"=dword:00000064
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R25.1\ACAD-9100:409\Profiles\PRO_SANE\Dialogs\LayerManager]
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R25.1\ACAD-9100:409\Profiles\PRO_SANE\Dialogs\OpenSaveAnavDialogs]
+"InitialDirectory"="C:\\PRJ_SANE\\"
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R25.1\ACAD-9100:409\Profiles\PRO_SANE\Dialogs\OptionsDialog]
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R25.1\ACAD-9100:409\Profiles\PRO_SANE\Dialogs\OptionsDialog\TabExtensions]
+"acmgd.dll"="acmgd.dll"
+"AecProject.arx"="AecProject.arx"
+"aecutilities.arx"="aecutilities.arx"
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R25.1\ACAD-9100:409\Profiles\PRO_SANE\Dialogs\OptionsDialog_DisplayTab]
+"COLORSCHEME"=dword:00000000
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R25.1\ACAD-9100:409\Profiles\PRO_SANE\Drawing Recovery]
+@=""
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R25.1\ACAD-9100:409\Profiles\PRO_SANE\Drawing Recovery\Unresolved]
+@=""
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R25.1\ACAD-9100:409\Profiles\PRO_SANE\Drawing Window]
+"SDIMode"=dword:00000000
+"FontFace"="MS Sans Serif"
+"FontHeight"=dword:00000008
+"FontWeight"=dword:00000190
+"FontPitchAndFamily"=dword:00000000
+"FontItalic"=dword:00000000
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R25.1\ACAD-9100:409\Profiles\PRO_SANE\Editor Configuration]
+"EmergencyFont"="simplex.shx"
+"CustomDictionary"=hex(2):25,00,55,00,73,00,65,00,72,00,50,00,72,00,6f,00,66,\
+  00,69,00,6c,00,65,00,25,00,5c,00,41,00,70,00,70,00,44,00,61,00,74,00,61,00,\
+  5c,00,52,00,6f,00,61,00,6d,00,69,00,6e,00,67,00,5c,00,41,00,75,00,74,00,6f,\
+  00,64,00,65,00,73,00,6b,00,5c,00,43,00,33,00,44,00,20,00,32,00,30,00,32,00,\
+  36,00,5c,00,65,00,6e,00,75,00,5c,00,73,00,75,00,70,00,70,00,6f,00,72,00,74,\
+  00,5c,00,73,00,61,00,6d,00,70,00,6c,00,65,00,2e,00,63,00,75,00,73,00,00,00
+"FontMappingFile"=hex(2):25,00,55,00,73,00,65,00,72,00,50,00,72,00,6f,00,66,00,\
+  69,00,6c,00,65,00,25,00,5c,00,41,00,70,00,70,00,44,00,61,00,74,00,61,00,5c,\
+  00,52,00,6f,00,61,00,6d,00,69,00,6e,00,67,00,5c,00,41,00,75,00,74,00,6f,00,\
+  64,00,65,00,73,00,6b,00,5c,00,43,00,33,00,44,00,20,00,32,00,30,00,32,00,36,\
+  00,5c,00,65,00,6e,00,75,00,5c,00,73,00,75,00,70,00,70,00,6f,00,72,00,74,00,\
+  5c,00,61,00,63,00,61,00,64,00,2e,00,66,00,6d,00,70,00,00,00
+"XrefLoadPath"=hex(2):25,00,55,00,73,00,65,00,72,00,50,00,72,00,6f,00,66,00,69,\
+  00,6c,00,65,00,25,00,5c,00,41,00,70,00,70,00,44,00,61,00,74,00,61,00,5c,00,\
+  4c,00,6f,00,63,00,61,00,6c,00,5c,00,54,00,65,00,6d,00,70,00,5c,00,00,00
+"SaveFilePath"=hex(2):25,00,55,00,73,00,65,00,72,00,50,00,72,00,6f,00,66,00,69,\
+  00,6c,00,65,00,25,00,5c,00,41,00,70,00,70,00,44,00,61,00,74,00,61,00,5c,00,\
+  4c,00,6f,00,63,00,61,00,6c,00,5c,00,54,00,65,00,6d,00,70,00,5c,00,00,00
+"LogFilePath"=hex(2):25,00,55,00,73,00,65,00,72,00,50,00,72,00,6f,00,66,00,69,\
+  00,6c,00,65,00,25,00,5c,00,41,00,70,00,70,00,44,00,61,00,74,00,61,00,5c,00,\
+  4c,00,6f,00,63,00,61,00,6c,00,5c,00,41,00,75,00,74,00,6f,00,64,00,65,00,73,\
+  00,6b,00,5c,00,43,00,33,00,44,00,20,00,32,00,30,00,32,00,36,00,5c,00,65,00,\
+  6e,00,75,00,5c,00,00,00
+"ACADLspAsDoc"=dword:00000000
+"LayoutRegenControl"=dword:00000000
+"PSOUT_PrologFileName"=""
+"MainDictionary"="enu"
+"MTextEditor"="Internal"
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R25.1\ACAD-9100:409\Profiles\PRO_SANE\General]
+"UseAcadHelpFile"=dword:00000001
+"CodesFileName"="C:\\ProgramData\\Autodesk\\C3D 2026\\enu\\C3DStockSubassemblyScripts.codes"
+"PrinterConfigDir"="C:\\Users\\felip\\AppData\\Roaming\\Autodesk\\C3D 2026\\enu\\plotters"
+"PrinterDescDir"="C:\\Users\\felip\\AppData\\Roaming\\Autodesk\\C3D 2026\\enu\\plotters\\PMP Files"
+"TemplatePath"="C:\\PRO_SANE\\Template"
+"ACAD"="C:\\PRO_SANE;C:\\PRO_SANE\\DCL;C:\\PRO_SANE\\ARX\\R25x64;%UserProfile%\\AppData\\Roaming\\Autodesk\\C3D 2026\\enu\\support;C:\\Program Files\\Autodesk\\AutoCAD 2026\\support;C:\\Program Files\\Autodesk\\AutoCAD 2026\\support\\en-US;C:\\Program Files\\Autodesk\\AutoCAD 2026\\fonts;C:\\Program Files\\Autodesk\\AutoCAD 2026\\help;C:\\Program Files\\Autodesk\\AutoCAD 2026\\Express;C:\\Program Files\\Autodesk\\AutoCAD 2026\\C3D;C:\\Program Files\\Autodesk\\AutoCAD 2026\\ACA;C:\\Program Files\\Autodesk\\AutoCAD 2026\\Map\\bin\\FDO;C:\\Program Files\\Autodesk\\AutoCAD 2026\\Map\\support\\en-US;C:\\Program Files\\Autodesk\\AutoCAD 2026\\Map\\support;C:\\Program Files\\Autodesk\\AutoCAD 2026\\Map;C:\\Program Files\\Autodesk\\AutoCAD 2026\\Map\\bin\\Gisplatform;C:\\Program Files\\Autodesk\\AutoCAD 2026\\Map\\en-US;C:\\ProgramData\\Autodesk\\C3D 2026\\enu\\Data\\Symbols\\MVBlocks;C:\\ProgramData\\Autodesk\\C3D 2026\\enu\\Data\\Symbols\\MVBlocks\\3D MV Blocks Textures;C:\\Program Files\\Common Files\\Autodesk Shared\\Civil Engineering 138;C:\\Program Files\\Autodesk\\ApplicationPlugins\\ADSK-ProjectExplorer-2026.bundle\\Contents\\Resources;C:\\Program Files\\Autodesk\\ApplicationPlugins\\Civil 3D Drainage Analysis 2026.2.bundle\\Contents\\Resources;C:\\Program Files\\Autodesk\\ApplicationPlugins\\Civil 3D Drainage Design 2026.2.bundle\\Contents\\Resources;C:\\Program Files (x86)\\Autodesk\\ApplicationPlugins\\Autodesk AppManager.bundle\\Contents\\Windows;C:\\Program Files (x86)\\Autodesk\\ApplicationPlugins\\Autodesk AppManager.bundle\\Contents\\Windows\\2026;C:\\Program Files (x86)\\Autodesk\\ApplicationPlugins\\Autodesk FeaturedApps.bundle\\Contents\\Resources;"
+"AlternativePageSetUpsTemplate"="C:\\Users\\felip\\AppData\\Local\\Autodesk\\C3D 2026\\enu\\Template\\SheetSets\\Architectural Imperial.dwt"
+"PrinterStyleSheetDir"="C:\\Users\\felip\\AppData\\Roaming\\Autodesk\\C3D 2026\\enu\\plotters\\Plot Styles"
+"QnewTemplate"="C:\\PRO_SANE\\Template\\Default-m.DWT"
+"SheetSetTemplatePath"="C:\\Users\\felip\\AppData\\Local\\Autodesk\\C3D 2026\\enu\\Template\\AutoCAD Template"
+"ToolPalettePath"="C:\\Users\\felip\\AppData\\Roaming\\Autodesk\\C3D 2026\\enu\\support\\ToolPalette"
+"PlotLogPath"="C:\\Users\\felip\\AppData\\Local\\Autodesk\\C3D 2026\\enu\\"
+"DGNMAPPINGPATH"="C:\\Users\\felip\\AppData\\Roaming\\Autodesk\\C3D 2026\\enu\\support"
+"AVEMAPS"="C:\\Program Files\\Common Files\\Autodesk Shared\\Materials\\Textures\\1\\Mats;C:\\ProgramData\\Autodesk\\C3D 2026\\enu\\Data\\Symbols\\MVBlocks\\3D MV Blocks Textures"
+"ACTPATH"=""
+"ColorBookLocation"="C:\\Program Files\\Autodesk\\AutoCAD 2026\\support\\color;C:\\Users\\felip\\AppData\\Roaming\\Autodesk\\C3D 2026\\enu\\support\\color"
+"DatabaseWorkSpacePath"="C:\\Users\\felip\\AppData\\Roaming\\Autodesk\\C3D 2026\\enu\\Data Links"
+"ACTRECPATH"="C:\\Users\\felip\\AppData\\Roaming\\Autodesk\\C3D 2026\\enu\\support\\Actions"
+"IESWEB"="C:\\ProgramData\\Autodesk\\C3D 2026\\R25.1\\enu\\WebFiles\\"
+"DwfxFormat"=dword:00000001
+"ACADDRV"="C:\\Program Files\\Autodesk\\AutoCAD 2026\\drv"
+"DefaultConfig"="Canon TC-20"
+"LastModifiedConfig"="Canon TC-20"
+"NewStyleSheet"=""
+"MRUConfig"="Canon TC-20"
+"UseMRUConfig"=dword:00000000
+"HideSystemPrinters"=dword:00000000
+"PLSPOOLALERT"=dword:00000000
+"PLOTLEGACY"=dword:00000000
+"Anyport"=dword:00000000
+"Validation Policy"=dword:00000003
+"Validation Strategy"=dword:00000001
+"ACADHELP"="C:\\Program Files\\Autodesk\\AutoCAD 2026\\C3D\\Help\\index.html"
+"DefaultFormatForSave"=dword:00000040
+"NewTabPageSampleFileLoaded"=dword:00000001
+"DwgAlwaysAssociate"=dword:00000001
+"WSCURRENT"="Civil 3D"
+"NoStartUpDialog"=dword:00000001
+"ShowProxyDialog"=dword:00000000
+"DBLCLKEDIT"=dword:00000000
+"WSAUTOSAVE"=dword:00000001
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R25.1\ACAD-9100:409\Profiles\PRO_SANE\General Configuration]
+"EnterpriseMenuFile"="."
+"MenuFile"=hex(2):25,00,55,00,73,00,65,00,72,00,50,00,72,00,6f,00,66,00,69,00,\
+  6c,00,65,00,25,00,5c,00,41,00,70,00,70,00,44,00,61,00,74,00,61,00,5c,00,52,\
+  00,6f,00,61,00,6d,00,69,00,6e,00,67,00,5c,00,41,00,75,00,74,00,6f,00,64,00,\
+  65,00,73,00,6b,00,5c,00,43,00,33,00,44,00,20,00,32,00,30,00,32,00,36,00,5c,\
+  00,65,00,6e,00,75,00,5c,00,53,00,75,00,70,00,70,00,6f,00,72,00,74,00,5c,00,\
+  43,00,33,00,44,00,00,00
+"TempDirectory"=hex(2):25,00,55,00,73,00,65,00,72,00,50,00,72,00,6f,00,66,00,\
+  69,00,6c,00,65,00,25,00,5c,00,41,00,70,00,70,00,44,00,61,00,74,00,61,00,5c,\
+  00,4c,00,6f,00,63,00,61,00,6c,00,5c,00,54,00,65,00,6d,00,70,00,5c,00,00,00
+"QPMODE"=dword:00000000
+"GRIPSUBOBJMODE"=dword:00000000
+"NAVVCUBELOCATION"=dword:00000000
+"NAVVCUBEOPACITY"=dword:00000032
+"NAVVCUBESIZE"=dword:00000004
+"NAVVCUBEORIENT"=dword:00000001
+"ModeBits"=dword:fffffffe
+"PlotSpoolerDirectory"=hex(2):25,00,55,00,73,00,65,00,72,00,50,00,72,00,6f,00,\
+  66,00,69,00,6c,00,65,00,25,00,5c,00,41,00,70,00,70,00,44,00,61,00,74,00,61,\
+  00,5c,00,4c,00,6f,00,63,00,61,00,6c,00,5c,00,54,00,65,00,6d,00,70,00,5c,00,\
+  00,00
+"DefaultLoginName"=""
+"IsavePercent"=dword:00000032
+"NetLocation"="http://www.autodesk.com"
+"IconFilePath"=hex(2):25,00,55,00,73,00,65,00,72,00,50,00,72,00,6f,00,66,00,69,\
+  00,6c,00,65,00,25,00,5c,00,41,00,70,00,70,00,44,00,61,00,74,00,61,00,5c,00,\
+  52,00,6f,00,61,00,6d,00,69,00,6e,00,67,00,5c,00,41,00,75,00,74,00,6f,00,64,\
+  00,65,00,73,00,6b,00,5c,00,43,00,33,00,44,00,20,00,32,00,30,00,32,00,36,00,\
+  5c,00,65,00,6e,00,75,00,5c,00,73,00,75,00,70,00,70,00,6f,00,72,00,74,00,5c,\
+  00,69,00,63,00,6f,00,6e,00,73,00,00,00
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R25.1\ACAD-9100:409\Profiles\PRO_SANE\Menus]
+"Group1"="CUSTOM custom"
+"pop1"="CIVIL pop1"
+"Pop2"="CIVIL pop2"
+"Pop3"="CIVIL pop3"
+"Pop4"="CIVIL pop4"
+"Pop5"="CIVIL pop5"
+"Pop6"="CIVIL pop6"
+"Pop7"="CIVIL pop17"
+"Pop8"="CIVIL pop7"
+"Pop9"="CIVIL pop18"
+"Pop10"="CIVIL pop8"
+"Pop11"="CIVIL pop9"
+"Pop12"="CIVIL pop10"
+"Pop13"="CIVIL pop11"
+"Pop14"="CIVIL pop12"
+"Pop15"="CIVIL pop13"
+"Pop16"="CIVIL pop14"
+"Pop17"="CIVIL pop19"
+"Pop18"="CIVIL pop20"
+"Pop19"="CIVIL pop15"
+"Pop20"="EXPRESS pop1"
+"Pop500"="CIVIL pop500"
+"Pop501"="CIVIL pop501"
+"Pop502"="CIVIL pop502"
+"Pop503"="CIVIL pop503"
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R25.1\ACAD-9100:409\Profiles\PRO_SANE\Preferences]
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R25.1\ACAD-9100:409\Profiles\PRO_SANE\Preferences\AecBase80]
+"ViewManagementSystemDiagnostics"=dword:00000000
+"GeometryDiagnostics"=dword:00000000
+"QuickOsnaps"=dword:00000000
+"DisplayEnhancedReferenceObjRelMsgs"=dword:00000000
+"ObjectRelationshipGraphDiagnostics"=dword:00000000
+"MaintainExplodedObjectBlockProps"=dword:00000001
+"EnableProgressiveUpdate"=dword:00000000
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R25.1\ACAD-9100:409\Profiles\PRO_SANE\Preferences\AeccMgrDrawingTemplateCol]
+"Collate"=dword:00000001
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R25.1\ACAD-9100:409\Profiles\PRO_SANE\Preferences\AecCore80]
+"UseCommonPositionForSimilarDialogs"=dword:00000001
+"UseCommonViewerPositionForSimilarDialogs"=dword:00000001
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R25.1\ACAD-9100:409\Profiles\PRO_SANE\Preferences\AeccPressurePipes130]
+"ADD6EA33-AED3-4EBF-B382-D99688E5BC72"="C:\\ProgramData\\Autodesk\\C3D 2026\\enu\\Pressure Pipes Catalog\\Metric\\Metric_AWWA_PushOn.sqlite"
+"611746E2-B19E-4F8E-ACF7-F12491879819"="C:\\ProgramData\\Autodesk\\C3D 2026\\enu\\Pressure Pipes Catalog\\Imperial\\Imperial_AWWA_PushOn.sqlite"
+"07D0A142-F28D-42E7-838D-51A24EDCD41B"="C:\\ProgramData\\Autodesk\\C3D 2026\\enu\\Pressure Pipes Catalog\\Imperial\\Imperial_AWWA_Flanged.sqlite"
+"07D0A142-F28D-42E7-838D-51A24EDCD41C"="C:\\ProgramData\\Autodesk\\C3D 2026\\enu\\Pressure Pipes Catalog\\Imperial\\Imperial_AWWA_Mechanical.sqlite"
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R25.1\ACAD-9100:409\Profiles\PRO_SANE\Preferences\AeccPublishSvc130]
+"CurrentPPL"="C:\\Users\\felip\\AppData\\Roaming\\Autodesk\\C3D 2026\\enu\\Support\\Default PPL File"
+"PublishMetaData"=dword:00000001
+"GroupByLayer"=dword:00000000
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R25.1\ACAD-9100:409\Profiles\PRO_SANE\Preferences\AeccUiBase130]
+"DataShortcutNodeShown"=dword:00000001
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R25.1\ACAD-9100:409\Profiles\PRO_SANE\Preferences\AeccUiNetwork130]
+"16C49365-B844-484b-92CE-9A8ACE681B57"="C:\\ProgramData\\Autodesk\\C3D 2026\\enu\\Pipes Catalog\\US Imperial Pipes\\US Imperial Pipes.apc"
+"DCE203A2-D381-466f-A23E-08A9D9F8FDBD"="C:\\ProgramData\\Autodesk\\C3D 2026\\enu\\Pipes Catalog\\US Imperial Structures\\US Imperial Structures.apc"
+"F670B5B9-DA12-476d-B461-4FB5C5650A82"="C:\\ProgramData\\Autodesk\\C3D 2026\\enu\\Pipes Catalog\\Metric Pipes\\Metric Pipes.apc"
+"F1FEBE2D-D589-4f85-BF8E-650ED06A5EA5"="C:\\ProgramData\\Autodesk\\C3D 2026\\enu\\Pipes Catalog\\Metric Structures\\Metric Structures.apc"
+"EBB33ACE-062C-467F-80A4-51E1F7903201"="C:\\ProgramData\\Autodesk\\C3D 2026\\enu\\Pipes Catalog\\Generic Drainage Catalog - Imperial\\Generic Drainage Catalog - Imperial.apc"
+"9DF473BA-07C4-41FE-937B-6090FBF03736"="C:\\ProgramData\\Autodesk\\C3D 2026\\enu\\Pipes Catalog\\Generic Drainage Catalog - Metric\\Generic Drainage Catalog - Metric.apc"
+"425ef8b2-dc55-40ad-bbd8-16028441b375"="C:\\ProgramData\\Autodesk\\C3D 2026\\enu\\Pipes Catalog\\Generic Drainage with Pipe Connections - Imperial\\Generic Drainage with Pipe Connections - Imperial.apc"
+"21ce3e89-6a38-41a9-bc2b-3bebd88a5e63"="C:\\ProgramData\\Autodesk\\C3D 2026\\enu\\Pipes Catalog\\Generic Drainage with Pipe Connections - Metric\\Generic Drainage with Pipe Connections - Metric.apc"
+"SharedContentPath"="C:\\ProgramData\\Autodesk\\C3D 2026\\enu\\Pipes Catalog\\Aecc Shared Content\\"
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R25.1\ACAD-9100:409\Profiles\PRO_SANE\Preferences\AeccUiSurvey130]
+"EquipmentDbPath"="C:\\ProgramData\\Autodesk\\C3D 2026\\enu\\Survey\\"
+"FigurePrefixDbPath"="C:\\ProgramData\\Autodesk\\C3D 2026\\enu\\Survey\\"
+"SdbSettingsPath"="C:\\ProgramData\\Autodesk\\C3D 2026\\enu\\Survey\\"
+"SdxDefaultsPath"="C:\\ProgramData\\Autodesk\\C3D 2026\\enu\\Survey\\"
+"F2FDefinitionPath"="C:\\ProgramData\\Autodesk\\C3D 2026\\enu\\Survey\\"
+"EquipmentDbName"="Sample"
+"DefaultEquipmentName"="Sample"
+"FigurePrefixDbName"="Sample"
+"SurveyDrawingTemplate"=""
+"UseExternalEditor"=dword:00000001
+"ExternalEditor"="C:\\WINDOWS\\system32\\notepad.exe"
+"PreviewVerticalExaggeration"="1.000000"
+"ProcessLineworkSequenceType"=dword:00000001
+"EraseNetworkCivil3DPoints"=dword:00000001
+"EraseObservations"=dword:00000001
+"EraseFigures"=dword:00000001
+"InsertNetworkObject"=dword:00000001
+"InsertFigureObjects"=dword:00000001
+"FiguresSite"="Survey Site"
+"InsertCivil3DPoints"=dword:00000000
+"FieldbookFilename"=""
+"UseFieldToFinish"=dword:00000000
+"CurrentF2FDefinition"="Sample"
+"ImportEventName"=""
+"ImportEventDescription"=""
+"AssignOffsetToPointIds"=dword:00000000
+"PointIdOffset"=dword:00000000
+"PointFileFormat"=""
+"PointFileName"=""
+"SYMFileName"=""
+"DISFileName"=""
+"RPTFileName"=""
+"PointType"=dword:00000001
+"ImportDataType"=dword:00000001
+"ExportFigures"=dword:00000001
+"ExportPointNumbers"=dword:00000001
+"ExportPointData"=dword:00000001
+"AutomaticPanAndZoom"=dword:00000001
+"ShowBacksightLine"=dword:00000001
+"BacksightLineColor"=dword:c299004c
+"ShowBacksightPrism"=dword:00000001
+"BacksightPrismColor"=dword:c2ff00ff
+"ShowStationTransit"=dword:00000001
+"StationTransitColor"=dword:c2ffff00
+"ShowForesightLine"=dword:00000001
+"ForesightLineColor"=dword:c233cc00
+"ShowForesightPrism"=dword:00000001
+"ForesightPrismColor"=dword:c200ffff
+"ShowBaseline"=dword:00000001
+"BaselineColor"=dword:c2c0c0c0
+"ShowBaselinePrism"=dword:00000001
+"BaselinePrismColor"=dword:c2cccc00
+"ShowBaselineOffsetLine"=dword:00000001
+"BaselineOffsetLineColor"=dword:c2009999
+"ShowCurrentFigure"=dword:00000001
+"CurrentFigureColor"=dword:c2003fff
+"NetworkPreviewShowNetwork"=dword:00000000
+"NetworkPreviewShowSideshots"=dword:00000000
+"NetworkPreviewShowPoints"=dword:00000000
+"NetworkPreviewShowFigures"=dword:00000000
+"SetupPreviewShowSideshots"=dword:00000000
+"SetupPreviewShowPoints"=dword:00000000
+"SetupPreviewShowFigures"=dword:00000000
+"FigurePreviewShowFigure"=dword:00000000
+"FigurePreviewShowPoints"=dword:00000000
+"DefaultFigureLayer"="0"
+"DefaultFigureStyle"="Standard"
+"SdbSettingsFile"=""
+"SdxDefaultsFile"="Sample"
+"ShowControlPointProperties"=dword:00000000
+"ShowNonControlPointProperties"=dword:00000000
+"ShowDirectionProperties"=dword:00000000
+"ShowEquipmentProperties"=dword:00000000
+"ShowFigureProperties"=dword:00000000
+"ShowFigurePrefixProperties"=dword:00000000
+"ShowNetworkProperties"=dword:00000000
+"ShowProjectProperties"=dword:00000000
+"ShowSetupProperties"=dword:00000000
+"ShowTraverseProperties"=dword:00000000
+"LoggingXslPath"="C:\\ProgramData\\Autodesk\\C3D 2026\\enu\\Survey"
+"LoggingXslFile"="Sample Change Report"
+"ZoomToEachFigureOnInsert"=dword:00000000
+"Revision"=dword:00000000
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R25.1\ACAD-9100:409\Profiles\PRO_SANE\Preferences\AecProject80]
+"NoCurrentProject"=dword:00000000
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R25.1\ACAD-9100:409\Profiles\PRO_SANE\StatusBar]
+"DocumentStatusBar"=dword:00000001
+"DockAboveStatusbar"=dword:00000000
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R25.1\ACAD-9100:409\Profiles\PRO_SANE\StatusBar\Application]
+"UnitsPane"=dword:00000000
+"ShowPercentage"=dword:00000000
+"CursorCoordinatesPane"=dword:00000000
+"LineWeight"=dword:00000000
+"3DOSnapPane"=dword:00000000
+"DynamicUCSPane"=dword:00000000
+"SelectionFilterPane"=dword:00000000
+"GizmoPane"=dword:00000000
+"InferRelationshipPane"=dword:00000000
+"Paper/ModelPane"=dword:00000001
+"HardwareAccelerationPane"=dword:00000000
+"TransparencyPane"=dword:00000000
+"DynInputPane"=dword:00000000
+"QuickProperties"=dword:00000000
+"SelectionCycling"=dword:00000000
+"LockUIPane"=dword:00000000
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R25.1\ACAD-9100:409\Profiles\PRO_SANE\SysvarMonitor]
+"CMDDIA"="1"
+"FILEDIA"="1"
+"HIGHLIGHT"="1"
+"MIRRTEXT"="0"
+"PICKADD"="2"
+"PICKAUTO"="5"
+"PICKFIRST"="1"
+"SDI"="0"
+"SELECTIONPREVIEW"="3"
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R25.1\ACAD-9100:409\Profiles\PRO_SANE\Toolbars]
+"ACAD.AC_SMOOTH_MESH"="hide float 200 200 1"
+"ACAD.AC_SMOOTH_MESH_PRIMITIVES"="hide float 200 200 1"
+"ACAD.TB_DIMENSION"="hide float 100 130 1"
+"ACAD.TB_DRAW"="hide left 0 0"
+"ACAD.TB_DRAWORDER"="hide right 0 1"
+"ACAD.TB_INQUIRY"="hide float 100 170 1"
+"ACAD.TB_INSERT"="hide float 100 190 1"
+"ACAD.TB_LAYOUTS"="hide float 100 350 1"
+"ACAD.TB_MODIFY"="hide right 0 0"
+"ACAD.TB_MODIFY_II"="hide float 100 270 1"
+"ACAD.TB_OBJECT_PROPERTIES"="hide top 1 1"
+"ACAD.TB_LAYER"="hide top 0 1"
+"ACAD.TB_STYLES"="hide top 1 0"
+"ACAD.TB_OBJECT_SNAP"="hide float 100 210 1"
+"ACAD.TB_3DNAV"="hide float 100 350 1"
+"ACAD.TB_REFEDIT"="hide float 100 170 1"
+"ACAD.TB_REFERENCE"="hide float 100 370 1"
+"ACAD.TB_RENDER"="hide float 100 230 1"
+"ACAD.TB_SOLIDS"="hide float 100 250 1"
+"ACAD.TB_SOLIDS2"="hide float 100 250 1"
+"ACAD.TB_SURFACE_CREATION_FLYOUT"="hide float 0 250 1"
+"ACAD.TB_SURFACE_CREATION"="hide float 200 200 1"
+"ACAD.TB_SURFACE_Editing"="hide float 200 250 1"
+"ACAD.STANDARD_ANNOTATION"="hide top 0 0"
+"ACAD.TB_STANDARD"="hide top 0 0"
+"ACAD.TB_STANDARDS"="hide float 100 380 1"
+"ACAD.TB_TEXT"="hide float 100 320 1"
+"ACAD.TB_UCS"="hide float 100 310 1"
+"ACAD.TB_UCSII"="hide float 100 300 1"
+"ACAD.TB_WORKSPACES"="hide float 0 0 1"
+"ACAD.TB_VIEWPOINT"="hide float 100 330 1"
+"ACAD.TB_VIEWPORTS"="hide float 100 350 1"
+"ACAD.TB_WEB"="hide float 100 380 1"
+"ACAD.TB_ZOOM"="hide float 100 350 1"
+"ACAD.TB_LAYER2"="hide float 310 325 1"
+"ACAD.TB_LIGHTS"="hide float 200 200 1"
+"ACAD.TB_MATMAPPING"="hide float 200 200 1"
+"ACAD.TB_VISUALSTYLE"="hide float 200 200 1"
+"ACAD.TB_ORBIT"="hide float 200 200 1"
+"ACAD.TB_CAMERA_ADJUSTMENT"="hide float 200 200 1"
+"ACAD.TB_WALKANDFLY"="hide float 200 200 1"
+"ACAD.TB_MLEADER"="hide float 200 200 1"
+"ACAD.TB_FIND_TEXT"="hide float 200 200 1"
+"ACAD.TB_MEASUREMENT_TOOLS"="hide float 200 200 1"
+"ACAD.PARAMETRIC_TOOLBAR"="hide float 200 200 1"
+"ACAD.TB_GEOMCONSTRAINT"="hide float 200 200 1"
+"ACAD.TB_DIMCONSTRAINT"="hide float 200 200 1"
+"ACAD.TB_DRAWORDER_ANNOTATION_TO_FRONT"="hide float 200 200 1"
+"ACAD.TB_GROUP"="hide float 200 300 1"
+"ACAD.Array_Toolbar"="hide float 200 200 1"
+"ACAD.TB_ARRAYEDIT"="hide float 100 170 1"
+"ACAD.TB_POINTCLOUD"="hide float 100 190 1"
+"EXPRESS.TB_EXPRESS_TOOLS_TEXT_TOOLBAR"="hide float 310 145 1"
+"EXPRESS.TB_EXPRESS_TOOLS_BLOCK_TOOLBAR"="hide float 310 205 1"
+"EXPRESS.TB_EXPRESS_TOOLS_STANDARD_TOOLBAR"="hide float 310 265 1"
+"CIVIL.TRANSPARENT_COMMANDS"="show right 0 0"
+"CIVIL.TB_TC_FILTERS"="show right 0 1"
+"LargeButtons"="no"
+"ToolTips"="yes"
+"ShowShortcuts"="yes"
+"ShowCommandLine"="yes"
+"ShowUserTags"="yes"
+"ShowExtended"="yes"
+"ExtendAfter"="2.000000"
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R25.1\ACAD-9100:409\Profiles\PRO_SANE\Variables]
+"TRUSTEDDOMAINS"="*.autodesk.com;*.autocad.com"
+"SECURELOAD"="0"
+"TRUSTEDPATHS"="C:\\PRO_SANE;C:\\PRO_SANE\\DCL;C:\\PRO_SANE\\ARX\\R25;C:\\PRO_SANE\\ARX\\R25x64;C:\\Users\\felip\\AppData\\Roaming\\Autodesk\\C3D 2026\\enu\\Support\\;C:\\ProgramData\\Autodesk\\C3D 2026\\enu\\Data\\Reports\\Net;"
+"APPFRAMERESOURCES"="pack://application:,,,/AeccUiWindows;component/AppFrame/C3D.xaml"
+"NAVBARDISPLAY"="1"
+"ACTIVITYINSIGHTSPATH"=hex(2):25,00,55,00,73,00,65,00,72,00,50,00,72,00,6f,00,\
+  66,00,69,00,6c,00,65,00,25,00,5c,00,41,00,70,00,70,00,44,00,61,00,74,00,61,\
+  00,5c,00,4c,00,6f,00,63,00,61,00,6c,00,5c,00,41,00,75,00,74,00,6f,00,64,00,\
+  65,00,73,00,6b,00,5c,00,41,00,63,00,74,00,69,00,76,00,69,00,74,00,79,00,49,\
+  00,6e,00,73,00,69,00,67,00,68,00,74,00,73,00,5c,00,43,00,6f,00,6d,00,6d,00,\
+  6f,00,6e,00,00,00
+"*CACHEDONLINEFULLNAME"="Felipe Nery"
+"*CACHEDPRODUCTNAME"="Autodesk Civil 3D 2026"
+"IMAGEFRAME"="2"
+"XCOMPAREBAKPATH"=hex(2):25,00,55,00,73,00,65,00,72,00,50,00,72,00,6f,00,66,00,\
+  69,00,6c,00,65,00,25,00,5c,00,41,00,70,00,70,00,44,00,61,00,74,00,61,00,5c,\
+  00,4c,00,6f,00,63,00,61,00,6c,00,5c,00,41,00,75,00,74,00,6f,00,64,00,65,00,\
+  73,00,6b,00,5c,00,43,00,33,00,44,00,20,00,32,00,30,00,32,00,36,00,5c,00,65,\
+  00,6e,00,75,00,5c,00,58,00,43,00,6f,00,6d,00,70,00,61,00,72,00,65,00,42,00,\
+  61,00,63,00,6b,00,75,00,70,00,00,00
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R25.1\ACAD-9100:409\Profiles\PRO_SANE\Vault]
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R25.1\ACAD-9100:409\Profiles\PRO_SANE\Vault\API]
+"UseVaacVerticals"="true"
+
+[HKEY_CURRENT_USER\SOFTWARE\Autodesk\AutoCAD\R25.1\ACAD-9100:409\Profiles\PRO_SANE\Vault\UI]
+"ShowMenu"="false"
+"ShowToolbar"="false"
+"ShowAppMenu"="true"
+"ShowRibbon"="true"
+

@@ -1,0 +1,36 @@
+Instação dos Softwares ProHidráulica e/ou ProElétrica para REDE
+com protocolo TCP/IP.
+
+1.  Conectar o HARDLOCK em um dos computadores que fazem parte da REDE.
+    Aconselha-se conectar o HardLock num computador que não esteja
+    muito sobrecarregado.
+
+2.  Criar uma pasta local no computador escolhido para conectar o
+    HardLock e descompactar o arquivo PLUG_SERV.EXE nesta pasta.
+    
+3.  Instalar os Softwares ProHidráulica e/ou ProElétrica nos
+    computadores da rede em que desejar executar o(s) programa(s).
+
+4.  No computador escolhido para conectar o HardLock, criar um
+    atalho do programa PSERV32.EXE em [Iniciar/Programas/Iniciar]
+    de forma que o PSERV32.EXE seja executado toda vez que o
+    Windows for iniciado. O programa PSERV32.EXE se encontra na
+    pasta criada no item 2. No Windows XP o PSERV32 pode ser
+    executado como um serviço, para isto deverá ser executado
+    conforme abaixo:
+       Ntserv 1 <ENTER> (para Instalar como serviço)
+       Ntserv 2 <ENTER> (para Desinstalar)
+    Importante:
+     O ntserv.EXE e Pserv32.EXE deverão estar no mesmo diretório.
+
+5.  No computador escolhido para conectar o HardLock, execute o
+    programa SetupProteq.EXE (ele se encontra na pasta criada
+    no item 2) vá teclando enter até que o computador seja
+    reiniciado.
+
+6.  Agora, se o programa PSERV32.EXE estiver sendo executado no
+    computador com o HardLock, todas as máquinas da rede podem
+    rodar os softwares ProElétrica e/ou ProHidráulica.
+
+7.  Para maiores esclarecimentos ou dúvidas, entre em contato com
+    o suporte técnico da MULTIPLUS.

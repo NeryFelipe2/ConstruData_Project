@@ -1,0 +1,12 @@
+PRO_SANE
+CADMultiplus\CADMultiplus 6.6 Professional
+###Config
+@Drawing
++C:\PRO_SANE\;C:\PRO_SANE\DCL\;C:\PRO_SANE\ARX\R1i\;
+@SRCHPATH
++C:\PRO_SANE\;C:\PRO_SANE\DCL\;C:\PRO_SANE\ARX\R1i\;
+@Templates
+-C:\PRO_SANE
+#CURSORSIZE
+5
+%%%FIM

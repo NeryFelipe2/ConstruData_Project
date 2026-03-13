@@ -1,0 +1,5 @@
+(eval(read propic01))
+(eval(read propic02))
+(eval(read propic03))
+(carrega "conf_ph")
+(progn(setq *L_CONT_SCR* nil *PRINT_VERSAO_PIC* 1)(C:VERSAO))
