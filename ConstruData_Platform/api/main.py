@@ -5,10 +5,12 @@ Executar: uvicorn main:app --host 0.0.0.0 --port 5001 --reload
 """
 import os
 import math
-from fastapi import FastAPI, HTTPException
+import base64
+import io
+from fastapi import FastAPI, HTTPException, UploadFile, File
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
-from typing import Optional
+from typing import Optional, List
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -192,6 +194,91 @@ async def salvar_rdo(data: RDOInput):
         return {"status": "ok", "id": result.data[0].get("id") if result.data else None}
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
+
+
+# ── IA / Visão Computacional (análise de cor via Pillow) ──────
+@app.post("/api/ia/detectar")
+async def ia_detectar(file: UploadFile = File(...)):
+    """
+    Análise de imagem do canteiro via cores (Pillow).
+    Estima presença de coletes de segurança (amarelo/laranja)
+    e conta regiões de interesse sem ML pesado.
+    """
+    try:
+        from PIL import Image
+        import struct
+    except ImportError:
+        return {"status": "unavailable", "message": "Pillow não instalado. Use: pip install Pillow",
+                "deteccoes": []}
+
+    content = await file.read()
+    try:
+        img = Image.open(io.BytesIO(content)).convert("RGB")
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=f"Imagem inválida: {e}")
+
+    w, h = img.size
+    # Reduz para análise rápida
+    thumb = img.resize((min(w, 320), min(h, 240)))
+    tw, th = thumb.size
+    pixels = list(thumb.getdata())
+
+    # Conta pixels por faixa de cor (HSV aproximado via RGB)
+    yellow_orange = 0  # coletes de segurança
+    blue_hardhat  = 0  # capacetes azuis
+    white_region  = 0  # capacetes brancos / EPIs
+    dark_region   = 0  # sombras / pessoas
+
+    for r, g, b in pixels:
+        # Amarelo/laranja: colete de segurança
+        if r > 180 and g > 120 and b < 80 and r > g > b:
+            yellow_orange += 1
+        # Azul: uniforme/capacete
+        elif b > 120 and b > r + 20 and b > g + 10:
+            blue_hardhat += 1
+        # Branco: EPIs gerais
+        elif r > 200 and g > 200 and b > 200:
+            white_region += 1
+        # Escuro: silhuetas/trabalhadores
+        elif r < 80 and g < 80 and b < 80:
+            dark_region += 1
+
+    total_px = tw * th
+    def pct(v): return round(v / total_px * 100, 1)
+
+    deteccoes = []
+    if yellow_orange > total_px * 0.01:
+        deteccoes.append({"classe": "Colete Segurança", "categoria": "EPI",
+                          "confianca": min(95, pct(yellow_orange) * 3),
+                          "descricao": f"{pct(yellow_orange)}% pixels amarelo/laranja"})
+    if blue_hardhat > total_px * 0.005:
+        deteccoes.append({"classe": "Capacete/Uniforme", "categoria": "EPI",
+                          "confianca": min(90, pct(blue_hardhat) * 4),
+                          "descricao": f"{pct(blue_hardhat)}% pixels azul"})
+    if dark_region > total_px * 0.03:
+        deteccoes.append({"classe": "Área de Sombra/Trabalhadores", "categoria": "Pessoa",
+                          "confianca": min(70, pct(dark_region)),
+                          "descricao": f"{pct(dark_region)}% região escura"})
+
+    return {
+        "status": "ok",
+        "arquivo": file.filename,
+        "resolucao": f"{w}×{h}px",
+        "analise_cores": {
+            "amarelo_laranja_pct": pct(yellow_orange),
+            "azul_pct": pct(blue_hardhat),
+            "branco_pct": pct(white_region),
+            "escuro_pct": pct(dark_region),
+        },
+        "seguranca": {
+            "coletes_detectados": yellow_orange > total_px * 0.01,
+            "epis_presentes": len(deteccoes) > 0,
+            "nivel_risco": "Baixo" if yellow_orange > total_px * 0.03 else
+                           "Médio" if yellow_orange > total_px * 0.01 else "Alto",
+        },
+        "deteccoes": deteccoes,
+        "nota": "Análise baseada em histograma de cor (Pillow). Para detecção YOLO use COCO-SSD no cliente."
+    }
 
 
 if __name__ == "__main__":

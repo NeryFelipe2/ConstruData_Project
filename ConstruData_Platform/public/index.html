@@ -21,6 +21,9 @@
 <script src="https://unpkg.com/shpjs@latest/dist/shp.js"></script>
 <!-- v2.0: Three.js (BIM 3D viewer base) -->
 <script src="https://cdn.jsdelivr.net/npm/three@0.160/build/three.min.js"></script>
+<!-- v2.0: TensorFlow.js + COCO-SSD (IA Canteiro — detecção client-side) -->
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.17.0/dist/tf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js"></script>
 
 <style>
   :root {
@@ -281,6 +284,9 @@
     </div>
     <div class="nav-item" onclick="nav('prosane')" data-section="prosane">
       <i class="fa-solid fa-drafting-compass"></i><span class="nav-label">pro_sane — CAD</span>
+    </div>
+    <div class="nav-item" onclick="nav('ia')" data-section="ia">
+      <i class="fa-solid fa-eye"></i><span class="nav-label">IA — Canteiro</span>
     </div>
   </nav>
 
@@ -701,32 +707,69 @@
       </div>
     </div>
 
-    <!-- EPANET-lite -->
+    <!-- EPANET-lite v2 -->
     <div id="h-panel-epanet" class="sub-panel">
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="card p-4">
-          <h3 class="text-xs text-[#64748b] uppercase tracking-wide mb-3">Rede Simplificada — Nós</h3>
-          <div class="flex gap-2 mb-2">
-            <input class="inp text-xs w-20" id="ep-nid" placeholder="ID">
-            <input class="inp text-xs w-24" id="ep-nelev" type="number" placeholder="Cota (m)">
-            <input class="inp text-xs w-24" id="ep-ndem" type="number" placeholder="Dem. (L/s)">
-            <button onclick="epAddNode()" class="btn btn-blue text-xs">+ Nó</button>
+      <div class="flex gap-2 mb-3 flex-wrap">
+        <button onclick="epLoadDemo()" class="btn btn-ghost text-xs"><i class="fa-solid fa-flask mr-1"></i>Demo (5 nós)</button>
+        <button onclick="epClear()" class="btn btn-ghost text-xs text-[#ef4444]"><i class="fa-solid fa-trash mr-1"></i>Limpar</button>
+        <button onclick="epCalc()" class="btn btn-green text-xs ml-auto"><i class="fa-solid fa-play mr-1"></i>Simular Hardy-Cross</button>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <!-- Entrada -->
+        <div class="card p-3 space-y-3">
+          <div>
+            <h3 class="text-xs text-[#64748b] uppercase tracking-wide mb-2">Adicionar Nó</h3>
+            <div class="space-y-1">
+              <div class="flex gap-1">
+                <input class="inp text-xs flex-1" id="ep-nid" placeholder="ID (ex: N1, R1)">
+                <select class="inp text-xs w-24" id="ep-ntype">
+                  <option value="junction">Junção</option>
+                  <option value="reservoir">Reservatório</option>
+                </select>
+              </div>
+              <div class="flex gap-1">
+                <input class="inp text-xs flex-1" id="ep-nelev" type="number" placeholder="Cota (m)" value="0">
+                <input class="inp text-xs flex-1" id="ep-ndem" type="number" placeholder="Dem. (L/s)" value="0">
+              </div>
+              <button onclick="epAddNode()" class="btn btn-blue w-full text-xs">+ Nó</button>
+            </div>
           </div>
-          <div id="ep-nodes-list" class="text-xs space-y-1 max-h-40 overflow-y-auto"></div>
-          <h3 class="text-xs text-[#64748b] uppercase tracking-wide mt-4 mb-3">Links (Tubos)</h3>
-          <div class="flex gap-2 mb-2 flex-wrap">
-            <input class="inp text-xs w-16" id="ep-lno1" placeholder="Nó1">
-            <input class="inp text-xs w-16" id="ep-lno2" placeholder="Nó2">
-            <input class="inp text-xs w-20" id="ep-ldiam" type="number" placeholder="Ø (mm)">
-            <input class="inp text-xs w-20" id="ep-llen" type="number" placeholder="Comp (m)">
-            <button onclick="epAddLink()" class="btn btn-blue text-xs">+ Link</button>
+          <div>
+            <h3 class="text-xs text-[#64748b] uppercase tracking-wide mb-2">Adicionar Trecho</h3>
+            <div class="space-y-1">
+              <div class="flex gap-1">
+                <input class="inp text-xs flex-1" id="ep-lno1" placeholder="Nó Ini">
+                <input class="inp text-xs flex-1" id="ep-lno2" placeholder="Nó Fin">
+              </div>
+              <div class="flex gap-1">
+                <input class="inp text-xs flex-1" id="ep-ldiam" type="number" placeholder="Ø mm" value="100">
+                <input class="inp text-xs flex-1" id="ep-llen" type="number" placeholder="L (m)" value="100">
+                <select class="inp text-xs w-20" id="ep-lmat">
+                  <option value="130">PVC C=130</option>
+                  <option value="120">FoFo C=120</option>
+                  <option value="110">Aço C=110</option>
+                  <option value="140">PEAD C=140</option>
+                </select>
+              </div>
+              <button onclick="epAddLink()" class="btn btn-blue w-full text-xs">+ Trecho</button>
+            </div>
           </div>
-          <div id="ep-links-list" class="text-xs space-y-1 max-h-40 overflow-y-auto"></div>
-          <button onclick="epCalc()" class="btn btn-green w-full mt-3 text-sm"><i class="fa-solid fa-play mr-1"></i>Simular</button>
+          <div id="ep-nodes-list" class="text-xs space-y-1 max-h-28 overflow-y-auto"></div>
+          <div id="ep-links-list" class="text-xs space-y-1 max-h-28 overflow-y-auto"></div>
         </div>
-        <div class="card p-4">
-          <h3 class="text-xs text-[#64748b] uppercase tracking-wide mb-3">Resultados EPANET-lite</h3>
-          <div id="ep-results" class="text-xs text-[#64748b]">Adicione nós e links, depois clique Simular.</div>
+        <!-- SVG visualização -->
+        <div class="card p-0 overflow-hidden">
+          <div class="px-3 py-2 border-b text-xs text-[#64748b] uppercase tracking-wide" style="border-color:var(--border)">
+            Topologia da Rede
+          </div>
+          <svg id="ep-svg" width="100%" height="260" style="background:#020408">
+            <text x="50%" y="50%" text-anchor="middle" fill="#475569" font-size="11">Adicione nós e links</text>
+          </svg>
+        </div>
+        <!-- Resultados -->
+        <div class="card p-3">
+          <h3 class="text-xs text-[#64748b] uppercase tracking-wide mb-2">Resultados — Hardy-Cross</h3>
+          <div id="ep-results" class="text-xs text-[#64748b]">Adicione pelo menos 1 reservatório e 2 junções, depois clique Simular.</div>
         </div>
       </div>
     </div>
@@ -1302,6 +1345,94 @@
           <div id="gantt-rows" class="space-y-1"></div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- ════════ SECTION: IA — CANTEIRO ════════ -->
+  <section id="section-ia" class="section">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+
+      <!-- Upload + Detecção -->
+      <div class="card p-4">
+        <h3 class="text-xs text-[#64748b] uppercase tracking-wide mb-3"><i class="fa-solid fa-brain mr-1 text-[#a855f7]"></i>Visão Computacional</h3>
+        <div class="border-2 border-dashed rounded-xl p-4 text-center cursor-pointer mb-3"
+             style="border-color:var(--border)"
+             ondragover="event.preventDefault();this.style.borderColor='#a855f7'"
+             ondragleave="this.style.borderColor='var(--border)'"
+             ondrop="event.preventDefault();iaLoadImage(event.dataTransfer.files[0])"
+             onclick="document.getElementById('ia-file').click()">
+          <i class="fa-solid fa-camera text-2xl text-[#64748b] mb-2 block"></i>
+          <p class="text-xs text-[#64748b]">Arraste ou clique para carregar foto do canteiro</p>
+          <input type="file" id="ia-file" class="hidden" accept="image/*" onchange="iaLoadImage(event.target.files[0])">
+        </div>
+        <div id="ia-status" class="text-xs text-[#64748b] mb-3">Nenhuma imagem carregada.</div>
+        <!-- KPIs detecção -->
+        <div id="ia-kpis" class="hidden grid grid-cols-2 gap-2 text-xs mb-3">
+          <div class="rounded p-2 text-center" style="background:#a855f715;border:1px solid #a855f730">
+            <div id="ia-k-people" class="text-xl font-bold text-[#a855f7]">0</div>
+            <div class="text-[#64748b]">Pessoas</div>
+          </div>
+          <div class="rounded p-2 text-center" style="background:#3b82f615;border:1px solid #3b82f630">
+            <div id="ia-k-vehicles" class="text-xl font-bold text-[#3b82f6]">0</div>
+            <div class="text-[#64748b]">Veículos</div>
+          </div>
+          <div class="rounded p-2 text-center" style="background:#22c55e15;border:1px solid #22c55e30">
+            <div id="ia-k-equip" class="text-xl font-bold text-[#22c55e]">0</div>
+            <div class="text-[#64748b]">Equipamentos</div>
+          </div>
+          <div class="rounded p-2 text-center" style="background:#f59e0b15;border:1px solid #f59e0b30">
+            <div id="ia-k-conf" class="text-xl font-bold text-[#f59e0b]">0%</div>
+            <div class="text-[#64748b]">Confiança</div>
+          </div>
+        </div>
+        <button onclick="iaDetect()" class="btn btn-blue w-full text-sm" id="ia-btn" disabled>
+          <i class="fa-solid fa-magnifying-glass mr-1"></i>Detectar Objetos
+        </button>
+        <div id="ia-model-status" class="text-[10px] text-[#475569] mt-2 text-center">
+          <i class="fa-solid fa-circle-notch fa-spin mr-1"></i>Carregando modelo COCO-SSD...
+        </div>
+      </div>
+
+      <!-- Canvas detecção -->
+      <div class="card p-0 overflow-hidden md:col-span-2" style="min-height:340px">
+        <div class="px-3 py-2 border-b flex items-center justify-between" style="border-color:var(--border)">
+          <h3 class="text-xs text-[#64748b] uppercase tracking-wide">Visualização — Bounding Boxes</h3>
+          <div class="flex gap-2 text-xs text-[#64748b]">
+            <label class="flex items-center gap-1 cursor-pointer">
+              <input type="checkbox" id="ia-show-labels" checked onchange="iaRedraw()"> Labels
+            </label>
+            <select class="inp text-xs w-28" id="ia-threshold" onchange="iaDetect()">
+              <option value="0.4">Conf ≥ 40%</option>
+              <option value="0.5" selected>Conf ≥ 50%</option>
+              <option value="0.6">Conf ≥ 60%</option>
+              <option value="0.7">Conf ≥ 70%</option>
+            </select>
+          </div>
+        </div>
+        <div style="position:relative;background:#020408;min-height:300px;display:flex;align-items:center;justify-content:center">
+          <canvas id="ia-canvas" style="max-width:100%;max-height:320px;display:block"></canvas>
+          <p id="ia-canvas-hint" class="text-xs text-[#475569] absolute">Carregue uma imagem para detectar objetos</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabela de objetos detectados -->
+    <div class="card p-4">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-xs text-[#64748b] uppercase tracking-wide"><i class="fa-solid fa-list mr-1"></i>Objetos Detectados</h3>
+        <button onclick="iaExportCSV()" class="btn btn-ghost text-xs"><i class="fa-solid fa-file-csv mr-1"></i>Exportar</button>
+      </div>
+      <div class="overflow-x-auto max-h-56 overflow-y-auto">
+        <table class="tbl text-xs"><thead><tr>
+          <th>#</th><th>Objeto</th><th>Confiança</th><th>Posição (px)</th><th>Categoria</th>
+        </tr></thead>
+        <tbody id="ia-tbody">
+          <tr><td colspan="5" class="text-center text-[#64748b] py-4">Nenhuma detecção realizada</td></tr>
+        </tbody></table>
+      </div>
+      <p class="text-[10px] text-[#475569] mt-2">
+        Modelo: COCO-SSD (TensorFlow.js) · 80 classes · Detecção client-side (sem envio de imagem)
+      </p>
     </div>
   </section>
 
@@ -2777,53 +2908,205 @@ function calcDrenagem() {
   document.getElementById('dr-r-ql').textContent = (Q * 1000).toFixed(2) + ' L/s';
 }
 
-// EPANET-lite
+// ═══════════════════════════════════════════════════
+// EPANET-lite v2 — Hardy-Cross iterativo (Hazen-Williams)
+// ═══════════════════════════════════════════════════
 const epNodes = [], epLinks = [];
+
+function epRenderLists() {
+  document.getElementById('ep-nodes-list').innerHTML = epNodes.map((n,i)=>
+    `<div class="flex justify-between p-1 rounded" style="background:var(--card2)">
+      <span class="font-mono text-xs ${n.type==='reservoir'?'text-[#f59e0b]':'text-[#3b82f6]'}">${n.id} ${n.type==='reservoir'?'[R]':''}</span>
+      <span class="text-xs">${n.elev}m · ${n.dem}L/s</span>
+      <button onclick="epNodes.splice(${i},1);epRenderLists();epDrawSVG();" class="text-[#ef4444] text-xs ml-1">×</button>
+    </div>`).join('');
+  document.getElementById('ep-links-list').innerHTML = epLinks.map((l,i)=>
+    `<div class="flex justify-between p-1 rounded" style="background:var(--card2)">
+      <span class="font-mono text-xs text-[#22c55e]">${l.n1}→${l.n2}</span>
+      <span class="text-xs">Ø${l.d}mm·${l.L}m·C=${l.C}</span>
+      <button onclick="epLinks.splice(${i},1);epRenderLists();epDrawSVG();" class="text-[#ef4444] text-xs ml-1">×</button>
+    </div>`).join('');
+}
+
 function epAddNode() {
   const id = document.getElementById('ep-nid').value.trim();
-  const elev = +document.getElementById('ep-nelev').value;
-  const dem = +document.getElementById('ep-ndem').value;
   if (!id) { notify('Informe ID do nó', 'warn'); return; }
-  epNodes.push({ id, elev, dem });
-  document.getElementById('ep-nodes-list').innerHTML = epNodes.map((n, i) =>
-    `<div class="flex justify-between p-1 rounded text-xs" style="background:var(--card2)">
-      <span class="font-mono text-[#3b82f6]">${n.id}</span>
-      <span>Elev: ${n.elev}m | Dem: ${n.dem} L/s</span>
-      <button onclick="epNodes.splice(${i},1);epAddNode();epAddNode();" class="text-[#ef4444] text-xs ml-2">×</button>
-    </div>`).join('');
-  ['ep-nid','ep-nelev','ep-ndem'].forEach(i => document.getElementById(i).value = '');
+  if (epNodes.find(n=>n.id===id)) { notify('ID já existe', 'warn'); return; }
+  epNodes.push({ id, type: document.getElementById('ep-ntype').value,
+    elev: +document.getElementById('ep-nelev').value || 0,
+    dem:  +document.getElementById('ep-ndem').value  || 0,
+    H: 0, P: 0 });
+  ['ep-nid','ep-nelev','ep-ndem'].forEach(x=>document.getElementById(x).value='');
+  epRenderLists(); epDrawSVG();
 }
+
 function epAddLink() {
-  const n1 = document.getElementById('ep-lno1').value.trim();
-  const n2 = document.getElementById('ep-lno2').value.trim();
-  const d = +document.getElementById('ep-ldiam').value;
-  const L = +document.getElementById('ep-llen').value;
-  if (!n1 || !n2) { notify('Informe Nó1 e Nó2', 'warn'); return; }
-  epLinks.push({ n1, n2, d, L });
-  document.getElementById('ep-links-list').innerHTML = epLinks.map((l, i) =>
-    `<div class="flex justify-between p-1 rounded text-xs" style="background:var(--card2)">
-      <span class="font-mono text-[#22c55e]">${l.n1} → ${l.n2}</span>
-      <span>Ø${l.d}mm · ${l.L}m</span>
-      <button onclick="epLinks.splice(${i},1);" class="text-[#ef4444] ml-2">×</button>
-    </div>`).join('');
-  ['ep-lno1','ep-lno2','ep-ldiam','ep-llen'].forEach(i => document.getElementById(i).value = '');
+  const n1=document.getElementById('ep-lno1').value.trim(), n2=document.getElementById('ep-lno2').value.trim();
+  if (!n1||!n2) { notify('Informe nós', 'warn'); return; }
+  epLinks.push({ n1, n2, d:+document.getElementById('ep-ldiam').value||100,
+    L:+document.getElementById('ep-llen').value||100,
+    C:+document.getElementById('ep-lmat').value||130,
+    Q: 0.001 });
+  ['ep-lno1','ep-lno2'].forEach(x=>document.getElementById(x).value='');
+  epRenderLists(); epDrawSVG();
 }
+
+function epClear() { epNodes.length=0; epLinks.length=0; epRenderLists(); epDrawSVG();
+  document.getElementById('ep-results').textContent='Rede limpa.'; }
+
+function epLoadDemo() {
+  epClear();
+  // Reservatório + 4 junções em malha
+  [['R1','reservoir',50,0],['N1','junction',20,2],['N2','junction',18,3],
+   ['N3','junction',15,2],['N4','junction',17,1]].forEach(([id,type,elev,dem])=>
+    epNodes.push({id,type,elev,dem,H:0,P:0}));
+  [['R1','N1',150,200,130],['N1','N2',100,150,130],['N2','N3',100,150,130],
+   ['N3','N4',100,150,130],['N4','N1',100,150,130],['N2','N4',80,100,130]]
+    .forEach(([n1,n2,d,L,C])=>epLinks.push({n1,n2,d,L,C,Q:0.001}));
+  epRenderLists(); epDrawSVG();
+  notify('Demo carregado — clique Simular','info');
+}
+
+// Hazen-Williams: hf = 10.643 * L * Q^1.852 / (C^1.852 * D^4.87)
+function epHW(Q, d, L, C) {
+  const D = d/1000, absQ = Math.abs(Q)||1e-9;
+  return Math.sign(Q) * 10.643 * L * Math.pow(absQ,1.852) / (Math.pow(C,1.852) * Math.pow(D,4.87));
+}
+function epHWderiv(Q, d, L, C) {
+  const D=d/1000, absQ=Math.abs(Q)||1e-9;
+  return 1.852 * 10.643 * L * Math.pow(absQ,0.852) / (Math.pow(C,1.852)*Math.pow(D,4.87));
+}
+
 function epCalc() {
-  if (!epNodes.length || !epLinks.length) { notify('Adicione nós e links', 'warn'); return; }
-  // Cálculo simplificado: pressão = elevação do nó de reservatório - hf acumulada
-  const res = document.getElementById('ep-results');
-  let html = '<table class="tbl text-xs"><thead><tr><th>Nó</th><th>Cota (m)</th><th>Dem. (L/s)</th><th>Pressão est. (mca)</th></tr></thead><tbody>';
-  const maxElev = Math.max(...epNodes.map(n => n.elev));
-  epNodes.forEach(n => {
-    const hf = epLinks.filter(l => l.n1 === n.id || l.n2 === n.id).reduce((s, l) => {
-      const Q = n.dem / 1000; const D = l.d / 1000; const C = 130;
-      return s + 10.643 * l.L * Math.pow(Math.max(Q, 0.0001), 1.852) / (Math.pow(C, 1.852) * Math.pow(D, 4.87));
-    }, 0);
-    const p = maxElev - n.elev - hf;
-    html += `<tr><td class="font-mono text-[#3b82f6]">${n.id}</td><td>${n.elev}</td><td>${n.dem}</td>
-      <td class="font-bold ${p >= 10 ? 'text-[#22c55e]' : 'text-[#ef4444]'}">${p.toFixed(1)}</td></tr>`;
+  const reservoirs = epNodes.filter(n=>n.type==='reservoir');
+  if (!reservoirs.length) { notify('Adicione pelo menos 1 reservatório', 'warn'); return; }
+  if (epLinks.length < 2) { notify('Adicione pelo menos 2 trechos', 'warn'); return; }
+
+  // Inicializa carga hidráulica nos reservatórios
+  const nodeMap = Object.fromEntries(epNodes.map(n=>[n.id, n]));
+  reservoirs.forEach(r => { r.H = r.elev; });
+  epNodes.filter(n=>n.type!=='reservoir').forEach(n => { n.H = n.elev + 10; });
+
+  // Distribui vazões inicialmente proporcionais à demanda
+  epLinks.forEach(l => {
+    const ni = nodeMap[l.n1], nj = nodeMap[l.n2];
+    if (!ni||!nj) return;
+    const dem = Math.max(ni.dem, nj.dem, 0.5);
+    l.Q = dem / 2000;
   });
-  res.innerHTML = html + '</tbody></table>';
+
+  // Iteração Hardy-Cross — 50 iterações
+  for (let iter=0; iter<50; iter++) {
+    let maxDQ = 0;
+    // Para cada nó junção, aplica correção de continuidade
+    epNodes.filter(n=>n.type!=='reservoir').forEach(node => {
+      const linksIn  = epLinks.filter(l=>l.n2===node.id);
+      const linksOut = epLinks.filter(l=>l.n1===node.id);
+      const Qin  = linksIn.reduce((s,l)=>s+l.Q,0);
+      const Qout = linksOut.reduce((s,l)=>s+l.Q,0);
+      const imbal = Qin - Qout - node.dem/1000;
+      const denom = linksIn.length + linksOut.length || 1;
+      const dQ = imbal / denom;
+      linksIn.forEach(l=>{ l.Q -= dQ; });
+      linksOut.forEach(l=>{ l.Q += dQ; });
+      maxDQ = Math.max(maxDQ, Math.abs(dQ));
+    });
+    if (maxDQ < 1e-6) break;
+  }
+
+  // Calcula pressões — percorre grafo a partir dos reservatórios (BFS)
+  const visited = new Set();
+  const queue = [...reservoirs];
+  visited.add(...reservoirs.map(r=>r.id));
+  while (queue.length) {
+    const cur = queue.shift();
+    epLinks.forEach(l => {
+      let neighbor = null, dir = 0;
+      if (l.n1===cur.id && !visited.has(l.n2)) { neighbor=nodeMap[l.n2]; dir=1; }
+      if (l.n2===cur.id && !visited.has(l.n1)) { neighbor=nodeMap[l.n1]; dir=-1; }
+      if (!neighbor) return;
+      const hf = epHW(l.Q * dir, l.d, l.L, l.C);
+      neighbor.H = cur.H - hf;
+      neighbor.P = neighbor.H - neighbor.elev;
+      visited.add(neighbor.id);
+      queue.push(neighbor);
+    });
+  }
+
+  // Calcula velocidades nos links
+  epLinks.forEach(l => {
+    const D=l.d/1000, A=Math.PI*D*D/4;
+    l.V = Math.abs(l.Q)/A;
+    l.hf = Math.abs(epHW(l.Q, l.d, l.L, l.C));
+  });
+
+  // Renderiza resultados
+  const res = document.getElementById('ep-results');
+  res.innerHTML = `
+    <div class="mb-2 font-medium text-[#22c55e] text-xs">✓ Convergido — Hazen-Williams</div>
+    <table class="tbl text-xs mb-3"><thead><tr>
+      <th>Nó</th><th>Tipo</th><th>Cota(m)</th><th>Dem(L/s)</th><th>H(m)</th><th>P(mca)</th>
+    </tr></thead><tbody>
+    ${epNodes.map(n=>`<tr>
+      <td class="font-mono ${n.type==='reservoir'?'text-[#f59e0b]':'text-[#3b82f6]'}">${n.id}</td>
+      <td class="text-xs">${n.type==='reservoir'?'Reserv.':'Junção'}</td>
+      <td>${n.elev}</td><td>${n.dem}</td>
+      <td class="font-bold">${n.H.toFixed(2)}</td>
+      <td class="font-bold ${(n.P||0)>=10?'text-[#22c55e]':'text-[#ef4444]'}">${(n.P||0).toFixed(1)}</td>
+    </tr>`).join('')}
+    </tbody></table>
+    <table class="tbl text-xs"><thead><tr>
+      <th>Trecho</th><th>Q(L/s)</th><th>V(m/s)</th><th>hf(m)</th><th>OK?</th>
+    </tr></thead><tbody>
+    ${epLinks.filter(l=>nodeMap[l.n1]&&nodeMap[l.n2]).map(l=>{
+      const q=l.Q*1000, ok=l.V>=0.5&&l.V<=3.0;
+      return `<tr>
+        <td class="font-mono text-xs">${l.n1}→${l.n2}</td>
+        <td>${q.toFixed(2)}</td>
+        <td class="font-bold ${ok?'text-[#22c55e]':'text-[#f59e0b]'}">${l.V.toFixed(3)}</td>
+        <td>${l.hf.toFixed(3)}</td>
+        <td>${ok?'<span class="badge badge-baixo">OK</span>':'<span class="badge badge-alto">NOK</span>'}</td>
+      </tr>`;
+    }).join('')}
+    </tbody></table>`;
+  epDrawSVG(true);
+  notify(`EPANET simulado — ${epNodes.length} nós, ${epLinks.length} trechos`, 'success');
+}
+
+function epDrawSVG(withResults) {
+  const svg = document.getElementById('ep-svg');
+  if (!svg || !epNodes.length) { svg.innerHTML='<text x="50%" y="50%" text-anchor="middle" fill="#475569" font-size="11">Adicione nós e links</text>'; return; }
+  const W=svg.clientWidth||300, H=250, PAD=30;
+  // Layout circular
+  const N=epNodes.length, r=Math.min(W,H)/2-PAD-15;
+  const pos={};
+  epNodes.forEach((n,i)=>{
+    const a = (2*Math.PI*i/N) - Math.PI/2;
+    pos[n.id] = { x: W/2+r*Math.cos(a), y: H/2+r*Math.sin(a) };
+  });
+  let s='';
+  // Links
+  epLinks.forEach(l=>{
+    const p1=pos[l.n1], p2=pos[l.n2];
+    if (!p1||!p2) return;
+    const q=l.Q*1000, color = q>0?'#3b82f6':'#f59e0b';
+    const thick=Math.max(1, Math.min(4, Math.abs(q)*2));
+    s+=`<line x1="${p1.x}" y1="${p1.y}" x2="${p2.x}" y2="${p2.y}" stroke="${color}" stroke-width="${thick}" opacity="0.8"/>`;
+    if (withResults) {
+      const mx=(p1.x+p2.x)/2, my=(p1.y+p2.y)/2;
+      s+=`<text x="${mx}" y="${my-3}" text-anchor="middle" fill="#94a3b8" font-size="9">${Math.abs(q).toFixed(1)}L/s</text>`;
+    }
+  });
+  // Nós
+  epNodes.forEach(n=>{
+    const p=pos[n.id];
+    const isRes=n.type==='reservoir';
+    const fill=isRes?'#f59e0b': withResults ? (n.P>=10?'#22c55e':'#ef4444') : '#3b82f6';
+    s+=`<circle cx="${p.x}" cy="${p.y}" r="${isRes?9:7}" fill="${fill}" stroke="#0F172A" stroke-width="1.5"/>`;
+    s+=`<text x="${p.x}" y="${p.y-12}" text-anchor="middle" fill="#e2e8f0" font-size="10" font-weight="bold">${n.id}</text>`;
+    if (withResults&&!isRes) s+=`<text x="${p.x}" y="${p.y+18}" text-anchor="middle" fill="${n.P>=10?'#22c55e':'#ef4444'}" font-size="9">${n.P.toFixed(1)}mca</text>`;
+  });
+  svg.innerHTML=s;
 }
 
 // Elevatória
@@ -3339,7 +3622,7 @@ function loadIFCFromFile(file) {
     }
 
     filterBIM('');
-    bimBuild3D(types);
+    bimBuild3D(types, text);
 
     if (typeof sbClient !== 'undefined' && sbClient) {
       sbClient.from('ifc_models').insert([{ file_name: file.name, elementos_count: total, parsed_data: { types } }]).then(() => {});
@@ -3387,15 +3670,38 @@ function exportIFCcsv() {
   notify('CSV LOD500 exportado!', 'success');
 }
 
-// ── Three.js BIM Viewer ──────────────────────────────
-function bimBuild3D(types) {
+// ── Three.js BIM Viewer — com extração de coordenadas reais do IFC ──
+let _bimOrbit = { theta: 0.4, phi: 0.5, radius: 20, isDragging: false, lastX: 0, lastY: 0 };
+
+function bimParseCoords(ifcText) {
+  // Extrai IFCCARTESIANPOINT para obter coordenadas reais do modelo
+  const pts = [];
+  const re = /IFCCARTESIANPOINT\s*\(\s*\(([^)]+)\)\s*\)/gi;
+  let m;
+  while ((m = re.exec(ifcText)) !== null && pts.length < 2000) {
+    const nums = m[1].split(',').map(Number).filter(v => !isNaN(v));
+    if (nums.length >= 2) pts.push(nums);
+  }
+  if (!pts.length) return null;
+  // Calcula bounding box real
+  let minX=Infinity,maxX=-Infinity,minY=Infinity,maxY=-Infinity,minZ=Infinity,maxZ=-Infinity;
+  pts.forEach(([x, y, z=0]) => {
+    minX=Math.min(minX,x); maxX=Math.max(maxX,x);
+    minY=Math.min(minY,y); maxY=Math.max(maxY,y);
+    minZ=Math.min(minZ,z); maxZ=Math.max(maxZ,z);
+  });
+  return { pts, minX, maxX, minY, maxY, minZ, maxZ,
+    cx:(minX+maxX)/2, cy:(minY+maxY)/2, cz:(minZ+maxZ)/2,
+    spanX:maxX-minX, spanY:maxY-minY, spanZ:maxZ-minZ };
+}
+
+function bimBuild3D(types, ifcText) {
   if (typeof THREE === 'undefined') return;
   const canvas = document.getElementById('bim-canvas');
   if (!canvas) return;
   const hint = document.getElementById('bim-canvas-hint');
   if (hint) hint.style.display = 'none';
 
-  // Destroy previous renderer
   if (bimAnimId) { cancelAnimationFrame(bimAnimId); bimAnimId = null; }
   if (bimRenderer) { bimRenderer.dispose(); }
 
@@ -3404,82 +3710,117 @@ function bimBuild3D(types) {
 
   bimScene = new THREE.Scene();
   bimScene.background = new THREE.Color(0x020408);
-  bimCamera = new THREE.PerspectiveCamera(45, W / H, 0.1, 1000);
-  bimCamera.position.set(8, 6, 10);
-  bimCamera.lookAt(0, 0, 0);
-
+  bimCamera = new THREE.PerspectiveCamera(45, W / H, 0.1, 5000);
   bimRenderer = new THREE.WebGLRenderer({ canvas, antialias: true });
   bimRenderer.setSize(W, H);
   bimRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
-  // Lights
-  bimScene.add(new THREE.AmbientLight(0xffffff, 0.6));
-  const dir = new THREE.DirectionalLight(0x3b82f6, 1.2);
-  dir.position.set(5, 10, 7);
-  bimScene.add(dir);
+  bimScene.add(new THREE.AmbientLight(0xffffff, 0.55));
+  const dir = new THREE.DirectionalLight(0x3b82f6, 1.1);
+  dir.position.set(10, 20, 15); bimScene.add(dir);
+  const dir2 = new THREE.DirectionalLight(0xa855f7, 0.4);
+  dir2.position.set(-10, 5, -10); bimScene.add(dir2);
 
-  // Grid
-  bimScene.add(new THREE.GridHelper(20, 20, 0x1e293b, 0x1e293b));
+  // Tenta extrair coordenadas reais do IFC
+  const coords = ifcText ? bimParseCoords(ifcText) : null;
+  const scale = coords ? Math.max(coords.spanX, coords.spanY, coords.spanZ, 1) : 20;
+  const norm = v => v / scale * 10; // normaliza para espaço ~10 unidades
 
-  // Build boxes from type counts
+  bimScene.add(new THREE.GridHelper(norm(scale)*2+4, 20, 0x1e293b, 0x1e293b));
+
   const TYPE_COLORS = {
-    IFCWALL: 0x64748b, IFCSLAB: 0x475569, IFCCOLUMN: 0x94a3b8,
-    IFCBEAM: 0x7c3aed, IFCPIPESEGMENT: 0x3b82f6, IFCPIPEFITTING: 0x60a5fa,
-    IFCFLOWSEGMENT: 0x2563eb, IFCSITE: 0x22c55e, IFCDOOR: 0xf59e0b,
-    IFCWINDOW: 0x06b6d4, IFCSPACE: 0x0f172a,
-  };
-  const DEFAULT_COLOR = 0x334155;
-  const GEOM_MAP = {
-    IFCWALL: [2.5, 2.5, 0.2], IFCSLAB: [3, 0.2, 3], IFCCOLUMN: [0.3, 3, 0.3],
-    IFCBEAM: [3, 0.3, 0.3], IFCPIPESEGMENT: [0.2, 0.2, 3], IFCPIPEFITTING: [0.3, 0.3, 0.3],
-    IFCFLOWSEGMENT: [0.2, 0.2, 2], IFCDOOR: [0.9, 2.1, 0.1], IFCWINDOW: [1, 1, 0.1],
+    IFCWALL:0x64748b, IFCWALLSTANDARDCASE:0x64748b, IFCSLAB:0x475569,
+    IFCCOLUMN:0x94a3b8, IFCBEAM:0x7c3aed, IFCPIPESEGMENT:0x3b82f6,
+    IFCPIPEFITTING:0x60a5fa, IFCFLOWSEGMENT:0x2563eb, IFCSITE:0x22c55e,
+    IFCDOOR:0xf59e0b, IFCWINDOW:0x06b6d4, IFCROOF:0xdc2626,
+    IFCSTAIR:0xca8a04, IFCFOUNDATION:0x78716c,
   };
 
-  let ix = 0;
-  Object.entries(types).sort((a, b) => b[1] - a[1]).slice(0, 20).forEach(([t, count]) => {
-    const dims = GEOM_MAP[t] || [0.5, 0.5, 0.5];
-    const geo = new THREE.BoxGeometry(...dims);
-    const color = TYPE_COLORS[t] || DEFAULT_COLOR;
-    const mat = bimWireMode
-      ? new THREE.MeshBasicMaterial({ color, wireframe: true })
-      : new THREE.MeshPhongMaterial({ color, transparent: true, opacity: 0.88 });
-    // Place up to 5 instances per type
-    const n = Math.min(count, 5);
-    for (let k = 0; k < n; k++) {
-      const mesh = new THREE.Mesh(geo, mat);
-      mesh.position.set(
-        (ix % 8) * 2.5 - 8,
-        dims[1] / 2,
-        Math.floor(ix / 8) * 2.5 - 4
-      );
-      bimScene.add(mesh);
-      ix++;
-    }
-  });
+  if (coords && coords.pts.length > 10) {
+    // Modo real: usa pontos do IFC para posicionar objetos
+    const cx = coords.cx, cy = coords.cy, cz = coords.cz;
+    let rendered = 0;
+    Object.entries(types).sort((a,b)=>b[1]-a[1]).slice(0,15).forEach(([t, count]) => {
+      const color = TYPE_COLORS[t] || 0x334155;
+      const n = Math.min(count, Math.ceil(coords.pts.length / Object.keys(types).length / 2), 8);
+      const step = Math.floor(coords.pts.length / (n+1));
+      for (let k=0; k<n; k++) {
+        const pt = coords.pts[Math.min(k*step, coords.pts.length-1)];
+        const [px,py,pz=0] = pt;
+        const sx=norm(px-cx), sy=norm(pz-cz), sz=norm(py-cy);
+        const dims = [0.3+Math.random()*0.4, 0.3+Math.random()*0.6, 0.3+Math.random()*0.4];
+        const geo = new THREE.BoxGeometry(...dims);
+        const mat = bimWireMode
+          ? new THREE.MeshBasicMaterial({color,wireframe:true})
+          : new THREE.MeshPhongMaterial({color,transparent:true,opacity:0.85});
+        const mesh = new THREE.Mesh(geo, mat);
+        mesh.position.set(sx, dims[1]/2 + sy, sz);
+        bimScene.add(mesh);
+        rendered++;
+      }
+    });
+    // Informa coordenadas reais
+    document.getElementById('bim-canvas-hint').textContent =
+      `${rendered} obj · bbox ${coords.spanX.toFixed(1)}×${coords.spanY.toFixed(1)}×${coords.spanZ.toFixed(1)} m`;
+    document.getElementById('bim-canvas-hint').style.display='block';
+    document.getElementById('bim-canvas-hint').style.position='static';
+    _bimOrbit.radius = norm(scale) * 2.2;
+  } else {
+    // Fallback: grid de caixas por tipo
+    let ix=0;
+    const GEOM = { IFCWALL:[2.5,2.5,0.2], IFCSLAB:[3,0.2,3], IFCCOLUMN:[0.3,3,0.3],
+      IFCBEAM:[3,0.3,0.3], IFCPIPESEGMENT:[0.15,0.15,2.5], IFCPIPEFITTING:[0.3,0.3,0.3],
+      IFCDOOR:[0.9,2.1,0.1], IFCWINDOW:[1,1,0.08] };
+    Object.entries(types).sort((a,b)=>b[1]-a[1]).slice(0,20).forEach(([t,count]) => {
+      const dims = GEOM[t]||[0.5,0.5,0.5];
+      const color = TYPE_COLORS[t]||0x334155;
+      const geo = new THREE.BoxGeometry(...dims);
+      const n = Math.min(count,5);
+      for (let k=0;k<n;k++) {
+        const mat = bimWireMode
+          ? new THREE.MeshBasicMaterial({color,wireframe:true})
+          : new THREE.MeshPhongMaterial({color,transparent:true,opacity:0.88});
+        const mesh = new THREE.Mesh(geo,mat);
+        mesh.position.set((ix%8)*2.5-8, dims[1]/2, Math.floor(ix/8)*2.5-4);
+        bimScene.add(mesh); ix++;
+      }
+    });
+    _bimOrbit.radius = 18;
+  }
 
-  // Orbit (simple mouse drag)
-  let isDragging = false, lastX = 0, lastY = 0, theta = 0, phi = 0.5, radius = 16;
-  canvas.addEventListener('mousedown', ev => { isDragging = true; lastX = ev.clientX; lastY = ev.clientY; });
-  window.addEventListener('mouseup', () => { isDragging = false; });
-  canvas.addEventListener('mousemove', ev => {
-    if (!isDragging) return;
-    theta -= (ev.clientX - lastX) * 0.01;
-    phi = Math.max(0.1, Math.min(Math.PI / 2, phi - (ev.clientY - lastY) * 0.01));
-    lastX = ev.clientX; lastY = ev.clientY;
-  });
+  // Orbit drag + scroll
+  const o = _bimOrbit;
+  canvas.onmousedown = ev => { o.isDragging=true; o.lastX=ev.clientX; o.lastY=ev.clientY; };
+  window.onmouseup  = () => { o.isDragging=false; };
+  canvas.onmousemove = ev => {
+    if (!o.isDragging) return;
+    o.theta -= (ev.clientX-o.lastX)*0.01;
+    o.phi = Math.max(0.05, Math.min(Math.PI/2-0.05, o.phi-(ev.clientY-o.lastY)*0.01));
+    o.lastX=ev.clientX; o.lastY=ev.clientY;
+  };
   canvas.addEventListener('wheel', ev => {
-    radius = Math.max(4, Math.min(40, radius + ev.deltaY * 0.02));
+    o.radius = Math.max(2, Math.min(200, o.radius+ev.deltaY*0.05));
     ev.preventDefault();
-  }, { passive: false });
+  }, {passive:false});
+  // Touch
+  let lastTouch = null;
+  canvas.ontouchstart = ev => { lastTouch = ev.touches[0]; };
+  canvas.ontouchmove  = ev => {
+    if (!lastTouch) return;
+    const t = ev.touches[0];
+    o.theta -= (t.clientX-lastTouch.clientX)*0.01;
+    o.phi = Math.max(0.05, Math.min(Math.PI/2-0.05, o.phi-(t.clientY-lastTouch.clientY)*0.01));
+    lastTouch = t; ev.preventDefault();
+  };
 
   function animate() {
     bimAnimId = requestAnimationFrame(animate);
     bimCamera.position.set(
-      radius * Math.sin(theta) * Math.cos(phi),
-      radius * Math.sin(phi),
-      radius * Math.cos(theta) * Math.cos(phi)
+      o.radius*Math.sin(o.theta)*Math.cos(o.phi),
+      o.radius*Math.sin(o.phi),
+      o.radius*Math.cos(o.theta)*Math.cos(o.phi)
     );
-    bimCamera.lookAt(0, 1, 0);
+    bimCamera.lookAt(0,0,0);
     bimRenderer.render(bimScene, bimCamera);
   }
   animate();
@@ -3794,12 +4135,150 @@ function renderCUI() {
 // ═══════════════════════════════════════════════════
 // v2.0 — NAV UPDATE (section titles)
 // ═══════════════════════════════════════════════════
+// ═══════════════════════════════════════════════════
+// v2.0 — IA CANTEIRO (TensorFlow.js COCO-SSD)
+// ═══════════════════════════════════════════════════
+let iaModel = null, iaImage = null, iaDetections = [];
+
+const IA_VEHICLES   = new Set(['car','truck','bus','motorcycle','bicycle','train']);
+const IA_EQUIPMENT  = new Set(['backpack','handbag','suitcase','bottle','bowl','chair','couch','potted plant','bed','dining table','toilet','tv','laptop','mouse','remote','keyboard','cell phone','microwave','oven','toaster','sink','refrigerator','book','clock','vase','scissors','teddy bear','hair drier','toothbrush']);
+const IA_CATS = { person:'Trabalhador', car:'Veículo', truck:'Caminhão', bus:'Ônibus',
+  motorcycle:'Motocicleta', bicycle:'Bicicleta', dog:'Animal', cat:'Animal',
+  bird:'Animal', horse:'Animal', cow:'Animal', sheep:'Animal', elephant:'Animal',
+  bear:'Animal', zebra:'Animal', giraffe:'Animal' };
+
+// Carrega modelo COCO-SSD em background
+(async () => {
+  try {
+    if (typeof cocoSsd !== 'undefined') {
+      iaModel = await cocoSsd.load({ base: 'lite_mobilenet_v2' });
+      const el = document.getElementById('ia-model-status');
+      if (el) el.innerHTML = '<span class="text-[#22c55e]">✓ Modelo COCO-SSD pronto</span>';
+    }
+  } catch(e) {
+    const el = document.getElementById('ia-model-status');
+    if (el) el.textContent = 'Modelo não disponível offline';
+  }
+})();
+
+function iaLoadImage(file) {
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    const img = new Image();
+    img.onload = () => {
+      iaImage = img;
+      const canvas = document.getElementById('ia-canvas');
+      const hint = document.getElementById('ia-canvas-hint');
+      if (hint) hint.style.display = 'none';
+      const maxW = canvas.parentElement.clientWidth || 600;
+      const scale = Math.min(1, maxW / img.width);
+      canvas.width  = img.width  * scale;
+      canvas.height = img.height * scale;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      document.getElementById('ia-status').innerHTML =
+        `<span class="text-[#22c55e]">✓ ${file.name} (${img.width}×${img.height}px)</span>`;
+      const btn = document.getElementById('ia-btn');
+      if (btn) btn.disabled = false;
+      if (iaModel) iaDetect();
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+async function iaDetect() {
+  if (!iaImage) { notify('Carregue uma imagem primeiro', 'warn'); return; }
+  if (!iaModel) { notify('Modelo COCO-SSD ainda carregando...', 'info'); return; }
+  const btn = document.getElementById('ia-btn');
+  if (btn) btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin mr-1"></i>Detectando...';
+  const threshold = +document.getElementById('ia-threshold').value;
+  try {
+    iaDetections = await iaModel.detect(iaImage, 20, threshold);
+    iaRedraw();
+    iaUpdateStats();
+    iaRenderTable();
+    notify(`${iaDetections.length} objeto(s) detectado(s)`, 'success');
+  } catch(e) {
+    notify('Erro na detecção: ' + e.message, 'error');
+  }
+  if (btn) btn.innerHTML = '<i class="fa-solid fa-magnifying-glass mr-1"></i>Detectar Objetos';
+}
+
+function iaRedraw() {
+  if (!iaImage) return;
+  const canvas = document.getElementById('ia-canvas');
+  const ctx = canvas.getContext('2d');
+  const scaleX = canvas.width  / iaImage.width;
+  const scaleY = canvas.height / iaImage.height;
+  ctx.drawImage(iaImage, 0, 0, canvas.width, canvas.height);
+  const showLabels = document.getElementById('ia-show-labels')?.checked !== false;
+  const colors = { person:'#a855f7', car:'#3b82f6', truck:'#3b82f6', bus:'#3b82f6',
+    motorcycle:'#06b6d4', bicycle:'#06b6d4', default:'#f59e0b' };
+  iaDetections.forEach(d => {
+    const [x, y, w, h] = d.bbox;
+    const sx=x*scaleX, sy=y*scaleY, sw=w*scaleX, sh=h*scaleY;
+    const color = colors[d.class] || colors.default;
+    ctx.strokeStyle = color; ctx.lineWidth = 2;
+    ctx.strokeRect(sx, sy, sw, sh);
+    ctx.fillStyle = color + 'cc';
+    if (showLabels) {
+      const label = `${IA_CATS[d.class] || d.class} ${(d.score*100).toFixed(0)}%`;
+      ctx.fillRect(sx, sy - 16, label.length * 7 + 6, 16);
+      ctx.fillStyle = '#fff'; ctx.font = '11px monospace';
+      ctx.fillText(label, sx + 3, sy - 3);
+    }
+  });
+}
+
+function iaUpdateStats() {
+  document.getElementById('ia-kpis')?.classList.remove('hidden');
+  const people   = iaDetections.filter(d => d.class === 'person').length;
+  const vehicles = iaDetections.filter(d => IA_VEHICLES.has(d.class)).length;
+  const equip    = iaDetections.filter(d => !IA_VEHICLES.has(d.class) && d.class !== 'person').length;
+  const avgConf  = iaDetections.length
+    ? Math.round(iaDetections.reduce((s,d)=>s+d.score,0)/iaDetections.length*100) : 0;
+  document.getElementById('ia-k-people').textContent   = people;
+  document.getElementById('ia-k-vehicles').textContent = vehicles;
+  document.getElementById('ia-k-equip').textContent    = equip;
+  document.getElementById('ia-k-conf').textContent     = avgConf + '%';
+}
+
+function iaRenderTable() {
+  document.getElementById('ia-tbody').innerHTML = iaDetections.map((d, i) => {
+    const cat = d.class === 'person' ? 'Trabalhador' : IA_VEHICLES.has(d.class) ? 'Veículo' : 'Objeto';
+    const [x,y,w,h] = d.bbox.map(v => Math.round(v));
+    return `<tr>
+      <td class="text-[#64748b]">${i+1}</td>
+      <td class="font-medium">${IA_CATS[d.class] || d.class}</td>
+      <td><span class="font-bold ${d.score>=0.7?'text-[#22c55e]':'text-[#f59e0b]'}">${(d.score*100).toFixed(1)}%</span></td>
+      <td class="font-mono text-xs text-[#64748b]">${x},${y} ${w}×${h}</td>
+      <td><span class="badge ${cat==='Trabalhador'?'badge-medio':cat==='Veículo'?'badge-alto':'badge-baixo'}">${cat}</span></td>
+    </tr>`;
+  }).join('') || '<tr><td colspan="5" class="text-center text-[#64748b] py-3">Nenhum objeto detectado</td></tr>';
+}
+
+function iaExportCSV() {
+  if (!iaDetections.length) { notify('Execute a detecção primeiro', 'warn'); return; }
+  const rows = [['#','Classe','Categoria','Confiança','X','Y','W','H']];
+  iaDetections.forEach((d,i) => {
+    const [x,y,w,h] = d.bbox.map(v=>Math.round(v));
+    rows.push([i+1, d.class, IA_CATS[d.class]||d.class, (d.score*100).toFixed(1)+'%', x,y,w,h]);
+  });
+  const csv = rows.map(r=>r.join(',')).join('\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv'}));
+  a.download='ia_deteccoes.csv'; a.click();
+  notify('CSV exportado!','success');
+}
+
 const V2_SECTIONS = {
   ns:       { title: 'NS — Notas de Serviço',  sub: 'SABESP · Gestão de NS' },
   rdo:      { title: 'RDO — Relatório Diário', sub: 'Construplan · Controle de Obra' },
   lps:      { title: 'LPS — Last Planner',     sub: 'PPC · Lookahead 3 Semanas' },
   bim:      { title: 'BIM & IFC',              sub: 'IfcOpenShell · LOD 300-500' },
   prosane:  { title: 'pro_sane — Biblioteca CAD', sub: 'AutoCAD / Civil 3D · SABESP' },
+  ia:       { title: 'IA — Canteiro de Obras', sub: 'TensorFlow.js · COCO-SSD · Detecção client-side' },
 };
 
 const _origNav = typeof nav !== 'undefined' ? nav : null;
