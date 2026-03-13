@@ -1,0 +1,28 @@
+/* CONSTRUDATA v16 - LAYOUT MELHORADO */  
+  
+/* Gradientes modernos */  
+.hero {  
+  background: linear-gradient(135deg, #667eea 0%%, #764ba2 100%%) !important;  
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);  
+}  
+  
+/* Cards com sombra */  
+.card, .sc, .tc {  
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);  
+  transition: transform 0.2s, box-shadow 0.2s;  
+}  
+.card:hover, .sc:hover, .tc:hover {  
+  transform: translateY(-2px);  
+  box-shadow: 0 4px 16px rgba(0,0,0,0.4);  
+}  
+  
+/* Buttons modernos */  
+.btn {  
+  border-radius: 6px;  
+  font-weight: 600;  
+  transition: all 0.2s;  
+}  
+.btn:hover {  
+  transform: translateY(-1px);  
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);  
+}  

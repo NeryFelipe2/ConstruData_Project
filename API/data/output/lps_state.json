@@ -1,0 +1,30 @@
+{
+  "ok": true,
+  "version": "ConstruData-LPS-v1",
+  "updated_at": "2026-03-11T08:17:16.844721",
+  "project_name": "Smoke",
+  "config": {
+    "target_ppc": 80.0,
+    "lookahead_weeks": 6,
+    "work_days": 5
+  },
+  "lookahead_tasks": [],
+  "weekly_commitments": [],
+  "ppc_records": [],
+  "metrics": {
+    "total_trechos": 0,
+    "total_ligacoes": 0,
+    "total_tasks": 0,
+    "completed_tasks": 0,
+    "current_ppc": 0.0,
+    "open_constraints": 0,
+    "cost_trechos": 0,
+    "cost_ligacoes": 0,
+    "cost_total": 0,
+    "tasks_by_week": []
+  },
+  "raw": {
+    "trechos": [],
+    "lps": []
+  }
+}

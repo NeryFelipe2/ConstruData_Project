@@ -1,0 +1,19 @@
+# LOG COMPLETO - CONSTRUDATA v16  
+Data: 2026-03-11  
+  
+PROBLEMA: INICIAR.bat nao funciona  
+Erro: Windows nao encontra \Backend\  
+  
+CAUSA: Windows corrompe aspas no start  
+  
+SOLUCAO: Usar Python para criar batch  
+  
+ARQUIVOS OK:  
+- backend/main.py  
+- ConstruData_v16_COMPLETO.html  
+- Python 3.14.3  
+  
+TESTAR MANUAL:  
+cd backend  
+python main.py  
+  

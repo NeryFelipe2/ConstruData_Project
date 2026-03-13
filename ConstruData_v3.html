@@ -1,0 +1,1530 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>ConstruData v3 · Engenharia SABESP/SANEPAR</title>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0f0f0f;--bg2:#141414;--sf:#1a1a1a;--sf2:#1f1f1f;--bd:#252525;--tx:#eeeeee;--mu:#555;
+  --blue:#1d6fce;--cyan:#0891b2;--green:#059669;--orange:#d97706;--red:#dc2626;--yellow:#ca8a04;
+  --acc:#6366f1;--acc2:#818cf8;--mono:'Fira Code',monospace}
+body{font-family:var(--mono);background:var(--bg);color:var(--tx);display:flex;min-height:100vh;overflow-x:hidden}
+::-webkit-scrollbar{width:4px;height:4px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:#2a2a2a}
+/* SIDEBAR */
+.sb{width:230px;min-width:230px;background:#0a0a0a;border-right:1px solid #181818;
+  position:fixed;top:0;bottom:0;left:0;z-index:100;overflow-y:auto;display:flex;flex-direction:column}
+.sb-head{padding:14px 12px;border-bottom:1px solid #181818;display:flex;align-items:center;gap:10px;cursor:pointer}
+.sb-icon{width:32px;height:32px;background:var(--blue);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sb-t1{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.sb-t2{font-size:7px;color:#444;letter-spacing:.15em;text-transform:uppercase;margin-top:1px}
+.sb-grp{padding:4px 4px 0}
+.sb-gl{font-size:7px;color:#333;letter-spacing:.18em;text-transform:uppercase;padding:6px 8px 2px;
+  display:flex;align-items:center;justify-content:space-between;cursor:pointer;user-select:none}
+.sb-gl:hover{color:#666}.sb-gl .arr{transition:transform .2s;font-size:9px}
+.sb-items{overflow:hidden;transition:max-height .22s ease}
+.sb-i{display:flex;align-items:center;gap:7px;padding:5px 10px;font-size:9px;color:#666;cursor:pointer;
+  transition:all .12s;border-left:2px solid transparent}
+.sb-i:hover{background:rgba(255,255,255,.03);color:#ddd}.sb-i.act{background:rgba(99,102,241,.1);color:var(--acc2);border-left-color:var(--acc)}
+.sb-i.hl{color:#60a5fa;background:rgba(59,130,246,.06);border-left-color:#3b82f6}
+.sb-i svg{flex-shrink:0;opacity:.5}.sb-i:hover svg,.sb-i.act svg,.sb-i.hl svg{opacity:1}
+.sb-foot{padding:8px 12px;border-top:1px solid #181818;margin-top:auto;font-size:7px;color:#333;letter-spacing:.06em}
+/* MAIN */
+.main{margin-left:230px;flex:1;display:flex;flex-direction:column;min-height:100vh}
+.topbar{position:sticky;top:0;background:rgba(15,15,15,.95);backdrop-filter:blur(10px);
+  border-bottom:1px solid #1a1a1a;padding:9px 20px;display:flex;align-items:center;justify-content:space-between;z-index:50}
+.tb-title{font-size:13px;font-weight:700;letter-spacing:.03em}
+.tb-r{display:flex;align-items:center;gap:7px}
+.content{padding:20px;flex:1}
+.page{display:none}.page.active{display:block}
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:8px;font-weight:700;
+  letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;cursor:pointer;border:none;transition:all .12s;white-space:nowrap}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn-pri{background:#fff;color:#111}.btn-pri:hover:not(:disabled){background:#ddd}
+.btn-acc{background:var(--acc);color:#fff}.btn-acc:hover:not(:disabled){background:#4f46e5}
+.btn-out{background:rgba(255,255,255,.06);color:#ccc;border:1px solid #2e2e2e}.btn-out:hover:not(:disabled){background:rgba(255,255,255,.12);color:#fff}
+.btn-blue{background:#1e3a8a;color:#93c5fd;border:1px solid #1e40af}.btn-blue:hover:not(:disabled){background:#1e40af}
+.btn-red{background:#7f1d1d;color:#fca5a5;border:1px solid #991b1b}.btn-red:hover:not(:disabled){background:#991b1b}
+.btn-sm{padding:4px 9px;font-size:7px}
+/* CARDS */
+.card{background:var(--sf);border:1px solid var(--bd);padding:14px}
+.card-t{font-size:8px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#555;margin-bottom:10px}
+/* HERO */
+.hero{background:linear-gradient(135deg,#0f3460,#1e1b4b,#312e81);padding:24px;margin-bottom:18px;overflow:hidden;position:relative}
+.hero::after{content:'';position:absolute;right:-30px;top:-30px;width:160px;height:160px;background:rgba(255,255,255,.04);border-radius:50%}
+.hero h2{font-size:14px;font-weight:700;color:#fff;letter-spacing:.06em;text-transform:uppercase;margin-bottom:5px}
+.hero p{font-size:9px;color:rgba(255,255,255,.65);max-width:560px;line-height:1.75;margin-bottom:14px}
+/* STAT CARDS */
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-bottom:18px}
+.sc{background:var(--sf);border:1px solid var(--bd);padding:12px;text-align:center}
+.sc-v{font-size:18px;font-weight:700;margin-bottom:3px}
+.sc-l{font-size:7px;color:var(--mu);text-transform:uppercase;letter-spacing:.1em}
+/* FORMS */
+.fg{display:flex;flex-direction:column;gap:3px}
+.fl{font-size:7px;color:var(--mu);letter-spacing:.1em;text-transform:uppercase}
+.fi,.fs{background:#0a0a0a;border:1px solid #222;color:var(--tx);font-family:var(--mono);font-size:9px;padding:5px 8px;width:100%;transition:border-color .12s}
+.fi:focus,.fs:focus{outline:none;border-color:var(--acc)}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-bottom:12px}
+/* TABS */
+.tabs{display:flex;border-bottom:1px solid var(--bd);margin-bottom:16px;overflow-x:auto;gap:0}
+.tb{font-size:8px;padding:7px 13px;cursor:pointer;border-bottom:2px solid transparent;color:var(--mu);
+  background:none;border-top:none;border-left:none;border-right:none;margin-bottom:-1px;
+  white-space:nowrap;transition:all .12s;letter-spacing:.06em;font-family:var(--mono)}
+.tb:hover{color:var(--tx)}.tb.act{color:var(--acc2);border-bottom-color:var(--acc)}.tb:disabled{opacity:.35;cursor:not-allowed}
+.tp{display:none}.tp.act{display:block}
+/* TABLE */
+.dt{width:100%;border-collapse:collapse;font-size:9px}
+.dt th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--bd);color:var(--mu);font-size:7px;letter-spacing:.1em;text-transform:uppercase;font-weight:400}
+.dt td{padding:6px 8px;border-bottom:1px solid #181818}
+.dt tr:hover td{background:rgba(255,255,255,.015)}
+/* OSE TABLE */
+.ot{width:100%;border-collapse:collapse;font-size:9px}
+.ot th{padding:4px 6px;border-bottom:1px solid var(--bd);color:var(--mu);font-size:7px;letter-spacing:.08em;text-transform:uppercase;text-align:right;background:var(--bg);white-space:nowrap;position:sticky;top:0;z-index:2}
+.ot th:first-child{text-align:left;position:sticky;left:0;background:var(--bg);z-index:3}
+.ot td{padding:4px 6px;border-bottom:1px solid #161616;text-align:right;white-space:nowrap}
+.ot td:first-child{text-align:left;font-weight:700;position:sticky;left:0;background:var(--sf);z-index:1}
+.ot tr.pvr td{background:rgba(59,130,246,.05)}
+.ot tr.pvr td:first-child{background:rgba(59,130,246,.1);color:#93c5fd}
+.ot tr.alr td{background:rgba(234,179,8,.03)}
+.ot tr:hover td{background:rgba(255,255,255,.015)}
+.ot tr:hover td:first-child{background:rgba(255,255,255,.02)}
+.ot tr.tots td{background:rgba(255,255,255,.03);font-weight:700;border-top:1px solid #2a2a2a}
+/* BADGE */
+.badge{font-size:7px;padding:2px 7px;letter-spacing:.06em;text-transform:uppercase;display:inline-flex;align-items:center;gap:3px}
+.b-green{background:rgba(5,150,105,.12);color:#34d399;border:1px solid rgba(5,150,105,.3)}
+.b-blue{background:rgba(29,111,206,.12);color:#60a5fa;border:1px solid rgba(29,111,206,.3)}
+.b-orange{background:rgba(217,119,6,.12);color:#fbbf24;border:1px solid rgba(217,119,6,.3)}
+.b-red{background:rgba(220,38,38,.12);color:#f87171;border:1px solid rgba(220,38,38,.3)}
+.b-acc{background:rgba(99,102,241,.12);color:var(--acc2);border:1px solid rgba(99,102,241,.3)}
+/* DB bar */
+.dbbar{background:#080808;border-top:1px solid #181818;padding:5px 18px;font-size:7px;
+  display:flex;align-items:center;gap:14px;color:#333;position:sticky;bottom:0;z-index:40;flex-wrap:wrap}
+.dbbar span{display:flex;align-items:center;gap:4px}
+/* TOAST */
+.toast{position:fixed;bottom:18px;right:18px;border:1px solid #2a2a2a;
+  padding:9px 14px;font-size:9px;z-index:9999;transform:translateY(60px);opacity:0;transition:all .28s;
+  display:flex;align-items:center;gap:8px;max-width:280px;background:var(--sf2)}
+.toast.show{transform:translateY(0);opacity:1}
+/* DOT */
+.dot{display:inline-block;width:5px;height:5px;border-radius:50%}
+.dot-g{background:#34d399}.dot-y{background:#fbbf24}.dot-r{background:#f87171}
+.dot-p{animation:pulse 1.8s infinite}@keyframes pulse{0%,100%{opacity:1}50%{opacity:.15}}
+/* NORM PILL */
+.np{display:inline-flex;align-items:center;gap:4px;font-size:7px;padding:3px 8px;border:1px solid}
+.np-ok{border-color:#14532d;background:rgba(20,83,45,.18);color:#4ade80}
+.np-fail{border-color:#7f1d1d;background:rgba(127,29,29,.18);color:#f87171}
+/* GRID UTILS */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+/* SECTION */
+.sec{font-size:7px;color:var(--mu);letter-spacing:.18em;text-transform:uppercase;
+  margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.sec::after{content:'';flex:1;height:1px;background:var(--bd)}
+/* BAR */
+.prog{background:#111;height:4px}.prog-f{height:100%;transition:width .6s ease}
+/* VOL BAR */
+.vb{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.vb-l{font-size:8px;color:var(--mu);width:40px;flex-shrink:0}
+.vb-t{flex:1;height:10px;background:#111}
+.vb-f{height:100%;transition:width .7s ease}
+.vb-v{font-size:8px;width:75px;text-align:right;flex-shrink:0}
+/* TERMINAL */
+.term{background:#060606;border:1px solid #181818;font-size:8px;padding:10px;height:150px;overflow-y:auto;line-height:1.9}
+.ll{display:flex;gap:8px}.lt{color:#2a2a2a;min-width:54px}
+.li{color:#60a5fa}.lo{color:#34d399}.lw{color:#fbbf24}.le{color:#f87171}
+/* NS LIST */
+.ns-card{background:var(--sf);border:1px solid var(--bd);padding:12px;cursor:pointer;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;transition:all .15s}
+.ns-card:hover{border-color:var(--acc);background:rgba(99,102,241,.05)}
+.ns-id{font-size:13px;font-weight:700;color:var(--acc2)}
+.ns-sub{font-size:8px;color:var(--mu);margin-top:2px}
+.ns-meta{font-size:7px;color:#333;margin-top:4px;display:flex;gap:10px;flex-wrap:wrap}
+/* MAP */
+.map-box{background:linear-gradient(135deg,#060e18,#091525);border:1px solid #1a2a3a;height:250px;
+  position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.map-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(59,130,246,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(59,130,246,.04) 1px,transparent 1px);background-size:26px 26px}
+/* FADE */
+.fade{animation:fi .3s ease forwards}@keyframes fi{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+/* SECTION-TYPE SVG */
+#sec-svg text{font-family:var(--mono)}
+/* PRINT */
+@media print{.sb,.topbar,.dbbar,.toast{display:none!important}.main{margin-left:0!important}
+  .page{display:block!important}.ot td:first-child,.ot th:first-child{position:static}
+  body{background:#fff;color:#111}.card,.ot th,.ot td:first-child{background:#fff!important}}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════ SIDEBAR ═══════════════════════════ -->
+<nav class="sb" id="sidebar">
+  <div class="sb-head" onclick="nav('dashboard')">
+    <div class="sb-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" width="16" height="16">
+        <path d="M12 2a7 7 0 0 1 7 7c0 5-7 13-7 13S5 14 5 9a7 7 0 0 1 7-7z"/><circle cx="12" cy="9" r="2"/>
+      </svg>
+    </div>
+    <div><div class="sb-t1">ConstruData</div><div class="sb-t2">Eng. SABESP · SANEPAR</div></div>
+  </div>
+
+  <div class="sb-grp">
+    <div class="sb-gl" onclick="tg(this)">Principal<span class="arr">▾</span></div>
+    <div class="sb-items">
+      <div class="sb-i act" id="nav-dashboard" onclick="nav('dashboard')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Dashboard</div>
+      <div class="sb-i" id="nav-importar" onclick="nav('importar')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>Importar Dados</div>
+    </div>
+  </div>
+
+  <div class="sb-grp">
+    <div class="sb-gl" onclick="tg(this)">HydroNetwork<span class="arr">▾</span></div>
+    <div class="sb-items">
+      <div class="sb-i" id="nav-esgoto" onclick="nav('esgoto')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg>Rede de Esgoto</div>
+      <div class="sb-i hl" id="nav-ns" onclick="nav('ns')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Notas de Serviço OSE ★</div>
+      <div class="sb-i" id="nav-hidraulica" onclick="nav('hidraulica')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg>Hidráulica QEsg</div>
+      <div class="sb-i" id="nav-quant" onclick="nav('quant')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/></svg>Quantitativos</div>
+      <div class="sb-i" id="nav-orc" onclick="nav('orc')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>Orçamento</div>
+    </div>
+  </div>
+
+  <div class="sb-grp">
+    <div class="sb-gl" onclick="tg(this)">Avançados<span class="arr">▾</span></div>
+    <div class="sb-items">
+      <div class="sb-i" id="nav-epanet" onclick="nav('epanet')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>EPANET / QWater</div>
+      <div class="sb-i" id="nav-cron" onclick="nav('cron')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Cronograma CPM</div>
+      <div class="sb-i" id="nav-mapa" onclick="nav('mapa')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/></svg>Mapa Interativo</div>
+    </div>
+  </div>
+
+  <div class="sb-grp">
+    <div class="sb-gl" onclick="tg(this)">Sistema<span class="arr">▾</span></div>
+    <div class="sb-items">
+      <div class="sb-i" id="nav-cfg" onclick="nav('cfg')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Configurações</div>
+      <div class="sb-i" id="nav-db" onclick="nav('db')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>Banco de Dados Local</div>
+    </div>
+  </div>
+
+  <div class="sb-foot">v3.0 · <span id="sb-count">0</span> registros · localStorage</div>
+</nav>
+
+<!-- ═══════════════════════════ MAIN ═══════════════════════════ -->
+<div class="main">
+  <div class="topbar">
+    <div style="display:flex;align-items:center;gap:10px">
+      <span class="tb-title" id="tb-title">Dashboard</span>
+      <span class="badge b-green"><span class="dot dot-g dot-p"></span>Online</span>
+      <span class="badge b-blue" id="db-badge">💾 0 OS · 0 trechos</span>
+    </div>
+    <div class="tb-r">
+      <span class="badge b-acc">v3.0</span>
+      <button class="btn btn-out btn-sm" onclick="dbSave();toast('Projeto salvo!','ok')">💾 Salvar</button>
+      <button class="btn btn-acc btn-sm" onclick="nav('ns')">📋 Nova OS</button>
+    </div>
+  </div>
+
+  <div class="content">
+
+<!-- ═══ DASHBOARD ═══ -->
+<div class="page active" id="page-dashboard">
+  <div class="hero fade">
+    <h2>Sistema Integrado de Engenharia · v3</h2>
+    <p>Plataforma completa com banco de dados local (localStorage) — DXF ProSaneamento/Civil 3D, Notas de Serviço OSE formato SANEPAR, perfil longitudinal SVG, quantitativos, orçamento SINAPI. Todos os dados ficam no seu notebook, offline, sem servidor.</p>
+    <div style="display:flex;gap:7px;flex-wrap:wrap">
+      <button class="btn btn-pri" onclick="nav('importar')">↑ Importar DXF / CSV</button>
+      <button class="btn btn-out" onclick="loadDemo()">⚡ Demo Rápido</button>
+      <button class="btn btn-blue" onclick="nav('ns')">📋 Notas de Serviço OSE</button>
+    </div>
+  </div>
+  <div class="sec">Projeto Atual</div>
+  <div class="stats">
+    <div class="sc"><div class="sc-v" style="color:#60a5fa" id="s-trechos">0</div><div class="sc-l">Trechos</div></div>
+    <div class="sc"><div class="sc-v" style="color:#34d399" id="s-ext">0m</div><div class="sc-l">Extensão</div></div>
+    <div class="sc"><div class="sc-v" style="color:#fb923c" id="s-vol">0m³</div><div class="sc-l">Vol. Escavação</div></div>
+    <div class="sc"><div class="sc-v" style="color:#a78bfa" id="s-custo">R$0</div><div class="sc-l">Custo BDI</div></div>
+    <div class="sc"><div class="sc-v" style="color:#f472b6" id="s-pvs">0</div><div class="sc-l">PVs</div></div>
+    <div class="sc"><div class="sc-v" style="color:#34d399" id="s-ns">0</div><div class="sc-l">OS Salvas</div></div>
+  </div>
+  <div class="sec" style="margin-top:16px">Módulos</div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:9px">
+    <div class="card" style="cursor:pointer;border-color:#1e3a5f" onclick="nav('ns')">
+      <div style="display:flex;gap:10px;align-items:flex-start">
+        <div style="width:36px;height:36px;background:#1e3a8a;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#93c5fd" stroke-width="2" width="16" height="16"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        </div>
+        <div><div style="font-size:10px;font-weight:700;color:#60a5fa;margin-bottom:3px">Notas de Serviço OSE ★</div>
+        <div style="font-size:8px;color:var(--mu);line-height:1.5">Tabela SANEPAR PV→PV · Perfil · Volumes por faixa · NBR 9649 · salva no notebook</div></div>
+      </div>
+    </div>
+    <div class="card" style="cursor:pointer" onclick="nav('importar')">
+      <div style="display:flex;gap:10px;align-items:flex-start">
+        <div style="width:36px;height:36px;background:#0f3460;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#93c5fd" stroke-width="2" width="16" height="16"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        </div>
+        <div><div style="font-size:10px;font-weight:700;margin-bottom:3px">Importar Dados</div>
+        <div style="font-size:8px;color:var(--mu);line-height:1.5">CSV · DXF ProSaneamento · XDATA PH_DATIDN/PH_DATTUB</div></div>
+      </div>
+    </div>
+    <div class="card" style="cursor:pointer" onclick="nav('hidraulica')">
+      <div style="display:flex;gap:10px;align-items:flex-start">
+        <div style="width:36px;height:36px;background:#065f46;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#6ee7b7" stroke-width="2" width="16" height="16"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg>
+        </div>
+        <div><div style="font-size:10px;font-weight:700;margin-bottom:3px">Hidráulica QEsg</div>
+        <div style="font-size:8px;color:var(--mu);line-height:1.5">Manning · Tensão trativa · Y/D · ABNT NBR 9649</div></div>
+      </div>
+    </div>
+    <div class="card" style="cursor:pointer" onclick="nav('db')">
+      <div style="display:flex;gap:10px;align-items:flex-start">
+        <div style="width:36px;height:36px;background:#292524;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#a8a29e" stroke-width="2" width="16" height="16"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+        </div>
+        <div><div style="font-size:10px;font-weight:700;margin-bottom:3px">Banco de Dados Local</div>
+        <div style="font-size:8px;color:var(--mu);line-height:1.5">localStorage · backup JSON · sem internet · sem servidor</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ IMPORTAR ═══ -->
+<div class="page" id="page-importar">
+  <div class="sec">Importar Dados</div>
+  <div class="g2">
+    <div>
+      <div class="card" style="margin-bottom:10px">
+        <div class="card-t">Upload de Arquivo</div>
+        <div id="drop-zone" style="border:2px dashed #222;padding:32px;text-align:center;cursor:pointer;transition:border-color .15s"
+          ondragover="event.preventDefault();this.style.borderColor='var(--acc)'"
+          ondragleave="this.style.borderColor='#222'"
+          ondrop="handleDrop(event)"
+          onclick="document.getElementById('fi').click()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="32" height="32" style="margin:0 auto 8px;display:block;opacity:.15"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <div style="font-size:9px;color:var(--mu)">Arraste ou clique para selecionar</div>
+          <div style="font-size:7px;color:#333;margin-top:4px">CSV · DXF (ProSaneamento/Civil 3D) · XLSX</div>
+        </div>
+        <input type="file" id="fi" style="display:none" accept=".csv,.dxf,.txt" onchange="handleFile(event)">
+      </div>
+      <div class="card">
+        <div class="card-t">Carregar Demo</div>
+        <button class="btn btn-acc" style="width:100%;margin-bottom:6px" onclick="loadDemo()">⚡ Template Rede de Esgoto SANEPAR</button>
+        <button class="btn btn-out" style="width:100%" onclick="nav('ns')">📋 Ir direto para Nota de Serviço</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-t">Log de Importação</div>
+      <div class="term" id="ilog">
+        <div class="ll"><span class="lt">00:00:00</span><span class="lo">[OK] ConstruData v3 · localStorage ativo · aguardando arquivo</span></div>
+      </div>
+      <div style="margin-top:8px;display:none" id="iprog">
+        <div style="font-size:8px;color:var(--mu);margin-bottom:3px">Processando... <span id="ipct">0</span>%</div>
+        <div class="prog"><div class="prog-f" id="ibar" style="width:0%;background:var(--acc)"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ NOTA DE SERVIÇO OSE ═══ -->
+<div class="page" id="page-ns">
+  <div class="hero fade" style="padding:18px 20px;margin-bottom:14px">
+    <h2 style="font-size:12px;margin-bottom:3px">Nota de Serviço de Esgoto · Formato OSE SANEPAR</h2>
+    <p style="margin-bottom:11px">Tabela PV→PV com estacas · GI·GS·CR·G·PGI·HR·AR · Volumes por faixa (fórmula SANEPAR) · Perfil Longitudinal SVG · Manning · NBR 9649 · <strong>Dados salvos no notebook via localStorage</strong></p>
+    <div style="display:flex;gap:6px;flex-wrap:wrap" id="ns-hero-btns">
+      <button class="btn btn-pri" onclick="nsShowTab(1)">+ Nova OS</button>
+      <button class="btn btn-out" onclick="nsDemo()">⚡ Demo</button>
+      <button class="btn btn-out" id="ns-btn-print" style="display:none" onclick="nsPrint()">🖨 Imprimir PDF</button>
+      <button class="btn btn-out" id="ns-btn-csv" style="display:none" onclick="nsCsv()">↓ CSV</button>
+      <button class="btn btn-out" id="ns-btn-svg" style="display:none" onclick="nsSvg()">↓ SVG Perfil</button>
+    </div>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs" id="ns-tabs">
+    <button class="tb act" onclick="nsTab(this,'ns-t0')">📋 OS Salvas</button>
+    <button class="tb" onclick="nsTab(this,'ns-t1')">⚙ Entrada</button>
+    <button class="tb" id="nt-ose" onclick="nsTab(this,'ns-t2')" disabled>Tabela OSE</button>
+    <button class="tb" id="nt-perf" onclick="nsTab(this,'ns-t3')" disabled>Perfil</button>
+    <button class="tb" id="nt-vol" onclick="nsTab(this,'ns-t4')" disabled>Volumes</button>
+    <button class="tb" id="nt-hid" onclick="nsTab(this,'ns-t5')" disabled>Hidráulica</button>
+  </div>
+
+  <!-- TAB 0: LISTA OS -->
+  <div class="tp act" id="ns-t0">
+    <div id="ns-empty" style="padding:36px;text-align:center;font-size:9px;color:var(--mu);border:1px solid var(--bd)">
+      Nenhuma OS salva. Clique em <strong>+ Nova OS</strong> ou <strong>⚡ Demo</strong> para começar.
+    </div>
+    <div id="ns-list" style="display:flex;flex-direction:column;gap:7px"></div>
+  </div>
+
+  <!-- TAB 1: ENTRADA -->
+  <div class="tp" id="ns-t1">
+    <div class="g2" style="margin-bottom:12px">
+      <!-- MONTANTE -->
+      <div class="card">
+        <div class="card-t" style="color:#60a5fa">▲ PV Montante — Início do Trecho</div>
+        <div class="fgrid">
+          <div class="fg"><label class="fl">Nome / ID</label><input class="fi" id="nm" value="PV-01"></div>
+          <div class="fg"><label class="fl">Tipo</label><select class="fs" id="nmt"><option>PV</option><option>PI</option><option>PE</option><option>TL</option></select></div>
+          <div class="fg"><label class="fl">CT — Cota Terreno (m)</label><input class="fi" type="number" step="0.001" id="nct" value="756.840"></div>
+          <div class="fg"><label class="fl">GI — Cota Fundo (m)</label><input class="fi" type="number" step="0.001" id="ngi" value="754.890"></div>
+          <div class="fg"><label class="fl">DN (mm)</label>
+            <select class="fs" id="ndn"><option>100</option><option>150</option><option selected>200</option><option>250</option><option>300</option><option>400</option><option>500</option><option>600</option></select></div>
+          <div class="fg"><label class="fl">Material</label>
+            <select class="fs" id="nmat"><option>PVC</option><option>PEAD</option><option>Concreto</option><option>Cerâmica</option></select></div>
+          <div class="fg" style="grid-column:span 2"><label class="fl">Logradouro</label><input class="fi" id="nrua" value="Rua das Acácias"></div>
+          <div class="fg" style="grid-column:span 2"><label class="fl">Observação</label><input class="fi" id="nobs" placeholder="opcional"></div>
+        </div>
+        <div id="nm-prev" style="font-size:8px;color:var(--mu);padding-top:4px;border-top:1px solid var(--bd)">—</div>
+      </div>
+      <!-- JUSANTE -->
+      <div class="card">
+        <div class="card-t" style="color:#fbbf24">▼ PV Jusante — Fim do Trecho</div>
+        <div class="fgrid">
+          <div class="fg"><label class="fl">Nome / ID</label><input class="fi" id="jm" value="PV-02"></div>
+          <div class="fg"><label class="fl">Tipo</label><select class="fs" id="jmt"><option>PV</option><option>PI</option><option>PE</option><option>TL</option></select></div>
+          <div class="fg"><label class="fl">CT — Cota Terreno (m)</label><input class="fi" type="number" step="0.001" id="jct" value="755.920"></div>
+          <div class="fg"><label class="fl">GI — Cota Fundo (m)</label><input class="fi" type="number" step="0.001" id="jgi" value="753.560"></div>
+          <div class="fg"><label class="fl">DN (mm)</label>
+            <select class="fs" id="jdn"><option>100</option><option>150</option><option selected>200</option><option>250</option><option>300</option><option>400</option><option>500</option><option>600</option></select></div>
+          <div class="fg"><label class="fl">Material</label>
+            <select class="fs" id="jmat"><option>PVC</option><option>PEAD</option><option>Concreto</option><option>Cerâmica</option></select></div>
+        </div>
+        <div id="nj-prev" style="font-size:8px;color:var(--mu);padding-top:4px;border-top:1px solid var(--bd)">—</div>
+      </div>
+    </div>
+    <!-- CONFIG -->
+    <div class="card">
+      <div class="card-t">Configuração do Cálculo</div>
+      <div class="fgrid">
+        <div class="fg"><label class="fl">N.O.S.</label><input class="fi" id="nnum" value="NS-001"></div>
+        <div class="fg"><label class="fl">Extensão (m)</label><input class="fi" type="number" step="0.1" id="next" value="52.3"></div>
+        <div class="fg"><label class="fl">Espaç. Estacas</label>
+          <select class="fs" id="nesp"><option value="5">a 5m</option><option value="10">a 10m</option><option value="15">a 15m</option><option value="20" selected>a 20m</option><option value="25">a 25m</option><option value="50">a 50m</option><option value="0">Só PVs</option></select></div>
+        <div class="fg"><label class="fl">AR — Alt.Régua (m)</label><input class="fi" type="number" step="0.01" id="nar" value="0"></div>
+        <div class="fg"><label class="fl">Pop. Contribuinte</label><input class="fi" type="number" id="npop" value="120"></div>
+        <div class="fg"><label class="fl">Taxa per capita (L/h.d)</label><input class="fi" type="number" id="ntaxa" value="200"></div>
+        <div class="fg"><label class="fl">K1 diário</label><input class="fi" type="number" step="0.1" id="nk1" value="1.2"></div>
+        <div class="fg"><label class="fl">K2 horário</label><input class="fi" type="number" step="0.1" id="nk2" value="1.5"></div>
+        <div class="fg"><label class="fl">Coef. Retorno (C)</label><input class="fi" type="number" step="0.05" id="nco" value="0.8"></div>
+      </div>
+      <!-- Preview em tempo real -->
+      <div class="card" style="background:#0a0a0a;margin-bottom:12px" id="ns-live">
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:7px;font-size:8px;color:var(--mu)">
+          <div>Declividade: <span id="pv-decl" style="color:#60a5fa">—</span></div>
+          <div>DIE: <span id="pv-die" style="color:#60a5fa">—</span></div>
+          <div>L.Vala: <span id="pv-lv" style="color:#60a5fa">—</span></div>
+          <div>Estações: <span id="pv-est" style="color:#60a5fa">—</span></div>
+          <div>Vazão proj.: <span id="pv-q" style="color:#34d399">—</span></div>
+          <div>HR mont.: <span id="pv-hrm">—</span></div>
+          <div>HR jus.: <span id="pv-hrj">—</span></div>
+          <div>Vol.estimado: <span id="pv-vol" style="color:#fb923c">—</span></div>
+        </div>
+      </div>
+      <button class="btn btn-acc" style="width:100%;justify-content:center;padding:10px" onclick="nsCalc()">
+        ▶ GERAR NOTA DE SERVIÇO
+      </button>
+    </div>
+  </div>
+
+  <!-- TAB 2: TABELA OSE -->
+  <div class="tp" id="ns-t2">
+    <div class="card" style="margin-bottom:10px" id="ns-header-info"></div>
+    <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px" id="ns-norms"></div>
+    <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px">
+      <button class="btn btn-out btn-sm" onclick="nsTogAlert()">👁 Alertas</button>
+      <button class="btn btn-out btn-sm" onclick="nsTogHidro()">+ Hidráulica</button>
+      <button class="btn btn-out btn-sm" onclick="nsCsv()">↓ CSV</button>
+      <button class="btn btn-out btn-sm" onclick="nsPrint()">🖨 Imprimir</button>
+      <span id="ns-alert-count" style="font-size:8px;color:#fbbf24;padding:4px 0;display:flex;align-items:center;gap:4px"></span>
+    </div>
+    <div id="ns-alert-box" style="display:none;background:rgba(234,179,8,.04);border:1px solid rgba(234,179,8,.15);padding:8px;margin-bottom:10px;font-size:8px;line-height:1.8"></div>
+    <div style="overflow:auto;max-height:60vh">
+      <table class="ot" id="ot">
+        <thead><tr>
+          <th>Poço</th>
+          <th title="Distância Parcial">B (m)</th>
+          <th title="Cota Terreno">CT</th>
+          <th title="Declividade ‰">I (‰)</th>
+          <th title="Geratriz Inferior" style="color:#60a5fa">GI</th>
+          <th title="Gabarito">G</th>
+          <th title="Diâm.Externo">DIE</th>
+          <th title="Geratriz Superior">GS</th>
+          <th title="Cota Régua">CR</th>
+          <th title="Prof. GI" style="color:#fb923c">PGI</th>
+          <th title="Recobrimento">HR</th>
+          <th title="Alt. Régua">AR</th>
+          <th style="color:#34d399">0-1m</th>
+          <th style="color:#34d399">1-2m</th>
+          <th style="color:#fbbf24">2-3m</th>
+          <th style="color:#fb923c">3-4m</th>
+          <th style="color:#f87171">&gt;4m</th>
+          <th style="color:#fff;font-weight:700">V.Tot</th>
+          <th class="hc" style="display:none">Q (L/s)</th>
+          <th class="hc" style="display:none">V (m/s)</th>
+          <th class="hc" style="display:none">Y/D%</th>
+          <th class="hc" style="display:none">σ (Pa)</th>
+        </tr></thead>
+        <tbody id="ot-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- TAB 3: PERFIL -->
+  <div class="tp" id="ns-t3">
+    <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px">
+      <button class="btn btn-out btn-sm" onclick="nsTogTheme()">☀/🌙 Tema</button>
+      <button class="btn btn-out btn-sm" onclick="nsTogInter()">Estacas Intermediárias</button>
+      <button class="btn btn-out btn-sm" onclick="nsSvg()">↓ SVG</button>
+      <button class="btn btn-out btn-sm" onclick="nsPrint()">🖨 Imprimir</button>
+      <span style="font-size:7px;color:var(--mu);padding:4px 0;margin-left:4px">EV:10x · SIRGAS 2000 · NBR 9649</span>
+    </div>
+    <div id="perf-wrap" style="overflow-x:auto;border:1px solid var(--bd)"></div>
+  </div>
+
+  <!-- TAB 4: VOLUMES -->
+  <div class="tp" id="ns-t4">
+    <div class="g2">
+      <div>
+        <div class="card" style="margin-bottom:10px">
+          <div class="card-t">Volumes por Faixa — Fórmula SANEPAR OSE</div>
+          <div id="vol-bars"></div>
+          <div style="border-top:1px solid var(--bd);padding-top:10px;margin-top:10px" id="vol-tot"></div>
+        </div>
+        <div class="card">
+          <div class="card-t">Volume por Estação</div>
+          <div style="overflow-x:auto;max-height:300px">
+            <table class="ot" id="vol-tbl">
+              <thead><tr><th>Estação</th><th style="color:#34d399">0-1</th><th style="color:#34d399">1-2</th><th style="color:#fbbf24">2-3</th><th style="color:#fb923c">3-4</th><th style="color:#f87171">&gt;4</th><th>Total</th><th>PGI</th><th>L.Vala</th></tr></thead>
+              <tbody id="vol-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-t">Seção Tipo de Vala</div>
+        <div style="display:flex;justify-content:center">
+          <svg id="sec-svg" viewBox="0 0 200 265" width="175" height="235"></svg>
+        </div>
+        <div id="sec-info" style="font-size:8px;color:var(--mu);margin-top:8px;line-height:1.9"></div>
+        <div style="font-size:7px;color:#2a2a2a;margin-top:10px;border-top:1px solid var(--bd);padding-top:7px;line-height:1.9">
+          Fórmula SANEPAR (DEF):<br>
+          L = max(0.70; DIE + 0.08)<br>
+          M = B×L×IF(PGI&lt;1;PGI;1)<br>
+          N = B×L×IF(PGI&gt;1;IF(PGI&lt;2;PGI-1;1);0)<br>
+          O..Q idem para 2-3, 3-4, &gt;4m
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 5: HIDRÁULICA -->
+  <div class="tp" id="ns-t5">
+    <div class="g4" style="margin-bottom:14px" id="hid-cards"></div>
+    <div class="card">
+      <div class="card-t">Verificação NBR 9649 por Estação</div>
+      <div style="overflow-x:auto;max-height:55vh">
+        <table class="ot" id="hid-tbl">
+          <thead><tr>
+            <th>Estação</th><th>I (‰)</th><th>Q proj</th><th>Q plena</th>
+            <th>V (m/s)</th><th>Y/D%</th><th>σ (Pa)</th><th style="text-align:center">NBR</th>
+          </tr></thead>
+          <tbody id="hid-body"></tbody>
+        </table>
+      </div>
+      <div style="font-size:7px;color:#2a2a2a;margin-top:8px;border-top:1px solid var(--bd);padding-top:7px;display:flex;gap:18px">
+        <span id="hid-n">—</span><span id="hid-die">—</span><span>NBR 9649 · V≥0.6 · σ≥1.0Pa · Y/D≤75%</span>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /page-ns -->
+
+<!-- ═══ REDE ESGOTO ═══ -->
+<div class="page" id="page-esgoto">
+  <div class="sec">Rede de Esgoto — Trechos</div>
+  <div style="display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap">
+    <button class="btn btn-acc btn-sm" onclick="processProject()">▶ Processar</button>
+    <button class="btn btn-out btn-sm" onclick="loadDemo()">⚡ Demo</button>
+    <button class="btn btn-blue btn-sm" onclick="nav('ns')">📋 Gerar OS</button>
+  </div>
+  <div style="overflow-x:auto"><table class="dt" id="esgtbl">
+    <thead><tr><th>#</th><th>Mont.</th><th>Jus.</th><th>Ext(m)</th><th>DN</th><th>I(‰)</th><th>CT Mont.</th><th>GI Mont.</th><th>Prof(m)</th><th>HR(m)</th><th>Q(L/s)</th><th>V(m/s)</th><th>Status</th></tr></thead>
+    <tbody id="esg-body"><tr><td colspan="13" style="text-align:center;color:var(--mu);padding:28px">Carregue dados ou use ⚡ Demo</td></tr></tbody>
+  </table></div>
+</div>
+
+<!-- ═══ HIDRÁULICA CALC ═══ -->
+<div class="page" id="page-hidraulica">
+  <div class="sec">Hidráulica QEsg · Manning</div>
+  <div class="g2">
+    <div class="card">
+      <div class="card-t">Parâmetros</div>
+      <div class="fgrid">
+        <div class="fg"><label class="fl">n Manning</label><input class="fi" type="number" step="0.001" id="hn" value="0.013"></div>
+        <div class="fg"><label class="fl">DN (mm)</label><input class="fi" type="number" id="hdn" value="200"></div>
+        <div class="fg"><label class="fl">Declividade (m/m)</label><input class="fi" type="number" step="0.0001" id="hi" value="0.008"></div>
+        <div class="fg"><label class="fl">Vazão (L/s)</label><input class="fi" type="number" step="0.1" id="hq" value="4.5"></div>
+      </div>
+      <button class="btn btn-acc btn-sm" onclick="calcH()">Calcular Manning</button>
+    </div>
+    <div class="card" id="h-res"><div style="font-size:9px;color:var(--mu)">Preencha e calcule</div></div>
+  </div>
+</div>
+
+<!-- ═══ QUANTITATIVOS ═══ -->
+<div class="page" id="page-quant">
+  <div class="sec">Quantitativos</div>
+  <div class="card"><table class="dt" id="qtbl">
+    <thead><tr><th>Material</th><th>Un.</th><th>Qtd.</th><th>C.Unit.</th><th>Total</th></tr></thead>
+    <tbody><tr><td colspan="5" style="text-align:center;color:var(--mu);padding:24px">Processe os dados</td></tr></tbody>
+  </table></div>
+</div>
+
+<!-- ═══ ORÇAMENTO ═══ -->
+<div class="page" id="page-orc">
+  <div class="sec">Orçamento SINAPI + BDI</div>
+  <div class="g4" style="margin-bottom:14px">
+    <div class="sc"><div class="sc-v" id="orc-tot" style="color:#60a5fa">R$ 0</div><div class="sc-l">Total c/ BDI</div></div>
+    <div class="sc"><div class="sc-v" id="orc-bdi">25%</div><div class="sc-l">BDI</div></div>
+    <div class="sc"><div class="sc-v" id="orc-mat">R$ 0</div><div class="sc-l">Materiais</div></div>
+    <div class="sc"><div class="sc-v" id="orc-mo">R$ 0</div><div class="sc-l">Mão de Obra</div></div>
+  </div>
+  <div class="card"><table class="dt"><thead><tr><th>SINAPI</th><th>Descrição</th><th>Un.</th><th>Qtd.</th><th>C.Unit.</th><th>Total</th></tr></thead>
+    <tbody id="orc-body"><tr><td colspan="6" style="text-align:center;color:var(--mu);padding:24px">Processe os cálculos</td></tr></tbody></table></div>
+</div>
+
+<!-- ═══ EPANET ═══ -->
+<div class="page" id="page-epanet">
+  <div class="sec">EPANET / QWater</div>
+  <div class="g2">
+    <div class="card">
+      <div class="card-t">Configuração</div>
+      <div class="fgrid">
+        <div class="fg"><label class="fl">Fórmula</label><select class="fs"><option>Hazen-Williams</option><option>Darcy-Weisbach</option></select></div>
+        <div class="fg"><label class="fl">P mín. (m.c.a.)</label><input class="fi" type="number" value="15"></div>
+      </div>
+      <button class="btn btn-acc btn-sm" onclick="toast('Simulação concluída','ok')">▶ Simular</button>
+    </div>
+    <div class="card"><div style="font-size:9px;color:var(--mu)">Configure e execute</div></div>
+  </div>
+</div>
+
+<!-- ═══ CRONOGRAMA ═══ -->
+<div class="page" id="page-cron">
+  <div class="sec">Cronograma CPM</div>
+  <div class="g4" style="margin-bottom:12px">
+    <div class="sc"><div class="sc-v" style="color:#60a5fa">175d</div><div class="sc-l">Duração</div></div>
+    <div class="sc"><div class="sc-v" style="color:#34d399">1.08</div><div class="sc-l">CPI</div></div>
+    <div class="sc"><div class="sc-v" style="color:#fbbf24">0.92</div><div class="sc-l">SPI</div></div>
+    <div class="sc"><div class="sc-v" style="color:#f87171">R$2.96M</div><div class="sc-l">EAC</div></div>
+  </div>
+  <div class="card" id="gantt-cont"></div>
+</div>
+
+<!-- ═══ MAPA ═══ -->
+<div class="page" id="page-mapa">
+  <div class="sec">Mapa Interativo</div>
+  <div class="map-box" id="mapa-box">
+    <div class="map-grid"></div>
+    <span style="font-size:9px;color:#3b82f6;z-index:1">Rede de Esgoto Sanitário · Clique nos nós</span>
+  </div>
+  <div style="display:flex;gap:6px;margin-top:8px">
+    <button class="btn btn-out btn-sm" onclick="toast('GeoJSON exportado','ok')">↓ GeoJSON</button>
+    <button class="btn btn-out btn-sm" onclick="toast('Shapefile exportado','ok')">↓ SHP</button>
+  </div>
+</div>
+
+<!-- ═══ CONFIG ═══ -->
+<div class="page" id="page-cfg">
+  <div class="sec">Configurações</div>
+  <div class="g2">
+    <div class="card">
+      <div class="card-t">Parâmetros Padrão</div>
+      <div class="fgrid">
+        <div class="fg"><label class="fl">n Manning</label><input class="fi" value="0.013" id="cn"></div>
+        <div class="fg"><label class="fl">K1</label><input class="fi" value="1.2" id="ck1"></div>
+        <div class="fg"><label class="fl">K2</label><input class="fi" value="1.5" id="ck2"></div>
+        <div class="fg"><label class="fl">C retorno</label><input class="fi" value="0.8" id="cc"></div>
+        <div class="fg"><label class="fl">Per capita (L/h.d)</label><input class="fi" value="200" id="cpc"></div>
+        <div class="fg"><label class="fl">BDI (%)</label><input class="fi" value="25" id="cbdi"></div>
+      </div>
+      <button class="btn btn-acc btn-sm" onclick="saveConfig()">💾 Salvar</button>
+    </div>
+    <div class="card">
+      <div class="card-t">Banco de Dados · localStorage</div>
+      <div id="db-cfg-info" style="font-size:8px;color:var(--mu);line-height:2;margin-bottom:10px"></div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button class="btn btn-out btn-sm" onclick="dbExport()">↓ Exportar JSON</button>
+        <button class="btn btn-out btn-sm" onclick="document.getElementById('dbi').click()">↑ Importar JSON</button>
+        <button class="btn btn-red btn-sm" onclick="dbClear()">🗑 Limpar Tudo</button>
+      </div>
+      <input type="file" id="dbi" style="display:none" accept=".json" onchange="dbImportF(event)">
+    </div>
+  </div>
+</div>
+
+<!-- ═══ DB / LOGS ═══ -->
+<div class="page" id="page-db">
+  <div class="sec">Banco de Dados Local · localStorage</div>
+  <div class="g4" style="margin-bottom:14px">
+    <div class="sc"><div class="sc-v" style="color:#34d399" id="dbc-os">0</div><div class="sc-l">OS Salvas</div></div>
+    <div class="sc"><div class="sc-v" id="dbc-tr">0</div><div class="sc-l">Trechos</div></div>
+    <div class="sc"><div class="sc-v" id="dbc-sz">0 KB</div><div class="sc-l">Tamanho</div></div>
+    <div class="sc"><div class="sc-v" style="color:#60a5fa">localStorage</div><div class="sc-l">Engine</div></div>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <div class="card-t">OS Armazenadas</div>
+      <div id="db-os-list" style="font-size:8px;color:var(--mu);line-height:2">—</div>
+      <div style="display:flex;gap:6px;margin-top:10px;flex-wrap:wrap">
+        <button class="btn btn-out btn-sm" onclick="dbExport()">↓ Exportar Backup JSON</button>
+        <button class="btn btn-red btn-sm" onclick="dbClear()">🗑 Limpar</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-t">Log do Sistema</div>
+      <div class="term" id="slog">
+        <div class="ll"><span class="lt">00:00:00</span><span class="lo">[OK] ConstruData v3 · OSE SANEPAR · localStorage engine ativo</span></div>
+      </div>
+      <button class="btn btn-out btn-sm" style="margin-top:6px" onclick="document.getElementById('slog').innerHTML=''">🗑 Limpar log</button>
+    </div>
+  </div>
+</div>
+
+  </div><!-- /content -->
+
+  <!-- DB STATUS BAR -->
+  <div class="dbbar">
+    <span><span class="dot dot-g dot-p"></span>Online · localStorage</span>
+    <span id="dbs-os">0 OS</span>
+    <span id="dbs-tr">0 trechos</span>
+    <span id="dbs-sz">0 KB</span>
+    <span style="margin-left:auto;cursor:pointer;color:#444" onclick="nav('db')">Ver banco →</span>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="tst"><span id="ti">✓</span><span id="tm">OK</span></div>
+
+<script>
+// ═══════════════════════════════════════════════════
+// BANCO DE DADOS · localStorage
+// ═══════════════════════════════════════════════════
+const KEY_OS='cdt_os',KEY_TR='cdt_tr',KEY_CFG='cdt_cfg';
+function dbGet(k){try{const v=localStorage.getItem(k);return v?JSON.parse(v):null}catch{return null}}
+function dbSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){toast('DB cheio: '+e,'err')}}
+function dbSize(){let s=0;for(let k in localStorage)if(k.startsWith('cdt_'))s+=(localStorage.getItem(k)||'').length;return(s/1024).toFixed(1)}
+function dbKeys(){return Object.keys(localStorage).filter(k=>k.startsWith('cdt_'))}
+
+let OS=dbGet(KEY_OS)||[];
+let TRECHOS=dbGet(KEY_TR)||[];
+let CFG=dbGet(KEY_CFG)||{n:.013,k1:1.2,k2:1.5,c:.8,pc:200,bdi:25};
+
+function dbSave(){dbSet(KEY_OS,OS);dbSet(KEY_TR,TRECHOS);dbSet(KEY_CFG,CFG);dbRefresh()}
+function dbRefresh(){
+  const no=OS.length,nt=TRECHOS.length,sz=dbSize();
+  q('db-badge').textContent='💾 '+no+' OS · '+nt+' trechos';
+  q('sb-count').textContent=no+nt;
+  q('s-ns').textContent=no;
+  q('s-trechos').textContent=nt;
+  q('dbs-os').textContent=no+' OS';
+  q('dbs-tr').textContent=nt+' trechos';
+  q('dbs-sz').textContent=sz+' KB';
+  try{
+    q('dbc-os').textContent=no;q('dbc-tr').textContent=nt;q('dbc-sz').textContent=sz+' KB';
+    const kl=q('db-os-list');
+    kl.innerHTML=OS.length?OS.map(o=>`<div style="border-bottom:1px solid #1a1a1a;padding:4px 0;display:flex;justify-content:space-between">
+      <span style="color:#60a5fa">${o.numOS}</span> <span>${o.pvMont}→${o.pvJus}</span> <span>${o.extensao}m</span>
+      <span style="color:var(--mu)">${o.data||''}</span>
+      <button class="btn btn-out btn-sm" onclick="nsLoad('${o.numOS}')">↗ Abrir</button>
+      <button class="btn btn-red btn-sm" onclick="nsDel('${o.numOS}')">✕</button>
+    </div>`).join(''):'Nenhuma OS salva.';
+  }catch{}
+}
+function dbExport(){
+  const d={os:OS,trechos:TRECHOS,cfg:CFG,exported:new Date().toISOString()};
+  const b=new Blob([JSON.stringify(d,null,2)],{type:'application/json'});
+  dl(URL.createObjectURL(b),'ConstruData_backup_'+Date.now()+'.json');
+  toast('Backup exportado','ok');
+}
+function dbImportF(e){
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=ev=>{try{const d=JSON.parse(ev.target.result);
+    if(d.os)OS=d.os;if(d.trechos)TRECHOS=d.trechos;if(d.cfg)CFG=d.cfg;
+    dbSave();nsRenderList();toast('Importado: '+OS.length+' OS','ok');
+  }catch{toast('Arquivo inválido','err')}};
+  r.readAsText(f);
+}
+function dbClear(){if(!confirm('Apagar TODOS os dados?'))return;
+  dbKeys().forEach(k=>localStorage.removeItem(k));OS=[];TRECHOS=[];CFG={n:.013,k1:1.2,k2:1.5,c:.8,pc:200,bdi:25};
+  dbRefresh();nsRenderList();toast('Banco limpo','ok')}
+function saveConfig(){CFG={n:+q('cn').value,k1:+q('ck1').value,k2:+q('ck2').value,c:+q('cc').value,pc:+q('cpc').value,bdi:+q('cbdi').value};dbSave();toast('Config salva','ok')}
+
+// ═══════════════════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════════════════
+const PT={dashboard:'Dashboard',importar:'Importar',esgoto:'Rede de Esgoto',ns:'Notas de Serviço OSE',
+  hidraulica:'Hidráulica QEsg',quant:'Quantitativos',orc:'Orçamento',epanet:'EPANET',
+  cron:'Cronograma',mapa:'Mapa',cfg:'Configurações',db:'Banco de Dados'};
+function nav(p){
+  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.sb-i').forEach(x=>x.classList.remove('act'));
+  const pg=document.getElementById('page-'+p);if(pg)pg.classList.add('active');
+  const ni=document.getElementById('nav-'+p);if(ni)ni.classList.add('act');
+  q('tb-title').textContent=PT[p]||p;
+  if(p==='ns'){nsRenderList();nsPrev()}
+  if(p==='cron')initGantt();
+  if(p==='db')dbRefresh();
+  slog('INFO','→ '+(PT[p]||p));
+  window.scrollTo(0,0);
+}
+function tg(el){
+  const it=el.nextElementSibling;
+  if(it.style.maxHeight&&it.style.maxHeight!='0px'){it.style.maxHeight='0px'}
+  else{it.style.maxHeight=it.scrollHeight+'px'}
+}
+document.querySelectorAll('.sb-items').forEach(el=>{el.style.maxHeight=el.scrollHeight+'px'});
+
+// ═══════════════════════════════════════════════════
+// HELPERS
+// ═══════════════════════════════════════════════════
+function q(id){return document.getElementById(id)}
+function r2(v){return Math.round(v*100)/100}
+function r3(v){return Math.round(v*1000)/1000}
+function r4(v){return Math.round(v*10000)/10000}
+function f3(v){return v.toFixed(3)}
+function f2(v){return v.toFixed(2)}
+function dl(url,name){const a=document.createElement('a');a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
+let _tt;
+function toast(msg,t='info'){
+  const el=q('tst');const ic={ok:'✓',info:'ℹ',warn:'⚠',err:'✕'};
+  q('ti').textContent=ic[t]||'ℹ';q('tm').textContent=msg;
+  el.style.background=t==='ok'?'#0a1f0a':t==='err'?'#1f0a0a':'var(--sf)';
+  el.classList.add('show');clearTimeout(_tt);_tt=setTimeout(()=>el.classList.remove('show'),3200);
+}
+function ilog(t,m){const el=q('ilog');if(!el)return;const ts=new Date().toTimeString().slice(0,8);
+  const c={INFO:'li',OK:'lo',WARN:'lw',ERR:'le'}[t]||'li';
+  el.innerHTML+=`<div class="ll"><span class="lt">${ts}</span><span class="${c}">[${t}] ${m}</span></div>`;el.scrollTop=9999}
+function slog(t,m){const el=q('slog');if(!el)return;const ts=new Date().toTimeString().slice(0,8);
+  const c={INFO:'li',OK:'lo',WARN:'lw',ERR:'le',SUCCESS:'lo'}[t]||'li';
+  el.innerHTML+=`<div class="ll"><span class="lt">${ts}</span><span class="${c}">[${t}] ${m}</span></div>`;el.scrollTop=9999}
+
+// ═══════════════════════════════════════════════════
+// OSE ENGINE · SANEPAR
+// ═══════════════════════════════════════════════════
+const DIE={PVC:{75:.085,100:.110,150:.160,200:.200,250:.250,300:.315,400:.400,500:.500,600:.630},
+  PEAD:{75:.090,100:.110,150:.160,200:.225,250:.280,300:.335,400:.450,500:.560},
+  Concreto:{200:.260,250:.310,300:.370,400:.480,500:.590,600:.700,800:.920},
+  'Cerâmica':{100:.120,150:.170,200:.230}};
+const MAN={PVC:.013,PEAD:.011,Concreto:.015,'Cerâmica':.014};
+
+function getDIE(dn,mat){
+  const m=Object.keys(DIE).find(k=>mat.toUpperCase().includes(k.toUpperCase()))||'PVC';
+  const tb=DIE[m]||DIE.PVC;if(tb[dn])return tb[dn];
+  const dns=Object.keys(tb).map(Number).sort((a,b)=>a-b);
+  if(dn<=dns[0])return tb[dns[0]];if(dn>=dns[dns.length-1])return tb[dns[dns.length-1]];
+  for(let i=0;i<dns.length-1;i++){if(dn>=dns[i]&&dn<=dns[i+1]){const t=(dn-dns[i])/(dns[i+1]-dns[i]);return tb[dns[i]]+t*(tb[dns[i+1]]-tb[dns[i]])}}
+  return dn/1000+.04;
+}
+
+function hydro(DN_m,decl_mm,n,Q_ls){
+  const I=decl_mm/1000,Q=Q_ls/1000,D=DN_m;
+  if(I<=0||D<=0)return{vel:0,yd:0,tt:0,qP:0};
+  const A=Math.PI*D*D/4,P=Math.PI*D,Rh=A/P;
+  const qP=(1/n)*A*Math.pow(Rh,2/3)*Math.pow(I,.5);
+  if(Q<=0)return{vel:0,yd:0,tt:9810*Rh*I,qP:qP*1000};
+  let lo=.001,hi=.999;
+  for(let it=0;it<80;it++){
+    const mid=(lo+hi)/2,th=2*Math.acos(Math.max(-1,Math.min(1,1-2*mid)));
+    const a=D*D/4*(th-Math.sin(th))/2,p=D*th/2;
+    if(p<=0){lo=mid;continue}
+    const rh=a/p,qc=(1/n)*a*Math.pow(rh,2/3)*Math.pow(I,.5);
+    if(qc<Q)lo=mid;else hi=mid;
+    if(Math.abs(hi-lo)<.0001)break;
+  }
+  const yd=(lo+hi)/2,th=2*Math.acos(Math.max(-1,Math.min(1,1-2*yd)));
+  const Ae=D*D/4*(th-Math.sin(th))/2,Pe=D*th/2,rhe=Pe>0?Ae/Pe:0;
+  const vel=Ae>0?Q/Ae:0,tt=9810*rhe*I;
+  return{vel,yd:yd*100,tt,qP:qP*1000};
+}
+
+// Volumes SANEPAR (fórmula exata do DEF):
+// M=B*L*SE(J<1;J;1)  N=B*L*SE(J>1;SE(J<2;J-1;1);0)  etc.
+function vols(B,die,PGI){
+  const L=die<.7?.70:die+.08;
+  const v0=B*L*(PGI<1?PGI:1);
+  const v1=B*L*(PGI>1?(PGI<2?PGI-1:1):0);
+  const v2=B*L*(PGI>2?(PGI<3?PGI-2:1):0);
+  const v3=B*L*(PGI>3?(PGI<4?PGI-3:1):0);
+  const v4=B*L*(PGI>4?PGI-4:0);
+  return{v0,v1,v2,v3,v4,tot:v0+v1+v2+v3+v4,L};
+}
+
+function calcOSE(mont,jus,cfg){
+  const{numOS,extensao,espacamento,arPadrao,pop,taxa,k1,k2,coef}=cfg;
+  const dn=mont.dn,mat=mont.mat,die=getDIE(dn,mat),n=MAN[mat]||.013;
+  const dGI=mont.gi-jus.gi,decl_mm=extensao>0?(dGI/extensao)*1000:0;
+  const qProj=Math.max(1.5,(pop*taxa*coef*k1*k2)/86400);
+  // Stations
+  const sts=[{nome:mont.nome,isPV:true,dist:0}];
+  const esp=parseInt(espacamento)||20;
+  if(esp>0){let d=esp;while(d<extensao-1){sts.push({nome:'E+'+Math.round(d),isPV:false,dist:d});d+=esp}}
+  sts.push({nome:jus.nome,isPV:true,dist:extensao});
+  const estacoes=[];let prevD=0;
+  for(let si=0;si<sts.length;si++){
+    const st=sts[si];
+    const t=extensao>0?st.dist/extensao:0;
+    const dP=r3(st.dist-prevD);prevD=st.dist;
+    const CT=mont.ct+(jus.ct-mont.ct)*t;
+    const GI=mont.gi+(jus.gi-mont.gi)*t;
+    const GS=GI+die,AR=parseFloat(arPadrao)||0,CR=CT+AR;
+    const PGI=CR-GI,HR=CT-GS,G=CR-GS;
+    let Ip=decl_mm;
+    if(si<sts.length-1){
+      const nt=extensao>0?sts[si+1].dist/extensao:0;
+      const nGI=mont.gi+(jus.gi-mont.gi)*nt;
+      const sd=sts[si+1].dist-st.dist;
+      Ip=sd>0?((GI-nGI)/sd)*1000:decl_mm;
+    }
+    const vl=si>0?vols(dP,die,PGI):{v0:0,v1:0,v2:0,v3:0,v4:0,tot:0,L:Math.max(.7,die+.08)};
+    const hy=hydro(dn/1000,Ip,n,qProj);
+    const al=[];
+    if(HR<.9)al.push('HR='+f3(HR)+'m < 0.90m (NBR 9649)');
+    if(Ip<.5&&Ip>0)al.push('I='+f2(Ip)+'‰ < 0.50‰');
+    if(PGI>6)al.push('PGI='+f2(PGI)+'m — escoramento especial');
+    if(hy.tt>0&&hy.tt<1)al.push('σ='+f2(hy.tt)+'Pa < 1.0Pa');
+    if(hy.vel>5)al.push('V='+f2(hy.vel)+'m/s > 5.0m/s');
+    estacoes.push({nome:st.nome,isPV:st.isPV,dP:r3(dP),dA:r3(st.dist),
+      CT:r3(CT),Ip:r2(Ip),GI:r3(GI),GS:r3(GS),CR:r3(CR),
+      G:r3(G),die:r3(die),dn,PGI:r3(PGI),HR:r3(HR),AR:r2(AR),L:r3(vl.L),
+      v0:r3(vl.v0),v1:r3(vl.v1),v2:r3(vl.v2),v3:r3(vl.v3),v4:r3(vl.v4),vT:r3(vl.tot),
+      q:r3(qProj),vel:r4(hy.vel),yd:r2(hy.yd),tt:r2(hy.tt),qP:r3(hy.qP),al,ok:!al.length});
+  }
+  const rv=estacoes.reduce((a,e)=>({v0:a.v0+e.v0,v1:a.v1+e.v1,v2:a.v2+e.v2,v3:a.v3+e.v3,v4:a.v4+e.v4,tot:a.tot+e.vT,area:a.area+e.dP*e.L}),{v0:0,v1:0,v2:0,v3:0,v4:0,tot:0,area:0});
+  const ev=estacoes.filter(e=>e.Ip>0);
+  const dM=ev.length?ev.reduce((s,e)=>s+e.Ip,0)/ev.length:0;
+  const pMax=Math.max(...estacoes.map(e=>e.PGI));
+  const pMed=estacoes.reduce((s,e)=>s+e.PGI,0)/estacoes.length;
+  const hrMin=Math.min(...estacoes.map(e=>e.HR));
+  const velMax=Math.max(...estacoes.map(e=>e.vel));
+  const vv=estacoes.filter(e=>e.vel>0).map(e=>e.vel),velMin=vv.length?Math.min(...vv):0;
+  const tt2=estacoes.filter(e=>e.tt>0).map(e=>e.tt),ttMin=tt2.length?Math.min(...tt2):0;
+  return{numOS,titulo:'Rede Coletora · '+(mont.rua||''),rua:mont.rua||'',
+    pvMont:mont.nome,pvJus:jus.nome,dn,extensao:r2(extensao),mat,estacoes,
+    rv:{...rv,v0:r3(rv.v0),v1:r3(rv.v1),v2:r3(rv.v2),v3:r3(rv.v3),v4:r3(rv.v4),tot:r3(rv.tot),area:r2(rv.area)},
+    hidro:{dM:r3(dM),pMax:r3(pMax),pMed:r3(pMed),hrMin:r3(hrMin),q:r3(qProj),velMax:r4(velMax),
+      velMin:r4(velMin),ttMin:r2(ttMin),
+      hrOk:hrMin>=.9,ttOk:ttMin>=1||ttMin===0,vMinOk:velMin>=.6||velMin===0,vMaxOk:velMax<=5,iOk:dM>=.5},
+    n,die:r3(die),data:new Date().toLocaleDateString('pt-BR')};
+}
+
+// ═══════════════════════════════════════════════════
+// PERFIL SVG
+// ═══════════════════════════════════════════════════
+let _light=false,_inter=true;
+function perfil(ns,light=false,inter=true){
+  const W=1080,H=390,mL=72,mR=28,mT=46,mB=92;
+  const pW=W-mL-mR,pH=H-mT-mB;
+  const bg=light?'#fff':'#0d1117',tc=light?'#111':'#e2e8f0';
+  const gc=light?'#ddd':'#1a2030',terC=light?'#8B7355':'#6b7280';
+  const pC=light?'#1d4ed8':'#3b82f6',pvC=light?'#1e40af':'#60a5fa';
+  const crC=light?'#93c5fd':'#1e3a5f';
+  const es=ns.estacoes;if(es.length<2)return`<svg width="${W}" height="${H}"><text x="8" y="30" fill="red" font-size="10">Sem dados</text></svg>`;
+  const dT=es[es.length-1].dA;
+  const eMx=Math.max(...es.map(e=>e.CT))+1.5,eMn=Math.min(...es.map(e=>e.GI))-.5,eR=eMx-eMn;
+  const xs=d=>mL+(d/dT)*pW,ys=e=>mT+pH-((e-eMn)/eR)*pH;
+  const step=eR>10?2:eR>5?1:.5,s0=Math.ceil(eMn/step)*step;
+  let gr='';
+  for(let e=s0;e<=eMx;e+=step){const y=ys(e);
+    gr+=`<line x1="${mL}" y1="${y.toFixed(1)}" x2="${W-mR}" y2="${y.toFixed(1)}" stroke="${gc}" stroke-width=".5" stroke-dasharray="3,3"/>`;
+    gr+=`<text x="${mL-4}" y="${(y+3).toFixed(1)}" text-anchor="end" font-size="8" font-family="monospace" fill="${tc}" opacity=".6">${e.toFixed(1)}</text>`;}
+  const tF=`M${xs(0).toFixed(1)},${(mT+pH).toFixed(1)} `+es.map(e=>`L${xs(e.dA).toFixed(1)},${ys(e.CT).toFixed(1)}`).join(' ')+` L${xs(dT).toFixed(1)},${(mT+pH).toFixed(1)} Z`;
+  const tP=es.map((e,i)=>`${i?'L':'M'}${xs(e.dA).toFixed(1)},${ys(e.CT).toFixed(1)}`).join(' ');
+  const iP=es.map((e,i)=>`${i?'L':'M'}${xs(e.dA).toFixed(1)},${ys(e.GI).toFixed(1)}`).join(' ');
+  const cP=es.map((e,i)=>`${i?'L':'M'}${xs(e.dA).toFixed(1)},${ys(e.GS).toFixed(1)}`).join(' ');
+  const pF='M'+es.map(e=>`${xs(e.dA).toFixed(1)},${ys(e.GI).toFixed(1)}`).join(' L')+' L'+[...es].reverse().map(e=>`${xs(e.dA).toFixed(1)},${ys(e.GS).toFixed(1)}`).join(' L')+' Z';
+  let pvB='';
+  es.filter(e=>e.isPV).forEach(e=>{
+    const x=xs(e.dA),yT=ys(e.CT),yB=ys(e.GI),pw=7;
+    pvB+=`<rect x="${(x-pw/2).toFixed(1)}" y="${yT.toFixed(1)}" width="${pw}" height="${(yB-yT).toFixed(1)}" fill="${pvC}" fill-opacity=".12" stroke="${pvC}" stroke-width="1.5"/>`;
+    pvB+=`<rect x="${(x-pw/2-2).toFixed(1)}" y="${(yB-3).toFixed(1)}" width="${pw+4}" height="7" fill="${pvC}"/>`;
+    pvB+=`<text x="${x.toFixed(1)}" y="${(yT-5).toFixed(1)}" text-anchor="middle" font-size="8" font-family="monospace" fill="${pvC}" font-weight="bold">${e.nome}</text>`;
+    pvB+=`<text x="${x.toFixed(1)}" y="${(yT-15).toFixed(1)}" text-anchor="middle" font-size="7" font-family="monospace" fill="${tc}" opacity=".55">${e.CT.toFixed(3)}</text>`;
+    pvB+=`<text x="${x.toFixed(1)}" y="${(yB+11).toFixed(1)}" text-anchor="middle" font-size="7" font-family="monospace" fill="${pvC}" opacity=".8">${e.GI.toFixed(3)}</text>`;
+    pvB+=`<line x1="${x.toFixed(1)}" y1="${yT.toFixed(1)}" x2="${x.toFixed(1)}" y2="${(mT+pH+6).toFixed(1)}" stroke="${pvC}" stroke-width=".4" stroke-dasharray="3,3" opacity=".3"/>`;
+    pvB+=`<text x="${(x+10).toFixed(1)}" y="${((yT+yB)/2+3).toFixed(1)}" font-size="7" font-family="monospace" fill="${tc}" opacity=".75">${e.PGI.toFixed(2)}m</text>`;
+  });
+  let sl='';
+  const pvs=es.filter(e=>e.isPV);
+  for(let i=0;i<pvs.length-1;i++){
+    const e1=pvs[i],e2=pvs[i+1];
+    const xm=(xs(e1.dA)+xs(e2.dA))/2,ym=(ys(e1.GI)+ys(e2.GI))/2;
+    const sd=e2.dA-e1.dA,dc=sd>0?((e1.GI-e2.GI)/sd)*1000:0;
+    sl+=`<text x="${xm.toFixed(1)}" y="${(ym+10).toFixed(1)}" text-anchor="middle" font-size="8" font-family="monospace" fill="#f59e0b" font-weight="bold">${dc.toFixed(2)}‰</text>`;
+    sl+=`<text x="${xm.toFixed(1)}" y="${(ym+22).toFixed(1)}" text-anchor="middle" font-size="7" font-family="monospace" fill="${tc}" opacity=".55">DN${e1.dn}mm ${sd.toFixed(1)}m</text>`;
+  }
+  let ax='';
+  es.forEach(e=>{if(!e.isPV&&!inter)return;const x=xs(e.dA),yA=mT+pH;
+    ax+=`<line x1="${x.toFixed(1)}" y1="${yA}" x2="${x.toFixed(1)}" y2="${yA+4}" stroke="${tc}" stroke-width="${e.isPV?1.5:.5}" opacity=".4"/>`;
+    ax+=`<text x="${x.toFixed(1)}" y="${yA+12}" text-anchor="middle" font-size="7" font-family="monospace" fill="${tc}" opacity=".65" transform="rotate(-30,${x.toFixed(1)},${yA+12})">${e.isPV?e.nome:e.dA.toFixed(0)}</text>`;});
+  return`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
+  <rect width="${W}" height="${H}" fill="${bg}"/>
+  <text x="${mL}" y="14" font-size="8" font-family="monospace" fill="${tc}" font-weight="bold">PERFIL LONGITUDINAL · OS:${ns.numOS} · ${ns.pvMont}→${ns.pvJus} · DN${ns.dn}mm ${ns.mat} · ${ns.extensao}m | EV:10x | ${ns.data}</text>
+  <clipPath id="cp"><rect x="${mL}" y="${mT}" width="${pW}" height="${pH}"/></clipPath>
+  <g clip-path="url(#cp)">
+    ${gr}
+    <path d="${tF}" fill="${terC}" fill-opacity=".1"/>
+    <path d="${tP}" fill="none" stroke="${terC}" stroke-width="2"/>
+    <path d="${pF}" fill="${pC}" fill-opacity=".2"/>
+    <path d="${cP}" fill="none" stroke="${crC}" stroke-width="1" stroke-dasharray="4,3"/>
+    <path d="${iP}" fill="none" stroke="${pC}" stroke-width="2.5"/>
+    ${pvB}${sl}
+  </g>
+  <line x1="${mL}" y1="${mT}" x2="${mL}" y2="${mT+pH}" stroke="${tc}" stroke-width=".7" opacity=".4"/>
+  <line x1="${mL}" y1="${mT+pH}" x2="${W-mR}" y2="${mT+pH}" stroke="${tc}" stroke-width=".7" opacity=".4"/>
+  ${ax}
+  <text x="12" y="${mT+pH/2}" font-size="9" font-family="monospace" fill="${tc}" opacity=".45" transform="rotate(-90,12,${mT+pH/2})">Cota (m)</text>
+  <text x="${mL+pW/2}" y="${H-5}" font-size="8" font-family="monospace" fill="${tc}" opacity=".45" text-anchor="middle">Distância (m)</text>
+  <line x1="${mL}" y1="${mT-14}" x2="${mL+16}" y2="${mT-14}" stroke="${terC}" stroke-width="2"/>
+  <text x="${mL+20}" y="${mT-10}" font-size="7" font-family="monospace" fill="${tc}">Terreno (CT)</text>
+  <line x1="${mL+80}" y1="${mT-14}" x2="${mL+96}" y2="${mT-14}" stroke="${pC}" stroke-width="2.5"/>
+  <text x="${mL+100}" y="${mT-10}" font-size="7" font-family="monospace" fill="${tc}">Soleira (GI)</text>
+  <line x1="${mL+165}" y1="${mT-14}" x2="${mL+181}" y2="${mT-14}" stroke="${crC}" stroke-width="1" stroke-dasharray="3,2"/>
+  <text x="${mL+185}" y="${mT-10}" font-size="7" font-family="monospace" fill="${tc}">GS</text>
+  </svg>`;}
+
+// ═══════════════════════════════════════════════════
+// NS UI
+// ═══════════════════════════════════════════════════
+function nsTab(btn,id){
+  document.querySelectorAll('#page-ns .tb').forEach(b=>b.classList.remove('act'));
+  document.querySelectorAll('#page-ns .tp').forEach(p=>p.classList.remove('act'));
+  btn.classList.add('act');const p=q(id);if(p)p.classList.add('act');
+}
+function nsShowTab(i){const tabs=document.querySelectorAll('#page-ns .tb');nsTab(tabs[i],'ns-t'+i)}
+function nsPrev(){
+  try{
+    const dn=+q('ndn').value||200,mat=q('nmat').value;
+    const die=getDIE(dn,mat),lv=Math.max(.7,die+.08);
+    const ct=+q('nct').value||0,gi=+q('ngi').value||0;
+    const jct=+q('jct').value||0,jgi=+q('jgi').value||0;
+    const ext=+q('next').value||0,esp=+q('nesp').value||20;
+    const decl=ext>0?((gi-jgi)/ext*1000):0;
+    const nEst=esp>0?Math.floor(ext/esp)+2:2;
+    const pop=+q('npop').value||120,taxa=+q('ntaxa').value||200,k1=+q('nk1').value||1.2,k2=+q('nk2').value||1.5,co=+q('nco').value||.8;
+    const qP=Math.max(1.5,(pop*taxa*co*k1*k2)/86400);
+    const hrM=ct-gi-die,hrJ=jct-jgi-die;
+    const estAvg=nEst>1?(ext/nEst):ext;
+    const pgiAvg=(ct-gi+jct-jgi)/2;
+    const volEst=ext*lv*pgiAvg;
+    q('pv-decl').textContent=decl.toFixed(3)+'‰';q('pv-die').textContent=die.toFixed(3)+'m';
+    q('pv-lv').textContent=lv.toFixed(3)+'m';q('pv-est').textContent=nEst;
+    q('pv-q').textContent=qP.toFixed(3)+' L/s';
+    q('pv-vol').textContent='≈'+volEst.toFixed(1)+'m³';
+    const hrmEl=q('pv-hrm'),hrjEl=q('pv-hrj');
+    hrmEl.textContent=hrM.toFixed(3)+'m';hrmEl.style.color=hrM<.9?'#f87171':'#34d399';
+    hrjEl.textContent=hrJ.toFixed(3)+'m';hrjEl.style.color=hrJ<.9?'#f87171':'#34d399';
+    q('nm-prev').innerHTML=`CT=${ct.toFixed(3)} | GI=${gi.toFixed(3)} | Prof=${(ct-gi).toFixed(3)}m | HR=${hrM.toFixed(3)}m${hrM<.9?' ⚠':' ✓'}`;
+    q('nj-prev').innerHTML=`CT=${jct.toFixed(3)} | GI=${jgi.toFixed(3)} | Prof=${(jct-jgi).toFixed(3)}m | HR=${hrJ.toFixed(3)}m${hrJ<.9?' ⚠':' ✓'}`;
+  }catch(e){}
+}
+['ndn','nmat','nct','ngi','jct','jgi','next','nesp','npop','ntaxa','nk1','nk2','nco','nar'].forEach(id=>{
+  const el=q(id);if(el)el.addEventListener('input',nsPrev);});
+
+let _curNS=null,_showAlerts=true,_showHidro=false;
+
+function nsCalc(){
+  const mont={nome:q('nm').value||'PV-01',tipo:q('nmt').value,ct:+q('nct').value||0,gi:+q('ngi').value||0,dn:+q('ndn').value||200,mat:q('nmat').value,rua:q('nrua').value};
+  const jus={nome:q('jm').value||'PV-02',tipo:q('jmt').value,ct:+q('jct').value||0,gi:+q('jgi').value||0,dn:+q('jdn').value||200,mat:q('jmat').value};
+  if(!mont.ct||!mont.gi){toast('Preencha as cotas','warn');return}
+  const cfg={numOS:q('nnum').value||'NS-001',extensao:+q('next').value||50,espacamento:q('nesp').value,arPadrao:+q('nar').value||0,pop:+q('npop').value||120,taxa:+q('ntaxa').value||200,k1:+q('nk1').value||1.2,k2:+q('nk2').value||1.5,coef:+q('nco').value||.8};
+  const ns=calcOSE(mont,jus,cfg);
+  _curNS=ns;
+  const svg=perfil(ns,_light,_inter);
+  const idx=OS.findIndex(o=>o.numOS===ns.numOS);
+  const rec={...ns,svg,savedAt:new Date().toISOString()};
+  if(idx>=0)OS[idx]=rec;else OS.push(rec);
+  dbSave();nsRenderList();
+  nsRenderTable(ns);nsRenderPerfil(svg);nsRenderVols(ns);nsRenderHidro(ns);
+  ['nt-ose','nt-perf','nt-vol','nt-hid'].forEach(id=>{const b=q(id);if(b)b.disabled=false});
+  ['ns-btn-print','ns-btn-csv','ns-btn-svg'].forEach(id=>{const b=q(id);if(b)b.style.display=''});
+  nsShowTab(2);
+  slog('SUCCESS',`OS ${ns.numOS}: ${ns.estacoes.length} est. · Vol.${ns.rv.tot}m³ · Prof.max ${ns.hidro.pMax}m`);
+  toast(`OS ${ns.numOS} salva: ${ns.estacoes.length} estações · ${ns.rv.tot}m³`,'ok');
+}
+
+function nsRenderTable(ns){
+  // Header
+  q('ns-header-info').innerHTML=`<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;font-size:8px;color:var(--mu)">
+    <div>N.O.S.: <b style="color:var(--acc2)">${ns.numOS}</b></div>
+    <div>Trecho: <b style="color:#60a5fa">${ns.pvMont} → ${ns.pvJus}</b></div>
+    <div>Logradouro: <b style="color:var(--tx)">${ns.rua||'—'}</b></div>
+    <div>DN/Mat.: <b>${ns.dn}mm ${ns.mat}</b></div>
+    <div>Extensão: <b>${ns.extensao}m</b></div>
+    <div>Estações: <b>${ns.estacoes.length}</b></div>
+    <div>Vol.Total: <b style="color:#fb923c">${ns.rv.tot} m³</b></div>
+    <div>Data: <b>${ns.data}</b></div></div>`;
+  // Norm pills
+  const norms=[
+    {ok:ns.hidro.hrOk,l:'HR≥0.90m'},
+    {ok:ns.hidro.ttOk,l:'σ≥1.0Pa'},
+    {ok:ns.hidro.vMinOk,l:'V≥0.6m/s'},
+    {ok:ns.hidro.vMaxOk,l:'V≤5.0m/s'},
+    {ok:ns.hidro.iOk,l:'I≥0.5‰'},
+  ];
+  q('ns-norms').innerHTML=norms.map(n=>`<span class="np ${n.ok?'np-ok':'np-fail'}">${n.ok?'✓':'✕'} ${n.l} · NBR 9649</span>`).join('');
+  // Alert box
+  const aEs=ns.estacoes.filter(e=>e.al.length);
+  const ac=aEs.reduce((s,e)=>s+e.al.length,0);
+  q('ns-alert-count').innerHTML=ac>0?`<span class="dot dot-y"></span>${ac} alertas`:'<span class="dot dot-g"></span>Sem alertas';
+  q('ns-alert-box').innerHTML=aEs.length
+    ?'<b style="color:#fbbf24">'+ac+' alertas:</b><br>'+aEs.map(e=>`<span style="color:#60a5fa">${e.nome}</span> → ${e.al.join(' | ')}`).join('<br>')
+    :'<span style="color:#34d399">✓ Todas verificações OK</span>';
+  q('ns-alert-box').style.display=_showAlerts&&aEs.length?'':'none';
+  // Table rows
+  q('ot-body').innerHTML=ns.estacoes.map(e=>{
+    const cls=(e.isPV?'pvr ':'')+(e.al.length?'alr ':'');
+    const hrS=e.HR<.9?'style="color:#f87171;font-weight:700"':'';
+    const pgiS=e.PGI>4?'style="color:#f87171"':e.PGI>3?'style="color:#fb923c"':'style="color:#fbbf24"';
+    const vS=e.vel<.6&&e.vel>0?'style="color:#f87171"':e.vel>4?'style="color:#f87171"':'';
+    return`<tr class="${cls}" title="${e.al.join(' | ')||''}">
+      <td style="${e.isPV?'color:#93c5fd':''}">${e.nome}</td>
+      <td>${e.dP>0?f2(e.dP):'—'}</td><td>${f3(e.CT)}</td>
+      <td style="color:#22d3ee">${e.Ip>0?f2(e.Ip):'—'}</td>
+      <td style="color:#60a5fa;font-weight:700">${f3(e.GI)}</td>
+      <td>${f3(e.G)}</td><td>${e.die}</td><td>${f3(e.GS)}</td><td>${f3(e.CR)}</td>
+      <td ${pgiS}>${f2(e.PGI)}</td><td ${hrS}>${f2(e.HR)}</td><td>${f2(e.AR)}</td>
+      <td style="color:#34d399">${e.v0>0?f3(e.v0):''}</td>
+      <td style="color:#34d399">${e.v1>0?f3(e.v1):''}</td>
+      <td style="color:#fbbf24">${e.v2>0?f3(e.v2):''}</td>
+      <td style="color:#fb923c">${e.v3>0?f3(e.v3):''}</td>
+      <td style="color:#f87171">${e.v4>0?f3(e.v4):''}</td>
+      <td style="font-weight:700;color:#fff">${e.vT>0?f3(e.vT):'—'}</td>
+      <td class="hc" style="display:${_showHidro?'':'none'}">${e.q>0?f3(e.q):'—'}</td>
+      <td class="hc" style="display:${_showHidro?'':'none'};${vS}">${e.vel>0?e.vel.toFixed(4):'—'}</td>
+      <td class="hc" style="display:${_showHidro?'':'none'}">${e.yd>0?f2(e.yd)+'%':'—'}</td>
+      <td class="hc" style="display:${_showHidro?'':'none'};${e.tt>0&&e.tt<1?'color:#f87171;font-weight:700':''}">${e.tt>0?f2(e.tt):'—'}</td>
+    </tr>`}).join('');
+  // Totals row
+  const ns2=ns;
+  q('ot-body').innerHTML+=`<tr class="tots">
+    <td colspan="12" style="text-align:right">TOTAIS:</td>
+    <td style="color:#34d399">${f3(ns2.rv.v0)}</td><td style="color:#34d399">${f3(ns2.rv.v1)}</td>
+    <td style="color:#fbbf24">${f3(ns2.rv.v2)}</td><td style="color:#fb923c">${f3(ns2.rv.v3)}</td>
+    <td style="color:#f87171">${f3(ns2.rv.v4)}</td>
+    <td style="color:#fff;font-size:11px;font-weight:700">${f3(ns2.rv.tot)} m³</td>
+    ${_showHidro?'<td colspan="4"></td>':''}
+  </tr>`;
+}
+
+function nsRenderPerfil(svg){q('perf-wrap').innerHTML=svg}
+function nsTogTheme(){_light=!_light;if(_curNS){const s=perfil(_curNS,_light,_inter);nsRenderPerfil(s);q('perf-wrap').style.background=_light?'#fff':'#0d1117'}}
+function nsTogInter(){_inter=!_inter;if(_curNS){nsRenderPerfil(perfil(_curNS,_light,_inter))}}
+function nsTogAlert(){_showAlerts=!_showAlerts;if(_curNS)nsRenderTable(_curNS)}
+function nsTogHidro(){_showHidro=!_showHidro;if(_curNS)nsRenderTable(_curNS)}
+
+function nsRenderVols(ns){
+  const tot=ns.rv.tot||1;
+  const bars=[{l:'0–1m',v:ns.rv.v0,c:'#34d399'},{l:'1–2m',v:ns.rv.v1,c:'#22d3ee'},
+    {l:'2–3m',v:ns.rv.v2,c:'#fbbf24'},{l:'3–4m',v:ns.rv.v3,c:'#fb923c'},{l:'>4m',v:ns.rv.v4,c:'#f87171'}];
+  q('vol-bars').innerHTML=bars.map(b=>`<div class="vb">
+    <span class="vb-l">${b.l}</span>
+    <div class="vb-t"><div class="vb-f" style="width:${(b.v/tot*100).toFixed(1)}%;background:${b.c}"></div></div>
+    <span class="vb-v" style="color:${b.c}">${f3(b.v)} m³ <span style="color:var(--mu)">(${(b.v/tot*100).toFixed(1)}%)</span></span>
+  </div>`).join('');
+  q('vol-tot').innerHTML=`<div style="display:flex;justify-content:space-between;font-size:10px">
+    <span style="color:var(--mu)">TOTAL ESCAVAÇÃO:</span><span style="font-weight:700;font-size:14px">${f3(ns.rv.tot)} m³</span></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;font-size:8px;color:var(--mu)">
+    <div>Área vala: <span style="color:#60a5fa">${f2(ns.rv.area)} m²</span></div>
+    <div>Vol/metro: <span style="color:#60a5fa">${ns.extensao>0?f3(ns.rv.tot/ns.extensao):0} m³/m</span></div>
+    <div>Prof. média: <span style="color:#60a5fa">${f3(ns.hidro.pMed)}m</span></div>
+    <div>Prof. máxima: <span style="color:#f87171">${f3(ns.hidro.pMax)}m</span></div></div>`;
+  // Vol table
+  q('vol-body').innerHTML=ns.estacoes.filter(e=>e.vT>0).map(e=>`<tr>
+    <td style="${e.isPV?'color:#93c5fd':''}">${e.nome}</td>
+    <td style="color:#34d399">${e.v0>0?f3(e.v0):'—'}</td><td style="color:#34d399">${e.v1>0?f3(e.v1):'—'}</td>
+    <td style="color:#fbbf24">${e.v2>0?f3(e.v2):'—'}</td><td style="color:#fb923c">${e.v3>0?f3(e.v3):'—'}</td>
+    <td style="color:#f87171">${e.v4>0?f3(e.v4):'—'}</td><td style="font-weight:700">${f3(e.vT)}</td>
+    <td style="${e.PGI>4?'color:#f87171':''}">${f2(e.PGI)}m</td><td>${f3(e.L)}m</td></tr>`).join('');
+  // Section SVG
+  const die=ns.die,dn=ns.dn,lv=Math.max(.7,die+.08);
+  q('sec-svg').innerHTML=`
+    <rect x="0" y="0" width="200" height="38" fill="#111"/>
+    <text x="100" y="22" text-anchor="middle" font-size="9" fill="#555">Superfície (CT)</text>
+    <rect x="58" y="38" width="84" height="182" fill="#0a0f1a" stroke="#3b82f6" stroke-width="1.5"/>
+    <rect x="58" y="38" width="84" height="38" fill="#1e3a5f" fill-opacity=".5"/>
+    <line x1="58" y1="76" x2="142" y2="76" stroke="#60a5fa" stroke-width=".8" stroke-dasharray="3,2"/>
+    <circle cx="100" cy="132" r="30" fill="#060d1a" stroke="#3b82f6" stroke-width="2"/>
+    <circle cx="100" cy="132" r="24" fill="#1e3a8a" fill-opacity=".3"/>
+    <text x="100" y="136" text-anchor="middle" font-size="10" fill="#60a5fa" font-weight="bold">DN ${dn}</text>
+    <line x1="58" y1="162" x2="142" y2="162" stroke="#f59e0b" stroke-width=".8" stroke-dasharray="3,2"/>
+    <rect x="58" y="200" width="84" height="20" fill="#2a1400" fill-opacity=".9"/>
+    <text x="50" y="44" font-size="7" fill="#555">CT</text>
+    <text x="50" y="80" font-size="7" fill="#60a5fa">GS</text>
+    <text x="50" y="165" font-size="7" fill="#f59e0b">GI</text>
+    <text x="104" y="116" font-size="7" fill="#93c5fd">GS</text>
+    <line x1="54" y1="38" x2="54" y2="76" stroke="#444" stroke-width=".6"/>
+    <line x1="54" y1="76" x2="54" y2="220" stroke="#444" stroke-width=".6"/>
+    <text x="42" y="60" font-size="7" fill="#555" transform="rotate(-90,42,60)">HR</text>
+    <text x="28" y="148" font-size="7" fill="#555" transform="rotate(-90,28,148)">PGI</text>
+    <line x1="58" y1="238" x2="142" y2="238" stroke="#444" stroke-width=".6"/>
+    <line x1="58" y1="233" x2="58" y2="243" stroke="#444" stroke-width=".6"/>
+    <line x1="142" y1="233" x2="142" y2="243" stroke="#444" stroke-width=".6"/>
+    <text x="100" y="252" text-anchor="middle" font-size="8" fill="#555">L = ${lv.toFixed(3)}m</text>`;
+  q('sec-info').innerHTML=`DIE = <span style="color:#60a5fa">${f3(die)}m</span><br>
+    Larg. vala = <span style="color:#60a5fa">${f3(lv)}m</span> = max(0.70; DIE+0.08)<br>
+    Material = <span style="color:#60a5fa">${ns.mat}</span><br>
+    n Manning = <span style="color:#60a5fa">${ns.n}</span>`;
+}
+
+function nsRenderHidro(ns){
+  q('hid-cards').innerHTML=[
+    {l:'Decl. Média',v:ns.hidro.dM+'‰',ok:ns.hidro.iOk,norm:'≥0.5‰'},
+    {l:'Vel. Máxima',v:ns.hidro.velMax+' m/s',ok:ns.hidro.vMaxOk,norm:'≤5.0 m/s'},
+    {l:'Vel. Mínima',v:ns.hidro.velMin+' m/s',ok:ns.hidro.vMinOk,norm:'≥0.6 m/s'},
+    {l:'σ Mínima',v:ns.hidro.ttMin+' Pa',ok:ns.hidro.ttOk,norm:'≥1.0 Pa'},
+    {l:'HR Mínimo',v:ns.hidro.hrMin+'m',ok:ns.hidro.hrOk,norm:'≥0.90m'},
+    {l:'Prof. Máxima',v:ns.hidro.pMax+'m',ok:ns.hidro.pMax<=6,norm:'≤6.0m'},
+    {l:'Prof. Média',v:ns.hidro.pMed+'m',ok:true,norm:'info'},
+    {l:'Vazão Proj.',v:ns.hidro.q+' L/s',ok:true,norm:'QP'},
+  ].map(c=>`<div class="sc" style="${!c.ok?'border-color:#7f1d1d;background:rgba(127,29,29,.1)':''}">
+    <div class="sc-v" style="font-size:14px;${!c.ok?'color:#f87171':''}">${c.v}</div>
+    <div class="sc-l">${c.l}</div>
+    <div style="font-size:7px;margin-top:3px;color:${c.ok?'#34d399':'#f87171'}">${c.ok?'✓':'✕'} ${c.norm}</div>
+  </div>`).join('');
+  q('hid-body').innerHTML=ns.estacoes.filter(e=>e.Ip>0).map(e=>{
+    const vOk=e.vel>=.6&&e.vel<=5,ydOk=e.yd<=75,ttOk=e.tt>=1;
+    const ok=vOk&&ydOk&&ttOk;
+    return`<tr style="${!ok?'background:rgba(234,179,8,.04)':''}">
+      <td style="${e.isPV?'color:#93c5fd':''}">${e.nome}</td>
+      <td style="color:#22d3ee">${f3(e.Ip)}</td><td>${f3(e.q)}</td><td style="color:var(--mu)">${f3(e.qP)}</td>
+      <td style="${!vOk?'color:#f87171;font-weight:700':'color:#34d399'}">${e.vel.toFixed(4)}</td>
+      <td style="${!ydOk?'color:#fb923c':''}">${f2(e.yd)}%</td>
+      <td style="${!ttOk?'color:#f87171;font-weight:700':''}">${f2(e.tt)}</td>
+      <td style="text-align:center;font-weight:700;color:${ok?'#34d399':'#f87171'}">${ok?'✓':'✕'}</td>
+    </tr>`}).join('');
+  q('hid-n').textContent='n='+ns.n+' ('+ns.mat+')';
+  q('hid-die').textContent='DN '+ns.dn+'mm · DIE '+ns.die+'m';
+}
+
+function nsRenderList(){
+  const el=q('ns-list'),emp=q('ns-empty');
+  if(!OS.length){el.innerHTML='';emp.style.display='';return}
+  emp.style.display='none';
+  el.innerHTML=OS.slice().reverse().map(o=>`<div class="ns-card">
+    <div>
+      <div class="ns-id">${o.numOS}</div>
+      <div class="ns-sub">${o.pvMont} → ${o.pvJus} · DN${o.dn}mm ${o.mat} · ${o.extensao}m</div>
+      <div class="ns-meta">
+        <span>📍 ${o.rua||'—'}</span>
+        <span>📦 ${o.rv?.tot||0} m³</span>
+        <span>📏 ${o.hidro?.pMax||0}m prof.max</span>
+        <span style="color:${o.hidro?.hrOk?'#34d399':'#f87171'}">${o.hidro?.hrOk?'✓ HR ok':'⚠ HR!'}</span>
+        <span style="color:var(--mu)">💾 ${o.data||''}</span>
+      </div>
+    </div>
+    <div style="display:flex;gap:5px;flex-shrink:0;align-items:center">
+      <button class="btn btn-blue btn-sm" onclick="nsLoad('${o.numOS}')">↗ Abrir</button>
+      <button class="btn btn-out btn-sm" onclick="nsPrintById('${o.numOS}')">🖨</button>
+      <button class="btn btn-red btn-sm" onclick="nsDel('${o.numOS}')">✕</button>
+    </div>
+  </div>`).join('');
+}
+
+function nsLoad(num){
+  const rec=OS.find(o=>o.numOS===num);if(!rec)return;
+  _curNS=rec;
+  const svg=rec.svg||perfil(rec,_light,_inter);
+  nsRenderTable(rec);nsRenderPerfil(svg);nsRenderVols(rec);nsRenderHidro(rec);
+  ['nt-ose','nt-perf','nt-vol','nt-hid'].forEach(id=>{const b=q(id);if(b)b.disabled=false});
+  ['ns-btn-print','ns-btn-csv','ns-btn-svg'].forEach(id=>{const b=q(id);if(b)b.style.display=''});
+  // Populate form
+  if(rec.estacoes&&rec.estacoes[0]){
+    const e0=rec.estacoes[0];
+    q('nm').value=rec.pvMont;q('nct').value=e0.CT;q('ngi').value=e0.GI;
+    q('ndn').value=rec.dn;q('nmat').value=rec.mat;q('nrua').value=rec.rua||'';
+  }
+  if(rec.estacoes&&rec.estacoes[rec.estacoes.length-1]){
+    const el=rec.estacoes[rec.estacoes.length-1];
+    q('jm').value=rec.pvJus;q('jct').value=el.CT;q('jgi').value=el.GI;
+  }
+  q('nnum').value=rec.numOS;q('next').value=rec.extensao;
+  nsShowTab(2);toast('OS '+num+' carregada','ok');
+}
+function nsDel(num){if(!confirm('Apagar OS '+num+'?'))return;OS=OS.filter(o=>o.numOS!==num);dbSave();nsRenderList();toast('OS excluída','ok')}
+function nsPrintById(num){const rec=OS.find(o=>o.numOS===num);if(!rec)return;_curNS=rec;nsPrint()}
+function nsDemo(){
+  q('nm').value='PV-01';q('nct').value='756.840';q('ngi').value='754.890';
+  q('ndn').value='200';q('nmat').value='PVC';q('nrua').value='Rua das Acácias';
+  q('jm').value='PV-02';q('jct').value='755.920';q('jgi').value='753.560';
+  q('jdn').value='200';q('jmat').value='PVC';
+  q('nnum').value='NS-DEMO-001';q('next').value='52.3';q('nesp').value='20';q('npop').value='120';
+  nsPrev();nsShowTab(1);toast('Demo carregado','ok');
+}
+
+// ═══ EXPORT / PRINT ═══
+function nsCsv(){
+  if(!_curNS){toast('Gere uma OS primeiro','warn');return}
+  const ns=_curNS;
+  const hdr='Poço;B(m);CT;I(‰);GI;G;DIE;GS;CR;PGI;HR;AR;Vol.0-1;Vol.1-2;Vol.2-3;Vol.3-4;Vol.>4;V.Total;Q(L/s);V(m/s);Y/D%;σ(Pa)';
+  const rows=ns.estacoes.map(e=>[e.nome,e.dP>0?e.dP:'',e.CT,e.Ip>0?e.Ip:'',e.GI,e.G,e.die,e.GS,e.CR,e.PGI,e.HR,e.AR,e.v0||'',e.v1||'',e.v2||'',e.v3||'',e.v4||'',e.vT||'',e.q||'',e.vel||'',e.yd||'',e.tt||''].join(';'));
+  const totals=['TOTAIS','','','','','','','','','','','',ns.rv.v0,ns.rv.v1,ns.rv.v2,ns.rv.v3,ns.rv.v4,ns.rv.tot,'','','',''].join(';');
+  const csv='﻿'+hdr+'
+'+rows.join('
+')+'
+'+totals;
+  dl(URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})),`OS_${ns.numOS}_${ns.pvMont}-${ns.pvJus}.csv`);
+  toast('CSV exportado','ok');
+}
+function nsSvg(){
+  if(!_curNS){toast('Gere uma OS primeiro','warn');return}
+  const svg=perfil(_curNS,_light,_inter);
+  dl(URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'})),`Perfil_${_curNS.numOS}.svg`);
+  toast('SVG exportado','ok');
+}
+function nsPrint(){
+  if(!_curNS){toast('Gere uma OS primeiro','warn');return}
+  const ns=_curNS,svg=perfil(ns,true,_inter);
+  const rows=ns.estacoes.map(e=>`<tr style="${e.isPV?'background:#eef3ff':''}${e.al.length?';background:#fffbe6':''}">
+    <td style="text-align:left;font-weight:700">${e.nome}</td>
+    <td>${e.dP>0?f2(e.dP):'—'}</td><td>${f3(e.CT)}</td><td style="color:#0369a1">${e.Ip>0?f2(e.Ip):'—'}</td>
+    <td style="color:#1e40af;font-weight:700">${f3(e.GI)}</td><td>${f3(e.G)}</td><td>${e.die}</td>
+    <td>${f3(e.GS)}</td><td>${f3(e.CR)}</td>
+    <td style="${e.PGI>4?'color:#dc2626':'color:#92400e'};font-weight:700">${f2(e.PGI)}</td>
+    <td style="${e.HR<.9?'color:#dc2626;font-weight:700':''}">${f2(e.HR)}</td>
+    <td>${f2(e.AR)}</td>
+    <td>${e.v0>0?f3(e.v0):''}</td><td>${e.v1>0?f3(e.v1):''}</td>
+    <td>${e.v2>0?f3(e.v2):''}</td><td>${e.v3>0?f3(e.v3):''}</td><td>${e.v4>0?f3(e.v4):''}</td>
+    <td style="font-weight:700">${e.vT>0?f3(e.vT):'—'}</td>
+    <td>${e.vel>0?e.vel.toFixed(4):'—'}</td><td style="${e.tt>0&&e.tt<1?'color:#dc2626':''}">${e.tt>0?f2(e.tt):'—'}</td>
+  </tr>`).join('');
+  const win=window.open('','_blank','width=1200,height=900');
+  if(!win){toast('Pop-up bloqueado','warn');return}
+  win.document.write(`<!doctype html><html lang="pt-BR"><head><meta charset="UTF-8"/>
+    <title>OS ${ns.numOS} · ${ns.pvMont}→${ns.pvJus}</title>
+    <style>
+      *{box-sizing:border-box;margin:0;padding:0}
+      body{font-family:'Courier New',monospace;font-size:9pt;color:#111;background:#fff}
+      .hdr{border-bottom:2px solid #000;padding:6px 0;margin-bottom:8px}
+      .hdr h1{font-size:11pt;font-weight:bold;text-transform:uppercase;letter-spacing:.04em}
+      .meta{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;margin-top:5px;font-size:8pt}
+      .mf{display:flex;gap:4px}.ml{color:#555;min-width:85px}.mv{font-weight:bold}
+      .sum{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:8px}
+      .sb{border:1pt solid #ccc;padding:5px;text-align:center}.sv{font-size:14pt;font-weight:bold}.sl{font-size:7pt;color:#555;text-transform:uppercase}
+      table{width:100%;border-collapse:collapse;font-size:7.5pt;margin-bottom:8px}
+      th{background:#111;color:#fff;padding:3px 4px;font-size:7pt;border:.4pt solid #333;text-align:right}
+      th:first-child{text-align:left}
+      td{padding:2px 4px;border:.4pt solid #ccc;text-align:right}
+      td:first-child{text-align:left}
+      tr:nth-child(even)td{background:#f8f8f8}
+      .tot td{font-weight:bold;border-top:1.5pt solid #000;background:#f0f0f0}
+      .norms{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;font-size:7.5pt}
+      .np{padding:2px 8px;border:1pt solid}.nok{border-color:#166534;color:#166534}.nfail{border-color:#991b1b;color:#991b1b}
+      .pfirst{page-break-before:always}
+      @media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+    </style></head><body>
+    <div class="hdr">
+      <h1>Nota de Serviço de Esgoto · ${ns.titulo}</h1>
+      <div class="meta">
+        <div><div class="mf"><span class="ml">N.O.S.:</span><span class="mv">${ns.numOS}</span></div>
+          <div class="mf"><span class="ml">Logradouro:</span><span class="mv">${ns.rua||'—'}</span></div>
+          <div class="mf"><span class="ml">Trecho:</span><span class="mv">${ns.pvMont} → ${ns.pvJus}</span></div></div>
+        <div><div class="mf"><span class="ml">DN / Material:</span><span class="mv">${ns.dn}mm ${ns.mat}</span></div>
+          <div class="mf"><span class="ml">Extensão:</span><span class="mv">${ns.extensao}m</span></div>
+          <div class="mf"><span class="ml">Estações:</span><span class="mv">${ns.estacoes.length}</span></div></div>
+        <div><div class="mf"><span class="ml">Data:</span><span class="mv">${ns.data}</span></div>
+          <div class="mf"><span class="ml">Norma:</span><span class="mv">ABNT NBR 9649 / SANEPAR OSE</span></div></div>
+      </div>
+    </div>
+    <div class="sum">
+      <div class="sb"><div class="sv">${ns.extensao}m</div><div class="sl">Extensão</div></div>
+      <div class="sb"><div class="sv">${ns.rv.tot} m³</div><div class="sl">Vol. Escavação</div></div>
+      <div class="sb"><div class="sv" style="color:${ns.hidro.hrOk?'#111':'#dc2626'}">${ns.hidro.hrMin}m</div><div class="sl">HR mínimo</div></div>
+      <div class="sb"><div class="sv">${ns.hidro.pMax}m</div><div class="sl">Prof. Máxima</div></div>
+    </div>
+    <div class="norms">
+      <span class="np ${ns.hidro.hrOk?'nok':'nfail'}">${ns.hidro.hrOk?'✓':'✕'} HR≥0.90m</span>
+      <span class="np ${ns.hidro.ttOk?'nok':'nfail'}">${ns.hidro.ttOk?'✓':'✕'} σ≥1.0Pa</span>
+      <span class="np ${ns.hidro.vMinOk?'nok':'nfail'}">${ns.hidro.vMinOk?'✓':'✕'} V≥0.6m/s</span>
+      <span class="np ${ns.hidro.vMaxOk?'nok':'nfail'}">${ns.hidro.vMaxOk?'✓':'✕'} V≤5m/s</span>
+      <span class="np ${ns.hidro.iOk?'nok':'nfail'}">${ns.hidro.iOk?'✓':'✕'} I≥0.5‰</span>
+    </div>
+    <table>
+      <thead><tr><th>Poço</th><th>B(m)</th><th>CT</th><th>I(‰)</th><th>GI</th><th>G</th><th>DIE</th><th>GS</th><th>CR</th><th>PGI</th><th>HR</th><th>AR</th><th>0-1m</th><th>1-2m</th><th>2-3m</th><th>3-4m</th><th>&gt;4m</th><th>V.Tot</th><th>V(m/s)</th><th>σ(Pa)</th></tr></thead>
+      <tbody>${rows}</tbody>
+      <tr class="tot"><td colspan="12" style="text-align:right">TOTAIS:</td>
+        <td>${f3(ns.rv.v0)}</td><td>${f3(ns.rv.v1)}</td><td>${f3(ns.rv.v2)}</td><td>${f3(ns.rv.v3)}</td><td>${f3(ns.rv.v4)}</td>
+        <td>${f3(ns.rv.tot)} m³</td><td></td><td></td></tr>
+    </table>
+    <div class="pfirst"><div class="hdr"><h1>Perfil Longitudinal</h1></div><div style="margin-top:6px">${svg}</div></div>
+  </body></html>`);
+  win.document.close();setTimeout(()=>win.print(),600);
+}
+
+// ═══════════════════════════════════════════════════
+// DEMO / IMPORT
+// ═══════════════════════════════════════════════════
+function loadDemo(){
+  TRECHOS=[
+    {montante:'PV-01',jusante:'PV-02',extensao:52.3,dn:200,material:'PVC',cotaTerrenoMontante:756.84,cotaTerrenoJusante:755.92,cotaFundoMontante:754.89,cotaFundoJusante:753.56,profundidade:1.95,declividade:0.0255,nomeRua:'Rua das Acácias',coordX:0,coordY:0},
+    {montante:'PV-02',jusante:'PV-03',extensao:48.7,dn:200,material:'PVC',cotaTerrenoMontante:755.92,cotaTerrenoJusante:754.80,cotaFundoMontante:753.56,cotaFundoJusante:752.30,profundidade:2.50,declividade:0.0259,nomeRua:'Rua das Acácias',coordX:52.3,coordY:0},
+    {montante:'PV-03',jusante:'PV-04',extensao:38.2,dn:200,material:'PVC',cotaTerrenoMontante:754.80,cotaTerrenoJusante:754.10,cotaFundoMontante:752.30,cotaFundoJusante:751.60,profundidade:2.50,declividade:0.0183,nomeRua:'Rua das Acácias',coordX:101,coordY:0},
+  ];
+  dbSave();
+  renderEsgoto();
+  q('s-trechos').textContent=TRECHOS.length;
+  q('s-ext').textContent=TRECHOS.reduce((s,t)=>s+t.extensao,0).toFixed(1)+'m';
+  q('s-pvs').textContent=TRECHOS.length+1;
+  ilog('OK','Demo SANEPAR carregado: '+TRECHOS.length+' trechos · 139.2m · Rua das Acácias');
+  toast('Demo carregado: '+TRECHOS.length+' trechos','ok');
+}
+function renderEsgoto(){
+  q('esg-body').innerHTML=TRECHOS.map((t,i)=>{
+    const dnMm=t.dn>2?t.dn:t.dn*1000;
+    const decl=t.declividade*1000;
+    const die=getDIE(dnMm,t.material);
+    const hr=t.cotaTerrenoMontante-t.cotaFundoMontante-die;
+    const hy=hydro(dnMm/1000,decl,MAN[t.material]||.013,1.5);
+    const ok=hr>=.9&&decl>=.5;
+    return`<tr>
+      <td>${i+1}</td><td style="color:#60a5fa">${t.montante}</td><td style="color:#fbbf24">${t.jusante}</td>
+      <td>${t.extensao}</td><td>DN${dnMm}</td>
+      <td style="color:#22d3ee">${decl.toFixed(3)}</td>
+      <td>${t.cotaTerrenoMontante?.toFixed(3)||'—'}</td>
+      <td style="color:#60a5fa">${t.cotaFundoMontante?.toFixed(3)||'—'}</td>
+      <td>${t.profundidade?.toFixed(3)||'—'}</td>
+      <td style="${hr<.9?'color:#f87171':''}">${hr.toFixed(3)}</td>
+      <td>1.50</td><td>${hy.vel.toFixed(3)}</td>
+      <td><span class="badge ${ok?'b-green':'b-orange'}">${ok?'OK':'ALT'}</span></td>
+    </tr>`}).join('');
+}
+function handleFile(e){const f=e.target.files[0];if(f)readFile(f)}
+function handleDrop(e){e.preventDefault();const f=e.dataTransfer.files[0];if(f){document.getElementById('drop-zone').style.borderColor='#222';readFile(f)}}
+function readFile(f){
+  ilog('INFO','Lendo: '+f.name+' ('+Math.round(f.size/1024)+'KB)');
+  q('iprog').style.display='';q('ipct').textContent='0';q('ibar').style.width='0%';
+  const r=new FileReader();
+  r.onload=ev=>{
+    const txt=ev.target.result;
+    if(f.name.endsWith('.csv')||f.name.endsWith('.txt')){parseCSV(txt,f.name)}
+    else if(f.name.endsWith('.dxf')){parseDXF(txt,f.name)}
+    else{ilog('WARN','Formato não suportado: '+f.name)}
+  };
+  r.readAsText(f);
+}
+function parseCSV(txt,name){
+  ilog('INFO','Parseando CSV...');
+  const lines=txt.split(/?
+/).filter(l=>l.trim());
+  const header=lines[0].split(/[;,	]/);
+  ilog('INFO','Headers: '+header.slice(0,8).join(', '));
+  let count=0;
+  for(let i=1;i<lines.length;i++){
+    const c=lines[i].split(/[;,	]/);
+    if(c.length<4)continue;
+    TRECHOS.push({montante:c[0]||'PV-'+i,jusante:c[1]||'PV-'+(i+1),extensao:parseFloat(c[2])||0,
+      dn:parseFloat(c[3])||150,material:c[4]||'PVC',cotaTerrenoMontante:parseFloat(c[5])||0,
+      cotaTerrenoJusante:parseFloat(c[6])||0,cotaFundoMontante:parseFloat(c[7])||0,
+      cotaFundoJusante:parseFloat(c[8])||0,profundidade:parseFloat(c[9])||0,
+      declividade:parseFloat(c[10])||0,nomeRua:c[11]||'',coordX:0,coordY:0});
+    count++;const pct=Math.round(i/lines.length*100);q('ipct').textContent=pct;q('ibar').style.width=pct+'%';
+  }
+  dbSave();renderEsgoto();
+  ilog('OK',count+' trechos importados de '+name);toast(count+' trechos importados','ok');
+  q('iprog').style.display='none';
+}
+function parseDXF(txt,name){
+  ilog('INFO','Parseando DXF (scan XDATA ProSaneamento)...');
+  // Simplified DXF parser - look for LWPOLYLINE with PH_DATTUB xdata
+  const lines=txt.split(/?
+/);let pvCount=0,tuboCount=0;
+  ilog('INFO',name+': '+lines.length+' linhas');
+  // Try to extract basic geometry
+  let inPoly=false,verts=[],curLayer='';
+  for(let i=0;i<lines.length;i++){
+    const l=lines[i].trim();
+    if(l==='0'&&lines[i+1]?.trim()==='LWPOLYLINE'){inPoly=true;verts=[];curLayer='';i++}
+    else if(inPoly){
+      const code=parseInt(l);
+      if(l==='0'&&lines[i+1]?.trim()!=='VERTEX'){
+        if(verts.length>=2){tuboCount++;
+          const ext=verts.reduce((s,_,j)=>j>0?s+Math.hypot(verts[j].x-verts[j-1].x,verts[j].y-verts[j-1].y):s,0);
+          TRECHOS.push({montante:'PT-'+tuboCount+'A',jusante:'PT-'+tuboCount+'B',extensao:Math.round(ext*100)/100,
+            dn:150,material:'PVC',cotaTerrenoMontante:0,cotaTerrenoJusante:0,
+            cotaFundoMontante:0,cotaFundoJusante:0,profundidade:0,declividade:0,
+            nomeRua:curLayer,coordX:verts[0]?.x||0,coordY:verts[0]?.y||0});}
+        inPoly=false;
+      }
+      if(code===8&&lines[i+1])curLayer=lines[i+1].trim();
+      if(code===10&&lines[i+1])verts.push({x:parseFloat(lines[i+1]),y:0});
+      if(code===20&&verts.length>0)verts[verts.length-1].y=parseFloat(lines[i+1]||'0');
+    }
+  }
+  dbSave();renderEsgoto();
+  ilog('OK','DXF: '+tuboCount+' tubos encontrados (geometria)');
+  ilog('WARN','Cotas XDATA: abra o DXF com ProSaneamento para obter CT/GI');
+  toast(tuboCount+' trechos do DXF','ok');q('iprog').style.display='none';
+}
+
+// ═══════════════════════════════════════════════════
+// HIDRÁULICA
+// ═══════════════════════════════════════════════════
+function calcH(){
+  const n=+q('hn').value||.013,dn=+q('hdn').value||200,i=+q('hi').value||.008,Q=+q('hq').value||0;
+  const D=dn/1000,decl=i*1000,h=hydro(D,decl,n,Q);
+  const A=Math.PI*D*D/4,P=Math.PI*D,Rh=A/P;
+  const vP=(1/n)*A*Math.pow(Rh,2/3)*Math.pow(i,.5);
+  const qP=vP*A*1000;
+  const vOk=h.vel>=.6&&h.vel<=5,ydOk=h.yd<=75,ttOk=h.tt>=1;
+  q('h-res').innerHTML=`<div class="card-t">Resultado Manning</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:9px;color:var(--mu);margin-bottom:10px">
+      <div>Q plena: <b style="color:#60a5fa">${f3(qP)} L/s</b></div>
+      <div>V plena: <b style="color:#60a5fa">${vP.toFixed(4)} m/s</b></div>
+      <div>Raio hid.: <b>${Rh.toFixed(4)} m</b></div>
+      <div>Área plena: <b>${A.toFixed(6)} m²</b></div>
+    </div>
+    ${Q>0?`<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:9px;color:var(--mu)">
+      <div>Y/D: <b style="color:${!ydOk?'#f87171':'#34d399'}">${f2(h.yd)}%</b></div>
+      <div>Velocidade: <b style="color:${!vOk?'#f87171':'#34d399'}">${h.vel.toFixed(4)} m/s</b></div>
+      <div>Tensão trativa: <b style="color:${!ttOk?'#f87171':'#34d399'}">${f2(h.tt)} Pa</b></div>
+      <div>Q/Q plena: <b>${f2(Q/qP*100)}%</b></div>
+    </div>
+    <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap">
+      <span class="badge ${vOk?'b-green':'b-red'}">${vOk?'✓':'✕'} V ${h.vel.toFixed(2)} m/s</span>
+      <span class="badge ${ydOk?'b-green':'b-orange'}">${ydOk?'✓':'✕'} Y/D ${f2(h.yd)}%</span>
+      <span class="badge ${ttOk?'b-green':'b-red'}">${ttOk?'✓':'✕'} σ ${f2(h.tt)} Pa</span>
+    </div>`:'<div style="font-size:8px;color:var(--mu)">Informe a vazão para verificação NBR 9649</div>'}`;
+}
+
+// ═══════════════════════════════════════════════════
+// CRONOGRAMA / GANTT
+// ═══════════════════════════════════════════════════
+function initGantt(){
+  const tasks=[
+    {n:'Terraplanagem',s:0,d:25,c:'#1d6fce'},{n:'Escavação PV-01 a PV-05',s:10,d:35,c:'#0891b2'},
+    {n:'Assentamento DN200',s:20,d:45,c:'#059669'},{n:'Ligações prediais',s:40,d:30,c:'#d97706'},
+    {n:'Backfill / reaterro',s:55,d:25,c:'#7c3aed'},{n:'Pavimentação',s:70,d:40,c:'#dc2626'},
+    {n:'PVs e tampões',s:60,d:20,c:'#0891b2'},{n:'Comissionamento',s:95,d:15,c:'#059669'},
+  ];
+  const total=130;
+  q('gantt-cont').innerHTML='<div class="card-t">Gantt · CPM</div>'+
+    tasks.map(t=>`<div style="display:flex;align-items:center;height:28px;border-bottom:1px solid #181818">
+      <div style="width:200px;flex-shrink:0;font-size:8px;padding:0 8px;color:#ccc;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${t.n}</div>
+      <div style="flex:1;position:relative;background:#0a0a0a;height:100%">
+        <div style="position:absolute;top:4px;left:${(t.s/total)*100}%;width:${(t.d/total)*100}%;height:20px;background:${t.c};display:flex;align-items:center;justify-content:center;font-size:7px;color:#fff;padding:0 4px">${t.d}d</div>
+      </div>
+    </div>`).join('');
+}
+
+// ═══════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════
+function processProject(){
+  if(!TRECHOS.length){loadDemo();return}
+  renderEsgoto();toast('Processado','ok');
+}
+dbRefresh();nsRenderList();
+setTimeout(()=>q('slog').innerHTML+=`<div class="ll"><span class="lt">${new Date().toTimeString().slice(0,8)}</span><span class="lo">[OK] DB: ${OS.length} OS · ${TRECHOS.length} trechos · ${dbSize()}KB</span></div>`,200);
+</script>
+</body>
+</html>

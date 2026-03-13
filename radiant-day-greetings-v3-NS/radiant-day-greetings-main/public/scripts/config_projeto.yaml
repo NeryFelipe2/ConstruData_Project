@@ -1,0 +1,82 @@
+# ══════════════════════════════════════════════════════════════════════════════
+# CONFIGURAÇÃO DO PROJETO — Sistema Engenharia SABESP v6.0
+# ══════════════════════════════════════════════════════════════════════════════
+
+projeto:
+  nome: "SABESP — Rede de Esgoto Sanitário — Santos/SP"
+  contrato: "CT-XXXX/2025"
+  cidade: "Santos"
+  estado: "SP"
+  data_inicio: "2025-03-01"
+  data_fim: "2026-06-30"
+  engenheiro: "Felipe Nery"
+  construtora: "SABESP"
+  versao: "6.0"
+
+# ── ENTRADAS ──────────────────────────────────────────────────────────────────
+entradas:
+  # Formatos suportados: .csv, .xlsx, .xls, .dxf, .dwg, .xml (LandXML), .ifc, .shp
+  arquivo_rede: "dados_rede.csv"
+  arquivo_coordenadas: ""    # Opcional: Coordenadas.csv (X;Y;NOME_PV)
+  encoding_csv: "utf-8"      # utf-8, latin-1, cp1252
+  epsg: 31983                 # SIRGAS 2000 / UTM zone 23S
+
+# ── PARÂMETROS DE VALA ────────────────────────────────────────────────────────
+vala:
+  largura_minima: 0.80       # m — NBR 9649 Tab.1
+  folga_lateral: 0.15        # m — NBR 9649 §5.3.4
+  talude: 0.0                # 0 = vertical (solo firme)
+  lastro_areia: 0.10         # m — NBR 9649 §5.4.1
+  envoltorio_areia: 0.30     # m — NBR 9649 §5.4.2
+  fator_empolamento: 1.30    # DNIT
+
+# ── PAVIMENTAÇÃO ──────────────────────────────────────────────────────────────
+pavimentacao:
+  perc_asfalto: 0.55
+  perc_passeio: 0.30
+  perc_terra: 0.15
+
+# ── PRODUTIVIDADES ────────────────────────────────────────────────────────────
+produtividades:
+  escavacao_m3_dia: 80.0
+  assentamento_m_dia: 80.0
+  revestimento_m2_dia: 150.0
+
+# ── CUSTOS UNITÁRIOS (R$) ────────────────────────────────────────────────────
+custos_unitarios:
+  escavacao_m3: 50.00
+  lastro_m3: 95.00
+  envoltorio_m3: 95.00
+  reaterro_m3: 35.00
+  assentamento_m: 206.00
+  pavimentacao_asfalto_m2: 85.00
+  pavimentacao_passeio_m2: 45.00
+
+# ── BDI ───────────────────────────────────────────────────────────────────────
+bdi:
+  percentual: 25.0            # %
+
+# ── HIDRÁULICA ────────────────────────────────────────────────────────────────
+hidraulica:
+  coef_manning: 0.013         # PVC corrugado
+  v_min_ms: 0.60              # m/s — NBR 9649
+  tau_min_pa: 1.0             # Pa — tensão trativa
+  decl_min: 0.005             # m/m
+  liq_max_frac: 0.80          # fração do DN
+
+# ── VALIDAÇÃO ─────────────────────────────────────────────────────────────────
+validacao:
+  prof_min_m: 0.60
+  prof_max_m: 6.0
+  decl_max: 0.10
+  dn_min_mm: 100
+
+# ── SAÍDAS ────────────────────────────────────────────────────────────────────
+saidas:
+  pasta_saida: "saida"
+  pasta_logs: "logs"
+  gerar_shp: true
+  gerar_html: true
+  cor_tema: "#1B3A6B"
+  cor_alerta: "#D94F00"
+  cor_ok: "#00695C"

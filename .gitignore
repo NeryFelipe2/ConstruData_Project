@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+env/
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Vite / build output
+dist/
+.vite/
+
+# Logs
+*.log
+logs/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temp / backups
+*.bak
+*.tmp
+_tmp_*
+temp_*
+
+# Archives
+*.zip
+
+# Large binary files
+*.pyc
+Codex
+
+# VSCode
+.vscode/
+
+# Output temporário
+output_os_test/
+.claude/

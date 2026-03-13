@@ -1,0 +1,27 @@
+/* อออออออออออออออออออออออออออออออออออออออออออออออออออออออออออ  
+    CONSTRUDATA v16 - TEMA CONSTRUPLAN BRUTALISTA  
+อออออออออออออออออออออออออออออออออออออออออออออออออออออออออออ */  
+  
+:root {  
+  --bg: #040608;  
+  --bg2: #080c10;  
+  --sf: #0d1520;  
+  --sf2: #112030;  
+  --bd: #182840;  
+  --bd2: #1e3555;  
+  --tx: #d4e4f7;  
+  --tx2: #6e8fae;  
+  --tx3: #2a4060;  
+  --green: #00e87a;  
+  --green2: #00b85f;  
+  --blue: #3daeff;  
+  --yellow: #f5c842;  
+  --red: #e8394a;  
+  --mono: 'Space Mono', monospace;  
+  --sans: 'Sora', sans-serif;  
+}  
+  
+body {  
+  background: var(--bg);  
+  font-family: var(--sans);  
+}  

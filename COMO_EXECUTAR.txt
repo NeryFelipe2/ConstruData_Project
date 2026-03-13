@@ -1,0 +1,27 @@
+COMO RODAR O CONSTRUDATA v16  
+====================================  
+  
+OPCAO 1 - RECOMENDADA:  
+  - Duplo clique em RODAR_CONSTRUDATA_V16.bat  
+  - Este arquivo inicia o backend E abre o navegador automaticamente  
+  
+OPCAO 2 - ALTERNATIVA:  
+  - Duplo clique em ABRIR_CONSTRUDATA_COMPLETO.bat  
+  
+O QUE VAI ACONTECER:  
+  1. O backend Python sera iniciado na porta 5180  
+  2. O ConstruData v16 COMPLETO.html abrira no navegador  
+  3. O sistema estara pronto para uso!  
+  
+ARQUIVOS PRINCIPAIS:  
+  - ConstruData_v16_COMPLETO.html (20k linhas - sistema completo)  
+  - backend/main.py (API Python)  
+  
+FUNCIONALIDADES DISPONIVEIS:  
+  - Importacao DXF/CSV  
+  - HidroNetwork v1 (Notas de Servico)  
+  - Ligacoes Prediais (LPs)  
+  - RDO Hub  
+  - Exportacao CSV/GeoJSON/Excel  
+  - Calculos hidraulicos NBR 9649  
+  - Volumes SANEPAR 

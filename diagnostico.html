@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Diagnóstico ConstruData</title>
+    <style>
+        body { font-family: monospace; padding: 20px; background: #1a1a2e; color: #eee; }
+        .ok { color: #4ade80; }
+        .err { color: #f87171; }
+        .warn { color: #fbbf24; }
+        .info { color: #60a5fa; }
+        pre { background: #16213e; padding: 15px; border-radius: 8px; overflow-x: auto; }
+    </style>
+</head>
+<body>
+    <h1>Diagnóstico ConstruData v16</h1>
+    <div id="results"></div>
+    
+    <script>
+        const results = document.getElementById('results');
+        const log = (msg, type = 'info') => {
+            const div = document.createElement('div');
+            div.className = type;
+            div.textContent = msg;
+            results.appendChild(div);
+            console.log(`[${type}] ${msg}`);
+        };
+        
+        async function runDiagnostics() {
+            log('Iniciando diagnóstico...', 'info');
+            
+            // Check API
+            const API = 'http://127.0.0.1:5001/api';
+            
+            log('1. Verificando backend em ' + API + '/...', 'info');
+            try {
+                const r = await fetch(API + '/', { method: 'OPTIONS' });
+                log('   Backend respondendo: OK', 'ok');
+            } catch (e) {
+                log('   ERRO: Backend não acessível - ' + e.message, 'err');
+                log('   Verifique se o backend Python está rodando na porta 5001', 'warn');
+            }
+            
+            log('2. Testando upload...', 'info');
+            
+            // Create a small test file
+            const testContent = '0\nSECTION\n2\nHEADER\n0\nENDSEC\n0\nEOF\n';
+            const blob = new Blob([testContent], { type: 'application/dxf' });
+            const file = new File([blob], 'test.dxf', { type: 'application/dxf' });
+            
+            const fd = new FormData();
+            fd.append('file', file);
+            
+            try {
+                const uploadResponse = await fetch(API + '/upload', {
+                    method: 'POST',
+                    body: fd
+                });
+                const data = await uploadResponse.json();
+                log('   Upload status: ' + uploadResponse.status, uploadResponse.ok ? 'ok' : 'err');
+                log('   Resposta: ' + JSON.stringify(data).slice(0, 200), 'info');
+            } catch (e) {
+                log('   ERRO no upload: ' + e.message, 'err');
+            }
+            
+            log('3. Verificando configuração do browser...', 'info');
+            log('   Protocol: ' + location.protocol, 'info');
+            log('   Host: ' + location.host, 'info');
+            log('   Porta UI: ' + location.port, 'info');
+            
+            log('4. Recomendação:', 'warn');
+            log('   Se hubo erro, verifique:', 'warn');
+            log('   - Backend Python rodando? (janela do terminal)', 'warn');
+            log('   - Porta 5001 está livre?', 'warn');
+            log('   - Abra http://127.0.0.1:5001/api/upload manualmente', 'warn');
+        }
+        
+        runDiagnostics();
+    </script>
+</body>
+</html>
