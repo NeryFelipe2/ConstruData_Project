@@ -1311,8 +1311,12 @@
       </div>
       <div>
         <label class="text-xs text-[#64748b] block mb-1">Anon Key</label>
-        <!-- Task 6: substitua SUPABASE_KEY pelo valor real -->
         <input class="inp w-full text-sm" id="sb-key" type="password" placeholder="SUPABASE_KEY">
+      </div>
+      <div>
+        <label class="text-xs text-[#64748b] block mb-1">API Backend URL <span class="text-[#475569]">(opcional)</span></label>
+        <input class="inp w-full text-sm" id="api-base-url" placeholder="https://construdata-api.up.railway.app">
+        <p class="text-[10px] text-[#475569] mt-1">Deixe em branco para usar cálculos offline (client-side).</p>
       </div>
     </div>
     <div class="flex gap-2 mt-4">
@@ -1391,6 +1395,11 @@ const SINAPI=[
 const SUPABASE_URL = "https://vblfdikfobsirwpdnybw.supabase.co";   // ← substitua aqui
 const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZibGZkaWtmb2JzaXJ3cGRueWJ3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzMzNzAwODIsImV4cCI6MjA4ODk0NjA4Mn0.GOx3HoMh3P2Zzxz8BxNsfQBfXwsNZNQsdVc3nJaqRy4";   // ← substitua aqui
 
+// Backend FastAPI — altere para a URL do Railway/Render após o deploy
+// Ex: "https://construdata-api.up.railway.app"
+// Deixe vazio ("") para usar apenas cálculos client-side (modo offline)
+const API_BASE = localStorage.getItem("construdata_api_base") || "";
+
 let sbClient = null;
 
 // Project selection state
@@ -1459,10 +1468,14 @@ function updateDbStatus(ok) {
 }
 
 function saveDbConfig() {
-  const url = document.getElementById("sb-url").value.trim();
-  const key = document.getElementById("sb-key").value.trim();
+  const url  = document.getElementById("sb-url").value.trim();
+  const key  = document.getElementById("sb-key").value.trim();
+  const api  = document.getElementById("api-base-url").value.trim().replace(/\/$/, "");
   if (!url || !key) { notify("Preencha URL e Key", "warn"); return; }
   localStorage.setItem("sb_config", JSON.stringify({ url, key }));
+  if (api) localStorage.setItem("construdata_api_base", api);
+  else localStorage.removeItem("construdata_api_base");
+  window.API_BASE = api;
   sbClient = initSupabase(url, key);
   closeDbModal();
   notify("Configuração salva. Testando conexão...", "info");
@@ -1473,6 +1486,8 @@ function openDbModal() {
   const cfg = JSON.parse(localStorage.getItem("sb_config") || "{}");
   document.getElementById("sb-url").value = cfg.url || SUPABASE_URL || "";
   document.getElementById("sb-key").value = cfg.key || SUPABASE_KEY || "";
+  const apiEl = document.getElementById("api-base-url");
+  if (apiEl) apiEl.value = localStorage.getItem("construdata_api_base") || "";
   document.getElementById("db-modal").classList.remove("hidden");
 }
 function closeDbModal() {
