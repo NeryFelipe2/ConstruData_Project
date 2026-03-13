@@ -466,13 +466,28 @@
     </div>
     <!-- Charts row -->
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-      <div class="card p-4"><h3 class="text-xs text-[#64748b] mb-3 uppercase tracking-wide">Urgência por Núcleo — Top 20</h3><canvas id="ch-urgencia" height="260"></canvas></div>
-      <div class="card p-4"><h3 class="text-xs text-[#64748b] mb-3 uppercase tracking-wide">Distribuição de Urgência</h3><canvas id="ch-dist" height="260"></canvas></div>
+      <div class="card p-4">
+        <h3 class="text-xs text-[#64748b] mb-3 uppercase tracking-wide">Urgência por Núcleo — Top 20</h3>
+        <div style="position:relative;height:240px"><canvas id="ch-urgencia"></canvas></div>
+      </div>
+      <div class="card p-4">
+        <h3 class="text-xs text-[#64748b] mb-3 uppercase tracking-wide">Distribuição de Urgência</h3>
+        <div style="position:relative;height:240px"><canvas id="ch-dist"></canvas></div>
+      </div>
     </div>
     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-      <div class="card p-4"><h3 class="text-xs text-[#64748b] mb-3 uppercase tracking-wide">Top 8 — Custo (R$M)</h3><canvas id="ch-custo" height="220"></canvas></div>
-      <div class="card p-4"><h3 class="text-xs text-[#64748b] mb-3 uppercase tracking-wide">Top 8 — Eficiência</h3><canvas id="ch-efic" height="220"></canvas></div>
-      <div class="card p-4"><h3 class="text-xs text-[#64748b] mb-3 uppercase tracking-wide">Curva S — Desembolso</h3><canvas id="ch-curvas" height="220"></canvas></div>
+      <div class="card p-4">
+        <h3 class="text-xs text-[#64748b] mb-3 uppercase tracking-wide">Top 8 — Custo (R$M)</h3>
+        <div style="position:relative;height:200px"><canvas id="ch-custo"></canvas></div>
+      </div>
+      <div class="card p-4">
+        <h3 class="text-xs text-[#64748b] mb-3 uppercase tracking-wide">Top 8 — Eficiência (lig/R$k)</h3>
+        <div style="position:relative;height:200px"><canvas id="ch-efic"></canvas></div>
+      </div>
+      <div class="card p-4">
+        <h3 class="text-xs text-[#64748b] mb-3 uppercase tracking-wide">Curva S — Desembolso</h3>
+        <div style="position:relative;height:200px"><canvas id="ch-curvas"></canvas></div>
+      </div>
     </div>
   </section>
 
@@ -1263,56 +1278,266 @@
 
   <!-- ════════ SECTION: pro_sane ════════ -->
   <section id="section-prosane" class="section">
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
-      <div class="card p-4 flex flex-col items-center text-center">
-        <div class="w-16 h-16 rounded-xl mb-3 flex items-center justify-center text-3xl" style="background:#1e3a5f">🔧</div>
-        <h3 class="font-bold text-sm mb-1">pro_sane</h3>
-        <p class="text-xs text-[#64748b] mb-3">Biblioteca AutoCAD / Civil 3D para saneamento. Scripts LISP compilados, menus CUI/CUIX e DWGs padrão SABESP.</p>
-        <div class="space-y-2 w-full text-xs">
-          <div class="flex justify-between border-b border-[#1e2d45] py-1"><span class="text-[#64748b]">Scripts FAS</span><span class="font-bold">18</span></div>
-          <div class="flex justify-between border-b border-[#1e2d45] py-1"><span class="text-[#64748b]">Menus CUI</span><span class="font-bold">6</span></div>
-          <div class="flex justify-between border-b border-[#1e2d45] py-1"><span class="text-[#64748b]">DWGs Padrão</span><span class="font-bold">8</span></div>
-          <div class="flex justify-between py-1"><span class="text-[#64748b]">Planilhas</span><span class="font-bold">4</span></div>
+    <!-- Header -->
+    <div class="flex items-center gap-3 mb-4 p-4 rounded-xl" style="background:linear-gradient(135deg,#0B1426 0%,#1e3a5f 100%);border:1px solid #1e2d45">
+      <div class="w-12 h-12 rounded-xl flex items-center justify-center text-2xl flex-shrink-0" style="background:#0F172A">🔧</div>
+      <div class="flex-1">
+        <h2 class="font-bold text-sm">pro_sane — Plataforma CAD/Saneamento</h2>
+        <p class="text-xs text-[#64748b]">Guia completo: importar arquivos no CAD · Gerar Notas de Serviço · Dimensionamento hidráulico · Biblioteca de scripts</p>
+      </div>
+      <div class="hidden md:flex gap-4 text-center text-xs">
+        <div><div class="font-bold text-[#3b82f6]">18</div><div class="text-[#64748b]">Scripts FAS</div></div>
+        <div><div class="font-bold text-[#22c55e]">6</div><div class="text-[#64748b]">Menus CUI</div></div>
+        <div><div class="font-bold text-[#f59e0b]">8</div><div class="text-[#64748b]">DWGs Padrão</div></div>
+      </div>
+    </div>
+
+    <!-- Sub-tabs -->
+    <div class="sub-tabs mb-4">
+      <div class="sub-tab active" onclick="psTab('biblioteca',this)"><i class="fa-solid fa-book mr-1"></i>Biblioteca</div>
+      <div class="sub-tab" onclick="psTab('importar',this)"><i class="fa-solid fa-file-import mr-1"></i>Importar no CAD</div>
+      <div class="sub-tab" onclick="psTab('gerarns',this)"><i class="fa-solid fa-file-contract mr-1"></i>Gerar NS</div>
+      <div class="sub-tab" onclick="psTab('dimcad',this)"><i class="fa-solid fa-calculator mr-1"></i>Dimensionamento</div>
+    </div>
+
+    <!-- TAB: Biblioteca -->
+    <div id="ps-panel-biblioteca" class="sub-panel active">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+        <div class="card p-4 md:col-span-2">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-xs text-[#64748b] uppercase tracking-wide">Scripts FAS — Comandos LISP</h3>
+            <input class="inp text-xs w-36" id="fas-filter" placeholder="Filtrar..." oninput="filterFAS(this.value)">
+          </div>
+          <div class="overflow-x-auto max-h-64 overflow-y-auto">
+            <table class="tbl text-xs"><thead><tr>
+              <th>Arquivo</th><th>Comando</th><th>Descrição</th><th class="text-center">Info</th>
+            </tr></thead>
+            <tbody id="fas-tbody"></tbody></table>
+          </div>
+        </div>
+        <div class="card p-4">
+          <h3 class="text-xs text-[#64748b] uppercase tracking-wide mb-3">Menus CUI/CUIX</h3>
+          <div class="space-y-2" id="cui-grid"></div>
         </div>
       </div>
-      <div class="card p-4 md:col-span-2">
+      <div class="card p-4">
         <div class="flex items-center justify-between mb-3">
-          <h3 class="text-xs text-[#64748b] uppercase tracking-wide">Scripts FAS — Comandos LISP</h3>
-          <input class="inp text-xs w-36" id="fas-filter" placeholder="Filtrar..." oninput="filterFAS(this.value)">
+          <h3 class="text-xs text-[#64748b] uppercase tracking-wide">Catálogo de Tubos, Caixas e PVs</h3>
+          <div class="flex gap-2">
+            <select class="inp text-xs w-32" id="dat-filter-mat" onchange="filterDAT()">
+              <option value="">Todos Materiais</option>
+              <option>PVC</option><option>PEAD</option><option>Concreto</option><option>Cerâmica</option><option>FoFo</option>
+            </select>
+            <select class="inp text-xs w-28" id="dat-filter-tipo" onchange="filterDAT()">
+              <option value="">Todos Tipos</option>
+              <option>Tubo</option><option>Caixa</option><option>PV</option><option>Conexão</option>
+            </select>
+          </div>
         </div>
-        <div class="overflow-x-auto max-h-72 overflow-y-auto">
+        <div class="overflow-x-auto max-h-56 overflow-y-auto">
           <table class="tbl text-xs"><thead><tr>
-            <th>Arquivo</th><th>Comando</th><th>Descrição</th><th class="text-center">Ação</th>
+            <th>Item</th><th>Material</th><th>Tipo</th><th class="text-right">DN (mm)</th>
+            <th>Norma</th><th class="text-right">Preço Ref (R$)</th>
           </tr></thead>
-          <tbody id="fas-tbody"></tbody></table>
+          <tbody id="dat-tbody"></tbody></table>
         </div>
       </div>
     </div>
-    <div class="card p-4 mb-4">
-      <div class="flex items-center justify-between mb-3">
-        <h3 class="text-xs text-[#64748b] uppercase tracking-wide">Tabela de Tubos e Caixas</h3>
-        <div class="flex gap-2">
-          <select class="inp text-xs w-32" id="dat-filter-mat" onchange="filterDAT()">
-            <option value="">Todos Materiais</option>
-            <option>PVC</option><option>PEAD</option><option>Concreto</option><option>Cerâmica</option><option>FoFo</option>
-          </select>
-          <select class="inp text-xs w-28" id="dat-filter-tipo" onchange="filterDAT()">
-            <option value="">Todos Tipos</option>
-            <option>Tubo</option><option>Caixa</option><option>PV</option><option>Conexão</option>
-          </select>
+
+    <!-- TAB: Importar no CAD -->
+    <div id="ps-panel-importar" class="sub-panel">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="space-y-3">
+          <div class="card p-4">
+            <h3 class="font-semibold text-sm mb-3 text-[#3b82f6]"><i class="fa-solid fa-1 mr-2"></i>Carregar Menu pro_sane no AutoCAD</h3>
+            <ol class="space-y-2 text-xs text-[#94a3b8]">
+              <li class="flex gap-2"><span class="text-[#3b82f6] font-bold flex-shrink-0">1.</span>Abra o AutoCAD/Civil 3D e acesse <code class="text-[#22c55e]">CUI</code> (Customize User Interface)</li>
+              <li class="flex gap-2"><span class="text-[#3b82f6] font-bold flex-shrink-0">2.</span>Em "Customization Files", clique em <code class="text-[#22c55e]">Transfer</code> → <code class="text-[#22c55e]">Open</code></li>
+              <li class="flex gap-2"><span class="text-[#3b82f6] font-bold flex-shrink-0">3.</span>Selecione o arquivo <code class="text-[#22c55e]">pro_sanei.CUIX</code> da pasta pro_sane</li>
+              <li class="flex gap-2"><span class="text-[#3b82f6] font-bold flex-shrink-0">4.</span>Arraste o menu "pro_sane" para "Workspace Contents" → OK</li>
+            </ol>
+          </div>
+          <div class="card p-4">
+            <h3 class="font-semibold text-sm mb-3 text-[#22c55e]"><i class="fa-solid fa-2 mr-2"></i>Carregar Scripts FAS via APPLOAD</h3>
+            <ol class="space-y-2 text-xs text-[#94a3b8]">
+              <li class="flex gap-2"><span class="text-[#22c55e] font-bold flex-shrink-0">1.</span>No prompt do AutoCAD, digite <code class="text-[#f59e0b]">APPLOAD</code> ↵</li>
+              <li class="flex gap-2"><span class="text-[#22c55e] font-bold flex-shrink-0">2.</span>Navegue até a pasta <code class="text-[#f59e0b]">pro_sane/</code> e selecione os arquivos <code class="text-[#f59e0b]">.fas</code></li>
+              <li class="flex gap-2"><span class="text-[#22c55e] font-bold flex-shrink-0">3.</span>Clique em <code class="text-[#f59e0b]">Load</code> → Add to Startup Suite para carregar automaticamente</li>
+              <li class="flex gap-2"><span class="text-[#22c55e] font-bold flex-shrink-0">4.</span>Digite o comando diretamente, ex: <code class="text-[#f59e0b]">INSERE_PV</code> ↵</li>
+            </ol>
+          </div>
+          <div class="card p-4">
+            <h3 class="font-semibold text-sm mb-3 text-[#f59e0b]"><i class="fa-solid fa-3 mr-2"></i>Importar DWG de Referência SABESP</h3>
+            <ol class="space-y-2 text-xs text-[#94a3b8]">
+              <li class="flex gap-2"><span class="text-[#f59e0b] font-bold flex-shrink-0">1.</span>Abra o DWG base: <code class="text-[#3b82f6]">SABESP_Base.dwg</code></li>
+              <li class="flex gap-2"><span class="text-[#f59e0b] font-bold flex-shrink-0">2.</span>Use <code class="text-[#3b82f6]">XREF</code> para referenciar o arquivo de levantamento topográfico</li>
+              <li class="flex gap-2"><span class="text-[#f59e0b] font-bold flex-shrink-0">3.</span>Layers padrão: <code class="text-[#3b82f6]">ES-COLETOR</code>, <code class="text-[#3b82f6]">ES-PV</code>, <code class="text-[#3b82f6]">AG-REDE</code>, <code class="text-[#3b82f6]">AG-RAMAL</code></li>
+              <li class="flex gap-2"><span class="text-[#f59e0b] font-bold flex-shrink-0">4.</span>Execute <code class="text-[#3b82f6]">CONFIGPH</code> para configurar os parâmetros do projeto</li>
+            </ol>
+          </div>
+        </div>
+        <div class="space-y-3">
+          <div class="card p-4">
+            <h3 class="font-semibold text-sm mb-3 text-[#a855f7]"><i class="fa-solid fa-4 mr-2"></i>Estrutura de Layers SABESP</h3>
+            <table class="tbl text-xs">
+              <thead><tr><th>Layer</th><th>Cor</th><th>Uso</th></tr></thead>
+              <tbody>
+                <tr><td class="font-mono text-[#3b82f6]">ES-COLETOR</td><td><span class="inline-block w-3 h-3 rounded-full bg-yellow-400 mr-1"></span>Amarelo</td><td>Rede coletora esgoto</td></tr>
+                <tr><td class="font-mono text-[#3b82f6]">ES-PV</td><td><span class="inline-block w-3 h-3 rounded-full bg-red-400 mr-1"></span>Vermelho</td><td>Poços de visita</td></tr>
+                <tr><td class="font-mono text-[#3b82f6]">ES-RAMAL</td><td><span class="inline-block w-3 h-3 rounded-full bg-orange-400 mr-1"></span>Laranja</td><td>Ramais prediais esgoto</td></tr>
+                <tr><td class="font-mono text-[#22c55e]">AG-REDE</td><td><span class="inline-block w-3 h-3 rounded-full bg-blue-400 mr-1"></span>Azul</td><td>Rede adutora/distribuidora</td></tr>
+                <tr><td class="font-mono text-[#22c55e]">AG-RAMAL</td><td><span class="inline-block w-3 h-3 rounded-full bg-cyan-400 mr-1"></span>Ciano</td><td>Ramais prediais água</td></tr>
+                <tr><td class="font-mono text-[#94a3b8]">TOPO</td><td><span class="inline-block w-3 h-3 rounded-full bg-gray-400 mr-1"></span>Cinza</td><td>Curvas de nível</td></tr>
+                <tr><td class="font-mono text-[#94a3b8]">LOTE</td><td><span class="inline-block w-3 h-3 rounded-full bg-white mr-1"></span>Branco</td><td>Divisas de lotes</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card p-4">
+            <h3 class="font-semibold text-sm mb-3"><i class="fa-solid fa-terminal mr-2 text-[#64748b]"></i>Comandos Rápidos pro_sane</h3>
+            <div class="space-y-1 font-mono text-xs">
+              <div class="flex justify-between p-1 rounded" style="background:var(--card2)">
+                <span class="text-[#f59e0b]">INSERE_PV</span><span class="text-[#64748b]">Insere PV com atributos</span>
+              </div>
+              <div class="flex justify-between p-1 rounded" style="background:var(--card2)">
+                <span class="text-[#f59e0b]">COTA_PV</span><span class="text-[#64748b]">Cota automática do PV</span>
+              </div>
+              <div class="flex justify-between p-1 rounded" style="background:var(--card2)">
+                <span class="text-[#f59e0b]">PERFIL_ES</span><span class="text-[#64748b]">Gera perfil longitudinal</span>
+              </div>
+              <div class="flex justify-between p-1 rounded" style="background:var(--card2)">
+                <span class="text-[#f59e0b]">LISTA_PV</span><span class="text-[#64748b]">Lista todos os PVs do DWG</span>
+              </div>
+              <div class="flex justify-between p-1 rounded" style="background:var(--card2)">
+                <span class="text-[#f59e0b]">NS_GERA</span><span class="text-[#64748b]">Gera NS a partir do trecho</span>
+              </div>
+              <div class="flex justify-between p-1 rounded" style="background:var(--card2)">
+                <span class="text-[#f59e0b]">DIM_TUBO</span><span class="text-[#64748b]">Dimensiona tubo selecionado</span>
+              </div>
+              <div class="flex justify-between p-1 rounded" style="background:var(--card2)">
+                <span class="text-[#f59e0b]">CONFIGPH</span><span class="text-[#64748b]">Configurar parâmetros globais</span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
-      <div class="overflow-x-auto max-h-64 overflow-y-auto">
-        <table class="tbl text-xs"><thead><tr>
-          <th>Item</th><th>Material</th><th>Tipo</th><th class="text-right">DN (mm)</th>
-          <th>Norma</th><th class="text-right">Preço Ref (R$)</th>
-        </tr></thead>
-        <tbody id="dat-tbody"></tbody></table>
+    </div>
+
+    <!-- TAB: Gerar NS -->
+    <div id="ps-panel-gerarns" class="sub-panel">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="card p-4">
+          <h3 class="text-xs text-[#64748b] uppercase tracking-wide mb-3"><i class="fa-solid fa-file-contract mr-1 text-[#22c55e]"></i>Nova Nota de Serviço — Wizard</h3>
+          <p class="text-xs text-[#475569] mb-3">Preencha os dados do trecho. A NS será registrada no banco e poderá ser impressa em PDF.</p>
+          <div class="space-y-2">
+            <div class="grid grid-cols-2 gap-2">
+              <div><label class="text-xs text-[#64748b] block mb-1">Nº NS</label>
+                <input class="inp w-full text-xs" id="ps-ns-num" placeholder="NS-001"></div>
+              <div><label class="text-xs text-[#64748b] block mb-1">Contrato</label>
+                <input class="inp w-full text-xs" id="ps-ns-contrato" placeholder="CT-2025/001"></div>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div><label class="text-xs text-[#64748b] block mb-1">PV Inicial</label>
+                <input class="inp w-full text-xs" id="ps-ns-pvi" placeholder="PV-01"></div>
+              <div><label class="text-xs text-[#64748b] block mb-1">PV Final</label>
+                <input class="inp w-full text-xs" id="ps-ns-pvf" placeholder="PV-02"></div>
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              <div><label class="text-xs text-[#64748b] block mb-1">Extensão (m)</label>
+                <input class="inp w-full text-xs" id="ps-ns-ext" type="number" placeholder="50" oninput="psNSCalc()"></div>
+              <div><label class="text-xs text-[#64748b] block mb-1">DN (mm)</label>
+                <input class="inp w-full text-xs" id="ps-ns-diam" type="number" value="200" oninput="psNSCalc()"></div>
+              <div><label class="text-xs text-[#64748b] block mb-1">Material</label>
+                <select class="inp w-full text-xs" id="ps-ns-mat" onchange="psNSCalc()">
+                  <option>PVC</option><option>PEAD</option><option>Concreto</option><option>FoFo</option>
+                </select></div>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div><label class="text-xs text-[#64748b] block mb-1">Declividade (%)</label>
+                <input class="inp w-full text-xs" id="ps-ns-dec" type="number" value="1.0" step="0.1" oninput="psNSCalc()"></div>
+              <div><label class="text-xs text-[#64748b] block mb-1">Status</label>
+                <select class="inp w-full text-xs" id="ps-ns-status">
+                  <option value="pendente">Pendente</option>
+                  <option value="em_execucao">Em Execução</option>
+                  <option value="concluido">Concluído</option>
+                </select></div>
+            </div>
+          </div>
+          <div class="flex gap-2 mt-3">
+            <button onclick="psNSSalvar()" class="btn btn-green flex-1 text-xs"><i class="fa-solid fa-floppy-disk mr-1"></i>Salvar NS</button>
+            <button onclick="psNSPDF()" class="btn btn-ghost text-xs"><i class="fa-solid fa-file-pdf text-red-400 mr-1"></i>PDF</button>
+            <button onclick="nav('ns')" class="btn btn-ghost text-xs"><i class="fa-solid fa-arrow-right mr-1"></i>Ver todas NS</button>
+          </div>
+        </div>
+        <div class="card p-4">
+          <h3 class="text-xs text-[#64748b] uppercase tracking-wide mb-3"><i class="fa-solid fa-chart-line mr-1"></i>Pré-visualização Hidráulica</h3>
+          <div id="ps-ns-preview" class="space-y-2 text-xs">
+            <p class="text-[#475569]">Preencha os dados para calcular automaticamente.</p>
+          </div>
+          <div class="mt-3 p-3 rounded-lg text-xs" style="background:var(--card2)">
+            <h4 class="text-[#64748b] uppercase tracking-wide text-[10px] mb-2">Fluxo de Trabalho CAD → NS</h4>
+            <div class="space-y-1 text-[#94a3b8]">
+              <div class="flex items-center gap-2"><span class="w-5 h-5 rounded-full bg-[#3b82f6] text-white text-[10px] flex items-center justify-center flex-shrink-0">1</span>No AutoCAD: execute <code class="text-[#f59e0b]">NS_GERA</code></div>
+              <div class="flex items-center gap-2"><span class="w-5 h-5 rounded-full bg-[#3b82f6] text-white text-[10px] flex items-center justify-center flex-shrink-0">2</span>Selecione o trecho de coletor</div>
+              <div class="flex items-center gap-2"><span class="w-5 h-5 rounded-full bg-[#3b82f6] text-white text-[10px] flex items-center justify-center flex-shrink-0">3</span>O script extrai PVs, cotas e extensão</div>
+              <div class="flex items-center gap-2"><span class="w-5 h-5 rounded-full bg-[#22c55e] text-white text-[10px] flex items-center justify-center flex-shrink-0">4</span>Confirme aqui e salve no banco de dados</div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
-    <div class="card p-4">
-      <h3 class="text-xs text-[#64748b] uppercase tracking-wide mb-3">Menus CUI/CUIX — AutoCAD / Civil 3D</h3>
-      <div class="grid grid-cols-2 md:grid-cols-3 gap-3" id="cui-grid"></div>
+
+    <!-- TAB: Dimensionamento -->
+    <div id="ps-panel-dimcad" class="sub-panel">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="card p-4">
+          <h3 class="text-xs text-[#64748b] uppercase tracking-wide mb-3"><i class="fa-solid fa-ruler mr-1 text-[#3b82f6]"></i>Dimensionamento Rápido — Coletor de Esgoto</h3>
+          <div class="space-y-2 text-xs">
+            <div class="grid grid-cols-2 gap-2">
+              <div><label class="text-xs text-[#64748b] block mb-1">Nº de Ligações</label>
+                <input class="inp w-full text-xs" id="dim-lig" type="number" value="50" oninput="psDimCalc()"></div>
+              <div><label class="text-xs text-[#64748b] block mb-1">Extensão (m)</label>
+                <input class="inp w-full text-xs" id="dim-ext" type="number" value="200" oninput="psDimCalc()"></div>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div><label class="text-xs text-[#64748b] block mb-1">Declividade (%)</label>
+                <input class="inp w-full text-xs" id="dim-dec" type="number" value="1.0" step="0.1" oninput="psDimCalc()"></div>
+              <div><label class="text-xs text-[#64748b] block mb-1">Contribuição (L/s.lig)</label>
+                <input class="inp w-full text-xs" id="dim-contrib" type="number" value="0.5" step="0.1" oninput="psDimCalc()"></div>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div><label class="text-xs text-[#64748b] block mb-1">Coef. Manning</label>
+                <select class="inp w-full text-xs" id="dim-n" onchange="psDimCalc()">
+                  <option value="0.011">0.011 — PVC</option>
+                  <option value="0.013" selected>0.013 — Concreto</option>
+                  <option value="0.015">0.015 — Cerâmica</option>
+                </select></div>
+              <div><label class="text-xs text-[#64748b] block mb-1">Lâmina máx (%D)</label>
+                <input class="inp w-full text-xs" id="dim-lam" type="number" value="75" oninput="psDimCalc()"></div>
+            </div>
+            <button onclick="psDimCalc()" class="btn btn-blue w-full text-xs mt-1"><i class="fa-solid fa-calculator mr-1"></i>Dimensionar</button>
+          </div>
+        </div>
+        <div class="card p-4">
+          <h3 class="text-xs text-[#64748b] uppercase tracking-wide mb-3"><i class="fa-solid fa-table mr-1"></i>Resultado — Diâmetro Recomendado</h3>
+          <div id="dim-result" class="text-xs text-[#475569]">Preencha os parâmetros à esquerda.</div>
+        </div>
+      </div>
+      <div class="card p-4 mt-4">
+        <h3 class="text-xs text-[#64748b] uppercase tracking-wide mb-3"><i class="fa-solid fa-table-cells mr-1"></i>Tabela de Dimensionamento — DNs Comerciais NBR 9649</h3>
+        <div class="overflow-x-auto">
+          <table class="tbl text-xs"><thead><tr>
+            <th>DN (mm)</th><th>Material</th><th>Dec. Mín (%)</th><th>Q máx lâm 75% (L/s)</th><th>V (m/s)</th><th>τ mín (Pa)</th><th>Norma</th>
+          </tr></thead><tbody>
+            <tr><td class="font-bold text-[#3b82f6]">150</td><td>PVC</td><td>0.50</td><td>11.2</td><td>0.77</td><td>1.00</td><td>NBR 9649</td></tr>
+            <tr><td class="font-bold text-[#3b82f6]">200</td><td>PVC</td><td>0.50</td><td>22.4</td><td>0.88</td><td>1.00</td><td>NBR 9649</td></tr>
+            <tr><td class="font-bold text-[#3b82f6]">250</td><td>PVC</td><td>0.40</td><td>39.1</td><td>0.94</td><td>1.00</td><td>NBR 9649</td></tr>
+            <tr><td class="font-bold text-[#3b82f6]">300</td><td>Concreto</td><td>0.35</td><td>61.8</td><td>0.96</td><td>1.00</td><td>NBR 9649</td></tr>
+            <tr><td class="font-bold text-[#3b82f6]">400</td><td>Concreto</td><td>0.25</td><td>122.0</td><td>1.05</td><td>1.00</td><td>NBR 9649</td></tr>
+            <tr><td class="font-bold text-[#3b82f6]">500</td><td>Concreto</td><td>0.20</td><td>210.0</td><td>1.12</td><td>1.00</td><td>NBR 9649</td></tr>
+            <tr><td class="font-bold text-[#f59e0b]">100</td><td>PVC/Cerâmica</td><td>1.00</td><td>4.8</td><td>0.65</td><td>1.00</td><td>NBR 8160 (ramal)</td></tr>
+          </tbody></table>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1905,6 +2130,12 @@ const chartOpts = (extra={}) => ({
 });
 
 function initDashboard() {
+  // Destrói charts existentes para evitar "Canvas already in use"
+  ['ch-urgencia','ch-dist','ch-custo','ch-efic','ch-curvas'].forEach(id => {
+    const existing = Chart.getChart(id);
+    if (existing) existing.destroy();
+  });
+
   const top20 = [...NUCLEOS].sort((a,b)=>b.lig_tot-a.lig_tot).slice(0,20);
   new Chart(document.getElementById("ch-urgencia"),{
     type:"bar",
@@ -4133,6 +4364,209 @@ function renderCUI() {
 }
 
 // ═══════════════════════════════════════════════════
+// v2.0 — pro_sane FUNÇÕES INTERATIVAS
+// ═══════════════════════════════════════════════════
+
+/** Troca sub-tab no painel pro_sane */
+function psTab(name, el) {
+  document.querySelectorAll('#section-prosane .sub-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('#section-prosane .sub-panel').forEach(p => p.classList.remove('active'));
+  if (el) el.classList.add('active');
+  const target = document.getElementById('ps-panel-' + name);
+  if (target) target.classList.add('active');
+}
+
+/** Manning parcialmente-cheio para preview da NS */
+function psNSCalc() {
+  const ext  = parseFloat(document.getElementById('ps-ns-ext')?.value)  || 0;
+  const diam = parseFloat(document.getElementById('ps-ns-diam')?.value) || 200;
+  const mat  = document.getElementById('ps-ns-mat')?.value || 'PVC';
+  const dec  = parseFloat(document.getElementById('ps-ns-dec')?.value)  || 1.0;
+  const prev = document.getElementById('ps-ns-preview');
+  if (!prev) return;
+  if (!ext || !diam || !dec) { prev.innerHTML = '<span class="text-[#64748b] text-xs">Preencha os campos para calcular</span>'; return; }
+
+  const n   = mat === 'PVC' ? 0.011 : 0.013;
+  const D   = diam / 1000;
+  const I   = dec / 100;
+  const lam = 0.75;
+  const th  = 2 * Math.acos(1 - 2 * lam);
+  const A   = ((th - Math.sin(th)) / 8) * D * D;
+  const P   = (th / 2) * D;
+  const Rh  = P > 0 ? A / P : 0;
+  const V   = I > 0 ? (1 / n) * Math.pow(Rh, 2/3) * Math.pow(I, 0.5) : 0;
+  const Q   = V * A * 1000;
+  const tau = 9810 * Rh * I;
+  const ok9649 = V >= 0.65 && V <= 5.0 && tau >= 1.0;
+
+  const pvs = Math.ceil(ext / 80) + 1;
+  const pvCls = 'text-xs font-mono px-2 py-0.5 rounded';
+  prev.innerHTML = `
+    <div class="grid grid-cols-2 gap-2 text-xs">
+      <div class="card p-2">
+        <p class="text-[#64748b] text-[10px] mb-1">HIDRÁULICA (lâmina 75%)</p>
+        <p>V = <b class="${V<0.65||V>5?'text-red-400':'text-[#22c55e]'}">${V.toFixed(2)} m/s</b></p>
+        <p>Q = <b>${Q.toFixed(2)} L/s</b></p>
+        <p>τ = <b class="${tau<1?'text-red-400':'text-[#22c55e]'}">${tau.toFixed(2)} Pa</b></p>
+        <span class="${ok9649?'text-[#22c55e]':'text-red-400'} font-bold text-[10px]">${ok9649?'✓ NBR 9649 OK':'✗ NBR 9649 NOK'}</span>
+      </div>
+      <div class="card p-2">
+        <p class="text-[#64748b] text-[10px] mb-1">LEVANTAMENTO</p>
+        <p>Extensão: <b>${ext} m</b></p>
+        <p>PVs estimados: <b>${pvs} unid</b></p>
+        <p>DN: <b>${diam} mm ${mat}</b></p>
+        <p>I: <b>${dec}%</b> (${(I*1000).toFixed(1)} ‰)</p>
+      </div>
+    </div>`;
+}
+
+/** Salva NS via Supabase (ou localStorage se offline) */
+async function psNSSalvar() {
+  const ns = document.getElementById('ps-ns-num')?.value?.trim();
+  const pvi = document.getElementById('ps-ns-pvi')?.value?.trim();
+  const pvf = document.getElementById('ps-ns-pvf')?.value?.trim();
+  const ext = parseFloat(document.getElementById('ps-ns-ext')?.value);
+  const diam = parseInt(document.getElementById('ps-ns-diam')?.value);
+  const mat = document.getElementById('ps-ns-mat')?.value;
+  const dec = parseFloat(document.getElementById('ps-ns-dec')?.value);
+  const status = document.getElementById('ps-ns-status')?.value || 'pendente';
+  if (!ns || !ext || !diam) { notify('Preencha NS número, extensão e DN', 'warn'); return; }
+  const pid = currentProject?.id;
+  const rec = { ns_numero:ns, pv_inicial:pvi||'', pv_final:pvf||'',
+    extensao_m:ext, diametro_mm:diam, material:mat, status,
+    geom_json:{ declividade_pct: dec } };
+  try {
+    if (pid) rec.project_id = pid;
+    if (!sbClient) throw new Error('DB não conectado');
+    const { error } = await sbClient.from('notas_servico').insert(rec);
+    if (error) throw error;
+    notify(`NS ${ns} salva no banco ✓`, 'success');
+  } catch(e) {
+    // fallback localStorage
+    const lsKey = 'ps_ns_local';
+    const arr = JSON.parse(localStorage.getItem(lsKey)||'[]');
+    arr.push({ ...rec, id: Date.now() });
+    localStorage.setItem(lsKey, JSON.stringify(arr));
+    notify(`NS ${ns} salva localmente (offline)`, 'info');
+  }
+}
+
+/** Abre janela de impressão com a NS formatada */
+function psNSPDF() {
+  const ns   = document.getElementById('ps-ns-num')?.value  || 'S/N';
+  const pvi  = document.getElementById('ps-ns-pvi')?.value  || '—';
+  const pvf  = document.getElementById('ps-ns-pvf')?.value  || '—';
+  const ext  = document.getElementById('ps-ns-ext')?.value  || '—';
+  const diam = document.getElementById('ps-ns-diam')?.value || '—';
+  const mat  = document.getElementById('ps-ns-mat')?.value  || '—';
+  const dec  = document.getElementById('ps-ns-dec')?.value  || '—';
+  const st   = document.getElementById('ps-ns-status')?.value || 'pendente';
+  const now  = new Date().toLocaleDateString('pt-BR');
+  const w = window.open('','_blank','width=700,height=600');
+  w.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8">
+  <title>NS ${ns}</title>
+  <style>
+    body{font-family:Arial,sans-serif;margin:40px;font-size:13px}
+    h1{font-size:18px;border-bottom:2px solid #000;padding-bottom:8px}
+    table{width:100%;border-collapse:collapse;margin-top:12px}
+    td,th{border:1px solid #999;padding:6px 10px}
+    th{background:#f0f0f0;font-weight:bold;text-align:left}
+    .badge{display:inline-block;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:bold}
+    .footer{margin-top:40px;font-size:11px;color:#555;border-top:1px solid #ddd;padding-top:8px}
+  </style></head><body>
+  <h1>NOTA DE SERVIÇO — ${ns}</h1>
+  <table>
+    <tr><th>Campo</th><th>Valor</th></tr>
+    <tr><td>NS Número</td><td><b>${ns}</b></td></tr>
+    <tr><td>PV Inicial</td><td>${pvi}</td></tr>
+    <tr><td>PV Final</td><td>${pvf}</td></tr>
+    <tr><td>Extensão</td><td>${ext} m</td></tr>
+    <tr><td>Diâmetro</td><td>DN ${diam} mm</td></tr>
+    <tr><td>Material</td><td>${mat}</td></tr>
+    <tr><td>Declividade</td><td>${dec}%</td></tr>
+    <tr><td>Status</td><td>${st.toUpperCase()}</td></tr>
+    <tr><td>Data emissão</td><td>${now}</td></tr>
+  </table>
+  <div class="footer">
+    ConstruData Platform v2.0 · Gerado em ${now} · conforme NBR 9649 / SABESP NTS 022
+  </div>
+  <script>window.onload=()=>window.print();<\/script>
+  </body></html>`);
+  w.document.close();
+}
+
+/** Dimensionamento automático de tubulação — encontra DN mínimo para Q dado */
+function psDimCalc() {
+  const lig    = parseFloat(document.getElementById('dim-lig')?.value)    || 50;
+  const ext    = parseFloat(document.getElementById('dim-ext')?.value)    || 200;
+  const dec    = parseFloat(document.getElementById('dim-dec')?.value)    || 1.0;
+  const contrib= parseFloat(document.getElementById('dim-contrib')?.value)|| 0.5;
+  const n_val  = parseFloat(document.getElementById('dim-n')?.value)      || 0.013;
+  const lam_pct= parseFloat(document.getElementById('dim-lam')?.value)    || 75;
+  const res    = document.getElementById('dim-result');
+  if (!res) return;
+
+  const Q_ls   = lig * contrib;              // L/s total
+  const Q_m3s  = Q_ls / 1000;               // m³/s
+  const I      = dec / 100;
+  const lam    = lam_pct / 100;
+
+  // testa diâmetros candidatos
+  const DNS = [100,150,200,250,300,350,400,500,600,700,800];
+  let chosen = null;
+  for (const dn of DNS) {
+    const D  = dn / 1000;
+    const th = 2 * Math.acos(1 - 2 * lam);
+    const A  = ((th - Math.sin(th)) / 8) * D * D;
+    const P  = (th / 2) * D;
+    const Rh = P > 0 ? A / P : 0;
+    const V  = I > 0 ? (1 / n_val) * Math.pow(Rh, 2/3) * Math.pow(I, 0.5) : 0;
+    const Qcap = V * A;           // m³/s capaz
+    const tau  = 9810 * Rh * I;
+    if (Qcap >= Q_m3s && V >= 0.65 && tau >= 1.0) {
+      chosen = { dn, V: V.toFixed(2), Qcap: (Qcap*1000).toFixed(2), tau: tau.toFixed(2),
+                 Afull: (A*10000).toFixed(1), ok: true };
+      break;
+    }
+  }
+
+  if (!chosen) {
+    res.innerHTML = `<div class="text-red-400 text-xs p-3">Nenhum DN padrão atende Q=${Q_ls.toFixed(1)} L/s com I=${dec}% — verifique os parâmetros.</div>`;
+    return;
+  }
+
+  const pvs = Math.ceil(ext / 80) + 1;
+  // custo estimado baseado em DAT_CATALOG
+  const datRow = DAT_CATALOG.find(d => d.dn >= chosen.dn && d.tipo === 'Tubo') || {};
+  const custoTubo = (datRow.preco || 65) * ext;
+  const custoPV   = 3078 * pvs;
+  const custoTotal = custoTubo + custoPV;
+
+  res.innerHTML = `
+    <div class="space-y-3">
+      <div class="card p-3" style="border-color:#22c55e55">
+        <p class="text-[#22c55e] font-bold text-sm mb-2">✓ DN Recomendado: ${chosen.dn} mm</p>
+        <div class="grid grid-cols-3 gap-2 text-xs">
+          <div><p class="text-[#64748b]">Vazão projeto</p><p class="font-bold">${Q_ls.toFixed(2)} L/s</p></div>
+          <div><p class="text-[#64748b]">Capacidade DN</p><p class="font-bold">${chosen.Qcap} L/s</p></div>
+          <div><p class="text-[#64748b]">Velocidade</p><p class="font-bold text-[#22c55e]">${chosen.V} m/s</p></div>
+          <div><p class="text-[#64748b]">Tens. trativa</p><p class="font-bold text-[#22c55e]">${chosen.tau} Pa</p></div>
+          <div><p class="text-[#64748b]">PVs estimados</p><p class="font-bold">${pvs} unid</p></div>
+          <div><p class="text-[#64748b]">NBR 9649</p><p class="font-bold text-[#22c55e]">✓ Atende</p></div>
+        </div>
+      </div>
+      <div class="card p-3">
+        <p class="text-xs text-[#64748b] mb-2 uppercase tracking-wide">Estimativa de Custo</p>
+        <div class="grid grid-cols-3 gap-2 text-xs">
+          <div><p class="text-[#64748b]">Tubulação</p><p class="font-bold">R$ ${custoTubo.toLocaleString('pt-BR',{minimumFractionDigits:0})}</p></div>
+          <div><p class="text-[#64748b]">Poços Visita</p><p class="font-bold">R$ ${custoPV.toLocaleString('pt-BR',{minimumFractionDigits:0})}</p></div>
+          <div><p class="text-[#64748b]">Total estimado</p><p class="font-bold text-[#f59e0b]">R$ ${custoTotal.toLocaleString('pt-BR',{minimumFractionDigits:0})}</p></div>
+        </div>
+      </div>
+    </div>`;
+}
+
+// ═══════════════════════════════════════════════════
 // v2.0 — NAV UPDATE (section titles)
 // ═══════════════════════════════════════════════════
 // ═══════════════════════════════════════════════════
@@ -4305,6 +4739,7 @@ function nav(name) {
   if (name === 'ns') { loadNS(); setTimeout(renderPerfilNS, 100); }
   if (name === 'rdo') { renderRDO(); document.getElementById('rdo-data').value = new Date().toISOString().slice(0,10); }
   if (name === 'lps') { lpsRender(); document.getElementById('lps-new-semana').value = getISOWeek(new Date()); }
+  if (name === 'prosane') { psNSCalc(); psDimCalc(); }
 }
 
 window.addEventListener("DOMContentLoaded", () => {
