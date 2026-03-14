@@ -4,6 +4,7 @@
 // ============================================================================
 
 import { RawImport, RawTrecho, RawNucleo } from '@/types/core';
+import * as XLSXModule from 'xlsx';
 
 /** Detecta formato por extensão ou conteúdo */
 export function detectarFormato(nome: string, conteudo?: ArrayBuffer): string {
@@ -117,11 +118,7 @@ export function parseXLSX(workbook: any, arquivo: string): RawImport {
 }
 
 function sheetToArray(sheet: any): Record<string, string>[] {
-  // SheetJS XLSX.utils.sheet_to_json
-  if (typeof XLSX !== 'undefined') {
-    return (XLSX as any).utils.sheet_to_json(sheet, { defval: '' });
-  }
-  return [];
+  return XLSXModule.utils.sheet_to_json(sheet, { defval: '' });
 }
 
 // ── Parser GeoJSON ───────────────────────────────────────────────────────
@@ -226,8 +223,6 @@ export function parseDXF(texto: string, arquivo: string): RawImport {
 
 // ── Dispatcher universal ─────────────────────────────────────────────────
 
-declare var XLSX: any; // SheetJS global (loaded via CDN)
-
 export function parseUniversal(
   conteudo: string | ArrayBuffer,
   nomeArquivo: string
@@ -238,21 +233,22 @@ export function parseUniversal(
     case 'csv':
       return parseCSV(conteudo as string, nomeArquivo);
 
-    case 'xlsx':
-      if (typeof XLSX !== 'undefined') {
-        const wb = XLSX.read(conteudo, { type: 'array' });
-        return parseXLSX(wb, nomeArquivo);
-      }
-      throw new Error('SheetJS (XLSX) não carregado');
+    case 'xlsx': {
+      const wb = XLSXModule.read(conteudo, { type: 'array' });
+      return parseXLSX(wb, nomeArquivo);
+    }
 
-    case 'geojson':
-      const json = typeof conteudo === 'string' ? JSON.parse(conteudo) : JSON.parse(new TextDecoder().decode(conteudo as ArrayBuffer));
+    case 'geojson': {
+      const json = typeof conteudo === 'string'
+        ? JSON.parse(conteudo)
+        : JSON.parse(new TextDecoder().decode(conteudo as ArrayBuffer));
       return parseGeoJSON(json, nomeArquivo);
+    }
 
     case 'dxf':
       return parseDXF(conteudo as string, nomeArquivo);
 
     default:
-      throw new Error(`Formato não suportado: ${formato} (${nomeArquivo})`);
+      throw new Error(`Formato nao suportado: ${formato} (${nomeArquivo}). Use DXF, CSV, XLSX ou GeoJSON.`);
   }
 }

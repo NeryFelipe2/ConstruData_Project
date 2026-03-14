@@ -136,14 +136,21 @@ function PageUpload() {
     setResult("");
     try {
       const ext = file.name.split(".").pop()?.toLowerCase() || "";
-      if (ext === "csv") {
+      const formatosTexto = ["csv", "tsv", "dxf", "geojson", "json"];
+      const formatosBinario = ["xlsx", "xls"];
+
+      if (formatosTexto.includes(ext)) {
         const text = await file.text();
         importarArquivo(text, file.name);
-      } else if (ext === "xlsx" || ext === "xls") {
+      } else if (formatosBinario.includes(ext)) {
         const buf = await file.arrayBuffer();
         importarArquivo(buf, file.name);
+      } else if (ext === "shp" || ext === "gpkg") {
+        setResult(`Formato .${ext}: use QGIS para converter para GeoJSON primeiro.`);
+        setLoading(false);
+        return;
       } else {
-        setResult(`Formato .${ext} nao suportado. Use CSV ou XLSX.`);
+        setResult(`Formato .${ext} nao reconhecido. Formatos aceitos: DXF, CSV, XLSX, GeoJSON.`);
         setLoading(false);
         return;
       }
@@ -164,12 +171,12 @@ function PageUpload() {
           onDragOver={(e) => { e.preventDefault(); setDrag(true); }}
           onDragLeave={() => setDrag(false)}
           onDrop={(e) => { e.preventDefault(); setDrag(false); if (e.dataTransfer.files[0]) handle(e.dataTransfer.files[0]); }}
-          onClick={() => { const inp = document.createElement("input"); inp.type = "file"; inp.accept = ".csv,.xlsx,.xls"; inp.onchange = () => { if (inp.files?.[0]) handle(inp.files[0]); }; inp.click(); }}
+          onClick={() => { const inp = document.createElement("input"); inp.type = "file"; inp.accept = ".dxf,.csv,.tsv,.xlsx,.xls,.geojson,.json,.shp,.gpkg"; inp.onchange = () => { if (inp.files?.[0]) handle(inp.files[0]); }; inp.click(); }}
         >
           {loading ? <Spinner /> : null}
-          <div style={{ fontSize: 15, marginBottom: 8 }}>Arraste CSV / XLSX aqui ou clique</div>
+          <div style={{ fontSize: 15, marginBottom: 8 }}>Arraste o arquivo aqui ou clique para selecionar</div>
           <div style={{ fontSize: 12, color: "#4b5563" }}>
-            Formatos: CSV (trechos ou nucleos), Excel (SABESP)
+            DXF (Civil 3D) | CSV/TSV | Excel (XLSX) | GeoJSON
           </div>
         </div>
         {result && (
@@ -198,10 +205,25 @@ function PageUpload() {
       )}
 
       <div style={css.card}>
-        <h3 style={css.h3}>Exemplo CSV</h3>
+        <h3 style={css.h3}>Formatos aceitos</h3>
+        <div style={{ fontSize: 13, color: "#9ca3af", lineHeight: 2 }}>
+          <div><span style={{ color: "#818cf8", fontWeight: 600 }}>DXF</span> — Arquivo AutoCAD Civil 3D com PVs, trechos, cotas (TEXT/MTEXT com "PV")</div>
+          <div><span style={{ color: "#818cf8", fontWeight: 600 }}>CSV</span> — Tabela de trechos (MONTANTE, JUSANTE, EXT, DN, CT, GI...) ou nucleos (TAG, LIG_AGUA, LIG_ESGOTO)</div>
+          <div><span style={{ color: "#818cf8", fontWeight: 600 }}>XLSX</span> — Planilha SABESP com abas DETALHAMENTO, TRECHOS ou TODOS_NUCLEOS</div>
+          <div><span style={{ color: "#818cf8", fontWeight: 600 }}>GeoJSON</span> — Features com propriedades TAG/AGUA_REGULARIZAR (nucleos QGIS) ou montante/jusante (trechos)</div>
+        </div>
+      </div>
+      <div style={css.card}>
+        <h3 style={css.h3}>Exemplo CSV (trechos)</h3>
         <pre style={css.pre}>{`MONTANTE,JUSANTE,EXT.(M),DN(MM),MATERIAL,PROF INI,PROF FIM,CT MONT.,CT JUS.,GI MONT.,GI JUS.,PAVIMENTO,AREA
 PV-001,PV-002,45.5,200,PVC,1.50,1.80,100.00,99.50,98.50,97.70,CIMENTADO,Centro
 PV-002,PV-003,32.0,200,PVC,1.80,2.10,99.50,99.00,97.70,96.90,ASFALTO,Centro`}</pre>
+      </div>
+      <div style={css.card}>
+        <h3 style={css.h3}>Exemplo CSV (nucleos)</h3>
+        <pre style={css.pre}>{`TAG,NOME,SETOR,LIG_AGUA,LIG_ESG,DOMIC,MUNICIPIO
+N-SA-001,Vila Mathias,Santos,120,95,200,SANTOS
+N-SA-002,Gonzaga,Santos,85,70,150,SANTOS`}</pre>
       </div>
     </div>
   );
