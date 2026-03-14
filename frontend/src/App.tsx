@@ -20,6 +20,9 @@ import {
   type LogEntry,
   type ObraDados,
 } from "./api";
+import { useProjectStore } from "@/store";
+import { RawImport } from "@/types/core";
+import { parseCSV, parseUniversal } from "@/lib/parsers/universalParser";
 
 // ── Estilos inline (sem dependência de CSS externo) ─────────────────────────
 
@@ -268,17 +271,43 @@ function PageUpload({ onTrechos }: { onTrechos: (t: Trecho[]) => void }) {
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<string>("");
   const [drag, setDrag] = useState(false);
+  const importarArquivo = useProjectStore((s) => s.importarArquivo);
+  const storeResumo = useProjectStore((s) => s.resumo);
+  const storeErros = useProjectStore((s) => s.erros);
+  const etapaPipeline = useProjectStore((s) => s.etapaPipeline);
 
   const handle = useCallback(
     async (file: File) => {
       setLoading(true);
       setResult("");
+      const ext = file.name.split(".").pop()?.toLowerCase() || "";
+
+      // CSV/XLSX: parse local (client-side pipeline)
+      if (ext === "csv" || ext === "xlsx" || ext === "xls") {
+        try {
+          if (ext === "csv") {
+            const text = await file.text();
+            importarArquivo(text, file.name);
+          } else {
+            const buf = await file.arrayBuffer();
+            importarArquivo(buf, file.name);
+          }
+          setResult(`Pipeline local: arquivo ${file.name} processado client-side`);
+        } catch (e: any) {
+          setResult(`Erro parser local: ${e.message}`);
+        } finally {
+          setLoading(false);
+        }
+        return;
+      }
+
+      // DXF: envia ao backend (parser XDATA + ACIS superior)
       try {
         const r = await apiUpload(file);
         if (r.ok && Array.isArray(r.trechos) && r.trechos.length > 0) {
           onTrechos(r.trechos);
           setResult(
-            `✅ ${r.fonte}: ${r.tubos} trechos importados${
+            `${r.fonte}: ${r.tubos} trechos importados${
               typeof r.extensao_total === "number"
                 ? ` | ${r.extensao_total} m`
                 : ""
@@ -286,18 +315,18 @@ function PageUpload({ onTrechos }: { onTrechos: (t: Trecho[]) => void }) {
           );
         } else if (r.ok) {
           setResult(
-            `❌ ${r.fonte || "DXF"} não gerou trechos importáveis. Verifique o desenho ou use o parser genérico.`,
+            `${r.fonte || "DXF"} nao gerou trechos importaveis.`,
           );
         } else {
-          setResult(`❌ Erro: ${(r as any).erro}`);
+          setResult(`Erro: ${(r as any).erro}`);
         }
       } catch (e: any) {
-        setResult(`❌ ${e.message}`);
+        setResult(`${e.message}`);
       } finally {
         setLoading(false);
       }
     },
-    [onTrechos],
+    [onTrechos, importarArquivo],
   );
 
   return (
@@ -1345,10 +1374,16 @@ const TABS = [
 
 const TABS_V16 = [
   { id: "upload", label: "Upload" },
+  { id: "dashboard", label: "Dashboard" },
   { id: "trechos", label: "Trechos" },
   { id: "hidro", label: "Hidraulica" },
   { id: "quant", label: "Quantitativos" },
+  { id: "orcamento", label: "Orcamento" },
   { id: "cronograma", label: "Cronograma" },
+  { id: "materiais", label: "Materiais" },
+  { id: "medicao", label: "Medicao" },
+  { id: "lps", label: "LPS" },
+  { id: "nucleos", label: "Nucleos" },
   { id: "os", label: "OS" },
   { id: "bdi", label: "BDI" },
   { id: "validar", label: "Validar" },
@@ -1399,11 +1434,41 @@ export default function App() {
     });
   }, []);
 
+  // Bridge: alimenta o Zustand store quando trechos chegam do backend
+  const importarRaw = useProjectStore((s) => s.importarRaw);
+  const storeTrechos = useProjectStore((s) => s.trechos);
+  const storeResumo = useProjectStore((s) => s.resumo);
+
   const handleTrechos = useCallback((t: Trecho[]) => {
     setTrechos(t);
     apiSaveTrechos(t).catch(() => {});
+
+    // Alimentar o pipeline client-side com os dados do backend
+    const raw: RawImport = {
+      trechos: t.map((tr) => ({
+        pvInicio: tr.montante || "",
+        pvFim: tr.jusante || "",
+        comprimento_m: tr.extensao || 0,
+        dn_mm: tr.dn || 200,
+        material: (tr as any).material || "PVC",
+        profInicio_m: (tr as any).profundidade || 1.75,
+        profFim_m: (tr as any).profundidade || 1.75,
+        cotaTerrenoInicio: (tr as any).cotaTerrenoMontante || 0,
+        cotaTerrenoFim: (tr as any).cotaTerrenoJusante || 0,
+        cotaFundoInicio: (tr as any).cotaFundoMontante || 0,
+        cotaFundoFim: (tr as any).cotaFundoJusante || 0,
+        tipoPavimento: (tr as any).tipoPavimento || "CIMENTADO",
+        nomeRua: (tr as any).nomeRua || "",
+        coordX_inicio: (tr as any).coordX || 0,
+        coordY_inicio: (tr as any).coordY || 0,
+      })),
+      nucleos: [],
+      formato: "backend",
+      arquivo: "upload",
+    };
+    importarRaw(raw);
     setTab("trechos");
-  }, []);
+  }, [importarRaw]);
 
   return (
     <div style={css.app}>
@@ -1477,10 +1542,16 @@ export default function App() {
         )}
 
         {tab === "upload" && <PageUpload onTrechos={handleTrechos} />}
+        {tab === "dashboard" && <PageDashboard />}
         {tab === "trechos" && <PageTrechos trechos={trechos} />}
         {tab === "hidro" && <PageHidraulica />}
         {tab === "quant" && <PageQuant trechos={trechos} />}
+        {tab === "orcamento" && <PageOrcamento />}
         {tab === "cronograma" && <PageCronograma trechos={trechos} />}
+        {tab === "materiais" && <PageMateriais />}
+        {tab === "medicao" && <PageMedicao />}
+        {tab === "lps" && <PageLPS />}
+        {tab === "nucleos" && <PageNucleos />}
         {tab === "os" && <PageOSV16 />}
         {tab === "bdi" && <PageBDI />}
         {tab === "validar" && <PageValidar trechos={trechos} />}
@@ -1489,6 +1560,304 @@ export default function App() {
         {tab === "exportar" && <PageExportar trechos={trechos} />}
         {tab === "logs" && <PageLogs />}
       </main>
+    </div>
+  );
+}
+
+// ── Novas Páginas (Zustand store) ────────────────────────────────────────────
+
+function PageDashboard() {
+  const resumo = useProjectStore((s) => s.resumo);
+  const trechos = useProjectStore((s) => s.trechos);
+  const heatmap = useProjectStore((s) => s.heatmap);
+  const etapa = useProjectStore((s) => s.etapaPipeline);
+
+  if (!resumo) {
+    return (
+      <div>
+        <h2 style={css.h2}>Dashboard</h2>
+        <div style={css.card}>
+          <div style={{ color: "#6b7280", fontSize: 14 }}>
+            Importe um arquivo para ver o dashboard com KPIs calculados automaticamente pelo pipeline.
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  const okCount = trechos.filter((t) => t.okGeral).length;
+  const falhaCount = trechos.length - okCount;
+
+  return (
+    <div>
+      <h2 style={css.h2}>Dashboard {etapa && <span style={{ fontSize: 11, color: "#6b7280" }}>({etapa})</span>}</h2>
+      <div style={{ ...css.row, marginBottom: 20 }}>
+        <Stat label="Trechos" value={resumo.totalTrechos} />
+        <Stat label="Extensao" value={resumo.extensaoTotal_m.toLocaleString("pt-BR")} unit="m" />
+        <Stat label="Custo Total" value={`R$ ${resumo.custoTotal.toLocaleString("pt-BR", { maximumFractionDigits: 0 })}`} />
+        <Stat label="Equipes" value={resumo.numEquipes} />
+        <Stat label="Semanas" value={resumo.totalSemanas} />
+      </div>
+
+      <div style={css.grid2}>
+        <div style={css.card}>
+          <h3 style={css.h3}>Hidraulica</h3>
+          <div style={{ fontSize: 13 }}>
+            <span style={css.ok}>{okCount} OK</span> /{" "}
+            <span style={css.err}>{falhaCount} falha</span> de {trechos.length} trechos
+          </div>
+        </div>
+        <div style={css.card}>
+          <h3 style={css.h3}>Heatmap Urgencia</h3>
+          {heatmap.map((h) => (
+            <div key={h.nivel} style={{ display: "flex", justifyContent: "space-between", fontSize: 12, marginBottom: 4 }}>
+              <span style={css.tag(h.nivel === "Critico" ? "#D50000" : h.nivel === "Alto" ? "#FF6D00" : h.nivel === "Medio" ? "#FFD600" : h.nivel === "Baixo" ? "#00C853" : "#AAAAAA")}>
+                {h.nivel}
+              </span>
+              <span>{h.nucleos} nucleos | {h.ligacoes} lig</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function PageOrcamento() {
+  const trechos = useProjectStore((s) => s.trechos);
+  const resumo = useProjectStore((s) => s.resumo);
+
+  if (!trechos.length) {
+    return <div><h2 style={css.h2}>Orcamento SINAPI + BDI</h2><div style={css.card}><div style={{ color: "#6b7280" }}>Importe dados primeiro.</div></div></div>;
+  }
+
+  const custoTotal = trechos.reduce((s, t) => s + t.totalComBDI, 0);
+
+  return (
+    <div>
+      <h2 style={css.h2}>Orcamento SINAPI + BDI</h2>
+      <div style={{ ...css.row, marginBottom: 16 }}>
+        <Stat label="Custo Total c/ BDI" value={`R$ ${custoTotal.toLocaleString("pt-BR", { maximumFractionDigits: 0 })}`} />
+        <Stat label="Custo/metro" value={`R$ ${(custoTotal / (resumo?.extensaoTotal_m || 1)).toFixed(2)}`} />
+      </div>
+      <div style={css.card}>
+        <div style={{ overflowX: "auto" }}>
+          <table style={css.table}>
+            <thead>
+              <tr>
+                <th style={css.th}>Trecho</th>
+                <th style={css.th}>Ext (m)</th>
+                <th style={css.th}>Tubo</th>
+                <th style={css.th}>Escavacao</th>
+                <th style={css.th}>PV</th>
+                <th style={css.th}>Pavim</th>
+                <th style={css.th}>Subtotal</th>
+                <th style={css.th}>BDI</th>
+                <th style={css.th}>Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              {trechos.slice(0, 50).map((t) => (
+                <tr key={t.id}>
+                  <td style={css.td}>{t.pvInicio}-{t.pvFim}</td>
+                  <td style={css.td}>{t.comprimento_m}</td>
+                  <td style={css.td}>{t.custoTubo.toFixed(0)}</td>
+                  <td style={css.td}>{t.custoEscavacao.toFixed(0)}</td>
+                  <td style={css.td}>{t.custoPV.toFixed(0)}</td>
+                  <td style={css.td}>{t.custoPavimentacao.toFixed(0)}</td>
+                  <td style={css.td}>{t.subtotalSemBDI.toFixed(0)}</td>
+                  <td style={css.td}>{t.valorBDI.toFixed(0)}</td>
+                  <td style={{ ...css.td, fontWeight: 600 }}>{t.totalComBDI.toFixed(0)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function PageMateriais() {
+  const materiais = useProjectStore((s) => s.materiais);
+
+  if (!materiais.length) {
+    return <div><h2 style={css.h2}>Materiais</h2><div style={css.card}><div style={{ color: "#6b7280" }}>Importe dados primeiro.</div></div></div>;
+  }
+
+  const total = materiais.reduce((s, m) => s + m.totalComBDI, 0);
+
+  return (
+    <div>
+      <h2 style={css.h2}>Lista de Materiais</h2>
+      <Stat label="Total Materiais c/ BDI" value={`R$ ${total.toLocaleString("pt-BR", { maximumFractionDigits: 0 })}`} />
+      <div style={{ ...css.card, marginTop: 16 }}>
+        <table style={css.table}>
+          <thead>
+            <tr>
+              <th style={css.th}>Codigo</th>
+              <th style={css.th}>Descricao</th>
+              <th style={css.th}>Un</th>
+              <th style={css.th}>Qtd</th>
+              <th style={css.th}>Unit (R$)</th>
+              <th style={css.th}>Total c/ BDI</th>
+            </tr>
+          </thead>
+          <tbody>
+            {materiais.map((m) => (
+              <tr key={m.codigo}>
+                <td style={css.td}>{m.codigo}</td>
+                <td style={css.td}>{m.descricao}</td>
+                <td style={css.td}>{m.unidade}</td>
+                <td style={css.td}>{m.qtdTotal.toLocaleString("pt-BR")}</td>
+                <td style={css.td}>{m.custoUnit.toFixed(2)}</td>
+                <td style={{ ...css.td, fontWeight: 600 }}>{m.totalComBDI.toLocaleString("pt-BR", { maximumFractionDigits: 0 })}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}
+
+function PageMedicao() {
+  const trechos = useProjectStore((s) => s.trechos);
+  const medicaoContratual = useProjectStore((s) => s.medicaoContratual);
+
+  if (!trechos.length) {
+    return <div><h2 style={css.h2}>Medicao Mensal</h2><div style={css.card}><div style={{ color: "#6b7280" }}>Importe dados primeiro.</div></div></div>;
+  }
+
+  return (
+    <div>
+      <h2 style={css.h2}>Medicao Contratual</h2>
+      <div style={css.card}>
+        <table style={css.table}>
+          <thead>
+            <tr>
+              <th style={css.th}>Item</th>
+              <th style={css.th}>Descricao</th>
+              <th style={css.th}>Un</th>
+              <th style={css.th}>Qtd Total</th>
+              <th style={css.th}>Preco Unit</th>
+              <th style={css.th}>Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            {medicaoContratual.map((mc) => (
+              <tr key={mc.item}>
+                <td style={css.td}>{mc.item}</td>
+                <td style={css.td}>{mc.descricao}</td>
+                <td style={css.td}>{mc.unidade}</td>
+                <td style={css.td}>{mc.qtdTotal.toLocaleString("pt-BR")}</td>
+                <td style={css.td}>{mc.precoUnit.toFixed(2)}</td>
+                <td style={{ ...css.td, fontWeight: 600 }}>{mc.totalItem.toLocaleString("pt-BR", { maximumFractionDigits: 0 })}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}
+
+function PageLPS() {
+  const lps = useProjectStore((s) => s.lps);
+  const semanas = useProjectStore((s) => s.semanas);
+
+  if (!lps.length) {
+    return <div><h2 style={css.h2}>LPS (Planejado x Executado)</h2><div style={css.card}><div style={{ color: "#6b7280" }}>Importe dados primeiro.</div></div></div>;
+  }
+
+  // PPC por semana
+  const porSemana = new Map<string, { plan: number; exec: number }>();
+  for (const e of lps) {
+    const curr = porSemana.get(e.semana) || { plan: 0, exec: 0 };
+    curr.plan += e.metroPlanejado;
+    curr.exec += e.metroExecutado;
+    porSemana.set(e.semana, curr);
+  }
+
+  return (
+    <div>
+      <h2 style={css.h2}>LPS - Last Planner System</h2>
+      <div style={css.card}>
+        <table style={css.table}>
+          <thead>
+            <tr>
+              <th style={css.th}>Semana</th>
+              <th style={css.th}>Planejado (m)</th>
+              <th style={css.th}>Executado (m)</th>
+              <th style={css.th}>PPC (%)</th>
+            </tr>
+          </thead>
+          <tbody>
+            {Array.from(porSemana.entries()).map(([sem, v]) => (
+              <tr key={sem}>
+                <td style={css.td}>{sem}</td>
+                <td style={css.td}>{v.plan.toFixed(1)}</td>
+                <td style={css.td}>{v.exec.toFixed(1)}</td>
+                <td style={{ ...css.td, color: v.plan > 0 ? (v.exec / v.plan >= 0.8 ? "#22c55e" : "#f87171") : "#6b7280" }}>
+                  {v.plan > 0 ? ((v.exec / v.plan) * 100).toFixed(0) : "—"}%
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}
+
+function PageNucleos() {
+  const nucleos = useProjectStore((s) => s.nucleos);
+  const heatmap = useProjectStore((s) => s.heatmap);
+
+  if (!nucleos.length) {
+    return <div><h2 style={css.h2}>Nucleos</h2><div style={css.card}><div style={{ color: "#6b7280" }}>Importe dados com nucleos para visualizar.</div></div></div>;
+  }
+
+  return (
+    <div>
+      <h2 style={css.h2}>Nucleos ({nucleos.length})</h2>
+      <div style={{ ...css.row, marginBottom: 16 }}>
+        {heatmap.map((h) => (
+          <Stat key={h.nivel} label={h.nivel} value={`${h.nucleos} nucleos`} unit={`R$ ${(h.custo / 1e6).toFixed(1)}M`} />
+        ))}
+      </div>
+      <div style={css.card}>
+        <div style={{ overflowX: "auto" }}>
+          <table style={css.table}>
+            <thead>
+              <tr>
+                <th style={css.th}>TAG</th>
+                <th style={css.th}>Nome</th>
+                <th style={css.th}>Lig</th>
+                <th style={css.th}>Ext (m)</th>
+                <th style={css.th}>Custo</th>
+                <th style={css.th}>Dias</th>
+                <th style={css.th}>Urgencia</th>
+              </tr>
+            </thead>
+            <tbody>
+              {nucleos.slice(0, 50).map((n) => (
+                <tr key={n.tag}>
+                  <td style={css.td}>{n.tag}</td>
+                  <td style={css.td}>{n.nome}</td>
+                  <td style={css.td}>{n.ligTotal}</td>
+                  <td style={css.td}>{n.extTotal_m.toLocaleString("pt-BR")}</td>
+                  <td style={css.td}>R$ {n.custoTotal.toLocaleString("pt-BR", { maximumFractionDigits: 0 })}</td>
+                  <td style={css.td}>{n.diasNecessarios.toFixed(0)}</td>
+                  <td style={css.td}>
+                    <span style={css.tag(n.corHeatmap)}>{n.urgencia}</span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
     </div>
   );
 }
