@@ -314,66 +314,235 @@ def calc_ose(data: dict) -> dict:
 
 # ══════════════════════════════════════════════════════════════════════════════
 # MÓDULO 5 — PARSER DXF (ProSaneamento PH_DATTUB + PH_DATIDN)
+#            + INSERT+ATTRIB fallback (importador_dwg_dxf_v5.py)
+#            + Validação ABNT NBR 9649 + CSV import
 # ══════════════════════════════════════════════════════════════════════════════
+
+# DNs válidos NBR 9649 / NBR 12207
+DN_VALIDOS_NBR = [100, 150, 200, 250, 300, 350, 400, 500, 600, 800, 1000, 1200, 1400, 1600]
+
+def _vfloat(v, d=0.0):
+    """Converte valor para float tratando vírgula como decimal."""
+    try:    return float(str(v).replace(',', '.').strip())
+    except: return d
+
+def _vint(v, d=200):
+    """Converte valor para int tratando vírgula."""
+    try:    return int(float(str(v).replace(',', '.').strip()))
+    except: return d
+
+def _dn_abnt(dn_raw):
+    """Arredonda DN para o valor ABNT mais próximo. Aceita metros ou mm."""
+    dn_f = _vfloat(dn_raw, 200)
+    # Se valor < 10, está em metros → converter para mm
+    if 0 < dn_f < 10:
+        dn_f = dn_f * 1000
+    dn = int(round(dn_f))
+    if dn in DN_VALIDOS_NBR:
+        return dn
+    return min(DN_VALIDOS_NBR, key=lambda d: abs(d - dn))
+
+def _detectar_material(mat_str, layer=""):
+    """Detecta material a partir de string ou layer."""
+    s = (mat_str or "").upper()
+    lu = (layer or "").upper()
+    if "PEAD" in s or "HDPE" in s or "PEAD" in lu: return "PEAD"
+    if "CONC" in s or "CONC" in lu: return "Concreto"
+    if "CER" in s or "CER" in lu: return "Cerâmica"
+    if "FOFO" in s or "FERRO" in s: return "Ferro Fundido"
+    return "PVC"
+
+# Mapeamento flexível de colunas (INSERT+ATTRIB tags e CSV headers)
+MAPA_COLUNAS = {
+    # ProSaneamento PT
+    "MONTANTE": "montante", "JUSANTE": "jusante",
+    "EXTENSAO": "extensao", "COMP": "extensao", "COMPRIMENTO": "extensao",
+    "DIAMETRO": "dn", "DN": "dn", "DIÂMETRO": "dn",
+    "DECLIV": "declividade", "DECLIVIDADE": "declividade", "SLOPE": "declividade",
+    "COTATERRM": "cotaTerrenoMontante", "COTA_TERRENO_MONTANTE": "cotaTerrenoMontante",
+    "COTATERRJ": "cotaTerrenoJusante",  "COTA_TERRENO_JUSANTE": "cotaTerrenoJusante",
+    "COTACOLM": "cotaFundoMontante", "COTA_FUNDO_MONTANTE": "cotaFundoMontante",
+    "COTACOLJ": "cotaFundoJusante",  "COTA_FUNDO_JUSANTE": "cotaFundoJusante",
+    "PROFM": "profundidade", "PROF_M": "profundidade", "PROFUNDIDADE": "profundidade",
+    "PROFJ": "profJ",
+    "MATERIAL": "material", "MAT": "material",
+    "RUA": "nomeRua", "NOME_RUA": "nomeRua", "LOGRADOURO": "nomeRua",
+    "COORD_X": "coordX", "X": "coordX", "X_MONTANTE": "coordX",
+    "COORD_Y": "coordY", "Y": "coordY", "Y_MONTANTE": "coordY",
+    # Civil 3D EN
+    "STARTINVERT": "cotaFundoMontante", "ENDINVERT": "cotaFundoJusante",
+    "STARTDEPTH": "profundidade", "ENDDEPTH": "profJ",
+    "LENGTH": "extensao", "DIAMETER": "dn",
+    # Aliases minúsculos (CSV)
+    "montante": "montante", "jusante": "jusante", "extensao": "extensao",
+    "dn": "dn", "material": "material", "declividade": "declividade",
+    "cota_terreno_montante": "cotaTerrenoMontante", "cota_terreno_jusante": "cotaTerrenoJusante",
+    "cota_fundo_montante": "cotaFundoMontante", "cota_fundo_jusante": "cotaFundoJusante",
+    "profundidade": "profundidade", "nome_rua": "nomeRua",
+    "coord_x": "coordX", "coord_y": "coordY",
+    "tipo_acessorio": "tipoAcessorio",
+}
+
+CAMPOS_NUMERICOS = {
+    "extensao", "dn", "declividade",
+    "cotaTerrenoMontante", "cotaTerrenoJusante",
+    "cotaFundoMontante", "cotaFundoJusante",
+    "profundidade", "profJ", "coordX", "coordY",
+}
+
+def _validar_trecho(t: dict) -> dict:
+    """Aplica validações ABNT NBR 9649 a um trecho."""
+    # DN → valor ABNT válido
+    t["dn"] = _dn_abnt(t.get("dn", 200))
+    # Extensão mínima
+    if t.get("extensao", 0) <= 0:
+        t["extensao"] = 1.0
+    # Declividade mínima (NBR 9649: 0.002 = 2‰)
+    if abs(t.get("declividade", 0)) < 0.0001:
+        t["declividade"] = 0.005  # default 5‰
+    # Profundidade mínima 0.6m
+    if t.get("profundidade", 0) < 0.6:
+        ctm = t.get("cotaTerrenoMontante", 0)
+        cfm = t.get("cotaFundoMontante", 0)
+        if ctm and cfm and ctm > cfm:
+            t["profundidade"] = round(ctm - cfm, 3)
+        else:
+            t["profundidade"] = 1.0
+    # Auto-gerar nomes PV vazios
+    return t
+
 
 def parse_dxf_prosaneamento(content: str) -> dict:
     """
-    Parser DXF ProSaneamento/AutoCAD extraindo:
-    - LWPOLYLINE layer TUBO_PVC com XDATA PH_DATTUB
-    - INSERT layer PONTOS-Caixas com XDATA PH_DATIDN
-    Retorna trechos no formato do v14.
+    Parser DXF ProSaneamento/AutoCAD Civil 3D com 3 estratégias:
+    1. XDATA PH_DATTUB/PH_DATIDN  (formato nativo ProSaneamento)
+    2. INSERT+ATTRIB               (blocos com tags MONTANTE, JUSANTE, etc.)
+    3. LWPOLYLINE/LINE genérico    (fallback por layer)
+    Retorna trechos no formato v14.
     """
     lines = content.splitlines()
     log(f"DXF: {len(lines)} linhas")
 
-    # ── Parse PVs ─────────────────────────────────────────────────────────────
-    pvs = {}  # handle → {pi, x, y, ct_off, cf_off, pf, rua}
+    # ── Estratégia 1: Parse PVs via XDATA ─────────────────────────────────────
+    pvs = {}  # handle → {pi, ct, cf, pf, x, y, rua, tipo, dnCaixa}
+    attrib_trechos = []  # Estratégia 2: INSERT+ATTRIB trechos
     i = 0
     while i < len(lines):
         if lines[i].strip() == "0" and i+1 < len(lines) and lines[i+1].strip() == "INSERT":
             j = i+2
-            handle = layer = ""; x = y = 0.0
-            datidn = []; datcnx = []; cur_app = ""; rua = ""
+            handle = layer = block_name = ""; x = y = 0.0
+            datidn = []; datcnx_1000 = []; datcnx_1040 = []; cur_app = ""; rua = ""
+            attribs = {}  # tag → value (for INSERT+ATTRIB strategy)
+            in_attrib = False; cur_tag = ""
             while j < len(lines):
                 code = lines[j].strip() if j < len(lines) else ""
                 val  = lines[j+1].strip() if j+1 < len(lines) else ""
-                if code == "0": break
-                if   code == "5":  handle = val
-                elif code == "8":  layer  = val
-                elif code == "10":
-                    try: x = float(val)
-                    except: pass
-                elif code == "20":
-                    try: y = float(val)
-                    except: pass
-                elif code == "1001": cur_app = val
-                elif code == "1000" and cur_app == "PS_DATRUA": rua = val
-                elif code == "1040":
-                    try:
-                        fv = float(val)
-                        if   cur_app == "PH_DATIDN": datidn.append(fv)
-                        elif cur_app == "PH_DATCNX": datcnx.append(fv)
-                    except: pass
+                if code == "0":
+                    if val == "ATTRIB":
+                        in_attrib = True; cur_tag = ""
+                        j += 2; continue
+                    elif val == "SEQEND":
+                        j += 2; continue
+                    elif in_attrib and val == "ATTRIB":
+                        j += 2; continue
+                    else:
+                        break
+                if in_attrib:
+                    if code == "2": cur_tag = val.upper()
+                    elif code == "1" and cur_tag: attribs[cur_tag] = val
+                else:
+                    if   code == "2":  block_name = val
+                    elif code == "5":  handle = val
+                    elif code == "8":  layer  = val
+                    elif code == "10":
+                        try: x = float(val)
+                        except: pass
+                    elif code == "20":
+                        try: y = float(val)
+                        except: pass
+                    elif code == "1001": cur_app = val
+                    elif code == "1000":
+                        if cur_app == "PS_DATRUA": rua = val
+                        elif cur_app == "PH_DATCNX": datcnx_1000.append(val)
+                    elif code == "1040":
+                        try:
+                            fv = float(val)
+                            if   cur_app == "PH_DATIDN": datidn.append(fv)
+                            elif cur_app == "PH_DATCNX": datcnx_1040.append(fv)
+                        except: pass
                 j += 2
-            if handle and ("PONTO" in layer or "Caixa" in layer or "caixa" in layer) and len(datidn) >= 3:
-                pvs[handle] = {
-                    "pi":    datidn[0],
-                    "ct_off":datidn[1],
-                    "cf_off":datidn[2],
-                    "pf":    datidn[3] if len(datidn) > 3 else 0.6,
-                    "x": x, "y": y, "rua": rua
+
+            lu = layer.upper()
+
+            # Estratégia 2: INSERT+ATTRIB (ProSaneamento blocks)
+            if attribs and ("MONTANTE" in attribs or "EXTENSAO" in attribs):
+                t = {
+                    "montante": attribs.get("MONTANTE", ""),
+                    "jusante": attribs.get("JUSANTE", ""),
+                    "extensao": _vfloat(attribs.get("EXTENSAO", attribs.get("COMP", "0"))),
+                    "dn": _vint(attribs.get("DIAMETRO", attribs.get("DN", "200"))),
+                    "material": attribs.get("MATERIAL", "PVC"),
+                    "cotaTerrenoMontante": _vfloat(attribs.get("COTATERRM", "0")),
+                    "cotaTerrenoJusante": _vfloat(attribs.get("COTATERRJ", "0")),
+                    "cotaFundoMontante": _vfloat(attribs.get("COTACOLM", "0")),
+                    "cotaFundoJusante": _vfloat(attribs.get("COTACOLJ", "0")),
+                    "profundidade": _vfloat(attribs.get("PROFM", attribs.get("PROF_M", "1.0"))),
+                    "declividade": _vfloat(attribs.get("DECLIV", "0")),
+                    "nomeRua": attribs.get("RUA", attribs.get("LOGRADOURO", "")),
+                    "coordX": x, "coordY": y,
                 }
+                if t["extensao"] > 0 or t["montante"]:
+                    attrib_trechos.append(t)
+
+            # Estratégia 1: XDATA PVs
+            if handle and ("PONTO" in lu or "CAIXA" in lu or "PV" in lu or "MANHOLE" in lu
+                           or "STRC" in lu or "INSERT" in lu or datidn):
+                pi = datidn[0] if datidn else 0
+                ct = datidn[1] if len(datidn) > 1 else (datcnx_1040[-1] if datcnx_1040 else 0)
+                cf = datidn[2] if len(datidn) > 2 else 0
+                pf = datidn[3] if len(datidn) > 3 else (abs(ct - cf) if ct and cf else 0.6)
+                pvs[handle] = {"pi": pi, "ct": ct, "cf": cf, "pf": pf,
+                    "x": x, "y": y, "rua": rua,
+                    "tipo": datcnx_1000[0] if datcnx_1000 else "PV",
+                    "dnCaixa": datcnx_1000[1] if len(datcnx_1000) > 1 else "100"}
             i = j
         else:
             i += 1
 
-    log(f"DXF: {len(pvs)} PVs encontrados")
+    log(f"DXF: {len(pvs)} PVs encontrados | {len(attrib_trechos)} trechos via ATTRIB")
 
-    # ── Parse Tubos ───────────────────────────────────────────────────────────
+    # Se INSERT+ATTRIB produziu trechos, usar essa estratégia (prioridade)
+    if attrib_trechos:
+        log(f"DXF: Usando estrategia INSERT+ATTRIB ({len(attrib_trechos)} trechos)")
+        for t in attrib_trechos:
+            t["material"] = _detectar_material(t.get("material", ""), "")
+            t["dn"] = _dn_abnt(t.get("dn", 200))
+            # Calcular declividade se não veio
+            if abs(t.get("declividade", 0)) < 0.0001:
+                cfm = t.get("cotaFundoMontante", 0)
+                cfj = t.get("cotaFundoJusante", 0)
+                ext = t.get("extensao", 0)
+                if cfm and cfj and ext > 0:
+                    t["declividade"] = round((cfm - cfj) / ext, 6)
+            t.setdefault("pctConcluido", 0)
+            t.setdefault("statusExec", "nao_iniciado")
+            t.setdefault("custoUnit", 450)
+            t.setdefault("bdi", 25)
+            _validar_trecho(t)
+        return {
+            "tubos": len(attrib_trechos),
+            "pvs": len(set(t["montante"] for t in attrib_trechos) | set(t["jusante"] for t in attrib_trechos)),
+            "extensao_total": round(sum(t["extensao"] for t in attrib_trechos), 1),
+            "trechos": attrib_trechos
+        }
+
+    # ── Estratégia 1 continuação: Parse Tubos via XDATA ───────────────────────
     tubos = []
     i = 0
     while i < len(lines):
-        if lines[i].strip() == "0" and i+1 < len(lines) and lines[i+1].strip() == "LWPOLYLINE":
+        lt = lines[i].strip() if i < len(lines) else ""
+        lt1 = lines[i+1].strip() if i+1 < len(lines) else ""
+        if lt == "0" and lt1 in ("LWPOLYLINE", "LINE"):
             j = i+2
             handle = layer = ""; vx = []; vy = []
             dattub_1040 = []; dattub_1000 = []; pv_handles = []; cur_app = ""; rua = ""
@@ -389,6 +558,12 @@ def parse_dxf_prosaneamento(content: str) -> dict:
                 elif code == "20":
                     try: vy.append(float(val))
                     except: pass
+                elif code == "11":  # LINE endpoint
+                    try: vx.append(float(val))
+                    except: pass
+                elif code == "21":
+                    try: vy.append(float(val))
+                    except: pass
                 elif code == "1001": cur_app = val
                 elif code == "1000":
                     if cur_app == "PH_DATTUB": dattub_1000.append(val)
@@ -400,16 +575,23 @@ def parse_dxf_prosaneamento(content: str) -> dict:
                 elif code == "1005":
                     if cur_app == "PH_DATTUB": pv_handles.append(val)
                 j += 2
-            if ("TUBO" in layer or "tubo" in layer) and len(vx) >= 2:
-                ext = sum(
-                    math.sqrt((vx[k]-vx[k-1])**2 + (vy[k]-vy[k-1])**2)
-                    for k in range(1, len(vx))
-                )
+            lu = layer.upper()
+            is_pipe = any(k in lu for k in ("TUBO","PIPE","REDE","ESGOTO","AGUA","SSWR","WATR","STRM","LIGACAO","RAMAL")) or len(dattub_1000) > 0
+            if is_pipe and len(vx) >= 2:
+                ext = sum(math.sqrt((vx[k]-vx[k-1])**2 + (vy[k]-vy[k-1])**2) for k in range(1, len(vx)))
                 ext = round(ext, 3)
-                dn_str  = dattub_1000[1] if len(dattub_1000) > 1 else "200"
-                decl_pm = dattub_1040[0] if dattub_1040 else 0
+                if ext < 0.1:
+                    i = j; continue
+                # PH_DATTUB: 1000[0]=material, 1000[1]=DN_str, 1040[0]=ext, 1040[1]=DN_mm
+                # 1040[3]=coefC, 1040[4]=declividade_permil, 1005[0/1]=handles PV mont/jus
+                dn_str = dattub_1000[1] if len(dattub_1000) > 1 else ""
+                dn_num = dattub_1040[1] if len(dattub_1040) > 1 else 0
+                dn_layer = re.search(r'DN\s*(\d+)', lu)
+                dn = int(dn_str) if dn_str.isdigit() else (round(dn_num) if dn_num else (int(dn_layer.group(1)) if dn_layer else 200))
+                mat = _detectar_material(dattub_1000[0] if dattub_1000 else "", lu)
+                decl_pm = dattub_1040[4] if len(dattub_1040) > 4 else 0  # index 4, NOT 0!
                 tubos.append({
-                    "handle": handle, "layer": layer, "ext": ext, "dn": dn_str,
+                    "handle": handle, "layer": layer, "ext": ext, "dn": dn, "mat": mat,
                     "decl_pm": decl_pm, "pv_handles": pv_handles, "rua": rua,
                     "x1": vx[0], "y1": vy[0], "x2": vx[-1], "y2": vy[-1]
                 })
@@ -424,9 +606,8 @@ def parse_dxf_prosaneamento(content: str) -> dict:
     for h, pv in sorted(pvs.items(), key=lambda x: x[1]["pi"]):
         pv_nomes[h] = f"PV-{int(pv['pi']):02d}"
 
-    # ── Montar trechos no formato v14 ─────────────────────────────────────────
+    # ── Montar trechos ────────────────────────────────────────────────────────
     trechos = []
-    ref_z = 0.0  # offset cota — usuário pode ajustar em /api/config
 
     for idx, t in enumerate(tubos):
         hm = t["pv_handles"][0] if t["pv_handles"] else ""
@@ -434,32 +615,59 @@ def parse_dxf_prosaneamento(content: str) -> dict:
         pvm = pvs.get(hm)
         pvj = pvs.get(hj)
 
-        nome_mont = pv_nomes.get(hm, f"PV-M{idx+1}")
-        nome_jus  = pv_nomes.get(hj, f"PV-J{idx+1}")
-
-        ctm = ref_z + pvm["ct_off"] if pvm else 0.0
-        ctj = ref_z + pvj["ct_off"] if pvj else 0.0
-        cfm = ref_z + pvm["cf_off"] if pvm else 0.0
-        cfj = ref_z + pvj["cf_off"] if pvj else 0.0
+        nome_mont = pv_nomes.get(hm, "")
+        nome_jus  = pv_nomes.get(hj, "")
+        ctm = pvm["ct"] if pvm else 0.0
+        ctj = pvj["ct"] if pvj else 0.0
+        cfm = pvm["cf"] if pvm else 0.0
+        cfj = pvj["cf"] if pvj else 0.0
         pf  = pvm["pf"] if pvm else 0.6
 
-        dn = int(t["dn"]) if str(t["dn"]).isdigit() else 200
-        decl_calc = abs(cfm - cfj) / t["ext"] if t["ext"] > 0 else t["decl_pm"]/1000
+        # Proximity match if handles didn't resolve
+        if not nome_mont or not nome_jus:
+            best_dm = best_dj = 999999
+            best_hm = best_hj = ""
+            for h, pv in pvs.items():
+                dm = math.sqrt((t["x1"]-pv["x"])**2 + (t["y1"]-pv["y"])**2)
+                dj = math.sqrt((t["x2"]-pv["x"])**2 + (t["y2"]-pv["y"])**2)
+                if dm < best_dm and dm < 5.0: best_dm = dm; best_hm = h
+                if dj < best_dj and dj < 5.0: best_dj = dj; best_hj = h
+            if not nome_mont and best_hm:
+                nome_mont = pv_nomes.get(best_hm, f"PV-{best_hm}")
+                p = pvs[best_hm]; ctm = p["ct"]; cfm = p["cf"]; pf = p["pf"] or abs(p["ct"]-p["cf"]) or 0.6
+            if not nome_jus and best_hj:
+                nome_jus = pv_nomes.get(best_hj, f"PV-{best_hj}")
+                p = pvs[best_hj]; ctj = p["ct"]; cfj = p["cf"]
 
-        trechos.append({
+        if not nome_mont: nome_mont = f"PV-{idx+1:02d}M"
+        if not nome_jus:  nome_jus  = f"PV-{idx+1:02d}J"
+
+        # Declividade
+        if cfm and cfj and t["ext"] > 0:
+            decl_calc = (cfm - cfj) / t["ext"]
+        elif t["decl_pm"]:
+            decl_calc = t["decl_pm"] / 1000
+        elif ctm and ctj and t["ext"] > 0:
+            decl_calc = (ctm - ctj) / t["ext"]
+        else:
+            decl_calc = 0
+
+        trecho = {
             "montante": nome_mont, "jusante": nome_jus,
-            "extensao": t["ext"], "dn": dn, "material": "PVC",
-            "cotaTerrenoMontante":  round(ctm, 3),
-            "cotaTerrenoJusante":   round(ctj, 3),
-            "cotaFundoMontante":    round(cfm, 3),
-            "cotaFundoJusante":     round(cfj, 3),
+            "extensao": t["ext"], "dn": t["dn"], "material": t["mat"],
+            "cotaTerrenoMontante":  round(ctm, 4),
+            "cotaTerrenoJusante":   round(ctj, 4),
+            "cotaFundoMontante":    round(cfm, 4),
+            "cotaFundoJusante":     round(cfj, 4),
             "profundidade": round(pf, 3),
             "declividade":  round(decl_calc, 6),
-            "nomeRua":      t["rua"] or t["layer"],
+            "nomeRua":      t["rua"] or (pvm["rua"] if pvm and pvm.get("rua") else "") or (pvj["rua"] if pvj and pvj.get("rua") else "") or "",
             "coordX": t["x1"], "coordY": t["y1"],
             "pctConcluido": 0, "statusExec": "nao_iniciado",
             "custoUnit": 450, "bdi": 25
-        })
+        }
+        _validar_trecho(trecho)
+        trechos.append(trecho)
 
     resumo = {
         "tubos": len(tubos),
@@ -469,6 +677,70 @@ def parse_dxf_prosaneamento(content: str) -> dict:
     }
     log(f"DXF: {len(trechos)} trechos montados | ext={resumo['extensao_total']}m")
     return resumo
+
+
+def parse_csv_rede(content: str, separador: str = None) -> dict:
+    """
+    Importador CSV flexível com mapeamento de colunas.
+    Aceita separadores: ; , \\t | e headers em PT/EN.
+    Formato esperado: Template_Rede_Esgoto.csv
+    """
+    # Auto-detectar separador
+    first_line = content.split('\n')[0]
+    if not separador:
+        for sep in [';', ',', '\t', '|']:
+            if sep in first_line:
+                separador = sep
+                break
+        else:
+            separador = ';'
+
+    reader = csv.DictReader(io.StringIO(content), delimiter=separador)
+    trechos = []
+    campos_encontrados = set()
+
+    for row in reader:
+        trecho = {
+            "montante": "", "jusante": "", "extensao": 0, "dn": 200,
+            "material": "PVC", "cotaTerrenoMontante": 0, "cotaTerrenoJusante": 0,
+            "cotaFundoMontante": 0, "cotaFundoJusante": 0, "profundidade": 1.0,
+            "declividade": 0, "nomeRua": "", "coordX": 0, "coordY": 0,
+            "pctConcluido": 0, "statusExec": "nao_iniciado",
+            "custoUnit": 450, "bdi": 25,
+        }
+        for col_orig, val in row.items():
+            if not col_orig or not val:
+                continue
+            col_clean = col_orig.strip()
+            campo = MAPA_COLUNAS.get(col_clean, MAPA_COLUNAS.get(col_clean.upper(), None))
+            if not campo:
+                continue
+            campos_encontrados.add(campo)
+            if campo in CAMPOS_NUMERICOS:
+                trecho[campo] = _vfloat(val, trecho.get(campo, 0))
+            else:
+                trecho[campo] = str(val).strip()
+
+        # Calcular declividade se não veio
+        if abs(trecho["declividade"]) < 0.0001:
+            cfm = trecho["cotaFundoMontante"]
+            cfj = trecho["cotaFundoJusante"]
+            ext = trecho["extensao"]
+            if cfm and cfj and ext > 0:
+                trecho["declividade"] = round((cfm - cfj) / ext, 6)
+
+        trecho["dn"] = _dn_abnt(trecho["dn"])
+        trecho["material"] = _detectar_material(trecho["material"])
+        _validar_trecho(trecho)
+        trechos.append(trecho)
+
+    log(f"CSV: {len(trechos)} trechos importados | campos: {campos_encontrados}")
+    return {
+        "tubos": len(trechos),
+        "pvs": len(set(t["montante"] for t in trechos) | set(t["jusante"] for t in trechos)),
+        "extensao_total": round(sum(t["extensao"] for t in trechos), 1),
+        "trechos": trechos
+    }
 
 # ══════════════════════════════════════════════════════════════════════════════
 # MÓDULO 6 — QUANTITATIVOS POR TRECHO (sistema_sabesp_v5.py)
@@ -1242,11 +1514,9 @@ def api_upload():
             return jsonify({"ok": True, "fonte": "DXF", **result})
 
         elif ext in (".csv",):
-            df = pd.read_csv(dest, sep=None, engine="python", encoding="utf-8-sig",
-                             on_bad_lines="skip")
-            df.columns = [c.strip().lower().replace(" ","_") for c in df.columns]
-            trechos = df.to_dict("records")
-            return jsonify({"ok": True, "fonte": "CSV", "trechos": trechos, "tubos": len(trechos)})
+            content = dest.read_text(encoding="utf-8-sig", errors="replace")
+            result = parse_csv_rede(content)
+            return jsonify({"ok": True, "fonte": "CSV", **result})
 
         elif ext in (".xlsx", ".xls"):
             xl = pd.read_excel(dest, sheet_name=0, header=None)
