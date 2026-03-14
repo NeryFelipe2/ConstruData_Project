@@ -39,10 +39,13 @@ app.include_router(gis.router)
 
 # ── Health ────────────────────────────────────────────────────
 @app.get("/")
+@app.get("/api")
+@app.get("/api/")
 def root():
     return {"status": "ok", "version": "2.0.0", "service": "ConstruData API"}
 
 @app.get("/health")
+@app.get("/api/health")
 def health():
     return {"status": "healthy", "version": "2.0.0"}
 
