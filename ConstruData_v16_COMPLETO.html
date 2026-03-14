@@ -14532,278 +14532,277 @@
                             if (pi2) pi2.style.display = "none";
                         }
                         function parseDXF(txt, name) {
-                            ilog(
-                                "INFO",
-                                "Parseando DXF ProSaneamento (PH_DATTUB + PH_DATIDN)...",
-                            );
+                            ilog("INFO", "Parseando DXF ProSaneamento (PH_DATTUB + PH_DATIDN + PH_DATCNX)...");
                             const lines = txt.split(/\r?\n/);
                             ilog("INFO", name + ": " + lines.length + " linhas");
-                            q("ipct").textContent = "10";
-                            q("ibar").style.width = "10%";
+                            q("ipct").textContent = "5";
+                            q("ibar").style.width = "5%";
 
-                            // ── Passo 1: parsear todos os INSERTs de PV (PONTOS-Caixas) ──
-                            const pvMap = {}; // handle -> {pi, x, y, ct_off, cf_off, pf, rua}
+                            // ── Passo 1: parsear todos os INSERTs de PV (PONTOS-Caixas, PONTOS-CAIXAS_U, etc.) ──
+                            const pvMap = {}; // handle -> {pi, x, y, ct, cf, pf, rua, tipo, dnCaixa}
                             let i = 0;
                             while (i < lines.length) {
-                                if (
-                                    lines[i].trim() === "0" &&
-                                    lines[i + 1]?.trim() === "INSERT"
-                                ) {
-                                    let j = i + 2,
-                                        handle = "",
-                                        layer = "",
-                                        x = 0,
-                                        y = 0;
-                                    let datidn = [],
-                                        datcnx = [],
-                                        curApp = "",
-                                        rua = "";
+                                if (lines[i].trim() === "0" && lines[i + 1]?.trim() === "INSERT") {
+                                    let j = i + 2, handle = "", layer = "", x = 0, y = 0;
+                                    let datidn = [], datcnx_1000 = [], datcnx_1040 = [];
+                                    let curApp = "", rua = "";
                                     while (j < lines.length) {
-                                        const code = lines[j]?.trim(),
-                                            val = lines[j + 1]?.trim() || "";
+                                        const code = lines[j]?.trim(), val = lines[j + 1]?.trim() || "";
                                         if (code === "0") break;
                                         if (code === "5") handle = val;
                                         else if (code === "8") layer = val;
-                                        else if (code === "10") {
-                                            try {
-                                                x = parseFloat(val);
-                                            } catch {}
-                                        } else if (code === "20") {
-                                            try {
-                                                y = parseFloat(val);
-                                            } catch {}
-                                        } else if (code === "1001") curApp = val;
-                                        else if (code === "1000" && curApp === "PS_DATRUA")
-                                            rua = val;
-                                        else if (code === "1040") {
-                                            try {
-                                                const fv = parseFloat(val);
+                                        else if (code === "10") x = parseFloat(val) || 0;
+                                        else if (code === "20") y = parseFloat(val) || 0;
+                                        else if (code === "1001") curApp = val;
+                                        else if (code === "1000") {
+                                            if (curApp === "PS_DATRUA") rua = val;
+                                            else if (curApp === "PH_DATCNX") datcnx_1000.push(val);
+                                        } else if (code === "1040") {
+                                            const fv = parseFloat(val);
+                                            if (!isNaN(fv)) {
                                                 if (curApp === "PH_DATIDN") datidn.push(fv);
-                                                else if (curApp === "PH_DATCNX")
-                                                    datcnx.push(fv);
-                                            } catch {}
+                                                else if (curApp === "PH_DATCNX") datcnx_1040.push(fv);
+                                            }
                                         }
                                         j += 2;
                                     }
-                                    if (
-                                        handle &&
-                                        (layer.includes("PONTO") ||
-                                            layer.includes("Caixa") ||
-                                            layer.includes("caixa")) &&
-                                        datidn.length >= 3
-                                    ) {
-                                        pvMap[handle] = {
-                                            pi: datidn[0],
-                                            ct_off: datidn[1],
-                                            cf_off: datidn[2],
-                                            pf: datidn[3] || 0.6,
-                                            x,
-                                            y,
-                                            rua,
-                                        };
+                                    // Accept PV layers: PONTOS-Caixas, PONTOS-CAIXAS_U, PV, MANHOLE, etc.
+                                    const lu = layer.toUpperCase();
+                                    if (handle && (lu.includes("PONTO") || lu.includes("CAIXA") ||
+                                        lu.includes("PV") || lu.includes("MANHOLE") || lu.includes("STRC"))) {
+                                        // PH_DATIDN: [pi_number, ct, cf, pf, ...] (1040 values from grouped XDATA)
+                                        // PH_DATCNX: 1000[0]=tipo(PI/PV), 1000[1]=dn_caixa, 1040[-1]=ct (last value)
+                                        const pi = datidn.length > 0 ? datidn[0] : 0;
+                                        const ct = datidn.length > 1 ? datidn[1] : (datcnx_1040.length > 0 ? datcnx_1040[datcnx_1040.length - 1] : 0);
+                                        const cf = datidn.length > 2 ? datidn[2] : 0;
+                                        const pf = datidn.length > 3 ? datidn[3] : (ct && cf ? Math.abs(ct - cf) : 0.6);
+                                        pvMap[handle] = { pi, ct, cf, pf, x, y, rua,
+                                            tipo: datcnx_1000[0] || "PV",
+                                            dnCaixa: datcnx_1000[1] || "100" };
                                     }
                                     i = j;
-                                } else {
-                                    i++;
-                                }
+                                } else { i++; }
                             }
                             ilog("INFO", "PVs encontrados: " + Object.keys(pvMap).length);
-                            q("ipct").textContent = "40";
-                            q("ibar").style.width = "40%";
+                            q("ipct").textContent = "35";
+                            q("ibar").style.width = "35%";
 
-                            // ── Passo 2: parsear LWPOLYLINE layer TUBO_PVC com PH_DATTUB ──
+                            // ── Passo 2: parsear LWPOLYLINE/LINE com PH_DATTUB ──
                             const tubos = [];
                             i = 0;
                             while (i < lines.length) {
-                                if (
-                                    lines[i].trim() === "0" &&
-                                    lines[i + 1]?.trim() === "LWPOLYLINE"
-                                ) {
-                                    let j = i + 2,
-                                        handle = "",
-                                        layer = "";
-                                    let vx = [],
-                                        vy = [],
-                                        curApp = "";
-                                    let dattub_1040 = [],
-                                        dattub_1000 = [],
-                                        pvHandles = [],
-                                        rua = "";
+                                const lt = lines[i]?.trim();
+                                const lt1 = lines[i + 1]?.trim();
+                                if (lt === "0" && (lt1 === "LWPOLYLINE" || lt1 === "LINE")) {
+                                    let j = i + 2, handle = "", layer = "";
+                                    let vx = [], vy = [], curApp = "";
+                                    let dattub_1040 = [], dattub_1000 = [], dattub_1070 = [];
+                                    let pvHandles = [], rua = "";
                                     while (j < lines.length) {
-                                        const code = lines[j]?.trim(),
-                                            val = lines[j + 1]?.trim() || "";
+                                        const code = lines[j]?.trim(), val = lines[j + 1]?.trim() || "";
                                         if (code === "0") break;
                                         if (code === "5") handle = val;
                                         else if (code === "8") layer = val;
-                                        else if (code === "10") {
-                                            try {
-                                                vx.push(parseFloat(val));
-                                            } catch {}
-                                        } else if (code === "20") {
-                                            try {
-                                                vy.push(parseFloat(val));
-                                            } catch {}
-                                        } else if (code === "1001") curApp = val;
+                                        else if (code === "10") vx.push(parseFloat(val) || 0);
+                                        else if (code === "20") vy.push(parseFloat(val) || 0);
+                                        else if (code === "11") vx.push(parseFloat(val) || 0); // LINE endpoint
+                                        else if (code === "21") vy.push(parseFloat(val) || 0); // LINE endpoint
+                                        else if (code === "1001") curApp = val;
                                         else if (code === "1000") {
-                                            if (curApp === "PH_DATTUB")
-                                                dattub_1000.push(val);
+                                            if (curApp === "PH_DATTUB") dattub_1000.push(val);
                                             else if (curApp === "PS_DATRUA") rua = val;
                                         } else if (code === "1040") {
-                                            try {
-                                                if (curApp === "PH_DATTUB")
-                                                    dattub_1040.push(parseFloat(val));
-                                            } catch {}
+                                            if (curApp === "PH_DATTUB") dattub_1040.push(parseFloat(val) || 0);
+                                        } else if (code === "1070") {
+                                            if (curApp === "PH_DATTUB") dattub_1070.push(parseInt(val) || 0);
                                         } else if (code === "1005") {
                                             if (curApp === "PH_DATTUB") pvHandles.push(val);
                                         }
                                         j += 2;
                                     }
-                                    if (
-                                        (layer.includes("TUBO") ||
-                                            layer.includes("tubo")) &&
-                                        vx.length >= 2
-                                    ) {
+                                    const lu = layer.toUpperCase();
+                                    const isPipe = lu.includes("TUBO") || lu.includes("PIPE") || lu.includes("REDE") ||
+                                        lu.includes("ESGOTO") || lu.includes("AGUA") || lu.includes("SSWR") ||
+                                        lu.includes("WATR") || lu.includes("STRM") || lu.includes("LIGACAO") ||
+                                        lu.includes("RAMAL") || dattub_1000.length > 0;
+                                    if (isPipe && vx.length >= 2) {
                                         let ext = 0;
                                         for (let k = 1; k < vx.length; k++)
-                                            ext += Math.hypot(
-                                                vx[k] - vx[k - 1],
-                                                vy[k] - vy[k - 1],
-                                            );
+                                            ext += Math.hypot(vx[k] - vx[k - 1], vy[k] - vy[k - 1]);
                                         ext = Math.round(ext * 1000) / 1000;
-                                        const dn = dattub_1000[1] || "200";
-                                        const decl_perm = dattub_1040[0] || 0; // declividade em ‰
-                                        tubos.push({
-                                            handle,
-                                            layer,
-                                            ext,
-                                            dn,
-                                            decl_perm,
-                                            pvHandles,
-                                            rua,
-                                            x1: vx[0],
-                                            y1: vy[0],
-                                            x2: vx[vx.length - 1],
-                                            y2: vy[vy.length - 1],
-                                        });
+                                        if (ext < 0.1) { i = j; continue; }
+                                        // PH_DATTUB XDATA structure:
+                                        // 1000[0]=material, 1000[1]=DN_string, 1000[2]=layer
+                                        // 1040[0]=extensao, 1040[1]=DN_mm, 1040[2]=DN_nominal
+                                        // 1040[3]=coef_manning_C, 1040[4]=declividade_permil
+                                        // 1005[0]=handle_PV_montante, 1005[1]=handle_PV_jusante
+                                        const dnStr = dattub_1000[1] || "";
+                                        const dnFromLayer = lu.match(/DN\s*(\d+)/);
+                                        const dn = parseInt(dnStr) || (dattub_1040[1] ? Math.round(dattub_1040[1]) : 0) ||
+                                            (dnFromLayer ? parseInt(dnFromLayer[1]) : 0) || 200;
+                                        const matName = (dattub_1000[0] || "").toUpperCase();
+                                        let mat = "PVC";
+                                        if (matName.includes("PEAD") || matName.includes("HDPE") || lu.includes("PEAD")) mat = "PEAD";
+                                        else if (matName.includes("CONC") || lu.includes("CONC")) mat = "Concreto";
+                                        else if (matName.includes("CER") || lu.includes("CER")) mat = "Cerâmica";
+                                        else if (matName.includes("FoFo") || matName.includes("FERRO") || lu.includes("FOFO")) mat = "Ferro Fundido";
+                                        const declPerm = dattub_1040[4] || 0; // declividade em permil (index 4, NOT 0!)
+                                        const coefC = dattub_1040[3] || 0;
+                                        tubos.push({ handle, layer, ext, dn, mat, declPerm, coefC, pvHandles, rua,
+                                            x1: vx[0], y1: vy[0], x2: vx[vx.length - 1], y2: vy[vy.length - 1] });
                                     }
                                     i = j;
-                                } else {
-                                    i++;
-                                }
+                                } else { i++; }
                             }
                             ilog("INFO", "Tubos encontrados: " + tubos.length);
-                            q("ipct").textContent = "70";
-                            q("ibar").style.width = "70%";
+                            q("ipct").textContent = "65";
+                            q("ibar").style.width = "65%";
 
                             // ── Passo 3: montar TRECHOS cruzando tubos com PVs ──
                             let count = 0;
                             const pvNomes = {}; // handle -> nome PV
-                            // Gerar nomes sequenciais por numero PI
-                            const pvList = Object.entries(pvMap).sort(
-                                (a, b) => a[1].pi - b[1].pi,
-                            );
+                            const pvList = Object.entries(pvMap).sort((a, b) => a[1].pi - b[1].pi);
                             pvList.forEach(([h, pv]) => {
-                                pvNomes[h] =
-                                    "PV-" + String(Math.round(pv.pi)).padStart(2, "0");
+                                pvNomes[h] = "PV-" + String(Math.round(pv.pi)).padStart(2, "0");
                             });
 
                             tubos.forEach((t, idx) => {
-                                const hm = t.pvHandles[0] || "",
-                                    hj = t.pvHandles[1] || "";
-                                const pvm = pvMap[hm],
-                                    pvj = pvMap[hj];
-                                const nomeMont = pvNomes[hm] || "PV-M" + (idx + 1);
-                                const nomeJus = pvNomes[hj] || "PV-J" + (idx + 1);
+                                const hm = t.pvHandles[0] || "", hj = t.pvHandles[1] || "";
+                                const pvm = pvMap[hm], pvj = pvMap[hj];
+                                // Fallback to proximity-based PV matching if handles don't resolve
+                                let nomeMont = pvNomes[hm] || "";
+                                let nomeJus = pvNomes[hj] || "";
+                                let ctm = 0, ctj = 0, cfm = 0, cfj = 0, profm = 0.6;
+                                if (pvm) {
+                                    ctm = pvm.ct; cfm = pvm.cf; profm = pvm.pf || Math.abs(pvm.ct - pvm.cf) || 0.6;
+                                }
+                                if (pvj) {
+                                    ctj = pvj.ct; cfj = pvj.cf;
+                                }
+                                // Proximity match if handle-based didn't work
+                                if (!nomeMont || !nomeJus) {
+                                    let bestDm = Infinity, bestDj = Infinity, bestHm = "", bestHj = "";
+                                    for (const [h, pv] of Object.entries(pvMap)) {
+                                        const dm = Math.hypot(t.x1 - pv.x, t.y1 - pv.y);
+                                        const dj = Math.hypot(t.x2 - pv.x, t.y2 - pv.y);
+                                        if (dm < bestDm && dm < 5.0) { bestDm = dm; bestHm = h; }
+                                        if (dj < bestDj && dj < 5.0) { bestDj = dj; bestHj = h; }
+                                    }
+                                    if (!nomeMont && bestHm) {
+                                        nomeMont = pvNomes[bestHm] || "PV-" + bestHm;
+                                        const p = pvMap[bestHm];
+                                        ctm = p.ct; cfm = p.cf; profm = p.pf || Math.abs(p.ct - p.cf) || 0.6;
+                                    }
+                                    if (!nomeJus && bestHj) {
+                                        nomeJus = pvNomes[bestHj] || "PV-" + bestHj;
+                                        const p = pvMap[bestHj];
+                                        ctj = p.ct; cfj = p.cf;
+                                    }
+                                }
+                                if (!nomeMont) nomeMont = "PV-" + String(idx + 1).padStart(2, "0") + "M";
+                                if (!nomeJus) nomeJus = "PV-" + String(idx + 1).padStart(2, "0") + "J";
 
-                                // Cotas: os offsets sao relativos ao nivel 0 do bloco
-                                // ct_off negativo = profundidade abaixo do nivel de referencia
-                                // Usamos offsets diretamente como cotas relativas ao projeto
-                                // (usuario pode definir cota de referencia nas configuracoes)
-                                const refZ = CFG.refZ || 0;
-                                const ctm = pvm ? refZ + pvm.ct_off : 0;
-                                const ctj = pvj ? refZ + pvj.ct_off : 0;
-                                const cfm = pvm ? refZ + pvm.cf_off : 0;
-                                const cfj = pvj ? refZ + pvj.cf_off : 0;
-                                const profm = pvm ? pvm.pf : 0.6;
-
-                                // Declividade real calculada da geometria
-                                const declCalc =
-                                    t.ext > 0
-                                        ? Math.abs(cfm - cfj) / t.ext
-                                        : t.decl_perm / 1000;
-
+                                // Declividade: prefer calculated from cotas, fallback to XDATA
+                                let declCalc = 0;
+                                if (cfm && cfj && t.ext > 0) {
+                                    declCalc = (cfm - cfj) / t.ext; // m/m
+                                } else if (t.declPerm) {
+                                    declCalc = t.declPerm / 1000; // permil -> m/m
+                                } else if (ctm && ctj && t.ext > 0) {
+                                    declCalc = (ctm - ctj) / t.ext;
+                                }
                                 const dn = parseInt(t.dn) || 200;
-                                const mat = "PVC";
 
                                 TRECHOS.push({
-                                    montante: nomeMont,
-                                    jusante: nomeJus,
-                                    extensao: t.ext,
-                                    dn,
-                                    material: mat,
-                                    cotaTerrenoMontante: ctm,
-                                    cotaTerrenoJusante: ctj,
-                                    cotaFundoMontante: cfm,
-                                    cotaFundoJusante: cfj,
-                                    profundidade: profm,
-                                    declividade: declCalc,
-                                    nomeRua: t.rua || t.layer,
-                                    coordX: t.x1,
-                                    coordY: t.y1,
-                                    pctConcluido: 0,
-                                    custoUnit: CFG.cunit || 450,
-                                    bdi: CFG.bdi || 25,
-                                    statusExec: "nao_iniciado",
+                                    montante: nomeMont, jusante: nomeJus,
+                                    extensao: t.ext, dn, material: t.mat || "PVC",
+                                    cotaTerrenoMontante: Math.round(ctm * 10000) / 10000,
+                                    cotaTerrenoJusante: Math.round(ctj * 10000) / 10000,
+                                    cotaFundoMontante: Math.round(cfm * 10000) / 10000,
+                                    cotaFundoJusante: Math.round(cfj * 10000) / 10000,
+                                    profundidade: Math.round(profm * 1000) / 1000,
+                                    declividade: Math.round(declCalc * 100000) / 100000,
+                                    nomeRua: t.rua || (pvm && pvm.rua ? pvm.rua : "") || (pvj && pvj.rua ? pvj.rua : "") || "",
+                                    coordX: t.x1, coordY: t.y1,
+                                    pctConcluido: 0, custoUnit: CFG.cunit || 450,
+                                    bdi: CFG.bdi || 25, statusExec: "nao_iniciado",
                                 });
                                 count++;
-                                const pct = Math.round(40 + (count / tubos.length) * 30);
+                                const pct = Math.round(65 + (count / tubos.length) * 30);
                                 q("ipct").textContent = pct;
                                 q("ibar").style.width = pct + "%";
                             });
+
+                            // ── Passo 4: Fallback genérico se ProSaneamento não encontrou nada ──
+                            if (count === 0) {
+                                ilog("INFO", "Sem XDATA ProSaneamento, tentando parser genérico por layers...");
+                                let gn = 0;
+                                i = 0;
+                                while (i < lines.length - 1) {
+                                    const code = lines[i]?.trim(), val = lines[i + 1]?.trim();
+                                    if (code === "0" && (val === "LWPOLYLINE" || val === "LINE" || val === "POLYLINE")) {
+                                        const ent = { type: val, layer: "", pts: [], z: [] };
+                                        i += 2;
+                                        while (i < lines.length - 1) {
+                                            const c = lines[i]?.trim(), v = lines[i + 1]?.trim() || "";
+                                            if (c === "0") break;
+                                            if (c === "8") ent.layer = v;
+                                            if (c === "10") ent.pts.push({ x: parseFloat(v) || 0, y: 0, z: 0 });
+                                            if (c === "20" && ent.pts.length) ent.pts[ent.pts.length - 1].y = parseFloat(v) || 0;
+                                            if (c === "30" && ent.pts.length) ent.pts[ent.pts.length - 1].z = parseFloat(v) || 0;
+                                            if (c === "11") ent.pts.push({ x: parseFloat(v) || 0, y: 0, z: 0 }); // LINE
+                                            if (c === "21" && ent.pts.length) ent.pts[ent.pts.length - 1].y = parseFloat(v) || 0;
+                                            if (c === "31" && ent.pts.length) ent.pts[ent.pts.length - 1].z = parseFloat(v) || 0;
+                                            i += 2;
+                                        }
+                                        const lu = ent.layer.toUpperCase();
+                                        if (lu.includes("TEXT") || lu.includes("HATCH") || lu.includes("DIM") ||
+                                            lu.includes("ANNO") || lu.includes("LABEL")) continue;
+                                        if (ent.pts.length >= 2) {
+                                            const ext = ent.pts.slice(1).reduce((s, p, j) =>
+                                                s + Math.hypot(p.x - ent.pts[j].x, p.y - ent.pts[j].y), 0);
+                                            if (ext < 0.5) continue;
+                                            let dn = 150; const dnM = lu.match(/DN\s*(\d+)/);
+                                            if (dnM) dn = parseInt(dnM[1]);
+                                            let mat = "PVC";
+                                            if (lu.includes("PEAD") || lu.includes("HDPE")) mat = "PEAD";
+                                            else if (lu.includes("CONC")) mat = "Concreto";
+                                            else if (lu.includes("CER")) mat = "Cerâmica";
+                                            const z0 = ent.pts[0].z, z1 = ent.pts[ent.pts.length - 1].z;
+                                            TRECHOS.push({
+                                                montante: "PV-" + (gn + 1) + "M", jusante: "PV-" + (gn + 1) + "J",
+                                                extensao: Math.round(ext * 100) / 100, dn, material: mat,
+                                                cotaTerrenoMontante: z0, cotaTerrenoJusante: z1,
+                                                cotaFundoMontante: z0 ? z0 - 1.5 : 0,
+                                                cotaFundoJusante: z1 ? z1 - 1.5 : 0,
+                                                profundidade: 1.5, declividade: ext > 0 ? Math.abs(z0 - z1) / ext : 0,
+                                                nomeRua: ent.layer, coordX: ent.pts[0].x, coordY: ent.pts[0].y,
+                                            });
+                                            gn++;
+                                        }
+                                        continue;
+                                    }
+                                    i += 2;
+                                }
+                                count = gn;
+                                if (gn > 0) ilog("INFO", "Parser genérico: " + gn + " trechos por geometria");
+                            }
 
                             dbSave();
                             renderEsgoto();
                             q("ipct").textContent = "100";
                             q("ibar").style.width = "100%";
-                            ilog(
-                                "OK",
-                                "DXF: " +
-                                    count +
-                                    " trechos importados · " +
-                                    Object.keys(pvMap).length +
-                                    " PVs · PH_DATTUB+PH_DATIDN",
-                            );
                             if (count > 0) {
-                                const extTotal = TRECHOS.reduce(
-                                    (s, t) => s + t.extensao,
-                                    0,
-                                );
-                                ilog(
-                                    "INFO",
-                                    "Extensão total: " + extTotal.toFixed(1) + "m",
-                                );
-                                ilog(
-                                    "INFO",
-                                    "PVs: PI " +
-                                        Math.min(...Object.values(pvMap).map((p) => p.pi)) +
-                                        " → " +
-                                        Math.max(...Object.values(pvMap).map((p) => p.pi)),
-                                );
-                                ilog(
-                                    "INFO",
-                                    "Cota ref. atual: " +
-                                        (CFG.refZ || 0) +
-                                        "m — ajuste em Configurações → Cota Referência",
-                                );
-                            } else {
-                                ilog(
-                                    "WARN",
-                                    "Nenhum trecho extraído. O DXF precisa de layers TUBO com XDATA PH_DATTUB ou geometria LWPOLYLINE/LINE",
-                                );
-                                toast("DXF sem dados compatíveis. Tente exportar do ProSaneamento com XDATA ou use CSV.", "err");
-                            }
-                            if (count > 0) {
+                                const extTotal = TRECHOS.reduce((s, t) => s + t.extensao, 0);
+                                ilog("OK", "DXF: " + count + " trechos · " + Object.keys(pvMap).length + " PVs · Ext total: " + extTotal.toFixed(1) + "m");
+                                if (Object.keys(pvMap).length > 0) {
+                                    ilog("INFO", "PVs: PI " + Math.min(...Object.values(pvMap).map(p => p.pi)) +
+                                        " → " + Math.max(...Object.values(pvMap).map(p => p.pi)));
+                                }
                                 toast(count + " trechos importados do DXF", "ok");
+                            } else {
+                                ilog("WARN", "Nenhum trecho extraído. Verifique: layers TUBO/PIPE com XDATA PH_DATTUB ou geometria LWPOLYLINE/LINE");
+                                toast("DXF sem dados compatíveis. Tente ProSaneamento com XDATA ou CSV.", "err");
                             }
                             setTimeout(() => (q("iprog").style.display = "none"), 500);
                         }
@@ -16576,163 +16575,7 @@
               </svg>`;
                         }
 
-                        // ═══════════════════════════════════════════════════
-                        // DXF XDATA ProSaneamento override
-                        // ═══════════════════════════════════════════════════
-                        function parseDXF(txt, name) {
-                            ilog(
-                                "INFO",
-                                "Parseando DXF ProSaneamento · XDATA PH_DATIDN/PH_DATTUB...",
-                            );
-                            const lines = txt.split(/\r?\n/);
-                            const initial = TRECHOS.length;
-                            let i = 0,
-                                entities = [];
-                            while (i < lines.length - 1) {
-                                const code = lines[i]?.trim(),
-                                    val = lines[i + 1]?.trim();
-                                if (
-                                    code === "0" &&
-                                    (val === "LWPOLYLINE" ||
-                                        val === "LINE" ||
-                                        val === "POLYLINE")
-                                ) {
-                                    const ent = {
-                                        type: val,
-                                        layer: "",
-                                        pts: [],
-                                        xdata: {},
-                                    };
-                                    i += 2;
-                                    let xApp = "";
-                                    while (i < lines.length - 1) {
-                                        const c = lines[i]?.trim(),
-                                            v = lines[i + 1]?.trim() || "";
-                                        if (c === "0") break;
-                                        if (c === "8") ent.layer = v;
-                                        if (c === "10")
-                                            ent.pts.push({
-                                                x: parseFloat(v) || 0,
-                                                y: 0,
-                                                z: 0,
-                                            });
-                                        if (c === "20" && ent.pts.length)
-                                            ent.pts[ent.pts.length - 1].y =
-                                                parseFloat(v) || 0;
-                                        if (c === "30" && ent.pts.length)
-                                            ent.pts[ent.pts.length - 1].z =
-                                                parseFloat(v) || 0;
-                                        if (c === "1001") xApp = v;
-                                        if (c === "1070")
-                                            ent.xdata[xApp + "_1070"] =
-                                                ent.xdata[xApp + "_1070"] || [];
-                                        ent.xdata[xApp + "_1070"].push(parseInt(v) || 0);
-                                        if (c === "1040")
-                                            ent.xdata[xApp + "_1040"] =
-                                                ent.xdata[xApp + "_1040"] || [];
-                                        ent.xdata[xApp + "_1040"].push(parseFloat(v) || 0);
-                                        if (c === "1000")
-                                            ent.xdata[xApp + "_1000"] =
-                                                ent.xdata[xApp + "_1000"] || [];
-                                        ent.xdata[xApp + "_1000"].push(v);
-                                        i += 2;
-                                    }
-                                    entities.push(ent);
-                                    continue;
-                                }
-                                i += 2;
-                            }
-                            let n = 0;
-                            entities.forEach((ent, ei) => {
-                                const l = ent.layer.toUpperCase();
-                                // Skip non-pipe layers
-                                if (
-                                    l.includes("TEXT") ||
-                                    l.includes("HATCH") ||
-                                    l.includes("DIM")
-                                )
-                                    return;
-                                let dn = 150;
-                                const dnM = l.match(/DN\s*(\d+)/);
-                                if (dnM) dn = parseInt(dnM[1]);
-                                let mat = "PVC";
-                                if (l.includes("PEAD") || l.includes("HDPE")) mat = "PEAD";
-                                else if (l.includes("CONC")) mat = "Concreto";
-                                else if (l.includes("CER")) mat = "Cerâmica";
-                                if (ent.pts.length >= 2) {
-                                    const ext = ent.pts
-                                        .slice(1)
-                                        .reduce(
-                                            (s, p, j) =>
-                                                s +
-                                                Math.hypot(
-                                                    p.x - ent.pts[j].x,
-                                                    p.y - ent.pts[j].y,
-                                                ),
-                                            0,
-                                        );
-                                    if (ext < 0.5) return;
-                                    // Extract XDATA cotas (ProSaneamento PH_DATIDN/PH_DATTUB)
-                                    const xd = ent.xdata;
-                                    const zM =
-                                        xd["PH_DATIDN_1040"]?.[0] ||
-                                        xd["DATIDN_1040"]?.[0] ||
-                                        ent.pts[0].z ||
-                                        0;
-                                    const zJ =
-                                        xd["PH_DATTUB_1040"]?.[0] ||
-                                        xd["DATTUB_1040"]?.[0] ||
-                                        ent.pts[ent.pts.length - 1].z ||
-                                        0;
-                                    const dz = zM - zJ;
-                                    const decl = ext > 0 ? Math.abs(dz) / ext : 0;
-                                    TRECHOS.push({
-                                        montante: "PV-" + (n + 1) + "M",
-                                        jusante: "PV-" + (n + 1) + "J",
-                                        extensao: Math.round(ext * 100) / 100,
-                                        dn,
-                                        material: mat,
-                                        cotaTerrenoMontante: zM || 0,
-                                        cotaTerrenoJusante: zJ || 0,
-                                        cotaFundoMontante: zM ? zM - 1.5 : 0,
-                                        cotaFundoJusante: zJ ? zJ - 1.5 : 0,
-                                        profundidade: 1.5,
-                                        declividade: decl,
-                                        nomeRua: ent.layer,
-                                        coordX: ent.pts[0].x,
-                                        coordY: ent.pts[0].y,
-                                    });
-                                    n++;
-                                    const pct = Math.min(
-                                        99,
-                                        Math.round((ei / entities.length) * 100),
-                                    );
-                                    q("ipct").textContent = pct;
-                                    q("ibar").style.width = pct + "%";
-                                }
-                            });
-                            dbSave();
-                            renderEsgoto();
-                            if (n > 0) {
-                                ilog(
-                                    "OK",
-                                    "DXF: " +
-                                        n +
-                                        " trechos · layers: " +
-                                        [...new Set(TRECHOS.slice(-n).map((t) => t.nomeRua))]
-                                            .slice(0, 5)
-                                            .join(", "),
-                                );
-                                toast(n + " trechos do DXF", "ok");
-                            } else {
-                                ilog(
-                                    "ERROR",
-                                    "DXF genérico: nenhuma geometria compatível encontrada. O arquivo precisa ter camadas de tubulação (LWPOLYLINE/LINE) com extensão > 0.5m",
-                                );
-                                toast("DXF sem tubulações válidas. Verifique se há layers de tubo no arquivo.", "err");
-                            }
-                            q("iprog").style.display = "none";
-                        }
+                        // parseDXF consolidado acima — parser único com ProSaneamento + fallback genérico
 
                         // ═══════════════════════════════════════════════════
                         // INIT v6
