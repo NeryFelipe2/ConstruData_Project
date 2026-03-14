@@ -14365,11 +14365,69 @@
                                     parseCSV(txt, f.name);
                                 } else if (f.name.endsWith(".dxf")) {
                                     parseDXF(txt, f.name);
+                                    // Tentar enriquecer com ACIS 3D via backend
+                                    tentarACIS(f);
                                 } else {
-                                    ilog("WARN", "Formato não suportado: " + f.name);
+                                    ilog("WARN", "Formato nao suportado: " + f.name);
                                 }
                             };
                             r.readAsText(f);
+                        }
+
+                        // Enviar DXF ao backend para extrair cotas ACIS 3D dos 3DSOLIDs
+                        async function tentarACIS(file) {
+                            const API = window._BACKEND_URL || 'http://localhost:5000';
+                            try {
+                                const fd = new FormData();
+                                fd.append('file', file);
+                                const resp = await fetch(API + '/api/extrair_acis', {method:'POST', body: fd});
+                                if (!resp.ok) return;
+                                const data = await resp.json();
+                                if (!data.ok || !data.caixas) return;
+
+                                const caixas3d = data.caixas.filter(c => c.z_fundo != null);
+                                if (!caixas3d.length) return;
+
+                                ilog('OK', `ACIS 3D: ${caixas3d.length} caixas com cotas extraidas dos 3DSOLIDs`);
+
+                                // Enriquecer trechos existentes com cotas ACIS
+                                let enriched = 0;
+                                window.trechos = window.trechos || [];
+                                for (const t of window.trechos) {
+                                    if ((t.cotaFundoMontante || 0) !== 0 && (t.cotaFundoJusante || 0) !== 0) continue;
+                                    const tx = t.coordX || 0, ty = t.coordY || 0;
+                                    if (!tx || !ty) continue;
+                                    let bestD = 8.0, bestCx = null;
+                                    for (const cx of caixas3d) {
+                                        const d = Math.sqrt((tx - cx.x)**2 + (ty - cx.y)**2);
+                                        if (d < bestD) { bestD = d; bestCx = cx; }
+                                    }
+                                    if (bestCx) {
+                                        if (!t.cotaTerrenoMontante) t.cotaTerrenoMontante = +bestCx.z_topo.toFixed(3);
+                                        if (!t.cotaFundoMontante) t.cotaFundoMontante = +bestCx.z_fundo.toFixed(3);
+                                        if ((t.profundidade || 0) < 0.1 && bestCx.prof)
+                                            t.profundidade = +bestCx.prof.toFixed(3);
+                                        enriched++;
+                                    }
+                                }
+                                if (enriched) {
+                                    ilog('OK', `ACIS merge: ${enriched} trechos enriquecidos com cotas 3D`);
+                                    if (typeof renderTrechos === 'function') renderTrechos();
+                                }
+
+                                // Salvar paths dos arquivos gerados
+                                if (data.csv_path) window._acis_csv = data.csv_path;
+                                if (data.xlsx_path) window._acis_xlsx = data.xlsx_path;
+
+                                // Resumo ACIS
+                                if (data.resumo) {
+                                    ilog('INFO', `ACIS resumo: ${data.resumo.n_trechos} trechos, ` +
+                                        `${data.resumo.caixas_com_cota}/${data.resumo.n_caixas} caixas com cota, ` +
+                                        `${data.resumo.extensao_total}m`);
+                                }
+                            } catch(e) {
+                                // Backend nao disponivel — silencioso, parser local ja funcionou
+                            }
                         }
                         // Mapeamento flexível de colunas CSV (PT/EN)
                         const MAPA_COL = {

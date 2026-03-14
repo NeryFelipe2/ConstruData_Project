@@ -1509,9 +1509,59 @@ def api_upload():
 
     try:
         if ext in (".dxf",):
+            # Estrategia 1: Parser XDATA (texto) — sempre funciona
             content = dest.read_text(encoding="latin-1", errors="replace")
             result  = parse_dxf_prosaneamento(content)
-            return jsonify({"ok": True, "fonte": "DXF", **result})
+
+            # Estrategia 2: ACIS 3D (ezdxf) — enriquece com cotas dos 3DSOLIDs
+            acis_result = None
+            try:
+                from extrair_dxf_acis import ExtratorDXF
+                extrator = ExtratorDXF()
+                acis_result = extrator.processar(str(dest), dir_saida=str(OUTPUT_DIR))
+                log(f"ACIS: {acis_result['resumo']['caixas_com_cota']}/{acis_result['resumo']['n_caixas']} caixas com cota 3D")
+            except ImportError:
+                log("ACIS: ezdxf nao disponivel — usando apenas parser XDATA", "WARN")
+            except Exception as e:
+                log(f"ACIS: {e}", "WARN")
+
+            # Merge: enriquecer trechos XDATA com cotas ACIS (por proximidade XY)
+            if acis_result and acis_result.get('caixas'):
+                caixas_3d = [c for c in acis_result['caixas'] if c.get('z_fundo') is not None]
+                if caixas_3d:
+                    enriched = 0
+                    for t in result.get('trechos', []):
+                        # Se trecho ja tem cotas reais do XDATA, nao sobrescrever
+                        if t.get('cotaFundoMontante', 0) != 0 and t.get('cotaFundoJusante', 0) != 0:
+                            continue
+                        tx, ty = t.get('coordX', 0), t.get('coordY', 0)
+                        if not tx or not ty:
+                            continue
+                        # Buscar caixa ACIS mais proxima do montante
+                        best_d, best_cx = 8.0, None
+                        for cx in caixas_3d:
+                            d = math.sqrt((tx - cx['x'])**2 + (ty - cx['y'])**2)
+                            if d < best_d:
+                                best_d, best_cx = d, cx
+                        if best_cx:
+                            if t.get('cotaTerrenoMontante', 0) == 0:
+                                t['cotaTerrenoMontante'] = round(best_cx['z_topo'], 3)
+                            if t.get('cotaFundoMontante', 0) == 0:
+                                t['cotaFundoMontante'] = round(best_cx['z_fundo'], 3)
+                            if t.get('profundidade', 0) < 0.1 and best_cx.get('prof'):
+                                t['profundidade'] = round(best_cx['prof'], 3)
+                            enriched += 1
+                    if enriched:
+                        log(f"ACIS merge: {enriched} trechos enriquecidos com cotas 3D")
+
+            # Incluir paths dos arquivos gerados pelo ACIS
+            extra = {}
+            if acis_result:
+                extra['acis_csv'] = acis_result.get('csv_path', '')
+                extra['acis_xlsx'] = acis_result.get('xlsx_path', '')
+                extra['acis_resumo'] = acis_result.get('resumo', {})
+
+            return jsonify({"ok": True, "fonte": "DXF", **result, **extra})
 
         elif ext in (".csv",):
             content = dest.read_text(encoding="utf-8-sig", errors="replace")
@@ -1535,6 +1585,50 @@ def api_upload():
     except Exception as e:
         log(f"upload: {e}", "ERROR")
         return jsonify({"ok": False, "erro": str(e)}), 500
+
+@app.route("/api/extrair_acis", methods=["POST"])
+def api_extrair_acis():
+    """Extrator ACIS dedicado — retorna trechos + caixas com cotas 3D + CSV/XLSX"""
+    if "file" not in request.files:
+        return jsonify({"ok": False, "erro": "Sem arquivo"}), 400
+    f = request.files["file"]
+    if not f.filename.lower().endswith('.dxf'):
+        return jsonify({"ok": False, "erro": "Apenas arquivos .dxf"}), 400
+
+    dest = UPLOAD_DIR / f.filename
+    f.save(str(dest))
+    log(f"ACIS Upload: {f.filename} ({dest.stat().st_size // 1024}KB)")
+
+    try:
+        from extrair_dxf_acis import ExtratorDXF
+        config = {}
+        # Aceitar config UTM via query params
+        for k in ('utm_x_min', 'utm_x_max', 'utm_y_min', 'utm_y_max'):
+            v = request.args.get(k)
+            if v:
+                config[k] = float(v)
+
+        extrator = ExtratorDXF(config=config)
+        resultado = extrator.processar(str(dest), dir_saida=str(OUTPUT_DIR))
+        return jsonify({"ok": True, "fonte": "ACIS", **resultado})
+    except ImportError:
+        return jsonify({"ok": False, "erro": "ezdxf nao instalado. Execute: pip install ezdxf"}), 500
+    except Exception as e:
+        log(f"ACIS: {e}", "ERROR")
+        return jsonify({"ok": False, "erro": str(e)}), 500
+
+
+@app.route("/api/download/<path:filename>")
+def api_download(filename):
+    """Download de arquivos gerados (CSV, XLSX)"""
+    filepath = OUTPUT_DIR / filename
+    if not filepath.exists():
+        # Tentar no UPLOAD_DIR tambem
+        filepath = UPLOAD_DIR / filename
+    if not filepath.exists():
+        return jsonify({"ok": False, "erro": "Arquivo nao encontrado"}), 404
+    return send_file(str(filepath), as_attachment=True)
+
 
 @app.route("/api/logs")
 def api_logs():
