@@ -50,6 +50,17 @@ const Tutorials = lazy(() => import("./pages/Tutorials"));
 const Licitacoes = lazy(() => import("./pages/Licitacoes"));
 const HubNoticias = lazy(() => import("./pages/HubNoticias"));
 
+// ConstruData Saneamento modules
+const ImportarDados = lazy(() => import("./pages/ImportarDados"));
+const RedeEsgoto = lazy(() => import("./pages/RedeEsgoto"));
+const NotaServico = lazy(() => import("./pages/NotaServico"));
+const NotasGeradas = lazy(() => import("./pages/NotasGeradas"));
+const PerfilLongitudinal = lazy(() => import("./pages/PerfilLongitudinal"));
+const OrcamentoPage = lazy(() => import("./pages/OrcamentoPage"));
+const CronogramaPage = lazy(() => import("./pages/CronogramaPage"));
+const ProducaoPage = lazy(() => import("./pages/ProducaoPage"));
+const MedicaoPage = lazy(() => import("./pages/MedicaoPage"));
+
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
@@ -117,6 +128,18 @@ const AppContent = () => {
           <Route path="/tutorials" element={<ProtectedRoute><Tutorials /></ProtectedRoute>} />
           <Route path="/licitacoes" element={<ProtectedRoute><Licitacoes /></ProtectedRoute>} />
           <Route path="/hub-noticias" element={<ProtectedRoute><HubNoticias /></ProtectedRoute>} />
+
+          {/* ConstruData Saneamento routes */}
+          <Route path="/importar" element={<ProtectedRoute><ImportarDados /></ProtectedRoute>} />
+          <Route path="/importar/rede-esgoto" element={<ProtectedRoute><RedeEsgoto /></ProtectedRoute>} />
+          <Route path="/importar/nota-servico" element={<ProtectedRoute><NotaServico /></ProtectedRoute>} />
+          <Route path="/importar/notas-geradas" element={<ProtectedRoute><NotasGeradas /></ProtectedRoute>} />
+          <Route path="/importar/perfil" element={<ProtectedRoute><PerfilLongitudinal /></ProtectedRoute>} />
+          <Route path="/importar/orcamento" element={<ProtectedRoute><OrcamentoPage /></ProtectedRoute>} />
+          <Route path="/importar/cronograma" element={<ProtectedRoute><CronogramaPage /></ProtectedRoute>} />
+          <Route path="/importar/producao" element={<ProtectedRoute><ProducaoPage /></ProtectedRoute>} />
+          <Route path="/importar/medicao" element={<ProtectedRoute><MedicaoPage /></ProtectedRoute>} />
+
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>

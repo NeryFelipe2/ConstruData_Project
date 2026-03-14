@@ -33,6 +33,21 @@ const sections: SidebarSection[] = [
     ],
   },
   {
+    key: "saneamento",
+    label: "Saneamento (NS/DXF)",
+    items: [
+      { title: "Importar Dados", url: "/importar", icon: Upload },
+      { title: "Rede de Esgoto", url: "/importar/rede-esgoto", icon: Waves },
+      { title: "Nota de Serviço OSE", url: "/importar/nota-servico", icon: FileText },
+      { title: "Notas Geradas", url: "/importar/notas-geradas", icon: ClipboardList },
+      { title: "Perfil Longitudinal", url: "/importar/perfil", icon: Activity },
+      { title: "Orçamento SINAPI", url: "/importar/orcamento", icon: DollarSign },
+      { title: "Cronograma Gantt", url: "/importar/cronograma", icon: Calendar },
+      { title: "Produção LPS", url: "/importar/producao", icon: BarChart3 },
+      { title: "Medição Mensal", url: "/importar/medicao", icon: Calculator },
+    ],
+  },
+  {
     key: "guide",
     label: "Guia da Plataforma",
     items: [
