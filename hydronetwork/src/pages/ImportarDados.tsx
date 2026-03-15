@@ -18,6 +18,8 @@ import {
 import { parseDXFData } from "@/lib/parsers/dxfParser";
 import { parseDWGData } from "@/lib/parsers/dwgParser";
 import { parseSHPData } from "@/lib/parsers/shpParser";
+import { parseIFCData } from "@/lib/parsers/ifcParser";
+import { parseLandXMLData } from "@/lib/parsers/landxmlParser";
 import { setTrechos, getTrechos, loadDemoData, type Trecho } from "@/lib/store";
 import type { RawTrecho } from "@/types/core";
 
@@ -195,10 +197,26 @@ export default function ImportarDados() {
       return;
     }
 
-    // IFC — placeholder
+    // IFC — STEP text parser
     if (ext === 'ifc') {
-      addLog('WARNING', 'Sistema', 'IFC em desenvolvimento. Exporte como DXF ou CSV.');
-      toast.warning('IFC em desenvolvimento. Use DXF ou CSV.');
+      addLog('INFO', 'Sistema', 'Processando IFC (BIM)...');
+      const reader = new FileReader();
+      reader.onload = async (ev) => {
+        try {
+          const buffer = ev.target?.result as ArrayBuffer;
+          const trechos = await parseIFCData(buffer, file.name, logFn);
+          if (trechos.length > 0) {
+            showPreview(rawToStore(trechos), 'IFC', file.name);
+          } else {
+            addLog('WARNING', 'Sistema', 'Nenhuma tubulacao no IFC. Exporte como DXF ou CSV.');
+            toast.warning('Nenhuma tubulacao encontrada no IFC.');
+          }
+        } catch (err: any) {
+          addLog('ERROR', 'Sistema', `Erro IFC: ${err.message}`);
+          toast.error('Erro ao processar IFC');
+        }
+      };
+      reader.readAsArrayBuffer(file);
       return;
     }
 
@@ -216,6 +234,14 @@ export default function ImportarDados() {
           } else {
             addLog('WARNING', 'Sistema', 'Nenhum trecho encontrado. Tente via Backend (ACIS).');
             toast.warning('Sem trechos. Tente Backend (ACIS).');
+          }
+        } else if (ext === 'xml') {
+          const trechos = parseLandXMLData(text, logFn);
+          if (trechos.length > 0) {
+            showPreview(rawToStore(trechos), 'LandXML', file.name);
+          } else {
+            addLog('ERROR', 'Sistema', 'Nenhum trecho no LandXML');
+            toast.error('Nenhum trecho encontrado');
           }
         } else if (ext === 'geojson' || ext === 'json') {
           const json = JSON.parse(text);
@@ -517,8 +543,15 @@ export default function ImportarDados() {
           <FormatCard
             icon={Layers}
             label="SHP / ZIP"
-            desc={"Shapefile (QGIS, ArcGIS)\nEm desenvolvimento"}
+            desc={"Shapefile (QGIS, ArcGIS)\nshpjs no browser"}
             accept=".shp,.zip"
+            onUpload={handleFileUpload}
+          />
+          <FormatCard
+            icon={FileCode}
+            label="LandXML"
+            desc={"Civil 3D Export\nPipeNetwork + Structs"}
+            accept=".xml"
             onUpload={handleFileUpload}
           />
           <Card
