@@ -8,7 +8,7 @@ Run with: uvicorn main:app --reload --port 8000
 import logging
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from routers import qesg, qwater, dxf_extract
+from routers import qesg, qwater, dxf_extract, planejamento
 
 logging.basicConfig(
     level=logging.INFO,
@@ -34,6 +34,7 @@ app.add_middleware(
 app.include_router(qesg.router)
 app.include_router(qwater.router)
 app.include_router(dxf_extract.router)
+app.include_router(planejamento.router)
 
 
 @app.get("/")

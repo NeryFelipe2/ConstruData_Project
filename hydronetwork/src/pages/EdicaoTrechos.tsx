@@ -32,13 +32,77 @@ export default function EdicaoTrechos() {
     toast.success('Cálculos processados');
   }, [dadosBrutos]);
 
-  const handleExportarPlanejamento = useCallback(() => {
-    if (!resumo || trechosCalculados.length === 0) {
-      toast.error('Processe os cálculos primeiro');
+  const handleExportarPlanejamento = useCallback(async () => {
+    if (dadosBrutos.length === 0) {
+      toast.error('Importe dados primeiro');
       return;
     }
-    exportarPlanejamentoXLSX(dadosBrutos, trechosCalculados, resumo, config, premissas);
-    toast.success('Planejamento exportado');
+
+    const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+
+    // Converter dadosBrutos para o formato da API
+    const trechosPayload = dadosBrutos.map(t => ({
+      montante: t.montante,
+      jusante: t.jusante,
+      extensao: t.extensao,
+      dn: t.dn,
+      material: t.material || 'PVC',
+      cotaTerrenoMontante: t.cotaTerrenoMontante || 0,
+      cotaTerrenoJusante: t.cotaTerrenoJusante || 0,
+      cotaFundoMontante: t.cotaFundoMontante || 0,
+      cotaFundoJusante: t.cotaFundoJusante || 0,
+      profundidade: t.profundidade || 1.0,
+      declividade: t.declividade || 0.005,
+      nomeRua: t.nomeRua || '',
+      coordX: t.coordX || 0,
+      coordY: t.coordY || 0,
+    }));
+
+    const configPayload = {
+      nome: config.projeto.nome,
+      contrato: config.projeto.contrato,
+      engenheiro: config.projeto.engenheiroResponsavel,
+      bdiPercent: config.bdi.percentual,
+      larguraMinima: config.vala.larguraMinima,
+      folgaLateral: config.vala.folgaLateral,
+      lastroAreia: config.vala.lastroAreia,
+      envoltorioAreia: config.vala.envoltorioAreia,
+      fatorEmpolamento: config.vala.fatorEmpolamento,
+      percAsfalto: config.pavimentacao.percAsfalto,
+      percPasseio: config.pavimentacao.percPasseio,
+      prodEscavacao: config.produtividades.prodEscavacaoM3d,
+      prodAssentamento: config.produtividades.prodAssentamentoMd,
+      dataInicio: config.projeto.dataInicio,
+      duracaoMeses: 24,
+    };
+
+    toast.info('Gerando planejamento formatado...');
+
+    try {
+      const resp = await fetch(`${API_URL}/api/gerar-planejamento`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ trechos: trechosPayload, config: configPayload }),
+      });
+
+      if (!resp.ok) {
+        const err = await resp.json().catch(() => ({ detail: `HTTP ${resp.status}` }));
+        throw new Error(err.detail || `Erro ${resp.status}`);
+      }
+
+      const blob = await resp.blob();
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `planejamento_${dadosBrutos.length}_trechos_sabesp.xlsx`;
+      a.click();
+      toast.success('Planejamento XLSX gerado!');
+    } catch (err: any) {
+      // Fallback: gerar no browser (sem formatação bonita)
+      toast.warning(`Backend offline — gerando versão simplificada. (${err.message})`);
+      if (resumo && trechosCalculados.length > 0) {
+        exportarPlanejamentoXLSX(dadosBrutos, trechosCalculados, resumo, config, premissas);
+      }
+    }
   }, [dadosBrutos, trechosCalculados, resumo, config, premissas]);
 
   const updatePremissa = (key: keyof PremissasPlanejamento, value: number) => {
