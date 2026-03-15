@@ -1,20 +1,27 @@
 """
-HydroNetwork Backend — FastAPI server for QEsg and QWater dimensioning.
+HydroNetwork + ConstruData Backend
+FastAPI server: QEsg, QWater, DXF Extractor (ACIS binary)
 
 Run with: uvicorn main:app --reload --port 8000
 """
 
+import logging
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from routers import qesg, qwater, dxf_extract
 
-app = FastAPI(
-    title="HydroNetwork API",
-    description="API de dimensionamento hidráulico - QEsg (Esgoto) e QWater (Água)",
-    version="1.0.0",
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
 )
 
-# CORS — Allow frontend to call the API
+app = FastAPI(
+    title="ConstruData / HydroNetwork API",
+    description="API de dimensionamento hidráulico + extração DXF com ACIS binary",
+    version="1.1.0",
+)
+
+# CORS — frontend pode estar em porta/domínio diferente
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -32,19 +39,15 @@ app.include_router(dxf_extract.router)
 @app.get("/")
 async def root():
     return {
-        "service": "HydroNetwork API",
+        "service": "ConstruData / HydroNetwork API",
         "version": "1.1.0",
         "endpoints": {
+            "upload_dxf": "POST /api/upload-dxf",
+            "download": "GET /api/download/{filename}",
+            "health": "GET /api/health",
             "qesg_dimension": "POST /api/qesg/dimension",
             "qesg_verify": "POST /api/qesg/verify",
             "qwater_dimension": "POST /api/qwater/dimension",
             "qwater_verify": "POST /api/qwater/verify",
-            "dxf_extract": "POST /api/dxf/extract",
-            "dxf_extract_json": "POST /api/dxf/extract/json",
         },
     }
-
-
-@app.get("/health")
-async def health():
-    return {"status": "ok"}
