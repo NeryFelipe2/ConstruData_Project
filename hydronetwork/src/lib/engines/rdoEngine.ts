@@ -3,6 +3,26 @@
 // Relatório Diário de Obra — criar, editar, vincular a trechos
 // ============================================================================
 
+export type ClimaCond = 'bom' | 'nublado' | 'chuva' | 'impraticavel';
+export type RDOStatus = 'rascunho' | 'enviado' | 'aprovado' | 'rejeitado';
+export type SystemType = 'esgoto' | 'agua' | 'drenagem';
+export interface ExecutedService { id: string; descricao: string; unidade: string; quantidade: number; }
+export interface SegmentProgress { trechoId: string; metros: number; percent: number; }
+export interface FinancialEntry { id: string; categoria: string; valor: number; data: string; }
+export interface DashboardMetrics { totalRDOs: number; metrosTotal: number; custoTotal: number; diasBom: number; diasChuva: number; }
+export function generateId() { return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`; }
+export function deleteRDO(id: string) { excluirRDO(id); }
+export function calculateDashboardMetrics(rdos: RDOEntry[]): DashboardMetrics { return { totalRDOs: rdos.length, metrosTotal: rdos.reduce((s, r) => s + r.metrosAvancados, 0), custoTotal: 0, diasBom: rdos.filter(r => r.condicaoTempo === 'bom').length, diasChuva: rdos.filter(r => r.condicaoTempo === 'chuva').length }; }
+export function exportRDOsToCSV(rdos: RDOEntry[]) { return exportRDOToCSV(rdos); }
+export const DEFAULT_SERVICES = ['Escavação', 'Assentamento', 'Reaterro', 'Pavimentação', 'PV', 'Ramal'];
+export const FINANCIAL_CATEGORIES = ['Material', 'Mão de obra', 'Equipamento', 'Transporte', 'Outros'];
+export function saveFinancials(_entries: FinancialEntry[]) { localStorage.setItem('cdt-financials', JSON.stringify(_entries)); }
+export function loadFinancials(): FinancialEntry[] { try { return JSON.parse(localStorage.getItem('cdt-financials') || '[]'); } catch { return []; } }
+export function createSampleRDOs(): RDOEntry[] { return [createSampleRDO()]; }
+export function exportRDOToPDF(rdo: RDOEntry) { const html = generateRDOHTML(rdo); const w = window.open(); w?.document.write(html); w?.print(); }
+
+export type RDO = RDOEntry; // alias for nery compatibility
+
 export interface RDOEntry {
   id: string;
   data: string;             // YYYY-MM-DD
@@ -20,6 +40,17 @@ export interface RDOEntry {
 }
 
 const RDO_KEY = 'cdt-rdo-entries';
+
+/** Alias for getRDOs — nery compat */
+export const loadRDOs = () => getRDOs();
+export const saveRDO = (rdo: RDOEntry) => { const rdos = getRDOs(); const idx = rdos.findIndex(r => r.id === rdo.id); if (idx >= 0) rdos[idx] = rdo; else rdos.push(rdo); saveRDOs(rdos); };
+export const createDefaultRDO = () => criarRDO({});
+export const getStatusColor = (s: string) => s === 'aprovado' ? 'green' : s === 'rejeitado' ? 'red' : s === 'enviado' ? 'blue' : 'gray';
+export const getStatusLabel = (s: string) => ({ rascunho: 'Rascunho', enviado: 'Enviado', aprovado: 'Aprovado', rejeitado: 'Rejeitado' }[s] || s);
+export const validateRDO = (_r: RDOEntry) => ({ valid: true, errors: [] as string[] });
+export const exportRDOToCSV = (rdos: RDOEntry[]) => rdos.map(r => `${r.id};${r.data};${r.trechoId};${r.metrosAvancados}`).join('\n');
+export const generateRDOHTML = (rdo: RDOEntry) => `<html><body><h1>RDO ${rdo.id}</h1><p>${rdo.data} - ${rdo.metrosAvancados}m</p></body></html>`;
+export const createSampleRDO = () => criarRDO({ trechoId: 'PV-01-PV-02', metrosAvancados: 25, servicosExecutados: 'Escavação e assentamento' });
 
 export function getRDOs(): RDOEntry[] {
   try { const r = localStorage.getItem(RDO_KEY); return r ? JSON.parse(r) : []; } catch { return []; }

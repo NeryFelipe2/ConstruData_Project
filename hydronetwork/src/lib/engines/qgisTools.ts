@@ -54,6 +54,25 @@ export function gerarQMLPVs(): string {
 </qgis>`;
 }
 
+// Stub GIS operations for FerramentasGIS page
+export function bufferLayer(_features: any[], _dist: number) { return []; }
+export function proximityAnalysis(_a: any[], _b: any[]) { return []; }
+export function intersectLayers(_a: any[], _b: any[]) { return []; }
+export function clipLayer(_a: any[], _b: any[]) { return []; }
+export function dissolveLayer(_features: any[]) { return []; }
+export function generateContours(_points: any[], _interval: number) { return []; }
+export function calculateLayerStats(_features: any[]) { return { area: 0, perimeter: 0, count: 0 }; }
+export function generateSlopeMap(_points: any[]) { return []; }
+export const computeLayerStats = calculateLayerStats;
+export type GISOperation = { id: string; name: string; description: string; category: string };
+export const GIS_OPERATIONS: GISOperation[] = [
+  { id: 'buffer', name: 'Buffer', description: 'Zona de influencia', category: 'Geometria' },
+  { id: 'intersect', name: 'Interseção', description: 'Cruzamento de layers', category: 'Sobreposição' },
+  { id: 'clip', name: 'Recorte', description: 'Recortar por mascara', category: 'Sobreposição' },
+  { id: 'dissolve', name: 'Dissolve', description: 'Unir feições', category: 'Geometria' },
+  { id: 'contour', name: 'Curvas de Nivel', description: 'Gerar isolinhas', category: 'Terreno' },
+];
+
 /** Download QML file */
 export function downloadQML(content: string, filename: string) {
   const blob = new Blob([content], { type: 'application/xml' });

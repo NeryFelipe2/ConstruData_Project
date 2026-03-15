@@ -21,6 +21,8 @@ import { parseSHPData } from "@/lib/parsers/shpParser";
 import { parseIFCData } from "@/lib/parsers/ifcParser";
 import { parseLandXMLData } from "@/lib/parsers/landxmlParser";
 import { setTrechos, getTrechos, loadDemoData, type Trecho } from "@/lib/store";
+import { setDadosBrutos } from "@/store/useProjectStore";
+import type { TrechoRede } from "@/lib/engines/engineeringTypes";
 import type { RawTrecho } from "@/types/core";
 
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000";
@@ -51,6 +53,33 @@ function rawToStore(raws: RawTrecho[]): Trecho[] {
   }));
 }
 
+/** Sync data to BOTH stores (old + nery useProjectStore) so all pages see the data */
+function syncToProjectStore(trechos: Trecho[]) {
+  // Convert Trecho (old format) → TrechoRede (nery format) for useProjectStore
+  const trechosRede: TrechoRede[] = trechos.map(t => ({
+    montante: t.montante,
+    jusante: t.jusante,
+    extensao: t.extensao,
+    dn: (t.dn > 2 ? t.dn / 1000 : t.dn) || 0.2,  // store expects meters
+    material: t.material || 'PVC',
+    cotaTerrenoMontante: t.cotaTerrenoMontante ?? 0,
+    cotaTerrenoJusante: t.cotaTerrenoJusante ?? 0,
+    cotaFundoMontante: t.cotaFundoMontante ?? 0,
+    cotaFundoJusante: t.cotaFundoJusante ?? 0,
+    profundidade: t.profundidade ?? 0,
+    declividade: t.declividade ?? 0,
+    tipoAcessorio: 'PV',
+    nomeRua: t.nomeRua || '',
+    coordX: t.coordX ?? 0,
+    coordY: t.coordY ?? 0,
+    coordXJusante: t.coordXJusante ?? 0,
+    coordYJusante: t.coordYJusante ?? 0,
+    vazaoM3s: 0,
+    diametroCalculado: 0,
+  }));
+  setDadosBrutos(trechosRede);
+}
+
 export default function ImportarDados() {
   const navigate = useNavigate();
   const [logs, setLogs] = useState<{ level: string; module: string; message: string }[]>([]);
@@ -78,7 +107,8 @@ export default function ImportarDados() {
 
   // ── Finalizar importação ─────────────────────────────────────────────────
   const finalizarImport = useCallback((trechos: Trecho[]) => {
-    setTrechos(trechos);
+    setTrechos(trechos);           // old store (localStorage cdt_trechos4)
+    syncToProjectStore(trechos);   // nery store (useProjectStore) → feeds Dashboard, HydroNetwork, etc.
     setImportedCount(trechos.length);
     setPreviewTrechos([]);
     setPreviewInfo(null);
@@ -367,8 +397,10 @@ export default function ImportarDados() {
   const handleLoadSample = useCallback(() => {
     clearLogs();
     loadDemoData();
-    setImportedCount(getTrechos().length);
-    addLog('SUCCESS', 'Sistema', `${getTrechos().length} trechos demo carregados`);
+    const trechos = getTrechos();
+    syncToProjectStore(trechos);
+    setImportedCount(trechos.length);
+    addLog('SUCCESS', 'Sistema', `${trechos.length} trechos demo carregados`);
     toast.success('Dados demo carregados');
   }, [addLog, clearLogs]);
 

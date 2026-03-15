@@ -79,6 +79,24 @@ export function calcularTransiente(params: TransientParams, pressaoEstatica_mca:
   return { celeridade_ms: a, sobrepressao_mca: sobrepressao, subpressao_mca: subpressao, pressaoMax_mca: pressaoMax, pressaoMin_mca: pressaoMin, tempoReflexao_s: Tc, classeResistencia: classe, alertas };
 }
 
+/** Default pipes for demo */
+export const DEFAULT_TRANSIENT_PIPES = [
+  { id: 'P1', L_m: 500, D_m: 0.3, e_m: 0.01, E_tubo_Pa: 3e9, V0_ms: 2.0 },
+  { id: 'P2', L_m: 800, D_m: 0.4, e_m: 0.012, E_tubo_Pa: 3e9, V0_ms: 1.5 },
+];
+
+export type TransientPipe = { id: string; L_m: number; D_m: number; e_m: number; E_tubo_Pa: number; V0_ms: number };
+export type TransientNode = { id: string; elevation: number; pressure: number };
+export type TransientConfig = { tipo: TransientParams['tipo']; tempoFechamento_s?: number };
+export const DEFAULT_TRANSIENT_NODES = [{ id: 'N1', elevation: 100, pressure: 50 }, { id: 'N2', elevation: 95, pressure: 45 }];
+export const DEFAULT_TRANSIENT_CONFIG: TransientConfig = { tipo: 'fechamento_instantaneo' };
+export function recomendarProtecao(result: TransientResult): string[] { const recs: string[] = []; if (result.pressaoMin_mca < 0) recs.push('Ventosa de duplo efeito'); if (result.sobrepressao_mca > 50) recs.push('Valvula de alivio'); if (result.sobrepressao_mca > 100) recs.push('Torre de equilibrio'); return recs.length > 0 ? recs : ['Nenhuma protecao adicional necessaria']; }
+export function joukowsky(a: number, dv: number) { return joukowski(a, dv); }
+
+export function simularTransiente(pipe: TransientPipe, pressaoEst: number = 50, tipo: TransientParams['tipo'] = 'fechamento_instantaneo') {
+  return calcularTransiente({ ...pipe, tipo }, pressaoEst);
+}
+
 /** Módulos de elasticidade por material (Pa) */
 export const E_MATERIAIS: Record<string, number> = {
   'PVC': 3.0e9, 'PEAD': 0.8e9, 'Aço': 200e9,

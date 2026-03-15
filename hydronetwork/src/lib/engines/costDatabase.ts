@@ -86,6 +86,30 @@ export function saveCustomCosts(costs: CostItem[]) { localStorage.setItem(CUSTOM
 
 export function addCustomCost(cost: CostItem) { const c = getCustomCosts(); c.push(cost); saveCustomCosts(c); }
 
+export function removeCustomCost(codigo: string) {
+  const costs = getCustomCosts().filter(c => c.codigo !== codigo);
+  saveCustomCosts(costs);
+}
+
+export function importCostsFromCSV(text: string): CostItem[] {
+  const lines = text.split('\n').map(l => l.trim()).filter(Boolean);
+  if (lines.length < 2) return [];
+  const sep = lines[0].includes(';') ? ';' : ',';
+  const headers = lines[0].split(sep).map(h => h.replace(/"/g, '').trim().toLowerCase());
+  const getIdx = (terms: string[]) => headers.findIndex(h => terms.some(t => h.includes(t)));
+  const iCodigo = getIdx(['codigo', 'code']); const iDesc = getIdx(['descricao', 'desc']);
+  const iUnid = getIdx(['unidade', 'unit']); const iPreco = getIdx(['preco', 'valor', 'custo']);
+  const iCat = getIdx(['categoria', 'cat']);
+  const items: CostItem[] = [];
+  for (let i = 1; i < lines.length; i++) {
+    const cols = lines[i].split(sep).map(c => c.replace(/"/g, '').trim());
+    const preco = parseFloat((cols[iPreco] ?? '0').replace(/[^\d.,]/g, '').replace(',', '.'));
+    if (isNaN(preco) || preco <= 0) continue;
+    items.push({ codigo: cols[iCodigo] ?? `CUSTOM-${i}`, descricao: cols[iDesc] ?? `Item ${i}`, unidade: cols[iUnid] ?? 'un', precoUnitario: preco, origem: 'CUSTOM', categoria: cols[iCat] ?? 'Geral', dataRef: new Date().toLocaleDateString('pt-BR', { month: '2-digit', year: 'numeric' }) });
+  }
+  return items;
+}
+
 export function findCostByCodigo(codigo: string): CostItem | undefined {
   return getAllCosts().find(c => c.codigo === codigo);
 }

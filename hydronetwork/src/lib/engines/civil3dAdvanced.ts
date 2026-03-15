@@ -4,6 +4,20 @@
 
 import type { TrechoRede } from './engineeringTypes';
 
+// Types and stubs for Civil3DAvancado page
+export interface SurfacePoint { x: number; y: number; z: number; }
+export interface Surface { name: string; points: SurfacePoint[]; triangles: number[][]; }
+export interface Alignment { name: string; points: { station: number; x: number; y: number }[]; length: number; }
+export interface Profile { alignment: string; points: { station: number; elevation: number }[]; }
+export interface CrossSection { station: number; areaCorte: number; areaAterro: number; }
+export interface EarthworkResult { volumeCorte: number; volumeAterro: number; balance: number; sections: CrossSection[]; }
+export function generateTINSurface(points: SurfacePoint[]): Surface { return { name: 'TIN', points, triangles: [] }; }
+export function createAlignment(points: { x: number; y: number }[]): Alignment { let len = 0; for (let i = 1; i < points.length; i++) len += Math.sqrt((points[i].x - points[i-1].x)**2 + (points[i].y - points[i-1].y)**2); return { name: 'AL-1', points: points.map((p, i) => ({ station: i * 10, x: p.x, y: p.y })), length: len }; }
+export function createProfile(alignment: Alignment, surface: Surface): Profile { return { alignment: alignment.name, points: alignment.points.map(p => ({ station: p.station, elevation: 100 })) }; }
+export function calcularVolumesMovimentoTerra(sections: CrossSection[], dist: number): EarthworkResult { const vc = sections.reduce((s, cs) => s + cs.areaCorte * dist, 0); const va = sections.reduce((s, cs) => s + cs.areaAterro * dist, 0); return { volumeCorte: vc, volumeAterro: va, balance: vc - va, sections }; }
+export function exportLandXML(surface: Surface, alignment: Alignment): string { return `<?xml version="1.0"?><LandXML><Surface name="${surface.name}"/></LandXML>`; }
+export function parseLandXML(xml: string): { surface: Surface | null; alignment: Alignment | null } { return { surface: null, alignment: null }; }
+
 /** Gera script LISP para inserir PVs no Civil 3D */
 export function gerarLISPInsertPVs(trechos: TrechoRede[]): string {
   const pvs = new Map<string, { x: number; y: number; ct: number }>();

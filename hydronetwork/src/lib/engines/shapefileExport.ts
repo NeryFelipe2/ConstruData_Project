@@ -57,6 +57,18 @@ export function exportarPVsGeoJSON(trechos: TrechoRede[]): string {
 /** Alias for exportarGeoJSON — compatibility with nery */
 export const exportGeoJSON = exportarGeoJSON;
 
+/** Export as CSV-GIS (compatibility) */
+export function exportCSVGIS(trechos: TrechoRede[], nome: string = 'rede') {
+  const header = 'montante;jusante;extensao;dn_mm;material;ct_mont;ct_jus;cf_mont;cf_jus;coordX;coordY;rua';
+  const rows = trechos.map(t => [t.montante, t.jusante, t.extensao.toFixed(2), (t.dn * 1000).toFixed(0), t.material, t.cotaTerrenoMontante.toFixed(3), t.cotaTerrenoJusante.toFixed(3), t.cotaFundoMontante.toFixed(3), t.cotaFundoJusante.toFixed(3), t.coordX.toFixed(2), t.coordY.toFixed(2), t.nomeRua].join(';'));
+  const csv = [header, ...rows].join('\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `${nome}.csv`;
+  a.click();
+}
+
 /** Alias for downloadGeoJSON — compatibility */
 export function exportShapefile(trechos: TrechoRede[], nome: string = 'rede_esgoto') {
   const content = exportarGeoJSON(trechos, nome);

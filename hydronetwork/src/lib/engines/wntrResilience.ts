@@ -68,6 +68,23 @@ export function identificarNosCriticos(nodes: NodeData[], links: LinkData[]): st
   return critical;
 }
 
+/** PDD — Pressure Dependent Demand (Wagner) */
+export function calcularDemandaDependentePressao(pMin: number, pReq: number, pAtual: number, dBase: number): number {
+  if (pAtual <= pMin) return 0;
+  if (pAtual >= pReq) return dBase;
+  return dBase * Math.pow((pAtual - pMin) / (pReq - pMin), 0.5);
+}
+
+export type FailureScenario = { type: 'pipe_break' | 'pump_failure'; elementId: string; };
+export function simularFalha(nodes: NodeData[], links: LinkData[], scenario: FailureScenario) {
+  const filtered = scenario.type === 'pipe_break' ? links.filter(l => l.id !== scenario.elementId) : links;
+  return analisarResiliencia(nodes, filtered);
+}
+
+export const analisarFalha = simularFalha;
+export const DEFAULT_NODES: NodeData[] = [{ id: 'N1', demand: 0.01, head: 120, minHead: 100 }, { id: 'N2', demand: 0.02, head: 115, minHead: 100 }];
+export const DEFAULT_LINKS: LinkData[] = [{ id: 'L1', flow: 0.03, from: 'N1', to: 'N2', length: 200, diameter: 0.2 }];
+
 /** Análise completa de resiliência */
 export function analisarResiliencia(nodes: NodeData[], links: LinkData[], pumpEnergy: number = 0): ResilienceResult {
   const alertas: string[] = [];

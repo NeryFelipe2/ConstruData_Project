@@ -68,6 +68,45 @@ export function npshDisponivel(
   return (Patm - Pvap) / rhoG + hGeoM - hfM;
 }
 
+/** Dimensionar tubulação — seleciona DN comercial */
+export function dimensionarTubulacao(Q_m3s: number, C: number = 150, vMax: number = 2.5): { dn_m: number; dn_mm: number; velocidade: number; perda_m_km: number } {
+  const dns = [0.050, 0.075, 0.100, 0.150, 0.200, 0.250, 0.300, 0.400, 0.500, 0.600, 0.800, 1.000];
+  for (const D of dns) {
+    const V = velocidade(Q_m3s, D);
+    if (V <= vMax) {
+      const hf = hazenWilliams(Q_m3s, D, C, 1000);
+      return { dn_m: D, dn_mm: D * 1000, velocidade: +V.toFixed(3), perda_m_km: +hf.toFixed(3) };
+    }
+  }
+  const D = dns[dns.length - 1];
+  return { dn_m: D, dn_mm: D * 1000, velocidade: +velocidade(Q_m3s, D).toFixed(3), perda_m_km: +hazenWilliams(Q_m3s, D, C, 1000).toFixed(3) };
+}
+
+export type PipeCatalogEntry = { dn_mm: number; material: string; pressao: string; preco_m: number };
+export const PIPE_CATALOG: PipeCatalogEntry[] = [
+  { dn_mm: 50, material: 'PVC', pressao: 'PN10', preco_m: 12.5 },
+  { dn_mm: 75, material: 'PVC', pressao: 'PN10', preco_m: 18.3 },
+  { dn_mm: 100, material: 'PVC', pressao: 'PN10', preco_m: 24.8 },
+  { dn_mm: 150, material: 'PVC', pressao: 'PN10', preco_m: 42.2 },
+  { dn_mm: 200, material: 'PVC', pressao: 'PN10', preco_m: 58.9 },
+  { dn_mm: 250, material: 'PVC', pressao: 'PN10', preco_m: 78.5 },
+  { dn_mm: 300, material: 'PVC', pressao: 'PN10', preco_m: 102.3 },
+  { dn_mm: 400, material: 'PEAD', pressao: 'PN16', preco_m: 185.0 },
+  { dn_mm: 500, material: 'PEAD', pressao: 'PN16', preco_m: 285.0 },
+];
+
+export function selecionarBomba(Q_m3s: number, Hman_m: number): { potencia_cv: number; npshReq: number } {
+  const rendimento = 0.65;
+  const P_W = (9810 * Q_m3s * Hman_m) / rendimento;
+  return { potencia_cv: +(P_W / 735.5).toFixed(1), npshReq: 2 + Q_m3s * 50 };
+}
+
+export function calcularPerdaLocalizada(K: number, V: number) { return perdaLocalizada(K, V); }
+export function calcularPerdaDistribuida(Q: number, D: number, C: number, L: number) { return hazenWilliams(Q, D, C, L); }
+export function calcularVelocidade(Q: number, D: number) { return velocidade(Q, D); }
+export function calcularReynolds(V: number, D: number) { return reynolds(V, D); }
+export const FITTING_K_VALUES = K_SINGULARIDADES;
+
 /** Hazen-Williams C values by material */
 export const HW_COEFICIENTES: Record<string, number> = {
   'PVC': 150, 'PEAD': 150, 'Aço novo': 130, 'Aço velho': 90,

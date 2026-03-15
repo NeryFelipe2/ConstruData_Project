@@ -3,6 +3,33 @@
 // Priorização de núcleos, roteamento, heatmap
 // ============================================================================
 
+// Terrain/Watershed stubs for GeoAIAnalise page
+export interface TerrainAnalysisResult { slope: number; aspect: string; classification: string; risco: string; }
+export interface WatershedResult { area_km2: number; tc_min: number; Q_m3s: number; CN: number; C: number; }
+export type SoilType = 'A' | 'B' | 'C' | 'D';
+export type LandUseType = 'urbano' | 'rural' | 'floresta' | 'agua';
+export function analisarTerreno(_points: { x: number; y: number; z: number }[]): TerrainAnalysisResult {
+  return { slope: 5.2, aspect: 'SE', classification: 'Suave ondulado', risco: 'baixo' };
+}
+export function analisarBacia(area_km2: number, L_m: number, H_m: number, CN: number, C: number): WatershedResult {
+  const tc = 57 * Math.pow(L_m / 1000, 3) / H_m; // Kirpich
+  const i = 1500 / (tc + 20); // IDF simplificada (mm/h)
+  const Q = (C * i * area_km2) / 3.6; // Racional
+  return { area_km2, tc_min: +tc.toFixed(1), Q_m3s: +Q.toFixed(3), CN, C };
+}
+export const LAND_USE_OPTIONS: { value: LandUseType; label: string; C: number }[] = [
+  { value: 'urbano', label: 'Urbano Denso', C: 0.85 },
+  { value: 'rural', label: 'Rural', C: 0.40 },
+  { value: 'floresta', label: 'Floresta', C: 0.20 },
+  { value: 'agua', label: 'Corpo d\'agua', C: 1.0 },
+];
+export const SOIL_TYPES: { value: SoilType; label: string; CN: number }[] = [
+  { value: 'A', label: 'Arenoso', CN: 60 },
+  { value: 'B', label: 'Silto-Arenoso', CN: 70 },
+  { value: 'C', label: 'Silto-Argiloso', CN: 80 },
+  { value: 'D', label: 'Argiloso', CN: 90 },
+];
+
 export interface NucleoGeo {
   tag: string; nome: string;
   centroX: number; centroY: number;

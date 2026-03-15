@@ -64,6 +64,24 @@ const DashboardSaneamento = lazy(() => import("./pages/DashboardSaneamento"));
 const MapaRedeEsgoto = lazy(() => import("./pages/MapaRedeEsgoto"));
 const ExportarDados = lazy(() => import("./pages/ExportarDados"));
 
+// Nery pages (advanced modules)
+const EdicaoTrechos = lazy(() => import("./pages/EdicaoTrechos"));
+const MapaInterativo = lazy(() => import("./pages/MapaInterativo"));
+const ExportPage = lazy(() => import("./pages/ExportPage"));
+const MotorCustos = lazy(() => import("./pages/MotorCustos"));
+const CronogramaObras = lazy(() => import("./pages/CronogramaObras"));
+const RDOHydro = lazy(() => import("./pages/RDOHydro"));
+const SimulacaoEPANET = lazy(() => import("./pages/SimulacaoEPANET"));
+const TransientesHidraulicos = lazy(() => import("./pages/TransientesHidraulicos"));
+const ResilienciaRede = lazy(() => import("./pages/ResilienciaRede"));
+const DeteccaoVazamentos = lazy(() => import("./pages/DeteccaoVazamentos"));
+const DimensionamentoTubulacao = lazy(() => import("./pages/DimensionamentoTubulacao"));
+const FerramentasGIS = lazy(() => import("./pages/FerramentasGIS"));
+const GeoAIAnalise = lazy(() => import("./pages/GeoAIAnalise"));
+const Civil3DAvancado = lazy(() => import("./pages/Civil3DAvancado"));
+const ConfigPage = lazy(() => import("./pages/ConfigPage"));
+const LogsPage = lazy(() => import("./pages/LogsPage"));
+
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
@@ -145,6 +163,24 @@ const AppContent = () => {
           <Route path="/importar/dashboard" element={<ProtectedRoute><DashboardSaneamento /></ProtectedRoute>} />
           <Route path="/importar/mapa" element={<ProtectedRoute><MapaRedeEsgoto /></ProtectedRoute>} />
           <Route path="/importar/exportar" element={<ProtectedRoute><ExportarDados /></ProtectedRoute>} />
+
+          {/* Nery advanced routes */}
+          <Route path="/hydronetwork/edicao-trecho" element={<ProtectedRoute><EdicaoTrechos /></ProtectedRoute>} />
+          <Route path="/hydronetwork/mapa" element={<ProtectedRoute><MapaInterativo /></ProtectedRoute>} />
+          <Route path="/hydronetwork/exportacao" element={<ProtectedRoute><ExportPage /></ProtectedRoute>} />
+          <Route path="/hydronetwork/orcamento" element={<ProtectedRoute><MotorCustos /></ProtectedRoute>} />
+          <Route path="/importar/cronograma-obras" element={<ProtectedRoute><CronogramaObras /></ProtectedRoute>} />
+          <Route path="/hydronetwork/rdo" element={<ProtectedRoute><RDOHydro /></ProtectedRoute>} />
+          <Route path="/hydronetwork/epanet" element={<ProtectedRoute><SimulacaoEPANET /></ProtectedRoute>} />
+          <Route path="/hydronetwork/transientes" element={<ProtectedRoute><TransientesHidraulicos /></ProtectedRoute>} />
+          <Route path="/hydronetwork/recalque" element={<ProtectedRoute><ResilienciaRede /></ProtectedRoute>} />
+          <Route path="/hydronetwork/epanet-pro" element={<ProtectedRoute><DeteccaoVazamentos /></ProtectedRoute>} />
+          <Route path="/hydronetwork/agua" element={<ProtectedRoute><DimensionamentoTubulacao /></ProtectedRoute>} />
+          <Route path="/hydronetwork/qgis" element={<ProtectedRoute><FerramentasGIS /></ProtectedRoute>} />
+          <Route path="/hydronetwork/drenagem" element={<ProtectedRoute><GeoAIAnalise /></ProtectedRoute>} />
+          <Route path="/hydronetwork/elevatoria" element={<ProtectedRoute><Civil3DAvancado /></ProtectedRoute>} />
+          <Route path="/config" element={<ProtectedRoute><ConfigPage /></ProtectedRoute>} />
+          <Route path="/logs" element={<ProtectedRoute><LogsPage /></ProtectedRoute>} />
 
           <Route path="*" element={<NotFound />} />
         </Routes>

@@ -71,6 +71,15 @@ export function calcularBalancoHidrico(
   };
 }
 
+export const DEFAULT_LEAK_SCENARIOS = [
+  { id: 'S1', nome: 'Setor Centro', extensaoRede_km: 12, numLigacoes: 850, pressaoMedia_mca: 25, vazaoMin_ls: 8.5 },
+  { id: 'S2', nome: 'Setor Norte', extensaoRede_km: 8, numLigacoes: 520, pressaoMedia_mca: 20, vazaoMin_ls: 5.2 },
+];
+export type LeakScenario = typeof DEFAULT_LEAK_SCENARIOS[0];
+export const simularVazamento = simularCenario;
+export function simularCenario(s: LeakScenario) { return analisarVazaoMinNoturna(s.vazaoMin_ls, s.numLigacoes, s.extensaoRede_km, s.pressaoMedia_mca); }
+export function calcularCustoPerda(carl_m3dia: number, tarifaM3: number = 5.50) { return carl_m3dia * 365 * tarifaM3; }
+
 /** Análise de vazão mínima noturna */
 export function analisarVazaoMinNoturna(
   vazaoMin_ls: number,     // vazão mínima noturna medida (L/s)
