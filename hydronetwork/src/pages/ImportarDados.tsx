@@ -12,10 +12,12 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { toast } from "sonner";
 import { SidebarLayout } from "@/components/layouts/SidebarLayout";
 import {
-  parseCSV, parseDXF, parseGeoJSON, detectarFormato,
+  parseCSV, parseGeoJSON, detectarFormato,
   getCSVPreview, CANONICAL_COLUMNS, type LogFn,
 } from "@/lib/parsers/universalParser";
-import { parseDxfXdata } from "@/lib/dxfXdataParser";
+import { parseDXFData } from "@/lib/parsers/dxfParser";
+import { parseDWGData } from "@/lib/parsers/dwgParser";
+import { parseSHPData } from "@/lib/parsers/shpParser";
 import { setTrechos, getTrechos, loadDemoData, type Trecho } from "@/lib/store";
 import type { RawTrecho } from "@/types/core";
 
@@ -103,10 +105,38 @@ export default function ImportarDados() {
     const ext = file.name.split('.').pop()?.toLowerCase() || '';
     addLog('INFO', 'Sistema', `Arquivo: ${file.name} (${(file.size / 1024).toFixed(1)} KB)`);
 
-    // DWG — backend only
+    // DWG — try browser extraction first, then backend
     if (ext === 'dwg') {
-      addLog('INFO', 'Sistema', 'DWG requer Backend (ACIS). Enviando...');
-      processInBackend(file);
+      addLog('INFO', 'Sistema', 'Processando DWG...');
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const buffer = ev.target?.result as ArrayBuffer;
+          const trechos = parseDWGData(buffer, file.name, logFn);
+          if (trechos.length > 0) {
+            showPreview(rawToStore(trechos), 'DWG', file.name);
+          } else {
+            // Fallback: try as DXF text
+            try {
+              const text = new TextDecoder('latin1').decode(buffer);
+              if (text.includes('ENTITIES')) {
+                addLog('INFO', 'Sistema', 'Tentando como DXF embutido...');
+                const result = parseDXFData(text, logFn);
+                if (result.trechos.length > 0) {
+                  showPreview(rawToStore(result.trechos), 'DWG→DXF', file.name);
+                  return;
+                }
+              }
+            } catch { /* not text */ }
+            addLog('WARNING', 'Sistema', 'DWG sem dados extraiveis. Salve como DXF (DXFOUT) e reimporte.');
+            toast.warning('DWG sem dados. Salve como DXF no AutoCAD (DXFOUT).');
+          }
+        } catch (err: any) {
+          addLog('ERROR', 'Sistema', `Erro DWG: ${err.message}`);
+          toast.error('Erro ao processar DWG');
+        }
+      };
+      reader.readAsArrayBuffer(file);
       return;
     }
 
@@ -142,10 +172,26 @@ export default function ImportarDados() {
       return;
     }
 
-    // SHP — placeholder
+    // SHP / ZIP → shpjs
     if (ext === 'shp' || ext === 'zip') {
-      addLog('WARNING', 'Sistema', 'SHP requer biblioteca shpjs. Exporte como GeoJSON ou CSV.');
-      toast.warning('SHP em desenvolvimento. Use GeoJSON ou CSV.');
+      addLog('INFO', 'Sistema', `Lendo Shapefile ${ext.toUpperCase()}...`);
+      const reader = new FileReader();
+      reader.onload = async (ev) => {
+        try {
+          const buffer = ev.target?.result as ArrayBuffer;
+          const trechos = await parseSHPData(buffer, file.name, logFn);
+          if (trechos.length > 0) {
+            showPreview(rawToStore(trechos), 'SHP', file.name);
+          } else {
+            addLog('ERROR', 'Sistema', 'Nenhum trecho encontrado no Shapefile');
+            toast.error('Nenhum trecho encontrado');
+          }
+        } catch (err: any) {
+          addLog('ERROR', 'Sistema', `Erro SHP: ${err.message}`);
+          toast.error(err.message);
+        }
+      };
+      reader.readAsArrayBuffer(file);
       return;
     }
 
@@ -163,12 +209,13 @@ export default function ImportarDados() {
         const text = ev.target?.result as string;
 
         if (ext === 'dxf') {
-          const result = parseDXF(text, file.name, logFn);
+          const result = parseDXFData(text, logFn);
           if (result.trechos.length > 0) {
+            addLog('INFO', 'Sistema', `Layers: ${result.layers.slice(0, 10).join(', ')}`);
             showPreview(rawToStore(result.trechos), 'DXF', file.name);
           } else {
-            addLog('WARNING', 'Sistema', 'Nenhum trecho com XDATA. Tente via Backend (ACIS).');
-            toast.warning('Sem XDATA. Tente Backend (ACIS).');
+            addLog('WARNING', 'Sistema', 'Nenhum trecho encontrado. Tente via Backend (ACIS).');
+            toast.warning('Sem trechos. Tente Backend (ACIS).');
           }
         } else if (ext === 'geojson' || ext === 'json') {
           const json = JSON.parse(text);
