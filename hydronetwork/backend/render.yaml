@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: construdata-api
+    runtime: python
+    region: oregon
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PROSANE_UPLOAD_DIR
+        value: /tmp/prosane_uploads
+    autoDeploy: false
