@@ -6,7 +6,7 @@ Run with: uvicorn main:app --reload --port 8000
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from routers import qesg, qwater
+from routers import qesg, qwater, dxf_extract
 
 app = FastAPI(
     title="HydroNetwork API",
@@ -26,18 +26,21 @@ app.add_middleware(
 # Register routers
 app.include_router(qesg.router)
 app.include_router(qwater.router)
+app.include_router(dxf_extract.router)
 
 
 @app.get("/")
 async def root():
     return {
         "service": "HydroNetwork API",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "endpoints": {
             "qesg_dimension": "POST /api/qesg/dimension",
             "qesg_verify": "POST /api/qesg/verify",
             "qwater_dimension": "POST /api/qwater/dimension",
             "qwater_verify": "POST /api/qwater/verify",
+            "dxf_extract": "POST /api/dxf/extract",
+            "dxf_extract_json": "POST /api/dxf/extract/json",
         },
     }
 
