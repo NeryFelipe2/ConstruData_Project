@@ -9,6 +9,20 @@ import { toLegacyParams } from './engineeringConfig';
 
 declare var XLSX: any;
 
+/** Export HTML dashboard */
+export function exportarHTML(trechos: TrechoCalculado[], resumo: ResumoGeral, config: SystemConfig, logs: any[] = []) {
+  const html = `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Dashboard SABESP</title></head><body>
+<h1>${config.projeto.nome}</h1><p>${resumo.totalTrechos} trechos | ${resumo.totalExtensao.toFixed(0)}m | R$ ${resumo.totalCustoBDI.toFixed(2)}</p>
+<table border="1"><tr><th>Trecho</th><th>Ext</th><th>DN</th><th>Custo BDI</th></tr>
+${trechos.map(t => `<tr><td>${t.montante}→${t.jusante}</td><td>${t.extensao}m</td><td>${t.dn * 1000}mm</td><td>R$ ${t.custoTotalBDI.toFixed(2)}</td></tr>`).join('')}
+</table></body></html>`;
+  const blob = new Blob([html], { type: 'text/html' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `dashboard_sabesp_${new Date().toISOString().slice(0, 10)}.html`;
+  a.click();
+}
+
 export function exportarExcel(trechos: TrechoCalculado[], resumo: ResumoGeral, config: SystemConfig) {
   if (typeof XLSX === 'undefined') {
     // Try dynamic import

@@ -54,6 +54,15 @@ export function exportarPVsGeoJSON(trechos: TrechoRede[]): string {
   return JSON.stringify({ type: 'FeatureCollection', features }, null, 2);
 }
 
+/** Alias for exportarGeoJSON — compatibility with nery */
+export const exportGeoJSON = exportarGeoJSON;
+
+/** Alias for downloadGeoJSON — compatibility */
+export function exportShapefile(trechos: TrechoRede[], nome: string = 'rede_esgoto') {
+  const content = exportarGeoJSON(trechos, nome);
+  downloadGeoJSON(content, `${nome}.geojson`);
+}
+
 /** Download GeoJSON as file */
 export function downloadGeoJSON(content: string, filename: string) {
   const blob = new Blob([content], { type: 'application/geo+json' });

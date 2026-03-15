@@ -929,3 +929,21 @@ export function getCSVPreview(texto: string): {
     autoMapping,
   };
 }
+
+// ============================================================================
+// COMPATIBILITY ALIASES (nery csvParser API)
+// ============================================================================
+
+/** Alias for parseCSV — compatibility with nery Dashboard */
+export function parseCSVData(text: string, _log?: any): any[] {
+  const result = parseCSV(text, 'input.csv', typeof _log === 'function' ? _log : () => {});
+  return result.trechos;
+}
+
+/** Sample CSV data for demo */
+export const SAMPLE_CSV = `montante;jusante;extensao;dn;material;cota_terreno_montante;cota_terreno_jusante;cota_fundo_montante;cota_fundo_jusante;profundidade;declividade;nome_rua
+PV-01;PV-02;150;200;PVC;100.0;98.5;95.0;93.5;5.0;0.010;Rua A
+PV-02;PV-03;200;200;PVC;98.5;96.0;93.5;91.0;5.0;0.013;Rua A
+PV-03;PV-04;180;250;PVC;96.0;93.5;91.0;88.5;4.5;0.014;Rua B
+PV-04;PV-05;220;300;Concreto;93.5;91.0;88.5;86.0;5.0;0.011;Rua B
+PV-05;PV-06;170;300;Concreto;91.0;88.5;86.0;83.5;4.5;0.015;Rua C`;

@@ -1,0 +1,375 @@
+import { useEffect, useRef, useMemo, useState } from 'react';
+import { SidebarLayout } from '@/components/layouts/SidebarLayout';
+import { Card } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { useProjectStore } from '@/store/useProjectStore';
+import { exportShapefile, exportGeoJSON, exportCSVGIS } from '@/lib/engines/shapefileExport';
+import { isUTM, utmToLatLng, detectUTMZone } from '@/lib/parsers/utmConverter';
+import { Download, Map, FileSpreadsheet, Layers, Globe, AlertTriangle, Navigation } from 'lucide-react';
+import { toast } from 'sonner';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+
+const MapaInterativo = () => {
+  const mapRef = useRef<HTMLDivElement>(null);
+  const mapInstanceRef = useRef<any>(null);
+  const { dadosBrutos, trechosCalculados } = useProjectStore();
+  const trechos = trechosCalculados.length > 0 ? trechosCalculados : dadosBrutos;
+  const [exporting, setExporting] = useState(false);
+  const [utmZone, setUtmZone] = useState<number>(23);
+  const [dataVersion, setDataVersion] = useState(0);
+
+  // Detect if coords are UTM
+  const coordInfo = useMemo(() => {
+    const withCoords = trechos.filter(t => t.coordX !== 0 || t.coordY !== 0);
+    if (withCoords.length === 0) return { hasCoords: false, isUtm: false, count: 0 };
+    const first = withCoords[0];
+    const utm = isUTM(first.coordX, first.coordY);
+    if (utm) {
+      const detectedZone = detectUTMZone(first.coordX, first.coordY);
+      if (detectedZone !== utmZone) setUtmZone(detectedZone);
+    }
+    return { hasCoords: true, isUtm: utm, count: withCoords.length };
+  }, [trechos]);
+
+  // Convert coordinates: UTM → LatLng, build per-PV map + per-trecho line coords
+  const { pvCoords, trechoLines } = useMemo(() => {
+    const pvs: Record<string, [number, number]> = {};
+    const lines: Array<{ trecho: typeof trechos[0]; coords: [number, number][] }> = [];
+
+    const convert = (x: number, y: number): [number, number] | null => {
+      if (x === 0 && y === 0) return null;
+      if (coordInfo.isUtm) {
+        const ll = utmToLatLng(x, y, utmZone, true);
+        return [ll.lat, ll.lng];
+      }
+      return [y, x]; // lat, lng
+    };
+
+    for (const t of trechos) {
+      // PV montante position
+      if (!pvs[t.montante] && (t.coordX !== 0 || t.coordY !== 0)) {
+        const c = convert(t.coordX, t.coordY);
+        if (c) pvs[t.montante] = c;
+      }
+      // PV jusante position
+      if (!pvs[t.jusante] && (t.coordXJusante || t.coordYJusante)) {
+        const c = convert(t.coordXJusante!, t.coordYJusante!);
+        if (c) pvs[t.jusante] = c;
+      }
+
+      // Build line from real vertices if available
+      if (t.vertices && t.vertices.length >= 2) {
+        const lineCoords: [number, number][] = [];
+        for (const v of t.vertices) {
+          const c = convert(v.x, v.y);
+          if (c) lineCoords.push(c);
+        }
+        if (lineCoords.length >= 2) {
+          lines.push({ trecho: t, coords: lineCoords });
+        }
+      } else {
+      // Fallback: straight line ONLY if trecho is vinculado (real PV link)
+        if (t.vinculado) {
+          const start = convert(t.coordX, t.coordY);
+          const end = t.coordXJusante && t.coordYJusante 
+            ? convert(t.coordXJusante, t.coordYJusante)
+            : pvs[t.jusante] || null;
+          if (start && end) {
+            lines.push({ trecho: t, coords: [start, end] });
+          }
+        }
+      }
+    }
+
+    return { pvCoords: pvs, trechoLines: lines };
+  }, [trechos, coordInfo.isUtm, utmZone]);
+
+  // Force re-render map when data changes
+  useEffect(() => {
+    setDataVersion(v => v + 1);
+  }, [trechos]);
+
+  // Destroy and rebuild map when data changes
+  useEffect(() => {
+    if (mapInstanceRef.current) {
+      mapInstanceRef.current.remove();
+      mapInstanceRef.current = null;
+    }
+
+    if (!mapRef.current) return;
+
+    const loadLeaflet = async () => {
+      const L = await import('leaflet');
+
+      if (!document.getElementById('leaflet-css')) {
+        const link = document.createElement('link');
+        link.id = 'leaflet-css';
+        link.rel = 'stylesheet';
+        link.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+        document.head.appendChild(link);
+      }
+
+      delete (L.Icon.Default.prototype as any)._getIconUrl;
+      L.Icon.Default.mergeOptions({
+        iconRetinaUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png',
+        iconUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png',
+        shadowUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png',
+      });
+
+      const map = L.map(mapRef.current!, { zoomControl: true }).setView([-23.55, -46.63], 13);
+
+      const osm = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '© OpenStreetMap',
+      });
+      const satellite = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+        attribution: '© Esri',
+      });
+      const topo = L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
+        attribution: '© OpenTopoMap',
+      });
+
+      osm.addTo(map);
+
+      const overlays: Record<string, any> = {};
+
+      if (trechos.length > 0 && coordInfo.hasCoords) {
+        const bounds: [number, number][] = [];
+        const pvLayer = L.layerGroup().addTo(map);
+        const tuboLayer = L.layerGroup().addTo(map);
+        overlays['PVs'] = pvLayer;
+        overlays['Tubulações'] = tuboLayer;
+
+        const getColor = (t: any) => {
+          if ('status' in t) {
+            if (t.status === 'erro') return '#ef4444';
+            if (t.status === 'alerta') return '#f59e0b';
+            return '#0ea5e9';
+          }
+          const dn = t.dn > 2 ? t.dn : t.dn * 1000;
+          if (dn <= 200) return '#06b6d4';
+          if (dn <= 400) return '#0ea5e9';
+          if (dn <= 600) return '#8b5cf6';
+          return '#f43f5e';
+        };
+
+        // Draw pipe lines using real geometry
+        for (const { trecho: t, coords } of trechoLines) {
+          const color = getColor(t);
+          const dnMm = t.dn > 2 ? t.dn : t.dn * 1000;
+          const weight = Math.max(2, Math.min(6, dnMm / 100));
+
+          L.polyline(coords, { color, weight, opacity: 0.8 })
+            .addTo(tuboLayer)
+            .bindPopup(`
+              <div style="font-family:monospace;font-size:11px;min-width:200px">
+                <b style="font-size:13px">${t.montante} → ${t.jusante}</b><br/>
+                <hr style="margin:4px 0;border-color:#e5e7eb"/>
+                <b>DN:</b> ${dnMm}mm | <b>Ext:</b> ${t.extensao}m<br/>
+                <b>Material:</b> ${t.material}<br/>
+                <b>CT Mont:</b> ${t.cotaTerrenoMontante || '—'}m | <b>CT Jus:</b> ${t.cotaTerrenoJusante || '—'}m<br/>
+                <b>CF Mont:</b> ${t.cotaFundoMontante || '—'}m | <b>CF Jus:</b> ${t.cotaFundoJusante || '—'}m<br/>
+                <b>Decliv:</b> ${(t.declividade * 100).toFixed(3)}%<br/>
+                <b>Prof:</b> ${t.profundidade?.toFixed(2) || '—'}m<br/>
+                ${t.nomeRua ? `<b>Rua:</b> ${t.nomeRua}<br/>` : ''}
+                ${t.vinculado ? '✅ Vinculado via XDATA' : '⚠️ Sem vínculo PV'}
+                ${'custoTotalBDI' in t ? `<br/><b>Custo BDI:</b> R$ ${(t as any).custoTotalBDI.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}` : ''}
+              </div>
+            `);
+        }
+
+        // Draw PV markers
+        const pvDrawn = new Set<string>();
+        for (const pvName of Object.keys(pvCoords)) {
+          if (pvDrawn.has(pvName)) continue;
+          const pos = pvCoords[pvName];
+          pvDrawn.add(pvName);
+          bounds.push(pos);
+
+          // Find trecho data for this PV
+          const tData = trechos.find(t => t.montante === pvName);
+
+          const pvIcon = L.divIcon({
+            className: 'custom-pv-icon',
+            html: `<div style="width:14px;height:14px;border-radius:50%;background:hsl(210,100%,40%);border:2px solid white;box-shadow:0 2px 6px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center">
+              <div style="width:4px;height:4px;border-radius:50%;background:white"></div>
+            </div>`,
+            iconSize: [14, 14],
+            iconAnchor: [7, 7],
+          });
+
+          L.marker(pos, { icon: pvIcon })
+            .addTo(pvLayer)
+            .bindPopup(`
+              <div style="font-family:monospace;font-size:11px;min-width:180px">
+                <b style="font-size:13px">${pvName}</b><br/>
+                <hr style="margin:4px 0;border-color:#e5e7eb"/>
+                ${tData ? `
+                  <b>CT:</b> ${tData.cotaTerrenoMontante || '—'}m<br/>
+                  <b>CF:</b> ${tData.cotaFundoMontante || '—'}m<br/>
+                  <b>Prof:</b> ${tData.profundidade?.toFixed(2) || '—'}m<br/>
+                  <b>Tipo:</b> ${tData.tipoAcessorio}<br/>
+                  ${tData.nomeRua ? `<b>Rua:</b> ${tData.nomeRua}<br/>` : ''}
+                ` : ''}
+                <b>Coord:</b> ${pos[0].toFixed(6)}, ${pos[1].toFixed(6)}
+              </div>
+            `);
+        }
+
+        if (bounds.length > 0) {
+          map.fitBounds(bounds as any, { padding: [50, 50] });
+        }
+
+        // Legend
+        const legend = (L.control as any)({ position: 'bottomright' });
+        legend.onAdd = () => {
+          const div = L.DomUtil.create('div', 'leaflet-control');
+          div.style.cssText = 'background:white;padding:8px 12px;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.2);font-size:11px;font-family:monospace';
+          div.innerHTML = `
+            <b>Legenda</b><br/>
+            <span style="display:inline-block;width:14px;height:3px;background:#06b6d4;margin-right:4px;vertical-align:middle"></span> DN ≤ 200mm<br/>
+            <span style="display:inline-block;width:14px;height:3px;background:#0ea5e9;margin-right:4px;vertical-align:middle"></span> DN ≤ 400mm<br/>
+            <span style="display:inline-block;width:14px;height:3px;background:#8b5cf6;margin-right:4px;vertical-align:middle"></span> DN ≤ 600mm<br/>
+            <span style="display:inline-block;width:14px;height:3px;background:#f43f5e;margin-right:4px;vertical-align:middle"></span> DN > 600mm<br/>
+            <div style="width:10px;height:10px;border-radius:50%;background:#0066cc;border:2px solid white;display:inline-block;margin-right:4px;vertical-align:middle"></div> PV
+            ${coordInfo.isUtm ? `<br/><span style="color:#888">UTM Zona ${utmZone}S → WGS84</span>` : ''}
+          `;
+          return div;
+        };
+        legend.addTo(map);
+      }
+
+      L.control.layers({
+        'Ruas': osm,
+        'Satélite': satellite,
+        'Topográfico': topo,
+      }, overlays, { position: 'topright' }).addTo(map);
+
+      mapInstanceRef.current = map;
+    };
+
+    loadLeaflet();
+
+    return () => {
+      if (mapInstanceRef.current) {
+        mapInstanceRef.current.remove();
+        mapInstanceRef.current = null;
+      }
+    };
+  }, [dataVersion, pvCoords, trechoLines, coordInfo, utmZone]);
+
+  const handleExportSHP = async () => {
+    setExporting(true);
+    try {
+      await exportShapefile(trechos);
+      toast.success('Shapefile (ZIP) exportado! Abra no QGIS.');
+    } catch {
+      toast.error('Erro SHP. Exportando GeoJSON...');
+      exportGeoJSON(trechos);
+    }
+    setExporting(false);
+  };
+
+  const handleExportGeoJSON = () => {
+    exportGeoJSON(trechos);
+    toast.success('GeoJSON exportado!');
+  };
+
+  const handleExportCSV = () => {
+    exportCSVGIS(trechos);
+    toast.success('CSV GIS exportado!');
+  };
+
+  return (
+    <SidebarLayout
+      title="Mapa Interativo"
+      actions={
+        <div className="flex items-center gap-2">
+          {coordInfo.isUtm && (
+            <div className="flex items-center gap-1.5">
+              <span className="font-mono text-[10px] text-muted-foreground">UTM Zona:</span>
+              <Select value={String(utmZone)} onValueChange={(v) => setUtmZone(Number(v))}>
+                <SelectTrigger className="h-7 w-16 text-xs font-mono">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {[18, 19, 20, 21, 22, 23, 24, 25].map(z => (
+                    <SelectItem key={z} value={String(z)} className="font-mono text-xs">{z}S</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+          )}
+          <Button variant="outline" size="sm" onClick={handleExportSHP} disabled={exporting || trechos.length === 0} className="font-mono text-xs gap-1.5">
+            <Layers className="w-3.5 h-3.5" /> SHP
+          </Button>
+          <Button variant="outline" size="sm" onClick={handleExportGeoJSON} disabled={trechos.length === 0} className="font-mono text-xs gap-1.5">
+            <Globe className="w-3.5 h-3.5" /> GeoJSON
+          </Button>
+          <Button variant="outline" size="sm" onClick={handleExportCSV} disabled={trechos.length === 0} className="font-mono text-xs gap-1.5">
+            <FileSpreadsheet className="w-3.5 h-3.5" /> CSV
+          </Button>
+        </div>
+      }
+    >
+      <div className="space-y-4">
+        {!coordInfo.hasCoords && trechos.length > 0 && (
+          <Card className="p-4 border-amber-500/30 bg-amber-500/5">
+            <div className="flex items-start gap-3">
+              <AlertTriangle className="w-5 h-5 text-amber-500 shrink-0 mt-0.5" />
+              <p className="font-mono text-xs text-amber-700">
+                Dados sem coordenadas geográficas. Upload um arquivo Coordenadas.csv (X;Y;NOME_PV) na aba "Importar Dados", 
+                ou use DXF com layers organizados. O mapa mostrará a localização padrão (São Paulo).
+              </p>
+            </div>
+          </Card>
+        )}
+
+        {coordInfo.isUtm && coordInfo.hasCoords && (
+          <Card className="p-3 border-sky-500/30 bg-sky-500/5">
+            <div className="flex items-center gap-3">
+              <Navigation className="w-4 h-4 text-sky-500 shrink-0" />
+              <p className="font-mono text-xs text-sky-700">
+                Coordenadas UTM detectadas → convertidas para WGS84 (Zona {utmZone}S). 
+                Se a localização estiver errada, ajuste a zona UTM no seletor acima.
+              </p>
+            </div>
+          </Card>
+        )}
+
+        {trechos.length === 0 && (
+          <Card className="p-12 text-center space-y-4">
+            <Map className="w-12 h-12 mx-auto text-muted-foreground" />
+            <h3 className="font-mono font-bold text-lg">Nenhum dado carregado</h3>
+            <p className="text-sm text-muted-foreground font-mono">
+              Importe dados na aba "Importar Dados" para visualizar no mapa.
+            </p>
+          </Card>
+        )}
+
+        <div
+          ref={mapRef}
+          className="w-full border border-border rounded-lg"
+          style={{ height: 'calc(100vh - 220px)', minHeight: '500px' }}
+        />
+
+        {trechos.length > 0 && (
+          <Card className="p-4">
+            <div className="font-mono text-xs text-muted-foreground space-y-1">
+              <div>
+                <strong>{trechos.length}</strong> trechos | 
+                <strong> {coordInfo.count}</strong> com coordenadas |
+                <strong> {new Set(trechos.map(t => t.material)).size}</strong> materiais
+                {coordInfo.isUtm && <> | <strong>UTM {utmZone}S</strong> → WGS84</>}
+              </div>
+              <div>
+                <strong>Exportação:</strong> SHP → QGIS/ArcGIS | GeoJSON → qualquer GIS | CSV → planilhas
+              </div>
+            </div>
+          </Card>
+        )}
+      </div>
+    </SidebarLayout>
+  );
+};
+
+export default MapaInterativo;
