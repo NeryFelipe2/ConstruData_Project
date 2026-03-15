@@ -45,6 +45,9 @@ const sections: SidebarSection[] = [
       { title: "Cronograma Gantt", url: "/importar/cronograma", icon: Calendar },
       { title: "Produção LPS", url: "/importar/producao", icon: BarChart3 },
       { title: "Medição Mensal", url: "/importar/medicao", icon: Calculator },
+      { title: "Dashboard Saneamento", url: "/importar/dashboard", icon: BarChart3 },
+      { title: "Mapa da Rede", url: "/importar/mapa", icon: Map },
+      { title: "Exportar Dados", url: "/importar/exportar", icon: FileSpreadsheet },
     ],
   },
   {

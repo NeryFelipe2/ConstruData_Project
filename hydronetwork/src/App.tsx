@@ -60,6 +60,9 @@ const OrcamentoPage = lazy(() => import("./pages/OrcamentoPage"));
 const CronogramaPage = lazy(() => import("./pages/CronogramaPage"));
 const ProducaoPage = lazy(() => import("./pages/ProducaoPage"));
 const MedicaoPage = lazy(() => import("./pages/MedicaoPage"));
+const DashboardSaneamento = lazy(() => import("./pages/DashboardSaneamento"));
+const MapaRedeEsgoto = lazy(() => import("./pages/MapaRedeEsgoto"));
+const ExportarDados = lazy(() => import("./pages/ExportarDados"));
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -139,6 +142,9 @@ const AppContent = () => {
           <Route path="/importar/cronograma" element={<ProtectedRoute><CronogramaPage /></ProtectedRoute>} />
           <Route path="/importar/producao" element={<ProtectedRoute><ProducaoPage /></ProtectedRoute>} />
           <Route path="/importar/medicao" element={<ProtectedRoute><MedicaoPage /></ProtectedRoute>} />
+          <Route path="/importar/dashboard" element={<ProtectedRoute><DashboardSaneamento /></ProtectedRoute>} />
+          <Route path="/importar/mapa" element={<ProtectedRoute><MapaRedeEsgoto /></ProtectedRoute>} />
+          <Route path="/importar/exportar" element={<ProtectedRoute><ExportarDados /></ProtectedRoute>} />
 
           <Route path="*" element={<NotFound />} />
         </Routes>
