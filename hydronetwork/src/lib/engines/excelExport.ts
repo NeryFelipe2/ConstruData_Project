@@ -1,0 +1,85 @@
+// ============================================================================
+// excelExport.ts — Exportação Excel + HTML (MODULE 19)
+// Ported from nery/src/lib/excelExport.ts
+// ============================================================================
+
+import type { TrechoCalculado, ResumoGeral } from './engineeringTypes';
+import type { SystemConfig } from './engineeringConfig';
+import { toLegacyParams } from './engineeringConfig';
+
+declare var XLSX: any;
+
+export function exportarExcel(trechos: TrechoCalculado[], resumo: ResumoGeral, config: SystemConfig) {
+  if (typeof XLSX === 'undefined') {
+    // Try dynamic import
+    import('xlsx').then(mod => {
+      const XLSX = mod;
+      doExport(XLSX, trechos, resumo, config);
+    }).catch(() => {
+      alert('SheetJS nao disponivel. Instale xlsx.');
+    });
+    return;
+  }
+  doExport(XLSX, trechos, resumo, config);
+}
+
+function doExport(XLSX: any, trechos: TrechoCalculado[], resumo: ResumoGeral, config: SystemConfig) {
+  const wb = XLSX.utils.book_new();
+
+  // Aba 1: Dados
+  const dados = trechos.map(t => ({
+    'Montante': t.montante, 'Jusante': t.jusante, 'Rua': t.nomeRua,
+    'Ext (m)': t.extensao, 'DN (mm)': t.dn * 1000, 'Material': t.material,
+    'CT Mont': t.cotaTerrenoMontante, 'CT Jus': t.cotaTerrenoJusante,
+    'CF Mont': t.cotaFundoMontante, 'CF Jus': t.cotaFundoJusante,
+    'Prof (m)': t.profundidade, 'Decliv (%)': +(t.declividade * 100).toFixed(3),
+    'Status': t.status,
+  }));
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(dados), 'Dados');
+
+  // Aba 2: Quantitativos
+  const quant = trechos.map(t => ({
+    'Trecho': `${t.montante}-${t.jusante}`,
+    'Escav (m³)': +t.volumeEscavacao.toFixed(2),
+    'Lastro (m³)': +t.volumeLastro.toFixed(2),
+    'Envolt (m³)': +t.volumeEnvoltorio.toFixed(2),
+    'Reat (m³)': +t.volumeReaterro.toFixed(2),
+    'Exc (m³)': +t.volumeExcedente.toFixed(2),
+    'Asfalto (m²)': +t.areaPavimentacaoAsfalto.toFixed(2),
+    'Passeio (m²)': +t.areaPavimentacaoPasseio.toFixed(2),
+  }));
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(quant), 'Quantitativos');
+
+  // Aba 3: Custos
+  const custos = trechos.map(t => ({
+    'Trecho': `${t.montante}-${t.jusante}`,
+    'Escav (R$)': +t.custoEscavacao.toFixed(2),
+    'Lastro (R$)': +t.custoLastro.toFixed(2),
+    'Reat (R$)': +t.custoReaterro.toFixed(2),
+    'Assent (R$)': +t.custoAssentamento.toFixed(2),
+    'Pav (R$)': +(t.custoPavimentacaoAsfalto + t.custoPavimentacaoPasseio).toFixed(2),
+    'Total (R$)': +t.custoTotal.toFixed(2),
+    'Total BDI (R$)': +t.custoTotalBDI.toFixed(2),
+  }));
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(custos), 'Custos');
+
+  // Aba 4: Resumo
+  const res = [
+    { 'Item': 'Trechos', 'Valor': resumo.totalTrechos, 'Unidade': 'un' },
+    { 'Item': 'Extensao', 'Valor': +resumo.totalExtensao.toFixed(2), 'Unidade': 'm' },
+    { 'Item': 'Vol Escavacao', 'Valor': +resumo.totalVolumeEscavacao.toFixed(2), 'Unidade': 'm³' },
+    { 'Item': 'Custo s/BDI', 'Valor': +resumo.totalCusto.toFixed(2), 'Unidade': 'R$' },
+    { 'Item': 'Custo c/BDI', 'Valor': +resumo.totalCustoBDI.toFixed(2), 'Unidade': 'R$' },
+    { 'Item': 'Prazo', 'Valor': +resumo.totalDias.toFixed(1), 'Unidade': 'dias' },
+    { 'Item': 'Projeto', 'Valor': config.projeto.nome, 'Unidade': '' },
+    { 'Item': 'BDI', 'Valor': `${config.bdi.percentual}%`, 'Unidade': '' },
+  ];
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(res), 'Resumo');
+
+  const buf = XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
+  const blob = new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `quantitativos_obra_${new Date().toISOString().slice(0, 10)}.xlsx`;
+  a.click();
+}
