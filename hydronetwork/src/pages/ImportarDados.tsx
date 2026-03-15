@@ -8,15 +8,43 @@ import { Progress } from "@/components/ui/progress";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Upload, FileText, CheckCircle, AlertCircle, Download, Trash2, Server, Monitor, Loader2 } from "lucide-react";
 import { toast } from "sonner";
-import { parseDxfXdata } from "@/lib/dxfXdataParser";
+import { parseCSV, parseDXF, parseGeoJSON, detectarFormato, type LogFn } from "@/lib/parsers/universalParser";
 import { setTrechos, getTrechos, loadDemoData, type Trecho } from "@/lib/store";
 import { useNavigate } from "react-router-dom";
+import type { RawTrecho } from "@/types/core";
 
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000";
 const MAX_FILE_SIZE = 50 * 1024 * 1024; // 50MB
 
 type ProcessMode = 'browser' | 'backend';
 type Status = 'idle' | 'reading' | 'uploading' | 'processing' | 'done' | 'error';
+
+const ACCEPTED_EXTENSIONS = '.dxf,.dwg,.csv,.xlsx,.xls,.geojson,.json';
+
+/** Convert RawTrecho[] from parser to Trecho[] for store */
+function rawToStore(raws: RawTrecho[]): Trecho[] {
+  return raws.map((t, i) => ({
+    id: `T-${String(i + 1).padStart(3, '0')}`,
+    montante: t.pvInicio,
+    jusante: t.pvFim,
+    extensao: t.comprimento_m,
+    dn: t.dn_mm,
+    material: (t.material || 'PVC').replace('Tubo ', ''),
+    cotaTerrenoMontante: t.cotaTerrenoInicio ?? 0,
+    cotaTerrenoJusante: t.cotaTerrenoFim ?? 0,
+    cotaFundoMontante: t.cotaFundoInicio ?? 0,
+    cotaFundoJusante: t.cotaFundoFim ?? 0,
+    profundidade: ((t.profInicio_m ?? 0) + (t.profFim_m ?? 0)) / 2,
+    declividade: t.comprimento_m > 0 && (t.cotaFundoInicio ?? 0) > 0 && (t.cotaFundoFim ?? 0) > 0
+      ? Math.abs((t.cotaFundoInicio ?? 0) - (t.cotaFundoFim ?? 0)) / t.comprimento_m
+      : 0,
+    nomeRua: t.nomeRua || '',
+    coordX: t.coordX_inicio ?? 0,
+    coordY: t.coordY_inicio ?? 0,
+    coordXJusante: t.coordX_fim ?? 0,
+    coordYJusante: t.coordY_fim ?? 0,
+  }));
+}
 
 export default function ImportarDados() {
   const navigate = useNavigate();
@@ -31,109 +59,110 @@ export default function ImportarDados() {
   const [downloadLinks, setDownloadLinks] = useState<{ csv?: string; xlsx?: string }>({});
   const abortRef = useRef<AbortController | null>(null);
 
-  const addLog = (msg: string) => setLogs(prev => [...prev, msg]);
+  const addLog = useCallback((msg: string) => setLogs(prev => [...prev, msg]), []);
 
-  // ── Processar no BROWSER (TypeScript — XDATA do ProSaneamento) ────────────
+  // ── Processar no BROWSER (TypeScript) ────────────────────────────────────
   const processInBrowser = useCallback((file: File) => {
     setStatus('reading');
     setProgress(10);
     addLog(`[Browser] Lendo ${file.name}...`);
 
+    const ext = file.name.toLowerCase().split('.').pop() || '';
+    const formato = detectarFormato(file.name);
+
+    // DWG cannot be parsed in browser
+    if (formato === 'dwg') {
+      addLog('[AVISO] DWG requer modo Backend (Python)');
+      toast.error('DWG requer modo Backend');
+      setStatus('error');
+      return;
+    }
+
     const reader = new FileReader();
     reader.onprogress = (e) => {
       if (e.lengthComputable) setProgress(Math.round((e.loaded / e.total) * 40));
     };
+    reader.onerror = () => {
+      addLog('[ERRO] Falha ao ler arquivo');
+      toast.error('Erro ao ler arquivo');
+      setStatus('error');
+    };
     reader.onload = (e) => {
-      const text = e.target?.result as string;
       setProgress(50);
       setStatus('processing');
-      addLog('[Browser] Parseando XDATA do ProSaneamento...');
 
-      if (file.name.toLowerCase().endsWith('.dxf')) {
-        const { pvs, tubos, logs: parseLogs } = parseDxfXdata(text);
-        parseLogs.forEach(l => addLog(`[Parser] ${l}`));
+      const log: LogFn = (msg) => addLog(msg);
 
-        if (tubos.length === 0) {
-          addLog('[AVISO] Nenhum trecho com XDATA encontrado. Tente o modo Backend (ACIS).');
-          toast.error('Nenhum trecho encontrado. Tente modo Backend.');
+      try {
+        let result;
+
+        if (formato === 'csv') {
+          const text = e.target?.result as string;
+          result = parseCSV(text, file.name, log);
+        } else if (formato === 'dxf') {
+          const text = e.target?.result as string;
+          result = parseDXF(text, file.name, log);
+        } else if (formato === 'geojson') {
+          const text = e.target?.result as string;
+          const json = JSON.parse(text);
+          result = parseGeoJSON(json, file.name, log);
+        } else if (formato === 'xlsx') {
+          // XLSX needs ArrayBuffer — re-read if needed
+          const buf = e.target?.result as ArrayBuffer;
+          // Dynamic import to avoid bundling SheetJS in main chunk
+          addLog('[XLSX] Carregando SheetJS...');
+          if (typeof (window as any).XLSX === 'undefined') {
+            addLog('[AVISO] SheetJS nao disponivel. Use CSV ou DXF.');
+            toast.error('Para XLSX, use CSV como alternativa');
+            setStatus('error');
+            return;
+          }
+          const wb = (window as any).XLSX.read(buf, { type: 'array' });
+          const sheetName = wb.SheetNames[0];
+          const rows: any[][] = (window as any).XLSX.utils.sheet_to_json(wb.Sheets[sheetName], { header: 1, defval: '' });
+          // Convert to CSV text and parse
+          const csvText = rows.map((r: any[]) => r.join(';')).join('\n');
+          result = parseCSV(csvText, file.name, log);
+        } else {
+          addLog(`[ERRO] Formato ${formato} nao suportado no browser`);
+          toast.error(`Formato ${formato} nao suportado`);
+          setStatus('error');
+          return;
+        }
+
+        if (!result || result.trechos.length === 0) {
+          if (formato === 'dxf') {
+            addLog('[AVISO] Nenhum trecho encontrado. Tente o modo Backend (ACIS).');
+            toast.error('Nenhum trecho encontrado. Tente modo Backend.');
+          } else {
+            addLog('[AVISO] Nenhum trecho encontrado no arquivo.');
+            toast.error('Nenhum trecho encontrado');
+          }
           setStatus('error');
           return;
         }
 
         setProgress(80);
-        const trechos: Trecho[] = tubos.map((t, i) => {
-          const pvi = pvs.get(t.pvIni);
-          const pvf = pvs.get(t.pvFim);
-          return {
-            id: `T-${String(i + 1).padStart(3, '0')}`,
-            montante: t.pvIni, jusante: t.pvFim,
-            extensao: t.ext, dn: t.dn,
-            material: t.material.replace('Tubo ', ''),
-            cotaTerrenoMontante: pvi?.ct ?? 0, cotaTerrenoJusante: pvf?.ct ?? 0,
-            cotaFundoMontante: pvi?.cf ?? 0, cotaFundoJusante: pvf?.cf ?? 0,
-            profundidade: ((pvi?.prof ?? 0) + (pvf?.prof ?? 0)) / 2,
-            declividade: t.ext > 0 ? Math.abs((pvi?.cf ?? 0) - (pvf?.cf ?? 0)) / t.ext : 0,
-            nomeRua: t.rua, coordX: t.x1, coordY: t.y1,
-            coordXJusante: t.x2, coordYJusante: t.y2,
-          };
-        });
-
+        const trechos = rawToStore(result.trechos);
         setTrechos(trechos);
         setImportedCount(trechos.length);
         setProgress(100);
         setStatus('done');
-        addLog(`[OK] ${trechos.length} trechos importados com cotas XDATA`);
         toast.success(`${trechos.length} trechos importados`);
-
-      } else if (file.name.toLowerCase().endsWith('.csv')) {
-        const lines = text.split(/\r?\n/).filter(l => l.trim());
-        if (lines.length < 2) { toast.error('CSV vazio'); setStatus('error'); return; }
-        const delim = lines[0].includes(';') ? ';' : ',';
-        const headers = lines[0].split(delim).map(h => h.trim().toLowerCase());
-        const trechos: Trecho[] = [];
-
-        for (let r = 1; r < lines.length; r++) {
-          const cols = lines[r].split(delim).map(c => c.trim());
-          if (cols.length < 4) continue;
-          const get = (keys: string[]) => {
-            for (const k of keys) {
-              const idx = headers.findIndex(h => h.includes(k));
-              if (idx >= 0 && cols[idx]) return cols[idx];
-            }
-            return '';
-          };
-          trechos.push({
-            id: `T-${String(trechos.length + 1).padStart(3, '0')}`,
-            montante: get(['montante', 'pv_mont', 'mont']) || `PV-${r}A`,
-            jusante: get(['jusante', 'pv_jus', 'jus']) || `PV-${r}B`,
-            extensao: parseFloat(get(['extensao', 'ext', 'comprimento'])) || 0,
-            dn: parseInt(get(['dn', 'diametro', 'diam'])) || 200,
-            material: get(['material', 'mat']) || 'PVC',
-            cotaTerrenoMontante: parseFloat(get(['ct_mont', 'cota_terreno_mont', 'cota_ter'])) || 0,
-            cotaTerrenoJusante: parseFloat(get(['ct_jus', 'cota_terreno_jus'])) || 0,
-            cotaFundoMontante: parseFloat(get(['cf_mont', 'cota_fundo_mont', 'cota_col', 'gi_mont'])) || 0,
-            cotaFundoJusante: parseFloat(get(['cf_jus', 'cota_fundo_jus', 'gi_jus'])) || 0,
-            profundidade: parseFloat(get(['prof', 'profundidade'])) || 0,
-            declividade: parseFloat(get(['decl', 'declividade'])) || 0,
-            nomeRua: get(['rua', 'nome_rua', 'logradouro']) || '',
-          });
-        }
-
-        if (trechos.length > 0) {
-          setTrechos(trechos);
-          setImportedCount(trechos.length);
-          setProgress(100);
-          setStatus('done');
-          addLog(`[OK] ${trechos.length} trechos importados do CSV`);
-          toast.success(`${trechos.length} trechos importados`);
-        } else { toast.error('Nenhum trecho no CSV'); setStatus('error'); }
-      } else {
-        toast.error('Formato nao suportado');
+      } catch (err: any) {
+        addLog(`[ERRO] ${err.message}`);
+        toast.error(err.message);
         setStatus('error');
       }
     };
-    reader.readAsText(file, 'latin1');
-  }, []);
+
+    // Read as text for CSV/DXF/GeoJSON, as ArrayBuffer for XLSX
+    if (formato === 'xlsx') {
+      reader.readAsArrayBuffer(file);
+    } else {
+      reader.readAsText(file, 'latin1');
+    }
+  }, [addLog]);
 
   // ── Processar no BACKEND (Python — ACIS 3DSOLIDs) ────────────────────────
   const processInBackend = useCallback(async (file: File) => {
@@ -180,7 +209,6 @@ export default function ImportarDados() {
 
       setProgress(90);
 
-      // Converter response do backend para Trecho[] do store
       const trechos: Trecho[] = (response.trechos || []).map((t: any, i: number) => ({
         id: t.id || `T-${String(i + 1).padStart(3, '0')}`,
         montante: t.montante || t.pvInicio || '',
@@ -206,7 +234,6 @@ export default function ImportarDados() {
         setImportedCount(trechos.length);
       }
 
-      // Downloads
       if (response.downloads) {
         setDownloadLinks({
           csv: response.downloads.csv ? `${API_URL}${response.downloads.csv}` : undefined,
@@ -214,14 +241,12 @@ export default function ImportarDados() {
         });
       }
 
-      // Log do resumo
       const r = response.resumo || {};
       addLog(`[Backend] ${r.n_trechos || trechos.length} trechos, ${r.n_caixas || 0} caixas`);
       addLog(`[Backend] ${r.caixas_com_cota || 0} caixas com cota 3D (ACIS)`);
       addLog(`[Backend] Extensao total: ${r.extensao_total || 0}m`);
       if (response.tempo_s) addLog(`[Backend] Tempo: ${response.tempo_s}s`);
 
-      // Log entries do extrator
       (response.log || []).forEach((entry: any) => {
         if (typeof entry === 'string') addLog(`  ${entry}`);
         else if (entry.message) addLog(`  [${entry.level}] ${entry.message}`);
@@ -236,19 +261,19 @@ export default function ImportarDados() {
       toast.error(err.message);
       setStatus('error');
     }
-  }, []);
+  }, [addLog]);
 
   // ── Handler principal ─────────────────────────────────────────────────────
   const processFile = useCallback((file: File) => {
-    // Validacoes
     if (file.size > MAX_FILE_SIZE) {
       toast.error(`Arquivo muito grande (${(file.size / 1024 / 1024).toFixed(1)}MB > 50MB)`);
       return;
     }
 
-    const ext = file.name.toLowerCase().split('.').pop();
-    if (!['dxf', 'csv', 'dwg'].includes(ext || '')) {
-      toast.error('Formato invalido. Use .dxf, .csv ou .dwg');
+    const ext = file.name.toLowerCase().split('.').pop() || '';
+    const validExts = ['dxf', 'csv', 'dwg', 'xlsx', 'xls', 'geojson', 'json'];
+    if (!validExts.includes(ext)) {
+      toast.error(`Formato .${ext} invalido. Use: ${validExts.join(', ')}`);
       return;
     }
 
@@ -258,10 +283,10 @@ export default function ImportarDados() {
     setProgress(0);
     setDownloadLinks({});
 
-    // DWG sempre vai pro backend (nao da pra parsear no browser)
+    // DWG always goes to backend
     if (ext === 'dwg') {
       processInBackend(file);
-    } else if (mode === 'backend') {
+    } else if (mode === 'backend' && (ext === 'dxf' || ext === 'dwg')) {
       processInBackend(file);
     } else {
       processInBrowser(file);
@@ -305,7 +330,7 @@ export default function ImportarDados() {
 
   const statusLabel = {
     idle: '', reading: 'Lendo arquivo...', uploading: 'Enviando para servidor...',
-    processing: 'Processando DXF...', done: 'Concluido', error: 'Erro',
+    processing: 'Processando...', done: 'Concluido', error: 'Erro',
   }[status];
 
   return (
@@ -318,7 +343,7 @@ export default function ImportarDados() {
               <div>
                 <h1 className="text-2xl font-bold font-mono">Importar Dados</h1>
                 <p className="text-muted-foreground font-mono text-sm">
-                  Arraste um arquivo DXF, DWG ou CSV para importar trechos
+                  Arraste um arquivo DXF, DWG, CSV, XLSX ou GeoJSON para importar trechos
                 </p>
               </div>
 
@@ -376,7 +401,7 @@ export default function ImportarDados() {
                   <p className="text-lg font-mono font-medium">
                     {isProcessing ? statusLabel : status === 'done' && fileName
                       ? `${fileName} importado`
-                      : 'Arraste o arquivo DXF, DWG ou CSV aqui'}
+                      : 'Arraste o arquivo aqui'}
                   </p>
 
                   {fileName && !isProcessing && status !== 'idle' && (
@@ -394,17 +419,19 @@ export default function ImportarDados() {
                     </p>
                   )}
 
-                  <div className="flex gap-2 justify-center mt-4">
+                  <div className="flex gap-2 justify-center mt-4 flex-wrap">
                     <Badge variant="outline">.dxf</Badge>
                     <Badge variant="outline">.dwg</Badge>
                     <Badge variant="outline">.csv</Badge>
+                    <Badge variant="outline">.xlsx</Badge>
+                    <Badge variant="outline">.geojson</Badge>
                     {mode === 'backend' && <Badge className="bg-blue-100 text-blue-800 text-[10px]">ACIS 3D</Badge>}
                   </div>
 
                   <input
                     id="file-input"
                     type="file"
-                    accept=".dxf,.dwg,.csv"
+                    accept={ACCEPTED_EXTENSIONS}
                     onChange={handleFileInput}
                     className="hidden"
                     disabled={isProcessing}
@@ -470,6 +497,7 @@ export default function ImportarDados() {
                           log.includes('[ERRO]') ? 'text-red-400' :
                           log.includes('[AVISO]') ? 'text-yellow-400' :
                           log.includes('[OK]') ? 'text-green-300 font-bold' :
+                          log.includes('[Parser]') ? 'text-cyan-400' :
                           ''
                         }>{log}</span>
                       </div>
