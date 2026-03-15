@@ -1,43 +1,171 @@
+import { useState, useCallback } from 'react';
 import { SidebarLayout } from '@/components/layouts/SidebarLayout';
 import { TrechosEditor } from '@/components/trechos/TrechosEditor';
 import { Button } from '@/components/ui/button';
+import { Card } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import { useNavigate } from 'react-router-dom';
-import { Edit3, Calendar, Map, DollarSign } from 'lucide-react';
+import { Edit3, Calendar, Map, DollarSign, FileSpreadsheet, Play, Download, Settings2 } from 'lucide-react';
+import { useProjectStore, processarCalculos } from '@/store/useProjectStore';
+import { exportarPlanejamentoXLSX, DEFAULT_PREMISSAS, type PremissasPlanejamento } from '@/lib/engines/planejamentoExport';
+import { toast } from 'sonner';
 
-/**
- * Standalone "Edição por Trechos" page.
- * Works independently but is fully integrated via EventBus with
- * Cronograma, Mapa and Custos modules.
- */
 export default function EdicaoTrechos() {
   const navigate = useNavigate();
+  const { dadosBrutos, trechosCalculados, resumo, config } = useProjectStore();
+  const [showPremissas, setShowPremissas] = useState(false);
+  const [premissas, setPremissas] = useState<PremissasPlanejamento>({
+    ...DEFAULT_PREMISSAS,
+    totalLigacoes: Math.ceil(dadosBrutos.length * 6), // ~6 ligações por trecho
+  });
+
+  const handleProcessar = useCallback(() => {
+    if (dadosBrutos.length === 0) {
+      toast.error('Importe dados primeiro');
+      return;
+    }
+    processarCalculos((level, module, msg) => {
+      console.log(`[${level}] ${module}: ${msg}`);
+    });
+    toast.success('Cálculos processados');
+  }, [dadosBrutos]);
+
+  const handleExportarPlanejamento = useCallback(() => {
+    if (!resumo || trechosCalculados.length === 0) {
+      toast.error('Processe os cálculos primeiro');
+      return;
+    }
+    exportarPlanejamentoXLSX(dadosBrutos, trechosCalculados, resumo, config, premissas);
+    toast.success('Planejamento exportado');
+  }, [dadosBrutos, trechosCalculados, resumo, config, premissas]);
+
+  const updatePremissa = (key: keyof PremissasPlanejamento, value: number) => {
+    setPremissas(prev => ({ ...prev, [key]: value }));
+  };
 
   return (
     <SidebarLayout
       title="Edição por Trechos"
       actions={
         <div className="flex items-center gap-2">
-          <Button variant="outline" size="sm" className="font-mono text-xs gap-1" onClick={() => navigate('/cronograma-obras')}>
-            <Calendar className="w-3 h-3" /> Cronograma
+          <Badge variant="outline" className="font-mono text-[10px]">
+            {dadosBrutos.length} trechos
+          </Badge>
+          {resumo && (
+            <Badge variant="outline" className="font-mono text-[10px]">
+              R$ {resumo.totalCustoBDI.toLocaleString('pt-BR', { maximumFractionDigits: 0 })}
+            </Badge>
+          )}
+          <Button variant="outline" size="sm" className="font-mono text-xs gap-1" onClick={handleProcessar}>
+            <Play className="w-3 h-3" /> Processar
           </Button>
-          <Button variant="outline" size="sm" className="font-mono text-xs gap-1" onClick={() => navigate('/motor-custos')}>
-            <DollarSign className="w-3 h-3" /> Custos
+          <Button variant="outline" size="sm" className="font-mono text-xs gap-1" onClick={() => setShowPremissas(!showPremissas)}>
+            <Settings2 className="w-3 h-3" /> Premissas
           </Button>
-          <Button variant="outline" size="sm" className="font-mono text-xs gap-1" onClick={() => navigate('/mapa')}>
-            <Map className="w-3 h-3" /> Mapa
+          <Button size="sm" className="font-mono text-xs gap-1" onClick={handleExportarPlanejamento} disabled={!resumo}>
+            <FileSpreadsheet className="w-3 h-3" /> Gerar Planejamento
           </Button>
         </div>
       }
     >
       <div className="space-y-4">
-        <div className="flex items-center gap-2">
-          <Edit3 className="w-5 h-5 text-primary" />
-          <h1 className="text-lg font-mono font-bold">Editor de Trechos</h1>
-          <span className="text-xs font-mono text-muted-foreground">
-            Duplo clique para editar · Seleção em lote · Histórico de alterações
-          </span>
+        {/* Header */}
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <Edit3 className="w-5 h-5 text-primary" />
+            <h1 className="text-lg font-mono font-bold">Editor de Trechos</h1>
+            <span className="text-xs font-mono text-muted-foreground">
+              Edite → Processe → Gere Planejamento SABESP
+            </span>
+          </div>
+          <div className="flex items-center gap-2">
+            <Button variant="outline" size="sm" className="font-mono text-xs gap-1" onClick={() => navigate('/importar/cronograma')}>
+              <Calendar className="w-3 h-3" /> Cronograma
+            </Button>
+            <Button variant="outline" size="sm" className="font-mono text-xs gap-1" onClick={() => navigate('/hydronetwork/orcamento')}>
+              <DollarSign className="w-3 h-3" /> Custos
+            </Button>
+            <Button variant="outline" size="sm" className="font-mono text-xs gap-1" onClick={() => navigate('/hydronetwork/mapa')}>
+              <Map className="w-3 h-3" /> Mapa
+            </Button>
+          </div>
         </div>
-        <TrechosEditor />
+
+        {/* Premissas panel */}
+        {showPremissas && (
+          <Card className="p-4">
+            <h3 className="font-mono font-bold text-sm mb-3 flex items-center gap-2">
+              <Settings2 className="w-4 h-4" /> Premissas do Planejamento
+            </h3>
+            <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-3">
+              {([
+                ['totalLigacoes', 'Total Ligações', 'un'],
+                ['populacaoAtendida', 'População', 'hab'],
+                ['demandaPerCapita', 'Demanda', 'l/hab.dia'],
+                ['k1', 'K1', ''],
+                ['k2', 'K2', ''],
+                ['perdasRede', 'Perdas', '%'],
+                ['vidaUtilAnos', 'Vida Útil', 'anos'],
+                ['taxaCrescimento', 'Crescimento', '%/ano'],
+                ['duracaoMeses', 'Duração', 'meses'],
+                ['custoIndiretoPerc', 'Custo Indireto', '%'],
+                ['reservaTecnicaPerc', 'Reserva Técnica', '%'],
+              ] as [keyof PremissasPlanejamento, string, string][]).map(([key, label, unit]) => (
+                <div key={key} className="space-y-1">
+                  <Label className="text-[10px]">{label} {unit && <span className="text-muted-foreground">({unit})</span>}</Label>
+                  <Input
+                    type="number"
+                    step="any"
+                    value={premissas[key]}
+                    onChange={(e) => updatePremissa(key, parseFloat(e.target.value) || 0)}
+                    className="h-7 text-xs tabular-nums"
+                  />
+                </div>
+              ))}
+            </div>
+          </Card>
+        )}
+
+        {/* Resumo rápido */}
+        {resumo && (
+          <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
+            <Card className="p-3">
+              <div className="text-lg font-bold tabular-nums">{resumo.totalTrechos}</div>
+              <div className="text-[10px] text-muted-foreground">Trechos</div>
+            </Card>
+            <Card className="p-3">
+              <div className="text-lg font-bold tabular-nums">{resumo.totalExtensao.toFixed(0)}m</div>
+              <div className="text-[10px] text-muted-foreground">Extensão</div>
+            </Card>
+            <Card className="p-3">
+              <div className="text-lg font-bold tabular-nums">{resumo.totalVolumeEscavacao.toFixed(0)}m³</div>
+              <div className="text-[10px] text-muted-foreground">Escavação</div>
+            </Card>
+            <Card className="p-3">
+              <div className="text-lg font-bold tabular-nums">R$ {(resumo.totalCustoBDI / 1000).toFixed(0)}k</div>
+              <div className="text-[10px] text-muted-foreground">Custo BDI</div>
+            </Card>
+            <Card className="p-3">
+              <div className="text-lg font-bold tabular-nums">{resumo.totalDias.toFixed(0)}d</div>
+              <div className="text-[10px] text-muted-foreground">Prazo</div>
+            </Card>
+          </div>
+        )}
+
+        {/* Fluxo */}
+        {dadosBrutos.length === 0 && (
+          <Card className="p-6 text-center">
+            <p className="text-muted-foreground font-mono text-sm mb-3">Nenhum trecho carregado</p>
+            <Button onClick={() => navigate('/importar')} className="font-mono text-xs">
+              <Download className="w-3 h-3 mr-1" /> Importar Dados
+            </Button>
+          </Card>
+        )}
+
+        {/* Editor */}
+        {dadosBrutos.length > 0 && <TrechosEditor />}
       </div>
     </SidebarLayout>
   );
