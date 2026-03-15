@@ -164,21 +164,37 @@ const AppContent = () => {
           <Route path="/importar/mapa" element={<ProtectedRoute><MapaRedeEsgoto /></ProtectedRoute>} />
           <Route path="/importar/exportar" element={<ProtectedRoute><ExportarDados /></ProtectedRoute>} />
 
-          {/* Nery advanced routes */}
+          {/* HydroNetwork routes (sidebar URLs) */}
           <Route path="/hydronetwork/edicao-trecho" element={<ProtectedRoute><EdicaoTrechos /></ProtectedRoute>} />
+          <Route path="/hydronetwork/esgoto" element={<ProtectedRoute><HydroNetwork /></ProtectedRoute>} />
+          <Route path="/hydronetwork/agua" element={<ProtectedRoute><DimensionamentoTubulacao /></ProtectedRoute>} />
+          <Route path="/hydronetwork/drenagem" element={<ProtectedRoute><GeoAIAnalise /></ProtectedRoute>} />
+          <Route path="/hydronetwork/quantitativos" element={<ProtectedRoute><HydroNetwork /></ProtectedRoute>} />
+          <Route path="/hydronetwork/orcamento" element={<ProtectedRoute><MotorCustos /></ProtectedRoute>} />
+          <Route path="/hydronetwork/bdi" element={<ProtectedRoute><MotorCustos /></ProtectedRoute>} />
+          <Route path="/hydronetwork/planejamento" element={<ProtectedRoute><CronogramaObras /></ProtectedRoute>} />
+          <Route path="/hydronetwork/perfil" element={<ProtectedRoute><HydroNetwork /></ProtectedRoute>} />
           <Route path="/hydronetwork/mapa" element={<ProtectedRoute><MapaInterativo /></ProtectedRoute>} />
           <Route path="/hydronetwork/exportacao" element={<ProtectedRoute><ExportPage /></ProtectedRoute>} />
-          <Route path="/hydronetwork/orcamento" element={<ProtectedRoute><MotorCustos /></ProtectedRoute>} />
-          <Route path="/importar/cronograma-obras" element={<ProtectedRoute><CronogramaObras /></ProtectedRoute>} />
           <Route path="/hydronetwork/rdo" element={<ProtectedRoute><RDOHydro /></ProtectedRoute>} />
+          <Route path="/hydronetwork/rdo-planejamento" element={<ProtectedRoute><RDOHydro /></ProtectedRoute>} />
+          <Route path="/hydronetwork/rdo-historico" element={<ProtectedRoute><RDOHydro /></ProtectedRoute>} />
+          <Route path="/hydronetwork/fotos-validacao" element={<ProtectedRoute><RDOHydro /></ProtectedRoute>} />
+          {/* Simulação */}
           <Route path="/hydronetwork/epanet" element={<ProtectedRoute><SimulacaoEPANET /></ProtectedRoute>} />
-          <Route path="/hydronetwork/transientes" element={<ProtectedRoute><TransientesHidraulicos /></ProtectedRoute>} />
-          <Route path="/hydronetwork/recalque" element={<ProtectedRoute><ResilienciaRede /></ProtectedRoute>} />
           <Route path="/hydronetwork/epanet-pro" element={<ProtectedRoute><DeteccaoVazamentos /></ProtectedRoute>} />
-          <Route path="/hydronetwork/agua" element={<ProtectedRoute><DimensionamentoTubulacao /></ProtectedRoute>} />
-          <Route path="/hydronetwork/qgis" element={<ProtectedRoute><FerramentasGIS /></ProtectedRoute>} />
-          <Route path="/hydronetwork/drenagem" element={<ProtectedRoute><GeoAIAnalise /></ProtectedRoute>} />
+          <Route path="/hydronetwork/swmm" element={<ProtectedRoute><SimulacaoEPANET /></ProtectedRoute>} />
           <Route path="/hydronetwork/elevatoria" element={<ProtectedRoute><Civil3DAvancado /></ProtectedRoute>} />
+          <Route path="/hydronetwork/recalque" element={<ProtectedRoute><ResilienciaRede /></ProtectedRoute>} />
+          <Route path="/hydronetwork/transientes" element={<ProtectedRoute><TransientesHidraulicos /></ProtectedRoute>} />
+          {/* Integrações */}
+          <Route path="/hydronetwork/qgis" element={<ProtectedRoute><FerramentasGIS /></ProtectedRoute>} />
+          <Route path="/hydronetwork/openproject" element={<ProtectedRoute><CronogramaObras /></ProtectedRoute>} />
+          <Route path="/hydronetwork/projectlibre" element={<ProtectedRoute><CronogramaObras /></ProtectedRoute>} />
+          <Route path="/hydronetwork/revisao" element={<ProtectedRoute><HydroNetwork /></ProtectedRoute>} />
+          {/* Cronograma aliases */}
+          <Route path="/cronograma-obras" element={<ProtectedRoute><CronogramaObras /></ProtectedRoute>} />
+          {/* Config + Logs */}
           <Route path="/config" element={<ProtectedRoute><ConfigPage /></ProtectedRoute>} />
           <Route path="/logs" element={<ProtectedRoute><LogsPage /></ProtectedRoute>} />
 
