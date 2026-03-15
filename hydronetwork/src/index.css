@@ -91,62 +91,50 @@
     --info: 217 91% 60%;             /* #3B82F6 */
     --info-foreground: 0 0% 100%;
 
-    /* Sidebar — light mode (white bg, gray text) */
-    --sidebar-background: 0 0% 100%;
-    --sidebar-foreground: 215 14% 34%;
-    --sidebar-primary: 215 14% 34%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 220 14% 96%;
-    --sidebar-accent-foreground: 215 28% 17%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 215 14% 34%;
+    /* Sidebar — dark sidebar even in light mode (nery style) */
+    --sidebar-background: 220 25% 8%;        /* very dark blue */
+    --sidebar-foreground: 0 0% 92%;           /* white/light text */
+    --sidebar-primary: 243 75% 58%;           /* purple/blue accent */
+    --sidebar-primary-foreground: 225 100% 96%;
+    --sidebar-accent: 0 0% 32%;               /* dark gray for hover */
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 0 0% 20%;               /* subtle dark border */
+    --sidebar-ring: 243 75% 58%;
   }
 
-  /* ── DARK MODE (dashboard/app interno — padrão nery) ── */
+  /* ── DARK MODE (optional full dark) ── */
   .dark {
-    --background: 0 0% 9%;            /* #171717 surface dark */
-    --foreground: 0 0% 98%;           /* #FAFAFA text-primary dark */
+    --background: 222 50% 15%;
+    --foreground: 213 31% 97%;
 
-    --card: 0 0% 14%;                 /* #242424 cards dark */
-    --card-foreground: 0 0% 98%;
+    --card: 224 40% 17%;
+    --card-foreground: 213 31% 97%;
 
-    --popover: 0 0% 25%;
-    --popover-foreground: 0 0% 98%;
+    --popover: 224 40% 17%;
+    --popover-foreground: 213 31% 97%;
 
-    --primary: 234 89% 73%;           /* bright purple/blue */
-    --primary-foreground: 243 47% 20%;
+    --primary: 220 78% 28%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 0 0% 45%;
-    --secondary-foreground: 0 0% 98%;
+    --secondary: 0 0% 92%;
+    --secondary-foreground: 220 44% 15%;
 
-    --muted: 0 0% 45%;
-    --muted-foreground: 0 0% 98%;
+    --muted: 224 38% 18%;
+    --muted-foreground: 215 20% 65%;
 
-    --accent: 261 72% 22%;
-    --accent-foreground: 255 91% 76%;
+    --accent: 18 100% 59%;
+    --accent-foreground: 0 0% 100%;
 
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 0 85% 97%;
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 213 31% 97%;
 
-    --border: 0 0% 32%;
-    --input: 0 0% 32%;
-    --ring: 234 89% 73%;
+    --border: 220 51% 27%;
+    --input: 220 51% 27%;
+    --ring: 18 100% 59%;
 
-    /* Semantic status colors (dark) */
-    --success: 142 71% 45%;
-    --success-foreground: 0 0% 100%;
-    --warning: 38 92% 50%;
-    --warning-foreground: 0 0% 100%;
-    --info: 217 91% 60%;
-    --info-foreground: 0 0% 100%;
-
-    --gradient-start: 220 78% 28%;
-    --gradient-end: 18 100% 59%;
-
-    /* Sidebar — dark (nery style) */
-    --sidebar-background: 220 30% 6%;       /* very dark blue */
-    --sidebar-foreground: 0 0% 98%;          /* white text */
-    --sidebar-primary: 234 89% 73%;          /* bright purple */
+    --sidebar-background: 220 30% 6%;
+    --sidebar-foreground: 0 0% 98%;
+    --sidebar-primary: 234 89% 73%;
     --sidebar-primary-foreground: 243 47% 20%;
     --sidebar-accent: 255 91% 76%;
     --sidebar-accent-foreground: 261 72% 22%;
