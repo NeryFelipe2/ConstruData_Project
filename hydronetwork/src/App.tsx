@@ -192,8 +192,11 @@ const AppContent = () => {
           <Route path="/hydronetwork/openproject" element={<ProtectedRoute><CronogramaObras /></ProtectedRoute>} />
           <Route path="/hydronetwork/projectlibre" element={<ProtectedRoute><CronogramaObras /></ProtectedRoute>} />
           <Route path="/hydronetwork/revisao" element={<ProtectedRoute><HydroNetwork /></ProtectedRoute>} />
-          {/* Cronograma aliases */}
+          {/* Aliases */}
           <Route path="/cronograma-obras" element={<ProtectedRoute><CronogramaObras /></ProtectedRoute>} />
+          <Route path="/mapa" element={<ProtectedRoute><MapaInterativo /></ProtectedRoute>} />
+          <Route path="/motor-custos" element={<ProtectedRoute><MotorCustos /></ProtectedRoute>} />
+          <Route path="/mapa-interativo" element={<ProtectedRoute><MapaInterativo /></ProtectedRoute>} />
           {/* Config + Logs */}
           <Route path="/config" element={<ProtectedRoute><ConfigPage /></ProtectedRoute>} />
           <Route path="/logs" element={<ProtectedRoute><LogsPage /></ProtectedRoute>} />
