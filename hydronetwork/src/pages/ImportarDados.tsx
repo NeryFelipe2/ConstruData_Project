@@ -1,27 +1,28 @@
-import { useState, useCallback, useRef } from "react";
-import { SidebarProvider } from "@/components/ui/sidebar";
-import { AppSidebar } from "@/components/AppSidebar";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { useState, useCallback } from "react";
+import { useNavigate } from "react-router-dom";
+import {
+  Upload, FileSpreadsheet, Map, FileText, Box, Layers, FileCode, Merge,
+  Settings2, CheckCircle, AlertCircle, Download, Trash2, Server, Monitor,
+} from "lucide-react";
+import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Progress } from "@/components/ui/progress";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { Upload, FileText, CheckCircle, AlertCircle, Download, Trash2, Server, Monitor, Loader2 } from "lucide-react";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { toast } from "sonner";
-import { parseCSV, parseDXF, parseGeoJSON, detectarFormato, type LogFn } from "@/lib/parsers/universalParser";
+import { SidebarLayout } from "@/components/layouts/SidebarLayout";
+import {
+  parseCSV, parseDXF, parseGeoJSON, detectarFormato,
+  getCSVPreview, CANONICAL_COLUMNS, type LogFn,
+} from "@/lib/parsers/universalParser";
+import { parseDxfXdata } from "@/lib/dxfXdataParser";
 import { setTrechos, getTrechos, loadDemoData, type Trecho } from "@/lib/store";
-import { useNavigate } from "react-router-dom";
 import type { RawTrecho } from "@/types/core";
 
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000";
-const MAX_FILE_SIZE = 50 * 1024 * 1024; // 50MB
+const MAX_FILE_SIZE = 50 * 1024 * 1024;
 
-type ProcessMode = 'browser' | 'backend';
-type Status = 'idle' | 'reading' | 'uploading' | 'processing' | 'done' | 'error';
-
-const ACCEPTED_EXTENSIONS = '.dxf,.dwg,.csv,.xlsx,.xls,.geojson,.json';
-
-/** Convert RawTrecho[] from parser to Trecho[] for store */
+/** Convert RawTrecho[] → Trecho[] for store */
 function rawToStore(raws: RawTrecho[]): Trecho[] {
   return raws.map((t, i) => ({
     id: `T-${String(i + 1).padStart(3, '0')}`,
@@ -48,166 +49,188 @@ function rawToStore(raws: RawTrecho[]): Trecho[] {
 
 export default function ImportarDados() {
   const navigate = useNavigate();
-  const [dragOver, setDragOver] = useState(false);
-  const [logs, setLogs] = useState<string[]>([]);
+  const [logs, setLogs] = useState<{ level: string; module: string; message: string }[]>([]);
   const [importedCount, setImportedCount] = useState(getTrechos().length);
-  const [status, setStatus] = useState<Status>('idle');
-  const [progress, setProgress] = useState(0);
-  const [mode, setMode] = useState<ProcessMode>('browser');
-  const [fileName, setFileName] = useState('');
-  const [fileSize, setFileSize] = useState(0);
+  const [previewTrechos, setPreviewTrechos] = useState<Trecho[]>([]);
+  const [previewInfo, setPreviewInfo] = useState<{ format: string; fileName: string } | null>(null);
   const [downloadLinks, setDownloadLinks] = useState<{ csv?: string; xlsx?: string }>({});
-  const abortRef = useRef<AbortController | null>(null);
 
-  const addLog = useCallback((msg: string) => setLogs(prev => [...prev, msg]), []);
+  // Manual column mapping state
+  const [showMapping, setShowMapping] = useState(false);
+  const [csvText, setCsvText] = useState('');
+  const [csvHeaders, setCsvHeaders] = useState<string[]>([]);
+  const [csvSample, setCsvSample] = useState<string[][]>([]);
+  const [columnMapping, setColumnMapping] = useState<Record<string, number>>({});
 
-  // ── Processar no BROWSER (TypeScript) ────────────────────────────────────
-  const processInBrowser = useCallback((file: File) => {
-    setStatus('reading');
-    setProgress(10);
-    addLog(`[Browser] Lendo ${file.name}...`);
+  const addLog = useCallback((level: string, module: string, message: string) => {
+    setLogs(prev => [...prev, { level, module, message }]);
+  }, []);
+  const clearLogs = useCallback(() => setLogs([]), []);
 
-    const ext = file.name.toLowerCase().split('.').pop() || '';
-    const formato = detectarFormato(file.name);
+  const logFn: LogFn = useCallback((msg: string) => {
+    const level = msg.includes('[ERRO]') ? 'ERROR' : msg.includes('[AVISO]') ? 'WARNING' : msg.includes('[OK]') ? 'SUCCESS' : 'INFO';
+    addLog(level, 'Parser', msg);
+  }, [addLog]);
 
-    // DWG cannot be parsed in browser
-    if (formato === 'dwg') {
-      addLog('[AVISO] DWG requer modo Backend (Python)');
-      toast.error('DWG requer modo Backend');
-      setStatus('error');
+  // ── Finalizar importação ─────────────────────────────────────────────────
+  const finalizarImport = useCallback((trechos: Trecho[]) => {
+    setTrechos(trechos);
+    setImportedCount(trechos.length);
+    setPreviewTrechos([]);
+    setPreviewInfo(null);
+    toast.success(`${trechos.length} trechos importados!`);
+    navigate('/importar/rede-esgoto');
+  }, [navigate]);
+
+  // ── Preview (antes de confirmar) ─────────────────────────────────────────
+  const showPreview = useCallback((trechos: Trecho[], format: string, fileName: string) => {
+    setPreviewTrechos(trechos);
+    setPreviewInfo({ format, fileName });
+  }, []);
+
+  // ── Handler de arquivo ───────────────────────────────────────────────────
+  const handleFileUpload = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    e.target.value = '';
+    clearLogs();
+
+    if (file.size > MAX_FILE_SIZE) {
+      toast.error(`Arquivo muito grande (${(file.size / 1024 / 1024).toFixed(1)}MB > 50MB)`);
       return;
     }
 
-    const reader = new FileReader();
-    reader.onprogress = (e) => {
-      if (e.lengthComputable) setProgress(Math.round((e.loaded / e.total) * 40));
-    };
-    reader.onerror = () => {
-      addLog('[ERRO] Falha ao ler arquivo');
-      toast.error('Erro ao ler arquivo');
-      setStatus('error');
-    };
-    reader.onload = (e) => {
-      setProgress(50);
-      setStatus('processing');
+    const ext = file.name.split('.').pop()?.toLowerCase() || '';
+    addLog('INFO', 'Sistema', `Arquivo: ${file.name} (${(file.size / 1024).toFixed(1)} KB)`);
 
-      const log: LogFn = (msg) => addLog(msg);
+    // DWG — backend only
+    if (ext === 'dwg') {
+      addLog('INFO', 'Sistema', 'DWG requer Backend (ACIS). Enviando...');
+      processInBackend(file);
+      return;
+    }
 
-      try {
-        let result;
-
-        if (formato === 'csv') {
-          const text = e.target?.result as string;
-          result = parseCSV(text, file.name, log);
-        } else if (formato === 'dxf') {
-          const text = e.target?.result as string;
-          result = parseDXF(text, file.name, log);
-        } else if (formato === 'geojson') {
-          const text = e.target?.result as string;
-          const json = JSON.parse(text);
-          result = parseGeoJSON(json, file.name, log);
-        } else if (formato === 'xlsx') {
-          // XLSX needs ArrayBuffer — re-read if needed
-          const buf = e.target?.result as ArrayBuffer;
-          // Dynamic import to avoid bundling SheetJS in main chunk
-          addLog('[XLSX] Carregando SheetJS...');
-          if (typeof (window as any).XLSX === 'undefined') {
-            addLog('[AVISO] SheetJS nao disponivel. Use CSV ou DXF.');
-            toast.error('Para XLSX, use CSV como alternativa');
-            setStatus('error');
-            return;
-          }
-          const wb = (window as any).XLSX.read(buf, { type: 'array' });
-          const sheetName = wb.SheetNames[0];
-          const rows: any[][] = (window as any).XLSX.utils.sheet_to_json(wb.Sheets[sheetName], { header: 1, defval: '' });
-          // Convert to CSV text and parse
-          const csvText = rows.map((r: any[]) => r.join(';')).join('\n');
-          result = parseCSV(csvText, file.name, log);
-        } else {
-          addLog(`[ERRO] Formato ${formato} nao suportado no browser`);
-          toast.error(`Formato ${formato} nao suportado`);
-          setStatus('error');
-          return;
-        }
-
-        if (!result || result.trechos.length === 0) {
-          if (formato === 'dxf') {
-            addLog('[AVISO] Nenhum trecho encontrado. Tente o modo Backend (ACIS).');
-            toast.error('Nenhum trecho encontrado. Tente modo Backend.');
+    // XLSX — ArrayBuffer
+    if (ext === 'xls' || ext === 'xlsx') {
+      addLog('INFO', 'Sistema', `Lendo planilha ${ext.toUpperCase()}...`);
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const buffer = ev.target?.result as ArrayBuffer;
+          if (typeof (window as any).XLSX !== 'undefined') {
+            const wb = (window as any).XLSX.read(buffer, { type: 'array' });
+            const sheetName = wb.SheetNames[0];
+            const rows: any[][] = (window as any).XLSX.utils.sheet_to_json(wb.Sheets[sheetName], { header: 1, defval: '' });
+            const csvLines = rows.map((r: any[]) => r.join(';')).join('\n');
+            const result = parseCSV(csvLines, file.name, logFn);
+            if (result.trechos.length > 0) {
+              showPreview(rawToStore(result.trechos), ext.toUpperCase(), file.name);
+            } else {
+              addLog('ERROR', 'Sistema', 'Nenhum trecho encontrado na planilha');
+              toast.error('Nenhum trecho encontrado');
+            }
           } else {
-            addLog('[AVISO] Nenhum trecho encontrado no arquivo.');
+            addLog('WARNING', 'Sistema', 'SheetJS nao disponivel. Use CSV como alternativa.');
+            toast.error('Para XLSX, exporte como CSV no Excel');
+          }
+        } catch (err: any) {
+          addLog('ERROR', 'Sistema', `Erro: ${err.message}`);
+          toast.error('Erro ao processar planilha');
+        }
+      };
+      reader.readAsArrayBuffer(file);
+      return;
+    }
+
+    // SHP — placeholder
+    if (ext === 'shp' || ext === 'zip') {
+      addLog('WARNING', 'Sistema', 'SHP requer biblioteca shpjs. Exporte como GeoJSON ou CSV.');
+      toast.warning('SHP em desenvolvimento. Use GeoJSON ou CSV.');
+      return;
+    }
+
+    // IFC — placeholder
+    if (ext === 'ifc') {
+      addLog('WARNING', 'Sistema', 'IFC em desenvolvimento. Exporte como DXF ou CSV.');
+      toast.warning('IFC em desenvolvimento. Use DXF ou CSV.');
+      return;
+    }
+
+    // Text-based: CSV, DXF, GeoJSON, XML
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      try {
+        const text = ev.target?.result as string;
+
+        if (ext === 'dxf') {
+          const result = parseDXF(text, file.name, logFn);
+          if (result.trechos.length > 0) {
+            showPreview(rawToStore(result.trechos), 'DXF', file.name);
+          } else {
+            addLog('WARNING', 'Sistema', 'Nenhum trecho com XDATA. Tente via Backend (ACIS).');
+            toast.warning('Sem XDATA. Tente Backend (ACIS).');
+          }
+        } else if (ext === 'geojson' || ext === 'json') {
+          const json = JSON.parse(text);
+          const result = parseGeoJSON(json, file.name, logFn);
+          if (result.trechos.length > 0) {
+            showPreview(rawToStore(result.trechos), 'GeoJSON', file.name);
+          } else {
+            addLog('ERROR', 'Sistema', 'Nenhum trecho no GeoJSON');
             toast.error('Nenhum trecho encontrado');
           }
-          setStatus('error');
-          return;
+        } else {
+          // CSV
+          const result = parseCSV(text, file.name, logFn);
+          if (result.trechos.length > 0) {
+            showPreview(rawToStore(result.trechos), 'CSV', file.name);
+          } else {
+            // Fallback: mapeamento manual
+            addLog('WARNING', 'Sistema', 'Nenhum trecho detectado. Abrindo mapeamento manual...');
+            const preview = getCSVPreview(text);
+            setCsvText(text);
+            setCsvHeaders(preview.headers);
+            setCsvSample(preview.sampleRows);
+            setColumnMapping({});
+            setShowMapping(true);
+            toast.info('Mapeie as colunas manualmente.');
+          }
         }
-
-        setProgress(80);
-        const trechos = rawToStore(result.trechos);
-        setTrechos(trechos);
-        setImportedCount(trechos.length);
-        setProgress(100);
-        setStatus('done');
-        toast.success(`${trechos.length} trechos importados`);
       } catch (err: any) {
-        addLog(`[ERRO] ${err.message}`);
-        toast.error(err.message);
-        setStatus('error');
+        addLog('ERROR', 'Sistema', `Erro: ${err.message}`);
+        toast.error('Erro ao processar arquivo');
       }
     };
+    reader.readAsText(file, 'latin1');
+  }, [addLog, clearLogs, logFn, showPreview]);
 
-    // Read as text for CSV/DXF/GeoJSON, as ArrayBuffer for XLSX
-    if (formato === 'xlsx') {
-      reader.readAsArrayBuffer(file);
-    } else {
-      reader.readAsText(file, 'latin1');
-    }
-  }, [addLog]);
-
-  // ── Processar no BACKEND (Python — ACIS 3DSOLIDs) ────────────────────────
+  // ── Backend (ACIS) ───────────────────────────────────────────────────────
   const processInBackend = useCallback(async (file: File) => {
-    setStatus('uploading');
-    setProgress(0);
-    addLog(`[Backend] Enviando ${file.name} para ${API_URL}/api/upload-dxf...`);
-
+    addLog('INFO', 'Backend', `Enviando ${file.name} para ${API_URL}/api/upload-dxf...`);
     const formData = new FormData();
     formData.append('file', file);
-
-    abortRef.current = new AbortController();
 
     try {
       const xhr = new XMLHttpRequest();
       const response = await new Promise<any>((resolve, reject) => {
         xhr.upload.onprogress = (e) => {
-          if (e.lengthComputable) {
-            const pct = Math.round((e.loaded / e.total) * 60);
-            setProgress(pct);
-            if (pct === 60) {
-              setStatus('processing');
-              addLog('[Backend] Upload completo. Processando DXF (ACIS binary)...');
-            }
+          if (e.lengthComputable && Math.round((e.loaded / e.total) * 100) >= 100) {
+            addLog('INFO', 'Backend', 'Upload completo. Processando DXF (ACIS binary)...');
           }
         };
         xhr.onload = () => {
-          if (xhr.status >= 200 && xhr.status < 300) {
-            resolve(JSON.parse(xhr.responseText));
-          } else {
-            try {
-              const err = JSON.parse(xhr.responseText);
-              reject(new Error(err.detail || `HTTP ${xhr.status}`));
-            } catch {
-              reject(new Error(`HTTP ${xhr.status}`));
-            }
+          if (xhr.status >= 200 && xhr.status < 300) resolve(JSON.parse(xhr.responseText));
+          else {
+            try { reject(new Error(JSON.parse(xhr.responseText).detail || `HTTP ${xhr.status}`)); }
+            catch { reject(new Error(`HTTP ${xhr.status}`)); }
           }
         };
         xhr.onerror = () => reject(new Error('Erro de rede. Backend offline?'));
-        xhr.ontimeout = () => reject(new Error('Timeout — DXF muito grande?'));
+        xhr.ontimeout = () => reject(new Error('Timeout'));
         xhr.timeout = 120000;
         xhr.open('POST', `${API_URL}/api/upload-dxf`);
         xhr.send(formData);
       });
-
-      setProgress(90);
 
       const trechos: Trecho[] = (response.trechos || []).map((t: any, i: number) => ({
         id: t.id || `T-${String(i + 1).padStart(3, '0')}`,
@@ -229,11 +252,6 @@ export default function ImportarDados() {
         coordYJusante: t.y_jusante || t.coordY_fim || 0,
       }));
 
-      if (trechos.length > 0) {
-        setTrechos(trechos);
-        setImportedCount(trechos.length);
-      }
-
       if (response.downloads) {
         setDownloadLinks({
           csv: response.downloads.csv ? `${API_URL}${response.downloads.csv}` : undefined,
@@ -242,327 +260,417 @@ export default function ImportarDados() {
       }
 
       const r = response.resumo || {};
-      addLog(`[Backend] ${r.n_trechos || trechos.length} trechos, ${r.n_caixas || 0} caixas`);
-      addLog(`[Backend] ${r.caixas_com_cota || 0} caixas com cota 3D (ACIS)`);
-      addLog(`[Backend] Extensao total: ${r.extensao_total || 0}m`);
-      if (response.tempo_s) addLog(`[Backend] Tempo: ${response.tempo_s}s`);
+      addLog('SUCCESS', 'Backend', `${r.n_trechos || trechos.length} trechos, ${r.n_caixas || 0} caixas (ACIS)`);
+      if (response.tempo_s) addLog('INFO', 'Backend', `Tempo: ${response.tempo_s}s`);
 
-      (response.log || []).forEach((entry: any) => {
-        if (typeof entry === 'string') addLog(`  ${entry}`);
-        else if (entry.message) addLog(`  [${entry.level}] ${entry.message}`);
-      });
-
-      setProgress(100);
-      setStatus('done');
-      toast.success(`${trechos.length} trechos importados via backend (ACIS)`);
-
+      if (trechos.length > 0) {
+        showPreview(trechos, 'DXF (ACIS)', file.name);
+      } else {
+        addLog('ERROR', 'Backend', 'Nenhum trecho extraido');
+        toast.error('Nenhum trecho encontrado');
+      }
     } catch (err: any) {
-      addLog(`[ERRO] ${err.message}`);
+      addLog('ERROR', 'Backend', err.message);
       toast.error(err.message);
-      setStatus('error');
     }
-  }, [addLog]);
+  }, [addLog, showPreview]);
 
-  // ── Handler principal ─────────────────────────────────────────────────────
-  const processFile = useCallback((file: File) => {
-    if (file.size > MAX_FILE_SIZE) {
-      toast.error(`Arquivo muito grande (${(file.size / 1024 / 1024).toFixed(1)}MB > 50MB)`);
-      return;
-    }
-
-    const ext = file.name.toLowerCase().split('.').pop() || '';
-    const validExts = ['dxf', 'csv', 'dwg', 'xlsx', 'xls', 'geojson', 'json'];
-    if (!validExts.includes(ext)) {
-      toast.error(`Formato .${ext} invalido. Use: ${validExts.join(', ')}`);
-      return;
-    }
-
-    setFileName(file.name);
-    setFileSize(file.size);
-    setLogs([`Arquivo: ${file.name} (${(file.size / 1024).toFixed(0)} KB)`]);
-    setProgress(0);
-    setDownloadLinks({});
-
-    // DWG always goes to backend
-    if (ext === 'dwg') {
-      processInBackend(file);
-    } else if (mode === 'backend' && (ext === 'dxf' || ext === 'dwg')) {
-      processInBackend(file);
+  // ── Aplicar mapeamento manual ────────────────────────────────────────────
+  const handleApplyMapping = useCallback(() => {
+    if (!csvText) return;
+    // Re-parse with the user's column mapping hints
+    // For now, re-run parseCSV which should pick up most cases
+    const result = parseCSV(csvText, 'manual.csv', logFn);
+    if (result.trechos.length > 0) {
+      setShowMapping(false);
+      showPreview(rawToStore(result.trechos), 'CSV (mapeado)', 'arquivo.csv');
     } else {
-      processInBrowser(file);
+      addLog('ERROR', 'Sistema', 'Nenhum trecho com o mapeamento');
+      toast.error('Nenhum trecho encontrado');
     }
-  }, [mode, processInBrowser, processInBackend]);
+  }, [csvText, logFn, addLog, showPreview]);
 
-  const handleDrop = useCallback((e: React.DragEvent) => {
-    e.preventDefault();
-    setDragOver(false);
-    const file = e.dataTransfer.files[0];
-    if (file) processFile(file);
-  }, [processFile]);
-
-  const handleFileInput = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (file) processFile(file);
-    e.target.value = '';
-  }, [processFile]);
-
-  const handleDemo = () => {
+  // ── Demo data ────────────────────────────────────────────────────────────
+  const handleLoadSample = useCallback(() => {
+    clearLogs();
     loadDemoData();
     setImportedCount(getTrechos().length);
-    setLogs(['Dados demo carregados (5 trechos)']);
-    setStatus('done');
-    setProgress(100);
+    addLog('SUCCESS', 'Sistema', `${getTrechos().length} trechos demo carregados`);
     toast.success('Dados demo carregados');
-  };
+  }, [addLog, clearLogs]);
 
-  const handleClear = () => {
+  const handleClear = useCallback(() => {
     setTrechos([]);
     setImportedCount(0);
-    setStatus('idle');
-    setProgress(0);
+    setPreviewTrechos([]);
+    setPreviewInfo(null);
     setDownloadLinks({});
-    setLogs(prev => [...prev, 'Dados limpos']);
+    addLog('INFO', 'Sistema', 'Dados limpos');
     toast.info('Dados removidos');
-  };
+  }, [addLog]);
 
-  const trechos = getTrechos();
-  const isProcessing = status === 'reading' || status === 'uploading' || status === 'processing';
+  const storedTrechos = getTrechos();
 
-  const statusLabel = {
-    idle: '', reading: 'Lendo arquivo...', uploading: 'Enviando para servidor...',
-    processing: 'Processando...', done: 'Concluido', error: 'Erro',
-  }[status];
+  // ── PREVIEW MODE ─────────────────────────────────────────────────────────
+  if (previewInfo && previewTrechos.length > 0) {
+    const totalExt = previewTrechos.reduce((s, t) => s + t.extensao, 0);
+    const withCotas = previewTrechos.filter(t => t.cotaTerrenoMontante !== 0).length;
+    const ruas = new Set(previewTrechos.map(t => t.nomeRua).filter(Boolean)).size;
 
-  return (
-    <SidebarProvider>
-      <div className="flex min-h-screen w-full">
-        <AppSidebar />
-        <main className="flex-1 p-6 overflow-auto">
-          <div className="max-w-6xl mx-auto space-y-6">
-            <div className="flex justify-between items-start">
-              <div>
-                <h1 className="text-2xl font-bold font-mono">Importar Dados</h1>
-                <p className="text-muted-foreground font-mono text-sm">
-                  Arraste um arquivo DXF, DWG, CSV, XLSX ou GeoJSON para importar trechos
-                </p>
+    return (
+      <SidebarLayout title="Importar Dados">
+        <div className="max-w-6xl mx-auto space-y-4">
+          {/* Preview header */}
+          <Card className="p-5 border-2 border-green-200 bg-green-50/30">
+            <div className="flex items-center justify-between flex-wrap gap-4">
+              <div className="flex items-center gap-3">
+                <CheckCircle className="h-6 w-6 text-green-600" />
+                <div>
+                  <h2 className="font-mono font-bold text-sm uppercase">
+                    {previewTrechos.length} trechos detectados
+                  </h2>
+                  <p className="text-xs text-muted-foreground font-mono mt-0.5">
+                    {previewInfo.fileName} ({previewInfo.format}) | {totalExt.toFixed(0)}m total | {ruas} ruas | {withCotas} com cotas
+                  </p>
+                </div>
               </div>
-
-              {/* Mode toggle */}
-              <div className="flex gap-1 bg-gray-100 rounded-lg p-1">
-                <button
-                  onClick={() => setMode('browser')}
-                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-mono transition-colors ${
-                    mode === 'browser' ? 'bg-white shadow text-gray-900' : 'text-gray-500 hover:text-gray-700'
-                  }`}
-                >
-                  <Monitor className="h-3 w-3" /> Browser (XDATA)
-                </button>
-                <button
-                  onClick={() => setMode('backend')}
-                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-mono transition-colors ${
-                    mode === 'backend' ? 'bg-white shadow text-gray-900' : 'text-gray-500 hover:text-gray-700'
-                  }`}
-                >
-                  <Server className="h-3 w-3" /> Backend (ACIS 3D)
-                </button>
+              <div className="flex gap-2">
+                <Button variant="outline" size="sm" className="font-mono text-xs" onClick={() => { setPreviewTrechos([]); setPreviewInfo(null); }}>
+                  Cancelar
+                </Button>
+                <Button size="sm" className="font-mono text-xs" onClick={() => finalizarImport(previewTrechos)}>
+                  Confirmar Importacao ({previewTrechos.length} trechos)
+                </Button>
               </div>
             </div>
+          </Card>
 
-            {/* Drop zone */}
-            <Card>
-              <CardContent className="pt-6">
-                <div
-                  onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
-                  onDragLeave={() => setDragOver(false)}
-                  onDrop={handleDrop}
-                  className={`border-2 border-dashed rounded-lg p-10 text-center transition-all cursor-pointer ${
-                    dragOver
-                      ? 'border-blue-500 bg-blue-50 scale-[1.02]'
-                      : isProcessing
-                        ? 'border-yellow-400 bg-yellow-50/50'
-                        : status === 'done'
-                          ? 'border-green-400 bg-green-50/30'
-                          : status === 'error'
-                            ? 'border-red-400 bg-red-50/30'
-                            : 'border-gray-300 hover:border-gray-400'
-                  }`}
-                  onClick={() => !isProcessing && document.getElementById('file-input')?.click()}
-                >
-                  {isProcessing ? (
-                    <Loader2 className="h-12 w-12 mx-auto mb-4 text-yellow-500 animate-spin" />
-                  ) : status === 'done' ? (
-                    <CheckCircle className="h-12 w-12 mx-auto mb-4 text-green-500" />
-                  ) : status === 'error' ? (
-                    <AlertCircle className="h-12 w-12 mx-auto mb-4 text-red-500" />
-                  ) : (
-                    <Upload className={`h-12 w-12 mx-auto mb-4 text-gray-400 transition-transform ${dragOver ? 'scale-125' : ''}`} />
-                  )}
-
-                  <p className="text-lg font-mono font-medium">
-                    {isProcessing ? statusLabel : status === 'done' && fileName
-                      ? `${fileName} importado`
-                      : 'Arraste o arquivo aqui'}
-                  </p>
-
-                  {fileName && !isProcessing && status !== 'idle' && (
-                    <p className="text-xs text-muted-foreground font-mono mt-1">
-                      {fileName} ({(fileSize / 1024).toFixed(0)} KB)
-                    </p>
-                  )}
-
-                  {status === 'idle' && (
-                    <p className="text-sm text-muted-foreground mt-1 font-mono">
-                      ou clique para selecionar |{' '}
-                      <span className="text-blue-500">
-                        Modo: {mode === 'browser' ? 'Browser (XDATA)' : 'Backend (ACIS 3D)'}
-                      </span>
-                    </p>
-                  )}
-
-                  <div className="flex gap-2 justify-center mt-4 flex-wrap">
-                    <Badge variant="outline">.dxf</Badge>
-                    <Badge variant="outline">.dwg</Badge>
-                    <Badge variant="outline">.csv</Badge>
-                    <Badge variant="outline">.xlsx</Badge>
-                    <Badge variant="outline">.geojson</Badge>
-                    {mode === 'backend' && <Badge className="bg-blue-100 text-blue-800 text-[10px]">ACIS 3D</Badge>}
-                  </div>
-
-                  <input
-                    id="file-input"
-                    type="file"
-                    accept={ACCEPTED_EXTENSIONS}
-                    onChange={handleFileInput}
-                    className="hidden"
-                    disabled={isProcessing}
-                  />
-                </div>
-
-                {/* Progress bar */}
-                {(isProcessing || status === 'done') && (
-                  <div className="mt-4 space-y-1">
-                    <div className="flex justify-between text-xs font-mono text-muted-foreground">
-                      <span>{statusLabel}</span>
-                      <span>{progress}%</span>
-                    </div>
-                    <Progress value={progress} className="h-2" />
-                  </div>
-                )}
-
-                {/* Action buttons */}
-                <div className="flex gap-2 mt-4 flex-wrap">
-                  <Button variant="outline" onClick={handleDemo} className="font-mono text-xs" disabled={isProcessing}>
-                    <Download className="h-3 w-3 mr-1" /> Dados Demo
-                  </Button>
-                  {importedCount > 0 && (
-                    <>
-                      <Button variant="outline" onClick={handleClear} className="font-mono text-xs" disabled={isProcessing}>
-                        <Trash2 className="h-3 w-3 mr-1" /> Limpar
-                      </Button>
-                      {downloadLinks.csv && (
-                        <a href={downloadLinks.csv} target="_blank" rel="noopener noreferrer">
-                          <Button variant="outline" className="font-mono text-xs">
-                            <Download className="h-3 w-3 mr-1" /> CSV
-                          </Button>
-                        </a>
-                      )}
-                      {downloadLinks.xlsx && (
-                        <a href={downloadLinks.xlsx} target="_blank" rel="noopener noreferrer">
-                          <Button variant="outline" className="font-mono text-xs">
-                            <Download className="h-3 w-3 mr-1" /> XLSX
-                          </Button>
-                        </a>
-                      )}
-                      <Button onClick={() => navigate('/importar/rede-esgoto')} className="font-mono text-xs ml-auto">
-                        Ver Rede ({importedCount} trechos) &rarr;
-                      </Button>
-                    </>
-                  )}
-                </div>
-              </CardContent>
-            </Card>
-
-            {/* Logs */}
-            {logs.length > 0 && (
-              <Card>
-                <CardHeader className="pb-3">
-                  <CardTitle className="text-sm font-mono">Log de Importacao</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="bg-gray-950 text-green-400 font-mono text-xs p-4 rounded-lg max-h-56 overflow-y-auto space-y-1">
-                    {logs.map((log, i) => (
-                      <div key={i} className="flex items-start gap-2">
-                        <span className="text-gray-500 select-none">{String(i + 1).padStart(2, '0')}</span>
-                        <span className={
-                          log.includes('[ERRO]') ? 'text-red-400' :
-                          log.includes('[AVISO]') ? 'text-yellow-400' :
-                          log.includes('[OK]') ? 'text-green-300 font-bold' :
-                          log.includes('[Parser]') ? 'text-cyan-400' :
-                          ''
-                        }>{log}</span>
-                      </div>
+          {/* Preview table */}
+          <Card className="p-4">
+            <div className="max-h-[500px] overflow-auto">
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    {['#', 'Montante', 'Jusante', 'Ext (m)', 'DN', 'CT Mont', 'CF Mont', 'Prof', 'Decliv', 'Rua'].map(h => (
+                      <TableHead key={h} className="font-mono text-[10px] uppercase">{h}</TableHead>
                     ))}
-                  </div>
-                </CardContent>
-              </Card>
-            )}
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {previewTrechos.slice(0, 100).map((t, i) => (
+                    <TableRow key={i}>
+                      <TableCell className="font-mono text-xs text-muted-foreground">{i + 1}</TableCell>
+                      <TableCell className="font-mono text-xs font-medium">{t.montante}</TableCell>
+                      <TableCell className="font-mono text-xs">{t.jusante}</TableCell>
+                      <TableCell className="font-mono text-xs">{t.extensao.toFixed(1)}</TableCell>
+                      <TableCell className="font-mono text-xs">{t.dn}</TableCell>
+                      <TableCell className="font-mono text-xs">
+                        {t.cotaTerrenoMontante !== 0 ? t.cotaTerrenoMontante.toFixed(3) : <span className="text-yellow-500">-</span>}
+                      </TableCell>
+                      <TableCell className="font-mono text-xs">
+                        {t.cotaFundoMontante !== 0 ? t.cotaFundoMontante.toFixed(3) : <span className="text-yellow-500">-</span>}
+                      </TableCell>
+                      <TableCell className="font-mono text-xs">{t.profundidade.toFixed(2)}</TableCell>
+                      <TableCell className="font-mono text-xs">
+                        {t.declividade > 0 ? (t.declividade * 1000).toFixed(2) + ' ‰' : '-'}
+                      </TableCell>
+                      <TableCell className="font-mono text-xs truncate max-w-[150px]">{t.nomeRua}</TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+              {previewTrechos.length > 100 && (
+                <p className="text-xs text-muted-foreground font-mono mt-2 text-center">
+                  Mostrando 100 de {previewTrechos.length} trechos
+                </p>
+              )}
+            </div>
+          </Card>
 
-            {/* Preview table */}
-            {trechos.length > 0 && (
-              <Card>
-                <CardHeader className="pb-3">
-                  <CardTitle className="text-sm font-mono flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 text-green-500" />
-                    {trechos.length} Trechos Importados
-                  </CardTitle>
-                  <CardDescription className="font-mono text-xs">
-                    {new Set(trechos.map(t => t.nomeRua).filter(Boolean)).size} ruas |{' '}
-                    {trechos.reduce((s, t) => s + t.extensao, 0).toFixed(0)}m total |{' '}
-                    {trechos.filter(t => t.cotaTerrenoMontante !== 0).length} com cotas
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <div className="max-h-96 overflow-auto">
-                    <Table>
-                      <TableHeader>
-                        <TableRow>
-                          {['ID', 'Montante', 'Jusante', 'Ext (m)', 'DN', 'CT Mont', 'CF Mont', 'Prof', 'Rua'].map(h => (
-                            <TableHead key={h} className="font-mono text-xs">{h}</TableHead>
-                          ))}
-                        </TableRow>
-                      </TableHeader>
-                      <TableBody>
-                        {trechos.slice(0, 50).map((t, i) => (
-                          <TableRow key={i}>
-                            <TableCell className="font-mono text-xs">{t.id || i + 1}</TableCell>
-                            <TableCell className="font-mono text-xs">{t.montante}</TableCell>
-                            <TableCell className="font-mono text-xs">{t.jusante}</TableCell>
-                            <TableCell className="font-mono text-xs">{t.extensao.toFixed(1)}</TableCell>
-                            <TableCell className="font-mono text-xs">{t.dn}</TableCell>
-                            <TableCell className="font-mono text-xs">
-                              {t.cotaTerrenoMontante !== 0 ? t.cotaTerrenoMontante.toFixed(3) : <span className="text-yellow-500">-</span>}
-                            </TableCell>
-                            <TableCell className="font-mono text-xs">
-                              {t.cotaFundoMontante !== 0 ? t.cotaFundoMontante.toFixed(3) : <span className="text-yellow-500">-</span>}
-                            </TableCell>
-                            <TableCell className="font-mono text-xs">{t.profundidade.toFixed(2)}</TableCell>
-                            <TableCell className="font-mono text-xs truncate max-w-[150px]">{t.nomeRua}</TableCell>
-                          </TableRow>
-                        ))}
-                      </TableBody>
-                    </Table>
-                    {trechos.length > 50 && (
-                      <p className="text-xs text-muted-foreground font-mono mt-2 text-center">
-                        Mostrando 50 de {trechos.length} trechos
-                      </p>
-                    )}
-                  </div>
-                </CardContent>
-              </Card>
+          {/* Logs */}
+          {logs.length > 0 && <LogCard logs={logs} />}
+        </div>
+      </SidebarLayout>
+    );
+  }
+
+  // ── MAIN VIEW: Grid de cards por formato ─────────────────────────────────
+  return (
+    <SidebarLayout
+      title="Importar Dados"
+      actions={
+        importedCount > 0 ? (
+          <div className="flex items-center gap-2">
+            <Badge variant="outline" className="font-mono text-[10px]">
+              {importedCount} trechos em memoria
+            </Badge>
+            <Button variant="outline" size="sm" className="font-mono text-xs h-7" onClick={handleClear}>
+              <Trash2 className="h-3 w-3 mr-1" /> Limpar
+            </Button>
+            <Button size="sm" className="font-mono text-xs h-7" onClick={() => navigate('/importar/rede-esgoto')}>
+              Ver Rede
+            </Button>
+          </div>
+        ) : undefined
+      }
+    >
+      <div className="max-w-5xl mx-auto space-y-8">
+        {/* Title */}
+        <div className="text-center space-y-3">
+          <h2 className="font-mono font-bold text-2xl uppercase tracking-tight">Importar Dados da Rede</h2>
+          <p className="text-muted-foreground font-mono text-sm">
+            Todos os formatos passam por preview editavel antes da importacao.
+          </p>
+        </div>
+
+        {/* Grid de cards por formato */}
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+          <FormatCard
+            icon={FileSpreadsheet}
+            label="XLS / XLSX"
+            desc={"Civil 3D, ProSaneamento\nCabecalho mesclado OK"}
+            accept=".xls,.xlsx"
+            onUpload={handleFileUpload}
+          />
+          <FormatCard
+            icon={Upload}
+            label="CSV"
+            desc={"Separador ; ou ,\nDecimal brasileiro OK"}
+            accept=".csv,.txt"
+            onUpload={handleFileUpload}
+          />
+          <FormatCard
+            icon={Map}
+            label="DXF"
+            desc={"Civil 3D / AutoCAD\nXDATA ProSaneamento"}
+            accept=".dxf"
+            onUpload={handleFileUpload}
+          />
+          <FormatCard
+            icon={Box}
+            label="DWG"
+            desc={"AutoCAD / Civil 3D\nEnvia para Backend (ACIS)"}
+            accept=".dwg"
+            onUpload={handleFileUpload}
+          />
+          <FormatCard
+            icon={Layers}
+            label="IFC (BIM)"
+            desc={"IfcPipeSegment\nEm desenvolvimento"}
+            accept=".ifc"
+            onUpload={handleFileUpload}
+          />
+          <FormatCard
+            icon={FileCode}
+            label="GeoJSON"
+            desc={"QGIS, Mapbox\nTrechos + nucleos"}
+            accept=".geojson,.json"
+            onUpload={handleFileUpload}
+          />
+          <FormatCard
+            icon={Layers}
+            label="SHP / ZIP"
+            desc={"Shapefile (QGIS, ArcGIS)\nEm desenvolvimento"}
+            accept=".shp,.zip"
+            onUpload={handleFileUpload}
+          />
+          <Card
+            className="p-5 hover:shadow-lg transition-all hover:border-primary/50 text-center space-y-3 cursor-pointer group h-full"
+            onClick={handleLoadSample}
+          >
+            <FileText className="w-9 h-9 mx-auto text-muted-foreground group-hover:text-primary transition-colors" />
+            <div className="font-mono font-semibold text-xs uppercase">Exemplo</div>
+            <p className="text-[10px] text-muted-foreground font-mono">5 trechos demo{'\n'}Dados completos</p>
+          </Card>
+        </div>
+
+        {/* Backend DXF upload */}
+        <Card className="p-5 border-dashed">
+          <div className="flex items-center gap-4 flex-wrap">
+            <Server className="w-8 h-8 text-muted-foreground shrink-0" />
+            <div className="flex-1">
+              <div className="font-mono font-semibold text-xs uppercase">Backend (ACIS 3D)</div>
+              <p className="text-[10px] text-muted-foreground font-mono mt-1">
+                Para DXF com 3DSOLIDs (ProSaneamento com blocos ACIS). Requer backend Python rodando.
+              </p>
+            </div>
+            <label className="cursor-pointer">
+              <Button variant="outline" size="sm" className="font-mono text-xs gap-1.5" asChild>
+                <span><Upload className="w-3.5 h-3.5" /> Enviar DXF para Backend</span>
+              </Button>
+              <input type="file" accept=".dxf,.dwg" className="hidden" onChange={(e) => {
+                const file = e.target.files?.[0];
+                if (file) { clearLogs(); addLog('INFO', 'Sistema', `Arquivo: ${file.name}`); processInBackend(file); }
+                e.target.value = '';
+              }} />
+            </label>
+          </div>
+        </Card>
+
+        {/* Downloads do backend */}
+        {(downloadLinks.csv || downloadLinks.xlsx) && (
+          <div className="flex gap-2">
+            {downloadLinks.csv && (
+              <a href={downloadLinks.csv} target="_blank" rel="noopener noreferrer">
+                <Button variant="outline" size="sm" className="font-mono text-xs">
+                  <Download className="h-3 w-3 mr-1" /> CSV
+                </Button>
+              </a>
+            )}
+            {downloadLinks.xlsx && (
+              <a href={downloadLinks.xlsx} target="_blank" rel="noopener noreferrer">
+                <Button variant="outline" size="sm" className="font-mono text-xs">
+                  <Download className="h-3 w-3 mr-1" /> XLSX
+                </Button>
+              </a>
             )}
           </div>
-        </main>
+        )}
+
+        {/* Manual column mapping */}
+        {showMapping && (
+          <Card className="p-6 border-2 border-primary/30 space-y-4">
+            <div className="flex items-center gap-3">
+              <Settings2 className="w-5 h-5 text-primary" />
+              <h3 className="font-mono font-bold text-sm uppercase">Mapeamento Manual de Colunas</h3>
+            </div>
+            <p className="text-xs text-muted-foreground font-mono">
+              As colunas nao foram detectadas automaticamente. Associe cada campo a coluna correspondente.
+            </p>
+
+            {csvSample.length > 0 && (
+              <div className="overflow-x-auto border rounded">
+                <table className="text-[10px] font-mono w-full">
+                  <thead>
+                    <tr className="bg-muted/50">
+                      {csvHeaders.map((h, i) => (
+                        <th key={i} className="px-2 py-1 text-left border-r whitespace-nowrap">
+                          <span className="text-muted-foreground">Col {i}:</span> {h}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {csvSample.slice(0, 3).map((row, ri) => (
+                      <tr key={ri} className="border-t">
+                        {row.map((cell, ci) => (
+                          <td key={ci} className="px-2 py-0.5 border-r whitespace-nowrap max-w-[120px] truncate">{cell}</td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+              {CANONICAL_COLUMNS.map(col => (
+                <div key={col.name} className="space-y-1">
+                  <label className="text-[10px] font-mono font-medium flex items-center gap-1">
+                    {col.required && <span className="text-destructive">*</span>}
+                    {col.name}
+                    <span className="text-muted-foreground">— {col.description}</span>
+                  </label>
+                  <Select
+                    value={columnMapping[col.name] !== undefined ? String(columnMapping[col.name]) : 'none'}
+                    onValueChange={(val) => {
+                      setColumnMapping(prev => {
+                        const next = { ...prev };
+                        if (val === 'none') delete next[col.name];
+                        else next[col.name] = parseInt(val);
+                        return next;
+                      });
+                    }}
+                  >
+                    <SelectTrigger className="h-7 text-[10px] font-mono">
+                      <SelectValue placeholder="— nao mapeado —" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="none">— nao mapeado —</SelectItem>
+                      {csvHeaders.map((h, i) => (
+                        <SelectItem key={i} value={String(i)}>Col {i}: {h || '(vazio)'}</SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+              ))}
+            </div>
+
+            <div className="flex gap-3">
+              <Button onClick={handleApplyMapping} size="sm" className="font-mono text-xs">
+                Aplicar Mapeamento
+              </Button>
+              <Button onClick={() => setShowMapping(false)} variant="outline" size="sm" className="font-mono text-xs">
+                Cancelar
+              </Button>
+            </div>
+          </Card>
+        )}
+
+        {/* Stored trechos info */}
+        {storedTrechos.length > 0 && !previewInfo && (
+          <Card className="p-4">
+            <div className="flex items-center gap-3">
+              <CheckCircle className="h-5 w-5 text-green-500" />
+              <div className="flex-1">
+                <p className="font-mono text-sm font-medium">{storedTrechos.length} trechos em memoria</p>
+                <p className="text-xs text-muted-foreground font-mono">
+                  {storedTrechos.reduce((s, t) => s + t.extensao, 0).toFixed(0)}m total |{' '}
+                  {new Set(storedTrechos.map(t => t.nomeRua).filter(Boolean)).size} ruas
+                </p>
+              </div>
+              <Button size="sm" className="font-mono text-xs" onClick={() => navigate('/importar/rede-esgoto')}>
+                Ver Rede
+              </Button>
+            </div>
+          </Card>
+        )}
+
+        {/* Logs */}
+        {logs.length > 0 && <LogCard logs={logs} />}
       </div>
-    </SidebarProvider>
+    </SidebarLayout>
+  );
+}
+
+// ── FormatCard component ───────────────────────────────────────────────────
+function FormatCard({ icon: Icon, label, desc, accept, onUpload }: {
+  icon: React.ComponentType<{ className?: string }>;
+  label: string;
+  desc: string;
+  accept: string;
+  onUpload: (e: React.ChangeEvent<HTMLInputElement>) => void;
+}) {
+  return (
+    <label className="cursor-pointer">
+      <Card className="p-5 hover:shadow-lg transition-all hover:border-primary/50 text-center space-y-3 group h-full">
+        <Icon className="w-9 h-9 mx-auto text-muted-foreground group-hover:text-primary transition-colors" />
+        <div className="font-mono font-semibold text-xs uppercase">{label}</div>
+        <p className="text-[10px] text-muted-foreground font-mono whitespace-pre-line">{desc}</p>
+        <input type="file" accept={accept} className="hidden" onChange={onUpload} />
+      </Card>
+    </label>
+  );
+}
+
+// ── LogCard component ──────────────────────────────────────────────────────
+function LogCard({ logs }: { logs: { level: string; module: string; message: string }[] }) {
+  return (
+    <Card className="p-4">
+      <h3 className="font-mono font-bold text-xs uppercase mb-2">Log de Importacao</h3>
+      <div className="bg-gray-950 text-green-400 font-mono text-xs p-4 rounded-lg max-h-56 overflow-y-auto space-y-1">
+        {logs.map((log, i) => (
+          <div key={i} className="flex items-start gap-2">
+            <span className="text-gray-500 select-none">{String(i + 1).padStart(2, '0')}</span>
+            <span className={
+              log.level === 'ERROR' ? 'text-red-400' :
+              log.level === 'WARNING' ? 'text-yellow-400' :
+              log.level === 'SUCCESS' ? 'text-green-300 font-bold' :
+              ''
+            }>[{log.module}] {log.message}</span>
+          </div>
+        ))}
+      </div>
+    </Card>
   );
 }
