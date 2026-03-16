@@ -71,6 +71,7 @@ const MapaInterativo = lazy(() => import("./pages/MapaInterativo"));
 const ExportPage = lazy(() => import("./pages/ExportPage"));
 const MotorCustos = lazy(() => import("./pages/MotorCustos"));
 const CronogramaObras = lazy(() => import("./pages/CronogramaObras"));
+const CronogramaHydro = lazy(() => import("./pages/CronogramaHydro"));
 const RDOHydro = lazy(() => import("./pages/RDOHydro"));
 const SimulacaoEPANET = lazy(() => import("./pages/SimulacaoEPANET"));
 const TransientesHidraulicos = lazy(() => import("./pages/TransientesHidraulicos"));
@@ -181,7 +182,8 @@ const AppContent = () => {
           <Route path="/hydronetwork/quantitativos" element={<ProtectedRoute><HydroNetwork /></ProtectedRoute>} />
           <Route path="/hydronetwork/orcamento" element={<ProtectedRoute><MotorCustos /></ProtectedRoute>} />
           <Route path="/hydronetwork/bdi" element={<ProtectedRoute><MotorCustos /></ProtectedRoute>} />
-          <Route path="/hydronetwork/planejamento" element={<ProtectedRoute><CronogramaObras /></ProtectedRoute>} />
+          <Route path="/hydronetwork/planejamento" element={<ProtectedRoute><CronogramaHydro /></ProtectedRoute>} />
+          <Route path="/hydronetwork/cronograma-cpm" element={<ProtectedRoute><CronogramaObras /></ProtectedRoute>} />
           <Route path="/hydronetwork/perfil" element={<ProtectedRoute><HydroNetwork /></ProtectedRoute>} />
           <Route path="/hydronetwork/mapa" element={<ProtectedRoute><MapaInterativo /></ProtectedRoute>} />
           <Route path="/hydronetwork/exportacao" element={<ProtectedRoute><ExportPage /></ProtectedRoute>} />
@@ -208,6 +210,8 @@ const AppContent = () => {
           <Route path="/hydronetwork/caesb-preprojeto" element={<ProtectedRoute><HydroNetwork /></ProtectedRoute>} />
           {/* Aliases — URLs usadas em navigate() de varias paginas */}
           <Route path="/cronograma-obras" element={<ProtectedRoute><CronogramaObras /></ProtectedRoute>} />
+          <Route path="/cronograma-hydro" element={<ProtectedRoute><CronogramaHydro /></ProtectedRoute>} />
+          <Route path="/hydronetwork/cronograma" element={<ProtectedRoute><CronogramaHydro /></ProtectedRoute>} />
           <Route path="/mapa" element={<ProtectedRoute><MapaInterativo /></ProtectedRoute>} />
           <Route path="/motor-custos" element={<ProtectedRoute><MotorCustos /></ProtectedRoute>} />
           <Route path="/mapa-interativo" element={<ProtectedRoute><MapaInterativo /></ProtectedRoute>} />

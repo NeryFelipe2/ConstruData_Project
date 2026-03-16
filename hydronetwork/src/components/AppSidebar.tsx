@@ -48,7 +48,8 @@ const sections: SidebarSection[] = [
       { title: "Quantitativos", url: "/hydronetwork/quantitativos", icon: FileSpreadsheet },
       { title: "Orçamento + BDI", url: "/hydronetwork/orcamento", icon: DollarSign },
       // Planejamento + Execução
-      { title: "Cronograma", url: "/importar/cronograma", icon: Calendar },
+      { title: "Cronograma", url: "/hydronetwork/planejamento", icon: Calendar },
+      { title: "Cronograma CPM", url: "/hydronetwork/cronograma-cpm", icon: Calendar },
       { title: "Produção LPS", url: "/importar/producao", icon: BarChart3 },
       { title: "Medição Mensal", url: "/importar/medicao", icon: Calculator },
       // Documentos
