@@ -4,7 +4,7 @@
 // ============================================================================
 
 const G = 9.81;
-const NU = 1.004e-6; // viscosidade cinemática água 20°C
+const NU = 1.004e-6; // viscosidade cinematica agua 20 C
 
 /** Hazen-Williams: hf = 10.643 * Q^1.852 / (C^1.852 * D^4.87) * L */
 export function hazenWilliams(Q_m3s: number, D_m: number, C: number, L_m: number): number {
@@ -18,7 +18,7 @@ export function darcyWeisbach(V_ms: number, D_m: number, f: number, L_m: number)
   return f * (L_m / D_m) * (V_ms ** 2) / (2 * G);
 }
 
-/** Fator de atrito (Colebrook-White implícito via Swamee-Jain) */
+/** Fator de atrito (Colebrook-White implicito via Swamee-Jain) */
 export function fatorAtrito(Re: number, epsilon_m: number, D_m: number): number {
   if (Re < 2300) return 64 / Re; // laminar
   const ratio = epsilon_m / (3.7 * D_m);
@@ -27,12 +27,12 @@ export function fatorAtrito(Re: number, epsilon_m: number, D_m: number): number 
   return f;
 }
 
-/** Reynolds: Re = V * D / ν */
+/** Reynolds: Re = V * D / v */
 export function reynolds(V_ms: number, D_m: number): number {
   return V_ms * D_m / NU;
 }
 
-/** Velocidade: V = Q / A = Q / (π * D²/4) */
+/** Velocidade: V = Q / A = Q / (pi * D²/4) */
 export function velocidade(Q_m3s: number, D_m: number): number {
   const A = Math.PI * (D_m / 2) ** 2;
   return A > 0 ? Q_m3s / A : 0;
@@ -53,63 +53,188 @@ export const K_SINGULARIDADES: Record<string, number> = {
   'Ampliação gradual': 0.3, 'Curva 90° raio longo': 0.4,
 };
 
-/** NPSH disponível: NPSHd = Patm/(ρg) + Hgeo - hf - Pvap/(ρg) */
+/** NPSH disponivel */
 export function npshDisponivel(
-  altitudeM: number, // altitude do local
-  hGeoM: number,     // altura geométrica de sucção (positiva = acima)
-  hfM: number,       // perda de carga total na sucção
-  tempC: number = 20 // temperatura da água
+  altitudeM: number, hGeoM: number, hfM: number, tempC: number = 20
 ): number {
-  // Pressão atmosférica por altitude (simplificada)
   const Patm = 101325 * Math.pow(1 - 2.25577e-5 * altitudeM, 5.25588);
-  // Pressão de vapor da água (Antoine simplificado)
   const Pvap = 611.2 * Math.exp(17.67 * tempC / (tempC + 243.5));
   const rhoG = 9810;
   return (Patm - Pvap) / rhoG + hGeoM - hfM;
 }
 
-/** Dimensionar tubulação — seleciona DN comercial */
-export function dimensionarTubulacao(Q_m3s: number, C: number = 150, vMax: number = 2.5): { dn_m: number; dn_mm: number; velocidade: number; perda_m_km: number } {
-  const dns = [0.050, 0.075, 0.100, 0.150, 0.200, 0.250, 0.300, 0.400, 0.500, 0.600, 0.800, 1.000];
-  for (const D of dns) {
-    const V = velocidade(Q_m3s, D);
-    if (V <= vMax) {
-      const hf = hazenWilliams(Q_m3s, D, C, 1000);
-      return { dn_m: D, dn_mm: D * 1000, velocidade: +V.toFixed(3), perda_m_km: +hf.toFixed(3) };
-    }
-  }
-  const D = dns[dns.length - 1];
-  return { dn_m: D, dn_mm: D * 1000, velocidade: +velocidade(Q_m3s, D).toFixed(3), perda_m_km: +hazenWilliams(Q_m3s, D, C, 1000).toFixed(3) };
-}
+// ── Hazen-Williams C values by material (NBR 12218: PVC = 140) ──
+export const HW_COEFICIENTES: Record<string, number> = {
+  'PVC': 140, 'PEAD': 140, 'Aço novo': 130, 'Aço velho': 90,
+  'Ferro Fundido novo': 130, 'Ferro Fundido velho': 80,
+  'Concreto': 120, 'Fibrocimento': 140,
+};
 
-export type PipeCatalogEntry = { dn_mm: number; material: string; pressao: string; preco_m: number };
+// ── Pipe catalog ──
+export type PipeCatalogEntry = { dn_mm: number; material: string; pressao: string; preco_m: number; di_mm?: number };
 export const PIPE_CATALOG: PipeCatalogEntry[] = [
-  { dn_mm: 50, material: 'PVC', pressao: 'PN10', preco_m: 12.5 },
-  { dn_mm: 75, material: 'PVC', pressao: 'PN10', preco_m: 18.3 },
-  { dn_mm: 100, material: 'PVC', pressao: 'PN10', preco_m: 24.8 },
-  { dn_mm: 150, material: 'PVC', pressao: 'PN10', preco_m: 42.2 },
-  { dn_mm: 200, material: 'PVC', pressao: 'PN10', preco_m: 58.9 },
-  { dn_mm: 250, material: 'PVC', pressao: 'PN10', preco_m: 78.5 },
-  { dn_mm: 300, material: 'PVC', pressao: 'PN10', preco_m: 102.3 },
-  { dn_mm: 400, material: 'PEAD', pressao: 'PN16', preco_m: 185.0 },
-  { dn_mm: 500, material: 'PEAD', pressao: 'PN16', preco_m: 285.0 },
+  { dn_mm: 50, material: 'PVC', pressao: 'PN10', preco_m: 12.5, di_mm: 44 },
+  { dn_mm: 75, material: 'PVC', pressao: 'PN10', preco_m: 18.3, di_mm: 66 },
+  { dn_mm: 100, material: 'PVC', pressao: 'PN10', preco_m: 24.8, di_mm: 88 },
+  { dn_mm: 150, material: 'PVC', pressao: 'PN10', preco_m: 42.2, di_mm: 133 },
+  { dn_mm: 200, material: 'PVC', pressao: 'PN10', preco_m: 58.9, di_mm: 177 },
+  { dn_mm: 250, material: 'PVC', pressao: 'PN10', preco_m: 78.5, di_mm: 221 },
+  { dn_mm: 300, material: 'PVC', pressao: 'PN10', preco_m: 102.3, di_mm: 266 },
+  { dn_mm: 400, material: 'PEAD', pressao: 'PN16', preco_m: 185.0, di_mm: 355 },
+  { dn_mm: 500, material: 'PEAD', pressao: 'PN16', preco_m: 285.0, di_mm: 443 },
 ];
 
-export function selecionarBomba(Q_m3s: number, Hman_m: number): { potencia_cv: number; npshReq: number } {
-  const rendimento = 0.65;
-  const P_W = (9810 * Q_m3s * Hman_m) / rendimento;
-  return { potencia_cv: +(P_W / 735.5).toFixed(1), npshReq: 2 + Q_m3s * 50 };
+// ── Result types for DimensionamentoTubulacao page ──
+
+export interface PipeSizingAlternative {
+  dn: number;
+  velocity: number;
+  headLoss: number;
+  cost: number;
+  status: string;
 }
 
-export function calcularPerdaLocalizada(K: number, V: number) { return perdaLocalizada(K, V); }
+export interface PipeSizingResult {
+  recommendedDN: number;
+  internalDiameter: number;
+  material: string;
+  velocity: number;
+  headLoss: number;
+  totalHeadLoss: number;
+  reynoldsNumber: number;
+  frictionFactor: number;
+  status: string;
+  alternatives: PipeSizingAlternative[];
+}
+
+export interface PumpSelection {
+  model: string;
+  power: number;
+  efficiency: number;
+  npshAvailable: number;
+  npshRequired: number;
+  cavitationRisk: boolean;
+  flow: number;
+  head: number;
+}
+
+/** Dimensionar tubulacao — seleciona DN comercial com alternativas */
+export function dimensionarTubulacao(
+  Q_lps: number, comprimento: number, material: string = 'PVC',
+  velMin: number = 0.6, velMax: number = 3.0, hfMax: number = 8,
+): PipeSizingResult {
+  const Q_m3s = Q_lps / 1000;
+  const C = HW_COEFICIENTES[material] ?? 140;
+  const pipes = PIPE_CATALOG.filter(p => p.material === material || !PIPE_CATALOG.some(pp => pp.material === material));
+
+  const alternatives: PipeSizingAlternative[] = [];
+  let bestDN = pipes[pipes.length - 1];
+
+  for (const pipe of pipes) {
+    const D_m = (pipe.di_mm ?? pipe.dn_mm * 0.88) / 1000;
+    const V = velocidade(Q_m3s, D_m);
+    const hf_km = hazenWilliams(Q_m3s, D_m, C, 1000);
+    const hf_total = hazenWilliams(Q_m3s, D_m, C, comprimento);
+
+    let status = 'adequado';
+    if (V < velMin) status = 'vel_baixa';
+    else if (V > velMax) status = 'vel_alta';
+    else if (hf_km > hfMax) status = 'hf_alta';
+
+    alternatives.push({
+      dn: pipe.dn_mm,
+      velocity: +V.toFixed(3),
+      headLoss: +hf_km.toFixed(3),
+      cost: pipe.preco_m,
+      status,
+    });
+
+    if (status === 'adequado' && pipe.dn_mm < (bestDN?.dn_mm ?? Infinity)) {
+      bestDN = pipe;
+    }
+  }
+
+  // If no adequate, pick smallest with vel <= velMax
+  if (!alternatives.some(a => a.status === 'adequado')) {
+    const acceptable = alternatives.filter(a => a.velocity <= velMax);
+    if (acceptable.length > 0) bestDN = pipes.find(p => p.dn_mm === acceptable[0].dn) ?? bestDN;
+  }
+
+  const D_m = (bestDN.di_mm ?? bestDN.dn_mm * 0.88) / 1000;
+  const V = velocidade(Q_m3s, D_m);
+  const hf_km = hazenWilliams(Q_m3s, D_m, C, 1000);
+  const hf_total = hazenWilliams(Q_m3s, D_m, C, comprimento);
+  const Re = reynolds(V, D_m);
+  const f = fatorAtrito(Re, 0.0015e-3, D_m); // PVC rugosidade ~0.0015mm
+
+  let status = 'adequado';
+  if (V < velMin) status = 'vel_baixa';
+  else if (V > velMax) status = 'vel_alta';
+  else if (hf_km > hfMax) status = 'hf_alta';
+
+  return {
+    recommendedDN: bestDN.dn_mm,
+    internalDiameter: bestDN.di_mm ?? Math.round(bestDN.dn_mm * 0.88),
+    material: bestDN.material,
+    velocity: +V.toFixed(3),
+    headLoss: +hf_km.toFixed(3),
+    totalHeadLoss: +hf_total.toFixed(3),
+    reynoldsNumber: Math.round(Re),
+    frictionFactor: +f.toFixed(6),
+    status,
+    alternatives,
+  };
+}
+
+/** Selecionar bomba */
+export function selecionarBomba(
+  Q_lps: number, Hman: number, elevSuccao: number = 3, perdaSistema: number = 5,
+): PumpSelection {
+  const Q_m3s = Q_lps / 1000;
+  const rendimento = 0.65;
+  const P_W = (9810 * Q_m3s * Hman) / rendimento;
+  const P_kW = P_W / 1000;
+  const npshAvail = npshDisponivel(10, elevSuccao, perdaSistema);
+  const npshReq = 2 + Q_lps * 0.05;
+
+  // Model selection based on power range
+  let model = 'Bomba Centrifuga Padrao';
+  if (P_kW < 1) model = 'BC-0.5 (1/2 CV)';
+  else if (P_kW < 3) model = 'BC-2 (2 CV)';
+  else if (P_kW < 7.5) model = 'BC-5 (5 CV)';
+  else if (P_kW < 15) model = 'BC-10 (10 CV)';
+  else if (P_kW < 40) model = 'BC-25 (25 CV)';
+  else model = `BC-${Math.ceil(P_kW / 0.7355)} (${Math.ceil(P_kW / 0.7355)} CV)`;
+
+  return {
+    model,
+    power: +P_kW.toFixed(2),
+    efficiency: Math.round(rendimento * 100),
+    npshAvailable: +npshAvail.toFixed(2),
+    npshRequired: +npshReq.toFixed(2),
+    cavitationRisk: npshAvail < npshReq,
+    flow: Q_lps,
+    head: Hman,
+  };
+}
+
+/** Perda localizada com detalhamento */
+export function calcularPerdaLocalizada(
+  V: number,
+  fittings: { type: string; quantity: number }[],
+): { headLoss: number; totalK: number; details: { type: string; k: number; loss: number }[] } {
+  let totalK = 0;
+  const details = fittings.map(f => {
+    const k = (K_SINGULARIDADES[f.type] ?? 0) * f.quantity;
+    const loss = perdaLocalizada(k, V);
+    totalK += k;
+    return { type: `${f.type} (x${f.quantity})`, k, loss };
+  });
+  return { headLoss: +perdaLocalizada(totalK, V).toFixed(4), totalK: +totalK.toFixed(2), details };
+}
+
+// ── Compat aliases ──
 export function calcularPerdaDistribuida(Q: number, D: number, C: number, L: number) { return hazenWilliams(Q, D, C, L); }
 export function calcularVelocidade(Q: number, D: number) { return velocidade(Q, D); }
 export function calcularReynolds(V: number, D: number) { return reynolds(V, D); }
 export const FITTING_K_VALUES = K_SINGULARIDADES;
-
-/** Hazen-Williams C values by material */
-export const HW_COEFICIENTES: Record<string, number> = {
-  'PVC': 150, 'PEAD': 150, 'Aço novo': 130, 'Aço velho': 90,
-  'Ferro Fundido novo': 130, 'Ferro Fundido velho': 80,
-  'Concreto': 120, 'Fibrocimento': 140,
-};

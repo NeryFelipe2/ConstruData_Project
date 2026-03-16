@@ -23,6 +23,7 @@ const RDO = lazy(() => import("./pages/RDO"));
 const RDONew = lazy(() => import("./pages/RDONew"));
 const RDOHistory = lazy(() => import("./pages/RDOHistory"));
 const RDOPhotos = lazy(() => import("./pages/RDOPhotos"));
+const RDOUnificado = lazy(() => import("./pages/RDOUnificado"));
 const Alerts = lazy(() => import("./pages/Alerts"));
 const Settings = lazy(() => import("./pages/Settings"));
 const ConnectionReports = lazy(() => import("./pages/ConnectionReports"));
@@ -121,10 +122,10 @@ const AppContent = () => {
           <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
           <Route path="/custom-dashboard" element={<ProtectedRoute><CustomDashboard /></ProtectedRoute>} />
           <Route path="/production-control" element={<ProtectedRoute><ProductionControl /></ProtectedRoute>} />
-          <Route path="/rdo" element={<ProtectedRoute><RDO /></ProtectedRoute>} />
-          <Route path="/rdo-new" element={<ProtectedRoute><RDONew /></ProtectedRoute>} />
-          <Route path="/rdo-history" element={<ProtectedRoute><RDOHistory /></ProtectedRoute>} />
-          <Route path="/rdo-photos" element={<ProtectedRoute><RDOPhotos /></ProtectedRoute>} />
+          <Route path="/rdo" element={<ProtectedRoute><RDOUnificado /></ProtectedRoute>} />
+          <Route path="/rdo-new" element={<ProtectedRoute><RDOUnificado /></ProtectedRoute>} />
+          <Route path="/rdo-history" element={<ProtectedRoute><RDOUnificado /></ProtectedRoute>} />
+          <Route path="/rdo-photos" element={<ProtectedRoute><RDOUnificado /></ProtectedRoute>} />
           <Route path="/alerts" element={<ProtectedRoute><Alerts /></ProtectedRoute>} />
           <Route path="/settings" element={<ProtectedRoute><Settings /></ProtectedRoute>} />
           <Route path="/connection-reports" element={<ProtectedRoute><ConnectionReports /></ProtectedRoute>} />
@@ -176,10 +177,10 @@ const AppContent = () => {
           <Route path="/hydronetwork/perfil" element={<ProtectedRoute><HydroNetwork /></ProtectedRoute>} />
           <Route path="/hydronetwork/mapa" element={<ProtectedRoute><MapaInterativo /></ProtectedRoute>} />
           <Route path="/hydronetwork/exportacao" element={<ProtectedRoute><ExportPage /></ProtectedRoute>} />
-          <Route path="/hydronetwork/rdo" element={<ProtectedRoute><RDOHydro /></ProtectedRoute>} />
-          <Route path="/hydronetwork/rdo-planejamento" element={<ProtectedRoute><RDOHydro /></ProtectedRoute>} />
-          <Route path="/hydronetwork/rdo-historico" element={<ProtectedRoute><RDOHydro /></ProtectedRoute>} />
-          <Route path="/hydronetwork/fotos-validacao" element={<ProtectedRoute><RDOHydro /></ProtectedRoute>} />
+          <Route path="/hydronetwork/rdo" element={<ProtectedRoute><RDOUnificado /></ProtectedRoute>} />
+          <Route path="/hydronetwork/rdo-planejamento" element={<ProtectedRoute><RDOUnificado /></ProtectedRoute>} />
+          <Route path="/hydronetwork/rdo-historico" element={<ProtectedRoute><RDOUnificado /></ProtectedRoute>} />
+          <Route path="/hydronetwork/fotos-validacao" element={<ProtectedRoute><RDOUnificado /></ProtectedRoute>} />
           {/* Simulação */}
           <Route path="/hydronetwork/epanet" element={<ProtectedRoute><SimulacaoEPANET /></ProtectedRoute>} />
           <Route path="/hydronetwork/epanet-pro" element={<ProtectedRoute><DeteccaoVazamentos /></ProtectedRoute>} />

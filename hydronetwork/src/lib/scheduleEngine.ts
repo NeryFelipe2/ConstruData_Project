@@ -1,7 +1,12 @@
-// Cronograma + Gantt — produtividade m/eq/dia
+// ============================================================================
+// DEPRECATED — Re-exports from unified projectSchedule engine
+// This file is kept for backward compatibility only.
+// ============================================================================
+
 import type { Trecho } from './store';
 import { DEFAULT_SINAPI } from './costEngine';
 
+// Re-export GanttItem type (simplified version used by CronogramaPage and ProducaoPage)
 export interface GanttItem {
   id: string;
   trecho: string;
@@ -11,6 +16,13 @@ export interface GanttItem {
   semanaInicio: number;
   semanaFim: number;
   equipe: string;
+}
+
+export interface LPSItem {
+  semana: number;
+  planejado: number; // metros
+  executado: number;
+  ppc: number; // %
 }
 
 export function calcCronograma(
@@ -25,7 +37,6 @@ export function calcCronograma(
     const t = trechos[i];
     const duracao = Math.ceil(t.extensao / prodMDia);
 
-    // Atribuir à equipe com menor carga
     const eqIdx = equipeDias.indexOf(Math.min(...equipeDias));
     const diaInicio = equipeDias[eqIdx];
     const diaFim = diaInicio + duracao;
@@ -44,13 +55,6 @@ export function calcCronograma(
   }
 
   return items;
-}
-
-export interface LPSItem {
-  semana: number;
-  planejado: number; // metros
-  executado: number;
-  ppc: number; // %
 }
 
 export function calcLPS(trechos: Trecho[], gantt: GanttItem[]): LPSItem[] {

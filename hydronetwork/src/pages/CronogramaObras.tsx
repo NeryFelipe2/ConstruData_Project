@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo, useEffect, useRef, useCallback } from 'react';
 import { SidebarLayout } from '@/components/layouts/SidebarLayout';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -6,16 +6,17 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Separator } from '@/components/ui/separator';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import {
   Calendar, Download, Plus, Trash2, Flag, Clock, DollarSign, BarChart3,
-  AlertTriangle, ClipboardList, Upload, Link2, Map, Edit3, Eye, Layers
+  AlertTriangle, ClipboardList, Upload, Link2, Map, Edit3, GripHorizontal,
+  Diamond, Minus,
 } from 'lucide-react';
 import {
-  calcularCPM, gerarCronogramaPadrao, buildGanttData, exportarMSProjectXML,
-  type Task, type ScheduleResult, type GanttBar,
+  calcularCPM, gerarCronogramaPadrao, buildGanttData, buildInteractiveGanttData,
+  exportarMSProjectXML,
+  type Task, type ScheduleResult, type InteractiveGanttBar,
 } from '@/lib/engines/projectSchedule';
 import { toast } from 'sonner';
 import { useProjectStore } from '@/store/useProjectStore';
@@ -27,14 +28,39 @@ import { useNavigate } from 'react-router-dom';
 
 // Extended task type with trecho linking
 interface LinkedTask extends Task {
-  trechoIndices?: number[]; // links to project trechos
+  trechoIndices?: number[];
   frenteServico?: string;
   lote?: string;
 }
 
+// LPS status colors
+const LPS_COLORS: Record<string, string> = {
+  should: '#6b7280',  // gray
+  can: '#3b82f6',     // blue
+  will: '#eab308',    // yellow
+  did: '#16a34a',     // green
+  didnt: '#ef4444',   // red
+};
+
+// ── Drag state ──
+interface DragState {
+  taskId: string;
+  type: 'move' | 'resize';
+  startX: number;
+  originalStart: number;
+  originalDuration: number;
+}
+
+// ── Dependency drag state ──
+interface DepDragState {
+  fromId: string;
+  mouseX: number;
+  mouseY: number;
+}
+
 export default function CronogramaObras() {
   const navigate = useNavigate();
-  const { trechosCalculados, dadosBrutos, resumo, config } = useProjectStore();
+  const { trechosCalculados, dadosBrutos } = useProjectStore();
   const trechos = trechosCalculados.length > 0 ? trechosCalculados : dadosBrutos;
 
   const [tasks, setTasks] = useState<LinkedTask[]>(() => {
@@ -46,13 +72,18 @@ export default function CronogramaObras() {
   });
   const [result, setResult] = useState<ScheduleResult | null>(null);
   const [projetoNome, setProjetoNome] = useState('Obra de Esgoto — SABESP');
-  const [ganttZoom, setGanttZoom] = useState(12); // px per day
-  const [linkMode, setLinkMode] = useState(false);
+  const [ganttZoom, setGanttZoom] = useState(12);
+  const [showBaseline, setShowBaseline] = useState(true);
+  const [baseline, setBaseline] = useState<Map<string, { start: number; end: number }>>(new Map());
+
+  // Drag state
+  const [dragState, setDragState] = useState<DragState | null>(null);
+  const [depDrag, setDepDrag] = useState<DepDragState | null>(null);
+  const ganttContainerRef = useRef<HTMLDivElement>(null);
 
   // Listen for trecho events
   useEffect(() => {
     const unsub1 = eventBus.on(EVENTS.TRECHO_UPDATED, (_idx: number, changes: any) => {
-      // If produtividade changed, recalculate linked task durations
       if (changes.extensao) {
         setTasks(prev => prev.map(t => {
           if (t.trechoIndices?.includes(_idx)) {
@@ -61,28 +92,34 @@ export default function CronogramaObras() {
           }
           return t;
         }));
-        toast.info('Duração recalculada a partir da extensão do trecho');
+        toast.info('Duracao recalculada a partir da extensao do trecho');
       }
     });
     const unsub2 = eventBus.on(EVENTS.TRECHOS_RECALCULATED, () => {
-      toast.info('Trechos recalculados — verifique durações');
+      toast.info('Trechos recalculados — verifique duracoes');
     });
     return () => { unsub1(); unsub2(); };
   }, [trechos]);
 
-  const ganttData = useMemo<GanttBar[]>(() => {
+  const ganttData = useMemo<InteractiveGanttBar[]>(() => {
     if (!result) return [];
-    return buildGanttData(result.tasks);
+    return buildInteractiveGanttData(result.tasks);
   }, [result]);
 
   const calcular = () => {
     const res = calcularCPM(tasks);
     setResult(res);
+    // Save baseline on first calculation
+    if (baseline.size === 0) {
+      const bl = new Map<string, { start: number; end: number }>();
+      res.tasks.forEach(t => bl.set(t.id, { start: t.inicio ?? 0, end: t.fim ?? t.duration }));
+      setBaseline(bl);
+    }
     if (res.warnings.length > 0) {
       toast.warning('CPM calculado com avisos', { description: res.warnings[0] });
     } else {
-      toast.success(`Cronograma calculado — ${res.duracao} dias úteis`, {
-        description: `Caminho crítico: ${res.caminoCritico.length} tarefas · Custo: R$ ${res.custoTotal.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`,
+      toast.success(`Cronograma calculado — ${res.duracao} dias uteis`, {
+        description: `Caminho critico: ${res.caminoCritico.length} tarefas · Custo: R$ ${res.custoTotal.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`,
       });
     }
   };
@@ -106,6 +143,14 @@ export default function CronogramaObras() {
     }]);
   };
 
+  const addMilestone = () => {
+    const id = `M${tasks.length + 1}`;
+    setTasks(prev => [...prev, {
+      id, wbs: `${tasks.length + 1}`, name: 'Marco', duration: 0,
+      predecessors: tasks.length > 0 ? [tasks[tasks.length - 1].id] : [], unitCost: 0, percentComplete: 0,
+    }]);
+  };
+
   const removeTask = (id: string) => setTasks(prev => prev.filter(t => t.id !== id));
 
   const updateTask = (id: string, field: keyof LinkedTask, value: any) => {
@@ -125,16 +170,14 @@ export default function CronogramaObras() {
 
   const loadFromProject = () => {
     if (trechosCalculados.length === 0) {
-      toast.error('Nenhum dado importado', { description: 'Importe dados no módulo "Importar Dados" primeiro.' });
+      toast.error('Nenhum dado importado', { description: 'Importe dados no modulo "Importar Dados" primeiro.' });
       return;
     }
-    // Generate per-trecho tasks
     const newTasks: LinkedTask[] = [];
     let taskIdx = 0;
 
-    // Mobilização
     newTasks.push({
-      id: `T${taskIdx}`, wbs: '1', name: 'Mobilização e Canteiro', duration: 5,
+      id: `T${taskIdx}`, wbs: '1', name: 'Mobilizacao e Canteiro', duration: 5,
       predecessors: [], resourceName: 'Adm', unitCost: 2000, percentComplete: 0,
     });
     taskIdx++;
@@ -154,30 +197,27 @@ export default function CronogramaObras() {
       const diasTub = Math.max(1, Math.ceil(totalExt / 60));
       const diasReat = Math.max(1, Math.ceil(totalExt / 80));
 
-      // Escavação
       const excId = `T${taskIdx}`;
       newTasks.push({
-        id: excId, wbs: `${taskIdx + 1}`, name: `Escavação — ${rua} (${totalExt.toFixed(0)}m)`,
-        duration: diasExc, predecessors: [prevId], resourceName: 'Escavação',
+        id: excId, wbs: `${taskIdx + 1}`, name: `Escavacao — ${rua} (${totalExt.toFixed(0)}m)`,
+        duration: diasExc, predecessors: [prevId], resourceName: 'Escavacao',
         unitCost: Math.round(totalCusto * 0.3 / diasExc), percentComplete: 0,
         trechoIndices: indices, frenteServico: rua,
       });
       taskIdx++;
 
-      // Assentamento
       const tubId = `T${taskIdx}`;
       newTasks.push({
         id: tubId, wbs: `${taskIdx + 1}`, name: `Assentamento — ${rua}`,
-        duration: diasTub, predecessors: [excId], resourceName: 'Tubulação',
+        duration: diasTub, predecessors: [excId], resourceName: 'Tubulacao',
         unitCost: Math.round(totalCusto * 0.4 / diasTub), percentComplete: 0,
         trechoIndices: indices, frenteServico: rua,
       });
       taskIdx++;
 
-      // Reaterro + Pavimentação
       const reatId = `T${taskIdx}`;
       newTasks.push({
-        id: reatId, wbs: `${taskIdx + 1}`, name: `Reaterro e Pavimentação — ${rua}`,
+        id: reatId, wbs: `${taskIdx + 1}`, name: `Reaterro e Pavimentacao — ${rua}`,
         duration: diasReat, predecessors: [tubId], resourceName: 'Reaterro',
         unitCost: Math.round(totalCusto * 0.3 / diasReat), percentComplete: 0,
         trechoIndices: indices, frenteServico: rua,
@@ -186,29 +226,163 @@ export default function CronogramaObras() {
       prevId = reatId;
     });
 
-    // Desmobilização
     newTasks.push({
-      id: `T${taskIdx}`, wbs: `${taskIdx + 1}`, name: 'Desmobilização e Entrega', duration: 3,
+      id: `T${taskIdx}`, wbs: `${taskIdx + 1}`, name: 'Desmobilizacao e Entrega', duration: 3,
       predecessors: [prevId], resourceName: 'Adm', unitCost: 1800, percentComplete: 0,
     });
 
     setTasks(newTasks);
     setResult(null);
+    setBaseline(new Map());
 
     const totalExt = trechosCalculados.reduce((s, t) => s + t.extensao, 0);
     toast.success(`Cronograma gerado: ${newTasks.length} tarefas vinculadas a ${trechosCalculados.length} trechos`, {
-      description: `${totalExt.toFixed(0)} m · ${Object.keys(byStreet).length} frentes de serviço`,
+      description: `${totalExt.toFixed(0)} m · ${Object.keys(byStreet).length} frentes de servico`,
     });
   };
 
-  const linkTaskToTrechos = (taskId: string, indices: number[]) => {
-    setTasks(prev => prev.map(t => t.id === taskId ? { ...t, trechoIndices: indices } : t));
-    toast.success(`Tarefa ${taskId} vinculada a ${indices.length} trechos`);
-  };
+  // ══════════════════════════════════════════════════════════════════════════
+  //  INTERACTIVE GANTT — Drag & Drop
+  // ══════════════════════════════════════════════════════════════════════════
 
-  // Gantt rendering
   const totalDays = result?.duracao ?? tasks.reduce((m, t) => Math.max(m, t.duration), 30);
   const ganttWidth = Math.max(totalDays * ganttZoom, 400);
+
+  const handleBarMouseDown = useCallback((e: React.MouseEvent, taskId: string, type: 'move' | 'resize') => {
+    e.preventDefault();
+    e.stopPropagation();
+    const bar = ganttData.find(b => b.id === taskId);
+    if (!bar) return;
+    setDragState({
+      taskId,
+      type,
+      startX: e.clientX,
+      originalStart: bar.start,
+      originalDuration: bar.duration,
+    });
+  }, [ganttData]);
+
+  const handleMouseMove = useCallback((e: React.MouseEvent) => {
+    if (!dragState || !ganttContainerRef.current) return;
+    const containerRect = ganttContainerRef.current.getBoundingClientRect();
+    const containerWidth = containerRect.width - 288; // subtract label width (w-72)
+    const daysPx = containerWidth / totalDays;
+    const dx = e.clientX - dragState.startX;
+    const daysDelta = Math.round(dx / daysPx);
+
+    if (dragState.type === 'move') {
+      const newStart = Math.max(0, dragState.originalStart + daysDelta);
+      setTasks(prev => prev.map(t => {
+        if (t.id !== dragState.taskId) return t;
+        return { ...t, inicio: newStart, fim: newStart + t.duration };
+      }));
+    } else {
+      const newDuration = Math.max(1, dragState.originalDuration + daysDelta);
+      setTasks(prev => prev.map(t => {
+        if (t.id !== dragState.taskId) return t;
+        return { ...t, duration: newDuration };
+      }));
+    }
+    // Re-run CPM to update
+    if (result) {
+      const res = calcularCPM(tasks);
+      setResult(res);
+    }
+  }, [dragState, totalDays, tasks, result]);
+
+  const handleMouseUp = useCallback(() => {
+    if (dragState) {
+      setDragState(null);
+      // Recalculate CPM after drag
+      const res = calcularCPM(tasks);
+      setResult(res);
+      toast.info('Cronograma atualizado');
+    }
+    if (depDrag) {
+      setDepDrag(null);
+    }
+  }, [dragState, depDrag, tasks]);
+
+  // ── Dependency arrow start ──
+  const handleDepDragStart = useCallback((e: React.MouseEvent, fromId: string) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setDepDrag({ fromId, mouseX: e.clientX, mouseY: e.clientY });
+  }, []);
+
+  // ── Dependency arrow end (drop on a bar) ──
+  const handleDepDrop = useCallback((toId: string) => {
+    if (!depDrag || depDrag.fromId === toId) { setDepDrag(null); return; }
+    setTasks(prev => prev.map(t => {
+      if (t.id !== toId) return t;
+      const preds = new Set(t.predecessors);
+      preds.add(depDrag.fromId);
+      return { ...t, predecessors: Array.from(preds) };
+    }));
+    setDepDrag(null);
+    toast.success(`Dependencia criada: ${depDrag.fromId} → ${toId}`);
+    // Recalculate
+    setTimeout(() => {
+      const res = calcularCPM(tasks);
+      setResult(res);
+    }, 50);
+  }, [depDrag, tasks]);
+
+  // ══════════════════════════════════════════════════════════════════════════
+  //  RENDER: SVG dependency arrows
+  // ══════════════════════════════════════════════════════════════════════════
+
+  const renderDependencyArrows = () => {
+    if (!ganttData.length) return null;
+    const arrows: JSX.Element[] = [];
+    const barHeight = 28; // h-7 = 1.75rem = 28px
+    const gap = 2; // mb-0.5
+
+    ganttData.forEach((bar, idx) => {
+      const task = tasks.find(t => t.id === bar.id);
+      if (!task?.predecessors?.length) return;
+
+      task.predecessors.forEach(predId => {
+        const predIdx = ganttData.findIndex(b => b.id === predId);
+        if (predIdx < 0) return;
+        const predBar = ganttData[predIdx];
+
+        // Calculate positions
+        const predEndX = ((predBar.start + predBar.duration) / totalDays) * 100;
+        const barStartX = (bar.start / totalDays) * 100;
+        const predY = predIdx * (barHeight + gap) + barHeight / 2;
+        const barY = idx * (barHeight + gap) + barHeight / 2;
+
+        // Simple right-angle arrow
+        const midX = Math.max(predEndX, barStartX) + 0.5;
+        arrows.push(
+          <g key={`${predId}-${bar.id}`}>
+            <path
+              d={`M ${predEndX}% ${predY} L ${midX}% ${predY} L ${midX}% ${barY} L ${barStartX}% ${barY}`}
+              fill="none" stroke="#94a3b8" strokeWidth="1.5" strokeDasharray="4 2"
+              markerEnd="url(#arrowhead)"
+            />
+          </g>
+        );
+      });
+    });
+
+    const svgHeight = ganttData.length * (barHeight + gap);
+    return (
+      <svg className="absolute top-0 left-0 w-full pointer-events-none" style={{ height: svgHeight }}>
+        <defs>
+          <marker id="arrowhead" markerWidth="6" markerHeight="4" refX="6" refY="2" orient="auto">
+            <polygon points="0 0, 6 2, 0 4" fill="#94a3b8" />
+          </marker>
+        </defs>
+        {arrows}
+      </svg>
+    );
+  };
+
+  // ══════════════════════════════════════════════════════════════════════════
+  //  RENDER
+  // ══════════════════════════════════════════════════════════════════════════
 
   return (
     <SidebarLayout>
@@ -221,7 +395,7 @@ export default function CronogramaObras() {
               Cronograma de Obras
             </h1>
             <p className="text-sm text-muted-foreground mt-1 font-mono">
-              CPM · Gantt · Vinculação por Trechos · Custos · Medições
+              CPM · Gantt Interativo · LPS · Vinculacao por Trechos · Custos · Medicoes
             </p>
           </div>
           <div className="flex gap-2 flex-wrap">
@@ -236,7 +410,7 @@ export default function CronogramaObras() {
               </Tooltip>
               <Tooltip>
                 <TooltipTrigger asChild>
-                  <Button variant="outline" size="sm" className="font-mono text-xs gap-1" onClick={() => navigate('/edicao-trechos')}>
+                  <Button variant="outline" size="sm" className="font-mono text-xs gap-1" onClick={() => navigate('/hydronetwork/edicao-trecho')}>
                     <Edit3 className="w-3 h-3" /> Editar Trechos
                   </Button>
                 </TooltipTrigger>
@@ -282,8 +456,8 @@ export default function CronogramaObras() {
         {result && (
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
             {[
-              { label: 'Duração Total', value: `${result.duracao} dias`, icon: Clock },
-              { label: 'Caminho Crítico', value: `${result.caminoCritico.length} tarefas`, icon: Flag },
+              { label: 'Duracao Total', value: `${result.duracao} dias`, icon: Clock },
+              { label: 'Caminho Critico', value: `${result.caminoCritico.length} tarefas`, icon: Flag },
               { label: 'Custo Total', value: `R$ ${result.custoTotal.toLocaleString('pt-BR', { maximumFractionDigits: 0 })}`, icon: DollarSign },
               { label: 'Total Tarefas', value: `${result.tasks.length} tarefas`, icon: BarChart3 },
             ].map(({ label, value, icon: Icon }) => (
@@ -318,7 +492,7 @@ export default function CronogramaObras() {
               <DollarSign className="w-3 h-3 mr-1" /> Custos
             </TabsTrigger>
             <TabsTrigger value="medicoes">
-              <ClipboardList className="w-3 h-3 mr-1" /> Medições
+              <ClipboardList className="w-3 h-3 mr-1" /> Medicoes
             </TabsTrigger>
             <TabsTrigger value="importar">
               <Upload className="w-3 h-3 mr-1" /> Importar
@@ -332,6 +506,9 @@ export default function CronogramaObras() {
                 <Button size="sm" variant="outline" onClick={addTask} className="font-mono text-xs gap-1">
                   <Plus className="w-3 h-3" /> Tarefa
                 </Button>
+                <Button size="sm" variant="outline" onClick={addMilestone} className="font-mono text-xs gap-1">
+                  <Diamond className="w-3 h-3" /> Marco
+                </Button>
                 <Button size="sm" variant="outline" onClick={loadFromProject} className="font-mono text-xs gap-1">
                   <Link2 className="w-3 h-3" /> Gerar do Projeto
                 </Button>
@@ -341,7 +518,7 @@ export default function CronogramaObras() {
               <table className="w-full text-xs font-mono">
                 <thead className="bg-muted/50">
                   <tr>
-                    {['WBS', 'ID', 'Nome da Tarefa', 'Duração', 'Predec.', 'Recurso', 'R$/dia', '% Concl.', 'Trechos', ''].map(h => (
+                    {['WBS', 'ID', 'Nome da Tarefa', 'Duracao', 'Predec.', 'Recurso', 'R$/dia', '% Concl.', 'Trechos', ''].map(h => (
                       <th key={h} className="px-3 py-2 text-left font-medium text-muted-foreground uppercase tracking-wider text-[10px] whitespace-nowrap">{h}</th>
                     ))}
                   </tr>
@@ -349,17 +526,21 @@ export default function CronogramaObras() {
                 <tbody>
                   {tasks.map(task => {
                     const linked = (task as LinkedTask).trechoIndices;
+                    const isMilestone = task.duration === 0;
                     return (
-                      <tr key={task.id} className={`border-t border-border hover:bg-muted/30 ${linked?.length ? 'bg-primary/3' : ''}`}>
+                      <tr key={task.id} className={`border-t border-border hover:bg-muted/30 ${linked?.length ? 'bg-primary/5' : ''} ${isMilestone ? 'bg-amber-50' : ''}`}>
                         <td className="px-3 py-1.5 text-muted-foreground">{task.wbs}</td>
-                        <td className="px-3 py-1.5 font-bold text-primary">{task.id}</td>
+                        <td className="px-3 py-1.5 font-bold text-primary">
+                          {isMilestone && <Diamond className="w-3 h-3 inline mr-1 text-amber-500" />}
+                          {task.id}
+                        </td>
                         <td className="px-3 py-1.5">
                           <Input value={task.name} onChange={e => updateTask(task.id, 'name', e.target.value)}
                             className="h-7 text-xs font-mono min-w-[200px]" />
                         </td>
                         <td className="px-3 py-1.5">
                           <Input type="number" value={task.duration}
-                            onChange={e => updateTask(task.id, 'duration', parseInt(e.target.value) || 1)}
+                            onChange={e => updateTask(task.id, 'duration', parseInt(e.target.value) || 0)}
                             className="h-7 w-16 text-xs font-mono" />
                         </td>
                         <td className="px-3 py-1.5">
@@ -403,20 +584,29 @@ export default function CronogramaObras() {
             </div>
           </TabsContent>
 
-          {/* ── GANTT ── */}
+          {/* ── INTERACTIVE GANTT ── */}
           {result && (
             <TabsContent value="gantt">
               <Card>
                 <CardHeader className="pb-2 flex-row items-center justify-between">
-                  <CardTitle className="text-sm font-mono">Gráfico de Gantt</CardTitle>
-                  <div className="flex items-center gap-2">
+                  <CardTitle className="text-sm font-mono">Gantt Interativo</CardTitle>
+                  <div className="flex items-center gap-3">
+                    <label className="flex items-center gap-1 text-[10px] font-mono text-muted-foreground cursor-pointer">
+                      <input type="checkbox" checked={showBaseline} onChange={e => setShowBaseline(e.target.checked)}
+                        className="w-3 h-3" />
+                      Baseline
+                    </label>
                     <Label className="text-[10px] font-mono text-muted-foreground">Zoom:</Label>
-                    <input type="range" min={6} max={24} value={ganttZoom} onChange={e => setGanttZoom(+e.target.value)}
+                    <input type="range" min={6} max={30} value={ganttZoom} onChange={e => setGanttZoom(+e.target.value)}
                       className="w-20 h-1" />
                   </div>
                 </CardHeader>
-                <CardContent className="pt-2 pb-4 overflow-auto">
-                  <div style={{ minWidth: `${ganttWidth + 300}px` }}>
+                <CardContent className="pt-2 pb-4 overflow-auto"
+                  onMouseMove={handleMouseMove}
+                  onMouseUp={handleMouseUp}
+                  onMouseLeave={handleMouseUp}
+                >
+                  <div ref={ganttContainerRef} style={{ minWidth: `${ganttWidth + 300}px` }} className="select-none">
                     {/* Day header */}
                     <div className="flex mb-1">
                       <div className="w-72 shrink-0" />
@@ -429,52 +619,127 @@ export default function CronogramaObras() {
                         ))}
                       </div>
                     </div>
-                    {/* Bars */}
-                    {ganttData.map(bar => {
-                      const linkedTask = tasks.find(t => t.id === bar.id) as LinkedTask | undefined;
-                      const hasLink = (linkedTask?.trechoIndices?.length ?? 0) > 0;
-                      return (
-                        <div key={bar.id} className="flex items-center mb-0.5 group">
-                          <div className="w-72 shrink-0 flex items-center gap-1 pr-2">
-                            {bar.critical && <Flag className="w-3 h-3 text-destructive shrink-0" />}
-                            {hasLink && <Link2 className="w-3 h-3 text-primary/60 shrink-0" />}
-                            <span className="font-mono text-[10px] text-foreground truncate">{bar.name}</span>
-                            <span className="font-mono text-[8px] text-muted-foreground ml-auto shrink-0">{bar.duration}d</span>
-                          </div>
-                          <div className="flex-1 relative h-7 bg-muted/30 rounded-sm overflow-hidden">
-                            {/* Grid */}
-                            {Array.from({ length: Math.ceil(totalDays / 5) }, (_, i) => (i + 1) * 5).map(day => (
-                              <div key={day} className="absolute top-0 bottom-0 w-px bg-border/40"
-                                style={{ left: `${(day / totalDays) * 100}%` }} />
-                            ))}
-                            {/* Bar */}
-                            <div
-                              className={`absolute top-0.5 bottom-0.5 rounded-sm transition-all cursor-pointer ${
-                                bar.critical ? 'bg-destructive/80 hover:bg-destructive' : 'bg-primary/70 hover:bg-primary/90'
-                              }`}
-                              style={{
-                                left: `${(bar.start / totalDays) * 100}%`,
-                                width: `${Math.max(0.5, (bar.duration / totalDays) * 100)}%`,
-                              }}
-                              title={`${bar.name}\n${bar.duration} dias · ${bar.percentComplete}% concluído${hasLink ? `\nVinculado a ${linkedTask?.trechoIndices?.length} trechos` : ''}`}
-                            >
-                              {/* Progress */}
-                              <div className="absolute top-0 left-0 bottom-0 bg-white/30 rounded-sm"
-                                style={{ width: `${bar.percentComplete}%` }} />
-                              <span className="absolute inset-0 flex items-center px-1.5 font-mono text-[9px] text-white truncate">
-                                {bar.name.length > 25 ? bar.name.substring(0, 23) + '…' : bar.name}
+
+                    {/* Bars area with dependency arrows */}
+                    <div className="relative">
+                      {/* SVG dependency arrows */}
+                      {renderDependencyArrows()}
+
+                      {/* Today line */}
+                      {(() => {
+                        const today = Math.min(totalDays, Math.max(0, Math.floor((Date.now() - Date.now()) / (1000 * 60 * 60 * 24))));
+                        return today > 0 && today < totalDays ? (
+                          <div className="absolute top-0 bottom-0 w-0.5 bg-red-500 z-20 pointer-events-none"
+                            style={{ left: `calc(288px + ${(today / totalDays) * (100)}%)` }} />
+                        ) : null;
+                      })()}
+
+                      {ganttData.map((bar, idx) => {
+                        const linkedTask = tasks.find(t => t.id === bar.id) as LinkedTask | undefined;
+                        const hasLink = (linkedTask?.trechoIndices?.length ?? 0) > 0;
+                        const isMilestone = bar.duration === 0;
+                        const bl = baseline.get(bar.id);
+                        const isDragging = dragState?.taskId === bar.id;
+
+                        return (
+                          <div key={bar.id} className={`flex items-center mb-0.5 group ${isDragging ? 'opacity-70' : ''}`}>
+                            {/* Label */}
+                            <div className="w-72 shrink-0 flex items-center gap-1 pr-2">
+                              {bar.critical && <Flag className="w-3 h-3 text-destructive shrink-0" />}
+                              {isMilestone && <Diamond className="w-3 h-3 text-amber-500 shrink-0" />}
+                              {hasLink && <Link2 className="w-3 h-3 text-primary/60 shrink-0" />}
+                              <span className="font-mono text-[10px] text-foreground truncate">{bar.name}</span>
+                              <span className="font-mono text-[8px] text-muted-foreground ml-auto shrink-0">
+                                {isMilestone ? '◆' : `${bar.duration}d`}
                               </span>
                             </div>
+
+                            {/* Bar area */}
+                            <div className="flex-1 relative h-7 bg-muted/30 rounded-sm overflow-visible"
+                              onMouseUp={() => depDrag && handleDepDrop(bar.id)}
+                            >
+                              {/* Grid lines */}
+                              {Array.from({ length: Math.ceil(totalDays / 5) }, (_, i) => (i + 1) * 5).map(day => (
+                                <div key={day} className="absolute top-0 bottom-0 w-px bg-border/40"
+                                  style={{ left: `${(day / totalDays) * 100}%` }} />
+                              ))}
+
+                              {/* Baseline ghost bar */}
+                              {showBaseline && bl && !isMilestone && (
+                                <div className="absolute top-1 bottom-1 rounded-sm bg-muted-foreground/15 border border-dashed border-muted-foreground/30"
+                                  style={{
+                                    left: `${(bl.start / totalDays) * 100}%`,
+                                    width: `${Math.max(0.3, ((bl.end - bl.start) / totalDays) * 100)}%`,
+                                  }}
+                                />
+                              )}
+
+                              {/* Milestone diamond */}
+                              {isMilestone ? (
+                                <div className="absolute top-0.5 bottom-0.5 flex items-center"
+                                  style={{ left: `${(bar.start / totalDays) * 100}%` }}
+                                  onMouseDown={e => handleBarMouseDown(e, bar.id, 'move')}
+                                >
+                                  <Diamond className="w-5 h-5 text-amber-500 fill-amber-400 cursor-move" />
+                                </div>
+                              ) : (
+                                /* Normal bar */
+                                <div
+                                  className={`absolute top-0.5 bottom-0.5 rounded-sm transition-colors flex items-center group/bar ${
+                                    bar.critical ? 'bg-destructive/80 hover:bg-destructive' : 'bg-primary/70 hover:bg-primary/90'
+                                  }`}
+                                  style={{
+                                    left: `${(bar.start / totalDays) * 100}%`,
+                                    width: `${Math.max(0.5, (bar.duration / totalDays) * 100)}%`,
+                                    cursor: dragState ? 'grabbing' : 'grab',
+                                  }}
+                                  onMouseDown={e => handleBarMouseDown(e, bar.id, 'move')}
+                                  title={`${bar.name}\n${bar.duration} dias · ${bar.percentComplete}% concluido${hasLink ? `\nVinculado a ${linkedTask?.trechoIndices?.length} trechos` : ''}\n\nArraste para mover | Borda direita para redimensionar`}
+                                >
+                                  {/* Progress overlay */}
+                                  <div className="absolute top-0 left-0 bottom-0 bg-white/30 rounded-sm pointer-events-none"
+                                    style={{ width: `${bar.percentComplete}%` }} />
+
+                                  {/* Drag handle (move) */}
+                                  <GripHorizontal className="w-3 h-3 text-white/50 ml-0.5 shrink-0 opacity-0 group-hover/bar:opacity-100" />
+
+                                  {/* Label */}
+                                  <span className="flex-1 font-mono text-[9px] text-white truncate px-1 pointer-events-none">
+                                    {bar.name.length > 20 ? bar.name.substring(0, 18) + '…' : bar.name}
+                                  </span>
+
+                                  {/* Resize handle (right edge) */}
+                                  <div className="absolute right-0 top-0 bottom-0 w-2 cursor-col-resize opacity-0 group-hover/bar:opacity-100 bg-white/20 rounded-r-sm"
+                                    onMouseDown={e => handleBarMouseDown(e, bar.id, 'resize')}
+                                  />
+
+                                  {/* Dependency connector (right circle) */}
+                                  <div className="absolute -right-2 top-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-primary border-2 border-white cursor-crosshair opacity-0 group-hover/bar:opacity-100 z-10"
+                                    onMouseDown={e => handleDepDragStart(e, bar.id)}
+                                    title="Arraste para criar dependencia"
+                                  />
+                                </div>
+                              )}
+                            </div>
                           </div>
-                        </div>
-                      );
-                    })}
+                        );
+                      })}
+                    </div>
+
                     {/* Legend */}
-                    <div className="flex items-center gap-4 mt-3 pt-2 border-t border-border font-mono text-[10px] text-muted-foreground">
+                    <div className="flex items-center gap-4 mt-3 pt-2 border-t border-border font-mono text-[10px] text-muted-foreground flex-wrap">
                       <div className="flex items-center gap-1"><div className="w-3 h-3 rounded-sm bg-primary/70" /> Normal</div>
-                      <div className="flex items-center gap-1"><div className="w-3 h-3 rounded-sm bg-destructive/80" /> Caminho Crítico</div>
-                      <div className="flex items-center gap-1"><div className="w-3 h-3 rounded-sm bg-white/30 border border-border" /> % Concluído</div>
+                      <div className="flex items-center gap-1"><div className="w-3 h-3 rounded-sm bg-destructive/80" /> Caminho Critico</div>
+                      <div className="flex items-center gap-1"><div className="w-3 h-3 rounded-sm bg-white/30 border border-border" /> % Concluido</div>
+                      <div className="flex items-center gap-1"><Diamond className="w-3 h-3 text-amber-500" /> Marco</div>
                       <div className="flex items-center gap-1"><Link2 className="w-3 h-3 text-primary/60" /> Vinculado a Trechos</div>
+                      {showBaseline && <div className="flex items-center gap-1"><div className="w-3 h-3 rounded-sm border border-dashed border-muted-foreground/40 bg-muted-foreground/10" /> Baseline</div>}
+                      <div className="flex items-center gap-1"><Minus className="w-3 h-3 text-slate-400" /> Dependencia</div>
+                    </div>
+
+                    {/* Instructions */}
+                    <div className="mt-2 font-mono text-[9px] text-muted-foreground/60">
+                      Arraste barras para mover · Borda direita para redimensionar · Circulo direito para criar dependencia · Hover para detalhes
                     </div>
                   </div>
                 </CardContent>
@@ -489,7 +754,7 @@ export default function CronogramaObras() {
                 <table className="w-full text-xs font-mono">
                   <thead className="bg-muted/50">
                     <tr>
-                      {['ID', 'Tarefa', 'Dur.', 'ES', 'EF', 'LS', 'LF', 'Folga', 'Crítica', 'Trechos'].map(h => (
+                      {['ID', 'Tarefa', 'Dur.', 'ES', 'EF', 'LS', 'LF', 'Folga', 'Critica', 'Trechos'].map(h => (
                         <th key={h} className="px-3 py-2 text-left font-medium text-muted-foreground uppercase tracking-wider text-[10px]">{h}</th>
                       ))}
                     </tr>
@@ -515,7 +780,7 @@ export default function CronogramaObras() {
                             {t.caminoCritico ? (
                               <Badge variant="destructive" className="text-[10px] px-1.5 py-0">Sim</Badge>
                             ) : (
-                              <Badge variant="outline" className="text-[10px] px-1.5 py-0">Não</Badge>
+                              <Badge variant="outline" className="text-[10px] px-1.5 py-0">Nao</Badge>
                             )}
                           </td>
                           <td className="px-3 py-1.5">
@@ -539,7 +804,7 @@ export default function CronogramaObras() {
             <CostDashboard tasks={tasks} />
           </TabsContent>
 
-          {/* ── MEDIÇÕES ── */}
+          {/* ── MEDICOES ── */}
           <TabsContent value="medicoes">
             <MeasurementPanel tasks={tasks} onUpdateTaskProgress={handleUpdateTaskProgress} />
           </TabsContent>
