@@ -83,6 +83,14 @@ const Civil3DAvancado = lazy(() => import("./pages/Civil3DAvancado"));
 const ConfigPage = lazy(() => import("./pages/ConfigPage"));
 const LogsPage = lazy(() => import("./pages/LogsPage"));
 
+// Pages referenced by navigate() but previously missing routes
+const Budgets = lazy(() => import("./pages/Budgets"));
+const Prices = lazy(() => import("./pages/Prices"));
+const Materials = lazy(() => import("./pages/Materials"));
+const MaterialsDashboard = lazy(() => import("./pages/MaterialsDashboard"));
+const MaintenanceQRCodes = lazy(() => import("./pages/MaintenanceQRCodes"));
+const SystemTest = lazy(() => import("./pages/SystemTest"));
+
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
@@ -193,11 +201,20 @@ const AppContent = () => {
           <Route path="/hydronetwork/openproject" element={<ProtectedRoute><CronogramaObras /></ProtectedRoute>} />
           <Route path="/hydronetwork/projectlibre" element={<ProtectedRoute><CronogramaObras /></ProtectedRoute>} />
           <Route path="/hydronetwork/revisao" element={<ProtectedRoute><HydroNetwork /></ProtectedRoute>} />
-          {/* Aliases */}
+          {/* Aliases — URLs usadas em navigate() de varias paginas */}
           <Route path="/cronograma-obras" element={<ProtectedRoute><CronogramaObras /></ProtectedRoute>} />
           <Route path="/mapa" element={<ProtectedRoute><MapaInterativo /></ProtectedRoute>} />
           <Route path="/motor-custos" element={<ProtectedRoute><MotorCustos /></ProtectedRoute>} />
           <Route path="/mapa-interativo" element={<ProtectedRoute><MapaInterativo /></ProtectedRoute>} />
+          <Route path="/edicao-trechos" element={<ProtectedRoute><EdicaoTrechos /></ProtectedRoute>} />
+          <Route path="/rdo-unificado" element={<ProtectedRoute><RDOUnificado /></ProtectedRoute>} />
+          <Route path="/budgets" element={<ProtectedRoute><Budgets /></ProtectedRoute>} />
+          <Route path="/prices" element={<ProtectedRoute><Prices /></ProtectedRoute>} />
+          <Route path="/materials" element={<ProtectedRoute><Materials /></ProtectedRoute>} />
+          <Route path="/materials/dashboard" element={<ProtectedRoute><MaterialsDashboard /></ProtectedRoute>} />
+          <Route path="/maintenance-qr-codes" element={<ProtectedRoute><MaintenanceQRCodes /></ProtectedRoute>} />
+          <Route path="/system-test" element={<ProtectedRoute><SystemTest /></ProtectedRoute>} />
+          <Route path="/exportar/excel" element={<ProtectedRoute><ExportarDados /></ProtectedRoute>} />
           {/* Config + Logs */}
           <Route path="/config" element={<ProtectedRoute><ConfigPage /></ProtectedRoute>} />
           <Route path="/logs" element={<ProtectedRoute><LogsPage /></ProtectedRoute>} />
