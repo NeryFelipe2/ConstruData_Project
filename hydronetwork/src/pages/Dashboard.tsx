@@ -47,7 +47,8 @@ const Dashboard = () => {
     <SidebarLayout title="Dashboard">
       <div className="space-y-8 max-w-6xl">
         {/* Hero */}
-        <div className="sabesp-gradient p-8 text-white">
+        <div className="sabesp-gradient p-8 text-white rounded-2xl overflow-hidden relative">
+          <div className="absolute inset-0 mesh-gradient pointer-events-none" />
           <h2 className="font-mono font-bold text-2xl uppercase tracking-tight">
             Sistema Integrado de Engenharia
           </h2>
@@ -102,13 +103,13 @@ const Dashboard = () => {
             {modules.map((mod) => (
               <Card
                 key={mod.title}
-                className="cursor-pointer hover:shadow-md transition-all border group"
+                className="card-3d cursor-pointer group"
                 onClick={() => navigate(mod.url)}
               >
                 <CardHeader className="pb-2">
                   <div className="flex items-center gap-3">
                     <div
-                      className="w-10 h-10 flex items-center justify-center"
+                      className="w-10 h-10 rounded-xl flex items-center justify-center shadow-md"
                       style={{ backgroundColor: mod.color }}
                     >
                       <mod.icon className="w-5 h-5 text-white" />

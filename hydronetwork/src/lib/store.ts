@@ -46,6 +46,7 @@ export function saveAll() {
   dbSet('os4', OS);
   dbSet('trechos4', TRECHOS);
   dbSet('cfg4', CFG);
+  window.dispatchEvent(new CustomEvent('project-state-changed'));
 }
 
 export function addOS(os: OSEResult) {

@@ -3,6 +3,7 @@ import type { TrechoRede, TrechoCalculado, ResumoGeral, LogEntry } from '@/lib/e
 import type { SystemConfig } from '@/lib/engines/engineeringConfig';
 import { DEFAULT_CONFIG } from '@/lib/engines/engineeringConfig';
 import { calcularTrecho, calcularResumo } from '@/lib/engines/engineeringCalcs';
+import { setTrechos as setLegacyTrechos } from '@/lib/store';
 
 // Simple global store using localStorage + events
 const STORAGE_KEY = 'sabesp-project-data';
@@ -63,9 +64,35 @@ export function getProjectState(): ProjectState {
   return state;
 }
 
+/** Sync trechos from new store to legacy store (dn meters→mm) */
+function syncToLegacyStore(trechos: TrechoRede[]) {
+  try {
+    const legacy = trechos.map(t => ({
+      montante: t.montante,
+      jusante: t.jusante,
+      extensao: t.extensao,
+      dn: Math.round(t.dn * 1000), // meters → mm
+      material: t.material,
+      cotaTerrenoMontante: t.cotaTerrenoMontante,
+      cotaTerrenoJusante: t.cotaTerrenoJusante,
+      cotaFundoMontante: t.cotaFundoMontante,
+      cotaFundoJusante: t.cotaFundoJusante,
+      profundidade: t.profundidade,
+      declividade: t.declividade,
+      nomeRua: t.nomeRua,
+      coordX: t.coordX,
+      coordY: t.coordY,
+      coordXJusante: t.coordXJusante,
+      coordYJusante: t.coordYJusante,
+    }));
+    setLegacyTrechos(legacy as any);
+  } catch {}
+}
+
 export function setDadosBrutos(dados: TrechoRede[]) {
   state = { ...state, dadosBrutos: dados, trechosCalculados: [], resumo: null };
   saveState();
+  syncToLegacyStore(dados);
 }
 
 export function setConfig(config: SystemConfig) {
@@ -114,7 +141,7 @@ export function loadDemoProject() {
     { montante: 'PV-04', jusante: 'PV-05', extensao: 81.7, dn: 0.250, material: 'PVC', cotaTerrenoMontante: 753.100, cotaTerrenoJusante: 751.500, cotaFundoMontante: 750.890, cotaFundoJusante: 749.100, profundidade: 2.21, declividade: 0.0219, tipoAcessorio: 'PV', nomeRua: 'Av. Brasil', coordX: 366350, coordY: 7355460, coordXJusante: 366420, coordYJusante: 7355490, vazaoM3s: 0.018, diametroCalculado: 0.20 },
     { montante: 'PV-05', jusante: 'PV-06', extensao: 39.5, dn: 0.250, material: 'PVC', cotaTerrenoMontante: 751.500, cotaTerrenoJusante: 750.800, cotaFundoMontante: 749.100, cotaFundoJusante: 748.200, profundidade: 2.40, declividade: 0.0228, tipoAcessorio: 'PV', nomeRua: 'Rua Parana', coordX: 366420, coordY: 7355490, coordXJusante: 366455, coordYJusante: 7355510, vazaoM3s: 0.022, diametroCalculado: 0.20 },
   ];
-  setDadosBrutos(demo);
+  setDadosBrutos(demo); // This also syncs to legacy store via syncToLegacyStore
   // Auto-calculate
   const addLog = () => {};
   processarCalculos(addLog as any);

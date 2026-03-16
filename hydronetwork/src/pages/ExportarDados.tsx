@@ -10,6 +10,7 @@ import { Download, FileText, Copy, Globe, FileSpreadsheet, AlertCircle } from "l
 import { toast } from "sonner";
 import { getTrechos } from "@/lib/store";
 import type { Trecho } from "@/lib/store";
+import { loadDemoProject } from "@/store/useProjectStore";
 
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000";
 
@@ -164,15 +165,16 @@ export default function ExportarDados() {
             </div>
 
             {allTrechos.length === 0 ? (
-              <Card>
-                <CardContent className="pt-6">
-                  <div className="text-center py-12">
-                    <AlertCircle className="h-12 w-12 mx-auto mb-4 text-yellow-500" />
-                    <p className="text-lg font-mono font-medium">Nenhum dado importado</p>
-                    <p className="text-sm text-muted-foreground font-mono mt-1">
-                      Importe um arquivo DXF ou CSV primeiro na pagina de Importacao
-                    </p>
-                  </div>
+              <Card className="card-3d">
+                <CardContent className="py-12 text-center space-y-4">
+                  <AlertCircle className="h-12 w-12 mx-auto text-primary/30" />
+                  <p className="text-lg font-mono font-medium">Nenhum dado importado</p>
+                  <p className="text-sm text-muted-foreground font-mono">
+                    Importe dados ou carregue o demo SABESP Santos
+                  </p>
+                  <Button onClick={() => { loadDemoProject(); toast.success('Demo SABESP carregado — 5 trechos Santos'); }}>
+                    Carregar Demo
+                  </Button>
                 </CardContent>
               </Card>
             ) : (

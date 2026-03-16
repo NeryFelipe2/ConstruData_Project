@@ -30,7 +30,7 @@ export function SummaryCards({ resumo, config }: Props) {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: i * 0.05 }}
         >
-          <Card className="p-4 space-y-1">
+          <Card className="stat-card p-4 space-y-1">
             <div className={`text-2xl font-bold tabular-nums ${c.color}`}>
               {c.value}
               {c.unit && <span className="text-xs font-normal text-muted-foreground ml-1">{c.unit}</span>}

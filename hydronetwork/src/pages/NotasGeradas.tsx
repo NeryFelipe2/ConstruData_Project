@@ -10,6 +10,8 @@ import { FileText, Search, CheckCircle, AlertCircle, Download } from "lucide-rea
 import { getOS, type Trecho } from "@/lib/store";
 import type { OSEResult } from "@/lib/engine";
 import { useNavigate } from "react-router-dom";
+import { loadDemoProject } from "@/store/useProjectStore";
+import { toast } from "sonner";
 
 export default function NotasGeradas() {
   const navigate = useNavigate();
@@ -68,13 +70,18 @@ export default function NotasGeradas() {
             </div>
 
             {osList.length === 0 ? (
-              <Card>
-                <CardContent className="pt-6 text-center">
-                  <FileText className="h-12 w-12 mx-auto text-muted-foreground mb-4" />
+              <Card className="card-3d">
+                <CardContent className="py-12 text-center space-y-4">
+                  <FileText className="h-12 w-12 mx-auto text-primary/30" />
                   <p className="font-mono text-sm text-muted-foreground">Nenhuma NS gerada ainda.</p>
-                  <Button variant="outline" className="mt-4 font-mono text-xs" onClick={() => navigate('/importar/nota-servico')}>
-                    Ir para Nota de Servico
-                  </Button>
+                  <div className="flex gap-3 justify-center">
+                    <Button onClick={() => { loadDemoProject(); toast.success('Demo SABESP carregado'); }} className="gap-2">
+                      Carregar Demo
+                    </Button>
+                    <Button variant="outline" className="font-mono text-xs" onClick={() => navigate('/importar/nota-servico')}>
+                      Ir para Nota de Servico
+                    </Button>
+                  </div>
                 </CardContent>
               </Card>
             ) : (

@@ -15,6 +15,7 @@ import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContai
 import { getTrechos, getOS, addOS, deleteOS, getCFG, type Trecho } from "@/lib/store";
 import { calcOSE, type OSEResult, type MontJusConfig, type CalcConfig, f2, f3 } from "@/lib/engine";
 import { calcQuantitativos } from "@/lib/quantEngine";
+import { loadDemoProject } from "@/store/useProjectStore";
 
 export default function NotaServico() {
   const trechos = getTrechos();
@@ -86,6 +87,18 @@ export default function NotaServico() {
         <main className="flex-1 p-6 overflow-auto">
           <div className="max-w-7xl mx-auto space-y-6">
             <h1 className="text-2xl font-bold font-mono">Nota de Servico OSE</h1>
+
+            {trechos.length === 0 && (
+              <Card className="card-3d">
+                <CardContent className="py-12 text-center space-y-4">
+                  <Droplets className="w-12 h-12 text-primary/30 mx-auto" />
+                  <p className="font-mono text-sm text-muted-foreground">Sem trechos importados. Carregue o demo para comecar.</p>
+                  <Button onClick={() => { loadDemoProject(); toast.success('Demo SABESP carregado'); }} className="gap-2">
+                    <Calculator className="w-4 h-4" /> Carregar Demo
+                  </Button>
+                </CardContent>
+              </Card>
+            )}
 
             <Tabs defaultValue="salvos" className="w-full">
               <TabsList className="font-mono">
