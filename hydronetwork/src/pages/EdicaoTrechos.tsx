@@ -8,7 +8,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useNavigate } from 'react-router-dom';
 import { Edit3, Calendar, Map, DollarSign, FileSpreadsheet, Play, Download, Settings2 } from 'lucide-react';
-import { useProjectStore, processarCalculos } from '@/store/useProjectStore';
+import { useProjectStore, processarCalculos, loadDemoProject } from '@/store/useProjectStore';
 import { exportarPlanejamentoXLSX, DEFAULT_PREMISSAS, type PremissasPlanejamento } from '@/lib/engines/planejamentoExport';
 import { toast } from 'sonner';
 
@@ -220,11 +220,16 @@ export default function EdicaoTrechos() {
 
         {/* Fluxo */}
         {dadosBrutos.length === 0 && (
-          <Card className="p-6 text-center">
-            <p className="text-muted-foreground font-mono text-sm mb-3">Nenhum trecho carregado</p>
-            <Button onClick={() => navigate('/importar')} className="font-mono text-xs">
-              <Download className="w-3 h-3 mr-1" /> Importar Dados
-            </Button>
+          <Card className="p-6 text-center space-y-3">
+            <p className="text-muted-foreground font-mono text-sm">Nenhum trecho carregado</p>
+            <div className="flex items-center justify-center gap-2">
+              <Button onClick={() => navigate('/importar')} className="font-mono text-xs">
+                <Download className="w-3 h-3 mr-1" /> Importar Dados
+              </Button>
+              <Button variant="outline" onClick={() => { loadDemoProject(); toast.success('Dados demo carregados (5 trechos SABESP Santos)'); }} className="font-mono text-xs">
+                Carregar Demo SABESP
+              </Button>
+            </div>
           </Card>
         )}
 

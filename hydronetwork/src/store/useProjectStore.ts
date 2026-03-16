@@ -105,6 +105,21 @@ export function resetProject() {
   saveState();
 }
 
+/** Load demo project data (5 trechos SABESP Santos) so all pages work without import */
+export function loadDemoProject() {
+  const demo: TrechoRede[] = [
+    { montante: 'PV-01', jusante: 'PV-02', extensao: 52.3, dn: 0.200, material: 'PVC', cotaTerrenoMontante: 756.840, cotaTerrenoJusante: 755.920, cotaFundoMontante: 754.890, cotaFundoJusante: 753.560, profundidade: 1.95, declividade: 0.0254, tipoAcessorio: 'PV', nomeRua: 'Rua das Acacias', coordX: 366200, coordY: 7355400, coordXJusante: 366250, coordYJusante: 7355410, vazaoM3s: 0.005, diametroCalculado: 0.15 },
+    { montante: 'PV-02', jusante: 'PV-03', extensao: 68.1, dn: 0.200, material: 'PVC', cotaTerrenoMontante: 755.920, cotaTerrenoJusante: 754.200, cotaFundoMontante: 753.560, cotaFundoJusante: 751.980, profundidade: 2.36, declividade: 0.0232, tipoAcessorio: 'PV', nomeRua: 'Rua das Acacias', coordX: 366250, coordY: 7355410, coordXJusante: 366310, coordYJusante: 7355430, vazaoM3s: 0.008, diametroCalculado: 0.15 },
+    { montante: 'PV-03', jusante: 'PV-04', extensao: 45.0, dn: 0.200, material: 'PVC', cotaTerrenoMontante: 754.200, cotaTerrenoJusante: 753.100, cotaFundoMontante: 751.980, cotaFundoJusante: 750.890, profundidade: 2.22, declividade: 0.0242, tipoAcessorio: 'PV', nomeRua: 'Av. Brasil', coordX: 366310, coordY: 7355430, coordXJusante: 366350, coordYJusante: 7355460, vazaoM3s: 0.012, diametroCalculado: 0.15 },
+    { montante: 'PV-04', jusante: 'PV-05', extensao: 81.7, dn: 0.250, material: 'PVC', cotaTerrenoMontante: 753.100, cotaTerrenoJusante: 751.500, cotaFundoMontante: 750.890, cotaFundoJusante: 749.100, profundidade: 2.21, declividade: 0.0219, tipoAcessorio: 'PV', nomeRua: 'Av. Brasil', coordX: 366350, coordY: 7355460, coordXJusante: 366420, coordYJusante: 7355490, vazaoM3s: 0.018, diametroCalculado: 0.20 },
+    { montante: 'PV-05', jusante: 'PV-06', extensao: 39.5, dn: 0.250, material: 'PVC', cotaTerrenoMontante: 751.500, cotaTerrenoJusante: 750.800, cotaFundoMontante: 749.100, cotaFundoJusante: 748.200, profundidade: 2.40, declividade: 0.0228, tipoAcessorio: 'PV', nomeRua: 'Rua Parana', coordX: 366420, coordY: 7355490, coordXJusante: 366455, coordYJusante: 7355510, vazaoM3s: 0.022, diametroCalculado: 0.20 },
+  ];
+  setDadosBrutos(demo);
+  // Auto-calculate
+  const addLog = () => {};
+  processarCalculos(addLog as any);
+}
+
 export function useProjectStore(): ProjectState & { refresh: () => void } {
   const [, setTick] = useState(0);
   const refresh = useCallback(() => setTick(t => t + 1), []);

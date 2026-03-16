@@ -5,6 +5,9 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend } from "recharts";
 import { getTrechos } from "@/lib/store";
+import { loadDemoProject } from "@/store/useProjectStore";
+import { Button } from "@/components/ui/button";
+import { toast } from "sonner";
 
 export default function PerfilLongitudinal() {
   const trechos = getTrechos();
@@ -43,8 +46,11 @@ export default function PerfilLongitudinal() {
 
             {trechos.length === 0 ? (
               <Card>
-                <CardContent className="pt-6 text-center text-muted-foreground font-mono text-sm">
-                  Importe dados primeiro na pagina Importar Dados.
+                <CardContent className="pt-6 text-center space-y-3">
+                  <p className="text-muted-foreground font-mono text-sm">Importe dados primeiro na pagina Importar Dados.</p>
+                  <Button variant="outline" onClick={() => { loadDemoProject(); toast.success('Dados demo carregados (5 trechos SABESP Santos)'); }} className="font-mono text-xs">
+                    Carregar Demo SABESP
+                  </Button>
                 </CardContent>
               </Card>
             ) : (

@@ -2,7 +2,7 @@ import { useEffect, useRef, useMemo, useState } from 'react';
 import { SidebarLayout } from '@/components/layouts/SidebarLayout';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { useProjectStore } from '@/store/useProjectStore';
+import { useProjectStore, loadDemoProject } from '@/store/useProjectStore';
 import { exportShapefile, exportGeoJSON, exportCSVGIS } from '@/lib/engines/shapefileExport';
 import { isUTM, utmToLatLng, detectUTMZone } from '@/lib/parsers/utmConverter';
 import { Download, Map, FileSpreadsheet, Layers, Globe, AlertTriangle, Navigation } from 'lucide-react';
@@ -343,6 +343,9 @@ const MapaInterativo = () => {
             <p className="text-sm text-muted-foreground font-mono">
               Importe dados na aba "Importar Dados" para visualizar no mapa.
             </p>
+            <Button variant="outline" onClick={() => { loadDemoProject(); toast.success('Dados demo carregados (5 trechos SABESP Santos)'); }} className="font-mono text-xs">
+              Carregar Demo SABESP
+            </Button>
           </Card>
         )}
 

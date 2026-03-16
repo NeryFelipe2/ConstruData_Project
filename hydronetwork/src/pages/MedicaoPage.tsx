@@ -5,6 +5,9 @@ import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { DollarSign } from "lucide-react";
 import { getTrechos } from "@/lib/store";
+import { loadDemoProject } from "@/store/useProjectStore";
+import { Button } from "@/components/ui/button";
+import { toast } from "sonner";
 import { calcCustoTrecho, DEFAULT_SINAPI } from "@/lib/costEngine";
 
 export default function MedicaoPage() {
@@ -47,8 +50,11 @@ export default function MedicaoPage() {
 
             {trechos.length === 0 ? (
               <Card>
-                <CardContent className="pt-6 text-center text-muted-foreground font-mono text-sm">
-                  Importe dados primeiro.
+                <CardContent className="pt-6 text-center space-y-3">
+                  <p className="text-muted-foreground font-mono text-sm">Importe dados primeiro.</p>
+                  <Button variant="outline" onClick={() => { loadDemoProject(); toast.success('Dados demo carregados (5 trechos SABESP Santos)'); }} className="font-mono text-xs">
+                    Carregar Demo SABESP
+                  </Button>
                 </CardContent>
               </Card>
             ) : (
