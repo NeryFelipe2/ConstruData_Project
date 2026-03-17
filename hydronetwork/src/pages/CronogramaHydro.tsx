@@ -4,12 +4,13 @@ import { useProjectStore, loadDemoProject } from '@/store/useProjectStore';
 import { PlanningModule } from '@/components/hydronetwork/PlanningModule';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { Calendar, Play, Upload } from 'lucide-react';
+import { Calendar, Play, Upload, Users, Ruler, Clock } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
 import type { PontoTopografico } from '@/engine/reader';
 import type { Trecho, NetworkSummary } from '@/engine/domain';
 import type { ScheduleResult } from '@/engine/planning';
+import { trechosStoreParaPlano, calculadoraInversa } from '@/engine/planejamento';
 
 /**
  * CronogramaHydro — Wrapper page that feeds useProjectStore data
@@ -86,6 +87,22 @@ export default function CronogramaHydro() {
 
   const hasData = trechos.length > 0;
 
+  // Quick stats using the new planning engine
+  const quickStats = useMemo(() => {
+    if (!hasData || dadosBrutos.length === 0) return null;
+    try {
+      const plano = trechosStoreParaPlano(dadosBrutos);
+      const today = new Date().toISOString().split('T')[0];
+      const targetDate = new Date();
+      targetDate.setFullYear(targetDate.getFullYear() + 1);
+      const inv = calculadoraInversa(plano, { data_inicio: today }, targetDate.toISOString().split('T')[0], 'equipes', 2);
+      const totalM = plano.reduce((s, t) => s + t.comp_m, 0);
+      return { totalM: Math.round(totalM), equipes: 2, metrosDia: inv.metros_dia_necessarios ?? 0, diasUtil: inv.dias_disponiveis };
+    } catch {
+      return null;
+    }
+  }, [hasData, dadosBrutos]);
+
   return (
     <SidebarLayout title="Cronograma">
       {!hasData ? (
@@ -109,13 +126,34 @@ export default function CronogramaHydro() {
           </Card>
         </div>
       ) : (
-        <PlanningModule
+        <>
+          {quickStats && (
+            <div className="px-4 pt-3 pb-0 flex gap-3 flex-wrap">
+              <div className="flex items-center gap-1.5 text-xs text-muted-foreground bg-muted/40 rounded-lg px-3 py-1.5">
+                <Ruler className="w-3.5 h-3.5" />
+                <span className="font-mono font-semibold text-foreground">{quickStats.totalM.toLocaleString('pt-BR')}m</span>
+                <span>total</span>
+              </div>
+              <div className="flex items-center gap-1.5 text-xs text-muted-foreground bg-muted/40 rounded-lg px-3 py-1.5">
+                <Users className="w-3.5 h-3.5" />
+                <span className="font-mono font-semibold text-foreground">{quickStats.equipes}</span>
+                <span>equipes</span>
+              </div>
+              <div className="flex items-center gap-1.5 text-xs text-muted-foreground bg-muted/40 rounded-lg px-3 py-1.5">
+                <Clock className="w-3.5 h-3.5" />
+                <span className="font-mono font-semibold text-foreground">{quickStats.metrosDia.toFixed(1)}m/dia</span>
+                <span>necessários (2 eq, 1 ano)</span>
+              </div>
+            </div>
+          )}
+          <PlanningModule
           pontos={pontos}
           trechos={trechos}
           networkSummary={networkSummary}
           scheduleResult={scheduleResult}
           setScheduleResult={setScheduleResult}
         />
+        </>
       )}
     </SidebarLayout>
   );
