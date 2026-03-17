@@ -34,10 +34,51 @@ function getMapColor(t: TrechoRede): string {
   return '#94a3b8'; // default: planejado
 }
 
-function utmToLatLon(x: number, y: number): [number, number] {
-  const lat = -23.5 - (7356000 - y) / 111320;
-  const lon = -45.0 - (370000 - x) / (111320 * Math.cos(-23.96 * Math.PI / 180));
-  return [lat, lon];
+/**
+ * UTM → WGS84 (hemisfério sul, compatível com SIRGAS 2000 / SAD69)
+ * Algoritmo: projeção Transversa de Mercator inversa (Bowring / Karney simplificado)
+ * @param easting  — coordenada X em metros
+ * @param northing — coordenada Y em metros (sem false northing, ex: 7.355.400)
+ * @param zone     — fuso UTM (ex: 23 para São Paulo/Santos)
+ */
+function utmToLatLon(easting: number, northing: number, zone: number = 23): [number, number] {
+  const k0 = 0.9996;
+  const a = 6378137.0;               // semi-eixo maior WGS84
+  const eccSquared = 0.00669438;     // excentricidade² WGS84
+  const eccPrimeSquared = eccSquared / (1.0 - eccSquared);
+
+  const x = easting - 500000.0;
+  const y = northing - 10000000.0;   // remove false northing hemisférico sul
+
+  const M = y / k0;
+  const mu = M / (a * (1 - eccSquared / 4 - 3 * eccSquared ** 2 / 64 - 5 * eccSquared ** 3 / 256));
+
+  const e1 = (1 - Math.sqrt(1 - eccSquared)) / (1 + Math.sqrt(1 - eccSquared));
+  const phi1 = mu
+    + (3 * e1 / 2 - 27 * e1 ** 3 / 32) * Math.sin(2 * mu)
+    + (21 * e1 ** 2 / 16 - 55 * e1 ** 4 / 32) * Math.sin(4 * mu)
+    + (151 * e1 ** 3 / 96) * Math.sin(6 * mu);
+
+  const N1 = a / Math.sqrt(1 - eccSquared * Math.sin(phi1) ** 2);
+  const T1 = Math.tan(phi1) ** 2;
+  const C1 = eccPrimeSquared * Math.cos(phi1) ** 2;
+  const R1 = a * (1 - eccSquared) / (1 - eccSquared * Math.sin(phi1) ** 2) ** 1.5;
+  const D = x / (N1 * k0);
+
+  const latRad = phi1 - (N1 * Math.tan(phi1) / R1) * (
+    D ** 2 / 2
+    - (5 + 3 * T1 + 10 * C1 - 4 * C1 ** 2 - 9 * eccPrimeSquared) * D ** 4 / 24
+    + (61 + 90 * T1 + 298 * C1 + 45 * T1 ** 2 - 252 * eccPrimeSquared - 3 * C1 ** 2) * D ** 6 / 720
+  );
+
+  const lon0Rad = ((zone - 1) * 6 - 180 + 3) * Math.PI / 180;
+  const lonRad = lon0Rad + (
+    D
+    - (1 + 2 * T1 + C1) * D ** 3 / 6
+    + (5 - 2 * C1 + 28 * T1 - 3 * C1 ** 2 + 8 * eccPrimeSquared + 24 * T1 ** 2) * D ** 5 / 120
+  ) / Math.cos(phi1);
+
+  return [latRad * 180 / Math.PI, lonRad * 180 / Math.PI];
 }
 
 // ── StatusBadge ──
@@ -102,6 +143,7 @@ export default function ControleCampo() {
   const [filterStatus, setFilterStatus] = useState<string>('todos');
   const [filterResp, setFilterResp] = useState('');
   const [filterRua, setFilterRua] = useState('');
+  const [utmZone, setUtmZone] = useState<number>(23);
   const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
   const [, setRefresh] = useState(0);
 
@@ -145,14 +187,14 @@ export default function ControleCampo() {
   const lines = useMemo(() => {
     return dadosBrutos.map((t, i) => {
       if (!t.coordX || !t.coordY) return null;
-      const from = utmToLatLon(t.coordX, t.coordY);
+      const from = utmToLatLon(t.coordX, t.coordY, utmZone);
       const to = t.coordXJusante && t.coordYJusante
-        ? utmToLatLon(t.coordXJusante, t.coordYJusante)
+        ? utmToLatLon(t.coordXJusante, t.coordYJusante, utmZone)
         : null;
       if (!to) return null;
       return { t, i, from, to, color: getMapColor(t) };
     }).filter(Boolean) as Array<{ t: TrechoRede; i: number; from: [number,number]; to: [number,number]; color: string }>;
-  }, [dadosBrutos]);
+  }, [dadosBrutos, utmZone]);
 
   const mapCenter = lines.length > 0
     ? lines[0].from
@@ -249,9 +291,24 @@ export default function ControleCampo() {
 
           {/* ── MAPA ── */}
           <TabsContent value="mapa">
+            {/* UTM zone selector */}
+            <div className="flex items-center gap-2 mb-2 px-1 flex-wrap">
+              <span className="text-xs font-mono text-muted-foreground">Fuso UTM:</span>
+              {[21, 22, 23, 24, 25].map(z => (
+                <button key={z}
+                  onClick={() => setUtmZone(z)}
+                  className={`px-2.5 py-0.5 rounded font-mono text-xs border transition-colors ${utmZone === z ? 'bg-primary text-primary-foreground border-primary' : 'border-border hover:bg-muted'}`}
+                >
+                  {z}S
+                </button>
+              ))}
+              <span className="text-[10px] text-muted-foreground ml-1">
+                {utmZone === 23 ? '(São Paulo, Santos, Rio)' : utmZone === 22 ? '(Minas, Bahia)' : utmZone === 24 ? '(ES, MG leste)' : utmZone === 21 ? '(PA, TO)' : '(Nordeste)'}
+              </span>
+            </div>
             <Card className="overflow-hidden rounded-xl border border-border">
               <div className="relative" style={{ height: '60vh', minHeight: 400 }}>
-                <MapContainer center={mapCenter} zoom={15} style={{ height: '100%', width: '100%' }}>
+                <MapContainer key={`${mapCenter[0]}-${mapCenter[1]}-${utmZone}`} center={mapCenter} zoom={15} style={{ height: '100%', width: '100%' }}>
                   <TileLayer
                     url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
                     attribution='&copy; <a href="https://openstreetmap.org">OSM</a>'

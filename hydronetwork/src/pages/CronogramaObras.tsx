@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect, useRef, useCallback } from 'react';
+import { useState, useMemo, useEffect, useRef, useCallback, lazy, Suspense } from 'react';
 import { SidebarLayout } from '@/components/layouts/SidebarLayout';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -21,9 +21,9 @@ import {
 import { toast } from 'sonner';
 import { useProjectStore } from '@/store/useProjectStore';
 import { eventBus, EVENTS } from '@/lib/engines/eventBus';
-import { CostDashboard } from '@/components/cronograma/CostDashboard';
-import { MeasurementPanel } from '@/components/cronograma/MeasurementPanel';
-import { ImportConfigPanel } from '@/components/cronograma/ImportConfigPanel';
+const CostDashboard = lazy(() => import('@/components/cronograma/CostDashboard').then(m => ({ default: m.CostDashboard })));
+const MeasurementPanel = lazy(() => import('@/components/cronograma/MeasurementPanel').then(m => ({ default: m.MeasurementPanel })));
+const ImportConfigPanel = lazy(() => import('@/components/cronograma/ImportConfigPanel').then(m => ({ default: m.ImportConfigPanel })));
 import { useNavigate } from 'react-router-dom';
 
 // Extended task type with trecho linking
@@ -801,17 +801,23 @@ export default function CronogramaObras() {
 
           {/* ── CUSTOS ── */}
           <TabsContent value="custos">
-            <CostDashboard tasks={tasks} />
+            <Suspense fallback={<div className="p-6 text-center text-xs font-mono text-muted-foreground">Carregando...</div>}>
+              <CostDashboard tasks={tasks} />
+            </Suspense>
           </TabsContent>
 
           {/* ── MEDICOES ── */}
           <TabsContent value="medicoes">
-            <MeasurementPanel tasks={tasks} onUpdateTaskProgress={handleUpdateTaskProgress} />
+            <Suspense fallback={<div className="p-6 text-center text-xs font-mono text-muted-foreground">Carregando...</div>}>
+              <MeasurementPanel tasks={tasks} onUpdateTaskProgress={handleUpdateTaskProgress} />
+            </Suspense>
           </TabsContent>
 
           {/* ── IMPORTAR ── */}
           <TabsContent value="importar">
-            <ImportConfigPanel onImport={handleImportTasks} />
+            <Suspense fallback={<div className="p-6 text-center text-xs font-mono text-muted-foreground">Carregando...</div>}>
+              <ImportConfigPanel onImport={handleImportTasks} />
+            </Suspense>
           </TabsContent>
         </Tabs>
       </div>
