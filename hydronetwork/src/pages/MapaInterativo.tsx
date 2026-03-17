@@ -139,7 +139,18 @@ const MapaInterativo = () => {
         overlays['PVs'] = pvLayer;
         overlays['Tubulações'] = tuboLayer;
 
+        const execColors: Record<string, string> = {
+          planejado: '#94a3b8',
+          levantado: '#f59e0b',
+          em_andamento: '#3b82f6',
+          concluido: '#16a34a',
+          paralisado: '#ef4444',
+        };
+        const hasExecStatus = trechos.some((t: any) => t.statusExec);
+
         const getColor = (t: any) => {
+          // Priority: execution status (field) > hydraulic status > diameter
+          if (t.statusExec) return execColors[t.statusExec] || '#3b82f6';
           if ('status' in t) {
             if (t.status === 'erro') return '#ef4444';
             if (t.status === 'alerta') return '#f59e0b';
@@ -173,6 +184,7 @@ const MapaInterativo = () => {
                 ${t.nomeRua ? `<b>Rua:</b> ${t.nomeRua}<br/>` : ''}
                 ${t.vinculado ? '✅ Vinculado via XDATA' : '⚠️ Sem vínculo PV'}
                 ${'custoTotalBDI' in t ? `<br/><b>Custo BDI:</b> R$ ${(t as any).custoTotalBDI.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}` : ''}
+                ${t.statusExec ? `<br/><hr style="margin:4px 0;border-color:#e5e7eb"/><b>Execução:</b> <span style="color:${execColors[t.statusExec]}">${t.statusExec.replace('_', ' ')}</span>${t.responsavel ? ` — ${t.responsavel}` : ''}` : ''}
               </div>
             `);
         }
@@ -224,12 +236,22 @@ const MapaInterativo = () => {
         legend.onAdd = () => {
           const div = L.DomUtil.create('div', 'leaflet-control');
           div.style.cssText = 'background:white;padding:8px 12px;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.2);font-size:11px;font-family:monospace';
-          div.innerHTML = `
+          const s = (c: string) => `<span style="display:inline-block;width:14px;height:3px;background:${c};margin-right:4px;vertical-align:middle"></span>`;
+          div.innerHTML = hasExecStatus ? `
+            <b>Status Execução</b><br/>
+            ${s('#94a3b8')} Planejado<br/>
+            ${s('#f59e0b')} Levantado<br/>
+            ${s('#3b82f6')} Em andamento<br/>
+            ${s('#16a34a')} Concluído<br/>
+            ${s('#ef4444')} Paralisado<br/>
+            <div style="width:10px;height:10px;border-radius:50%;background:#0066cc;border:2px solid white;display:inline-block;margin-right:4px;vertical-align:middle"></div> PV
+            ${coordInfo.isUtm ? `<br/><span style="color:#888">UTM Zona ${utmZone}S → WGS84</span>` : ''}
+          ` : `
             <b>Legenda</b><br/>
-            <span style="display:inline-block;width:14px;height:3px;background:#06b6d4;margin-right:4px;vertical-align:middle"></span> DN ≤ 200mm<br/>
-            <span style="display:inline-block;width:14px;height:3px;background:#0ea5e9;margin-right:4px;vertical-align:middle"></span> DN ≤ 400mm<br/>
-            <span style="display:inline-block;width:14px;height:3px;background:#8b5cf6;margin-right:4px;vertical-align:middle"></span> DN ≤ 600mm<br/>
-            <span style="display:inline-block;width:14px;height:3px;background:#f43f5e;margin-right:4px;vertical-align:middle"></span> DN > 600mm<br/>
+            ${s('#06b6d4')} DN ≤ 200mm<br/>
+            ${s('#0ea5e9')} DN ≤ 400mm<br/>
+            ${s('#8b5cf6')} DN ≤ 600mm<br/>
+            ${s('#f43f5e')} DN > 600mm<br/>
             <div style="width:10px;height:10px;border-radius:50%;background:#0066cc;border:2px solid white;display:inline-block;margin-right:4px;vertical-align:middle"></div> PV
             ${coordInfo.isUtm ? `<br/><span style="color:#888">UTM Zona ${utmZone}S → WGS84</span>` : ''}
           `;

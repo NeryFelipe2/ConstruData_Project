@@ -72,6 +72,7 @@ const ExportPage = lazy(() => import("./pages/ExportPage"));
 const MotorCustos = lazy(() => import("./pages/MotorCustos"));
 const CronogramaObras = lazy(() => import("./pages/CronogramaObras"));
 const CronogramaHydro = lazy(() => import("./pages/CronogramaHydro"));
+const ControleCampo = lazy(() => import("./pages/ControleCampo"));
 const RDOHydro = lazy(() => import("./pages/RDOHydro"));
 const SimulacaoEPANET = lazy(() => import("./pages/SimulacaoEPANET"));
 const TransientesHidraulicos = lazy(() => import("./pages/TransientesHidraulicos"));
@@ -216,6 +217,7 @@ const AppContent = () => {
           <Route path="/motor-custos" element={<ProtectedRoute><MotorCustos /></ProtectedRoute>} />
           <Route path="/mapa-interativo" element={<ProtectedRoute><MapaInterativo /></ProtectedRoute>} />
           <Route path="/edicao-trechos" element={<ProtectedRoute><EdicaoTrechos /></ProtectedRoute>} />
+          <Route path="/controle-campo" element={<ProtectedRoute><ControleCampo /></ProtectedRoute>} />
           <Route path="/rdo-unificado" element={<ProtectedRoute><RDOUnificado /></ProtectedRoute>} />
           <Route path="/budgets" element={<ProtectedRoute><Budgets /></ProtectedRoute>} />
           <Route path="/prices" element={<ProtectedRoute><Prices /></ProtectedRoute>} />

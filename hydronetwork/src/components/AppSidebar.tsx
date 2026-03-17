@@ -5,7 +5,7 @@ import {
   Plus, History, Image, AlertCircle, Archive, HeadphonesIcon, Settings,
   BarChart3, ClipboardCheck, Activity, DollarSign, Building2, Bell, Clock,
   BookOpen, Smile, Mail, Linkedin, FileCheck2, GraduationCap, HelpCircle,
-  ChevronDown, EyeOff, Eye, Compass, Edit3, Newspaper, Search, Globe
+  ChevronDown, EyeOff, Eye, Compass, Edit3, Newspaper, Search, Globe, MapPin
 } from "lucide-react";
 import { NavLink, useLocation } from "react-router-dom";
 import {
@@ -40,6 +40,7 @@ const sections: SidebarSection[] = [
       { title: "Importar Dados", url: "/importar", icon: Upload },
       { title: "Rede de Esgoto", url: "/importar/rede-esgoto", icon: Waves },
       { title: "Edição por Trechos", url: "/hydronetwork/edicao-trecho", icon: Edit3 },
+      { title: "Controle de Campo", url: "/controle-campo", icon: MapPin },
       // Hidráulica
       { title: "Esgoto (QEsg)", url: "/hydronetwork/esgoto", icon: Waves },
       { title: "Água (QWater)", url: "/hydronetwork/agua", icon: Droplets },

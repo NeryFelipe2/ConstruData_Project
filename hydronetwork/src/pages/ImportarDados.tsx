@@ -21,7 +21,7 @@ import { parseSHPData } from "@/lib/parsers/shpParser";
 import { parseIFCData } from "@/lib/parsers/ifcParser";
 import { parseLandXMLData } from "@/lib/parsers/landxmlParser";
 import { setTrechos, getTrechos, loadDemoData, type Trecho } from "@/lib/store";
-import { setDadosBrutos } from "@/store/useProjectStore";
+import { setDadosBrutos, getProjectState } from "@/store/useProjectStore";
 import type { TrechoRede } from "@/lib/engines/engineeringTypes";
 import type { RawTrecho } from "@/types/core";
 
@@ -107,6 +107,20 @@ export default function ImportarDados() {
 
   // ── Finalizar importação ─────────────────────────────────────────────────
   const finalizarImport = useCallback((trechos: Trecho[]) => {
+    // Duplicate detection: warn if montante+jusante already exists in store
+    const existing = getProjectState().dadosBrutos;
+    if (existing.length > 0) {
+      const dups = trechos.filter(n =>
+        existing.some(e => e.montante === (n as any).montante && e.jusante === (n as any).jusante)
+      );
+      if (dups.length > 0) {
+        const labels = dups.slice(0, 3).map((d: any) => `${d.montante}→${d.jusante}`).join(', ');
+        toast.warning(`${dups.length} trecho(s) já cadastrado(s)`, {
+          description: labels + (dups.length > 3 ? ` +${dups.length - 3} mais` : ''),
+          duration: 8000,
+        });
+      }
+    }
     setTrechos(trechos);           // old store (localStorage cdt_trechos4)
     syncToProjectStore(trechos);   // nery store (useProjectStore) → feeds Dashboard, HydroNetwork, etc.
     setImportedCount(trechos.length);

@@ -121,6 +121,29 @@ export function processarCalculos(addLogFn: (level: LogEntry['level'], module: s
   return { calculados, resumo };
 }
 
+/** Update a single trecho's execution status without reprocessing all data */
+export function updateTrechoStatus(
+  index: number,
+  statusExec: TrechoRede['statusExec'],
+  responsavel?: string,
+  obs?: string
+) {
+  const trechos = [...state.dadosBrutos];
+  if (index < 0 || index >= trechos.length) return;
+  const now = new Date().toISOString().split('T')[0];
+  const entry = { data: now, status: statusExec!, responsavel: responsavel || '', obs: obs || '' };
+  trechos[index] = {
+    ...trechos[index],
+    statusExec,
+    responsavel: responsavel !== undefined ? responsavel : trechos[index].responsavel,
+    dataStatusExec: now,
+    historico: [...(trechos[index].historico || []), entry],
+  };
+  state = { ...state, dadosBrutos: trechos };
+  saveState();
+  syncToLegacyStore(trechos);
+}
+
 export function resetProject() {
   state = {
     dadosBrutos: [],

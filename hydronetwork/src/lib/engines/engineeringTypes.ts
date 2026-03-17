@@ -26,6 +26,11 @@ export interface TrechoRede {
   vazaoM3s: number;
   diametroCalculado: number;
   vinculado?: boolean;
+  // ── Controle de campo (execução) ──
+  statusExec?: 'planejado' | 'levantado' | 'em_andamento' | 'concluido' | 'paralisado';
+  responsavel?: string;
+  dataStatusExec?: string; // ISO date da última atualização
+  historico?: Array<{ data: string; status: string; responsavel: string; obs: string }>;
 }
 
 export interface TrechoCalculado extends TrechoRede {
