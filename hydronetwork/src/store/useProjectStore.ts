@@ -31,6 +31,28 @@ function deepMerge<T extends Record<string, any>>(defaults: T, overrides: Partia
   return result;
 }
 
+/** Ensure all numeric fields in resumo are actual numbers (JSON.stringify turns NaN→null) */
+function sanitizeResumo(r: any): ResumoGeral | null {
+  if (!r) return null;
+  const n = (v: any) => (typeof v === 'number' && !Number.isNaN(v)) ? v : 0;
+  return {
+    totalExtensao: n(r.totalExtensao),
+    totalVolumeEscavacao: n(r.totalVolumeEscavacao),
+    totalVolumeLastro: n(r.totalVolumeLastro),
+    totalVolumeEnvoltorio: n(r.totalVolumeEnvoltorio),
+    totalVolumeReaterro: n(r.totalVolumeReaterro),
+    totalVolumeExcedente: n(r.totalVolumeExcedente),
+    totalAreaAsfalto: n(r.totalAreaAsfalto),
+    totalAreaPasseio: n(r.totalAreaPasseio),
+    totalCusto: n(r.totalCusto),
+    totalCustoBDI: n(r.totalCustoBDI),
+    totalDias: n(r.totalDias),
+    totalTrechos: n(r.totalTrechos),
+    trechosComAlerta: n(r.trechosComAlerta),
+    trechosComErro: n(r.trechosComErro),
+  };
+}
+
 function loadState(): ProjectState {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
@@ -38,6 +60,7 @@ function loadState(): ProjectState {
       const parsed = JSON.parse(raw);
       return {
         ...parsed,
+        resumo: sanitizeResumo(parsed.resumo),
         config: deepMerge(DEFAULT_CONFIG, parsed.config),
       };
     }

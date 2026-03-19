@@ -104,18 +104,20 @@ export function calcularTrecho(t: TrechoRede, cfg: SystemConfig, log?: LogFn): T
 // ── Resumo geral ────────────────────────────────────────────────────────────
 
 export function calcularResumo(trechos: TrechoCalculado[]): ResumoGeral {
+  const sum = (fn: (t: TrechoCalculado) => number) =>
+    trechos.reduce((s, t) => { const v = fn(t); return s + (Number.isFinite(v) ? v : 0); }, 0);
   return {
-    totalExtensao: trechos.reduce((s, t) => s + t.extensao, 0),
-    totalVolumeEscavacao: trechos.reduce((s, t) => s + t.volumeEscavacao, 0),
-    totalVolumeLastro: trechos.reduce((s, t) => s + t.volumeLastro, 0),
-    totalVolumeEnvoltorio: trechos.reduce((s, t) => s + t.volumeEnvoltorio, 0),
-    totalVolumeReaterro: trechos.reduce((s, t) => s + t.volumeReaterro, 0),
-    totalVolumeExcedente: trechos.reduce((s, t) => s + t.volumeExcedente, 0),
-    totalAreaAsfalto: trechos.reduce((s, t) => s + t.areaPavimentacaoAsfalto, 0),
-    totalAreaPasseio: trechos.reduce((s, t) => s + t.areaPavimentacaoPasseio, 0),
-    totalCusto: trechos.reduce((s, t) => s + t.custoTotal, 0),
-    totalCustoBDI: trechos.reduce((s, t) => s + t.custoTotalBDI, 0),
-    totalDias: trechos.reduce((s, t) => s + t.diasTotalTrecho, 0),
+    totalExtensao: sum(t => t.extensao),
+    totalVolumeEscavacao: sum(t => t.volumeEscavacao),
+    totalVolumeLastro: sum(t => t.volumeLastro),
+    totalVolumeEnvoltorio: sum(t => t.volumeEnvoltorio),
+    totalVolumeReaterro: sum(t => t.volumeReaterro),
+    totalVolumeExcedente: sum(t => t.volumeExcedente),
+    totalAreaAsfalto: sum(t => t.areaPavimentacaoAsfalto),
+    totalAreaPasseio: sum(t => t.areaPavimentacaoPasseio),
+    totalCusto: sum(t => t.custoTotal),
+    totalCustoBDI: sum(t => t.custoTotalBDI),
+    totalDias: sum(t => t.diasTotalTrecho),
     totalTrechos: trechos.length,
     trechosComAlerta: trechos.filter(t => t.status === 'alerta').length,
     trechosComErro: trechos.filter(t => t.status === 'erro').length,
