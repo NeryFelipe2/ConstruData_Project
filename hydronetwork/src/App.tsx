@@ -1,4 +1,4 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, Component, type ReactNode, type ErrorInfo } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -114,12 +114,38 @@ const PageLoader = () => (
   </div>
 );
 
+class ErrorBoundary extends Component<{ children: ReactNode }, { error: Error | null }> {
+  state = { error: null as Error | null };
+  static getDerivedStateFromError(error: Error) { return { error }; }
+  componentDidCatch(error: Error, info: ErrorInfo) { console.error('[ErrorBoundary]', error, info); }
+  render() {
+    if (this.state.error) {
+      return (
+        <div className="flex items-center justify-center min-h-screen p-6">
+          <div className="max-w-lg text-center space-y-4">
+            <h2 className="text-lg font-mono font-bold text-destructive">Erro ao carregar pagina</h2>
+            <pre className="text-xs font-mono text-left bg-muted p-4 rounded overflow-auto max-h-48">
+              {this.state.error.message}{'\n'}{this.state.error.stack?.slice(0, 500)}
+            </pre>
+            <button onClick={() => { this.setState({ error: null }); window.location.reload(); }}
+              className="px-4 py-2 bg-primary text-primary-foreground rounded text-sm font-mono">
+              Recarregar
+            </button>
+          </div>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
+
 const AppContent = () => {
   useAlertNotifications();
   useProductionUpdates();
 
   return (
     <BrowserRouter>
+      <ErrorBoundary>
       <Suspense fallback={<PageLoader />}>
         <Routes>
           {/* Public routes */}
@@ -233,6 +259,7 @@ const AppContent = () => {
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>
+      </ErrorBoundary>
       <FeedbackWidget />
     </BrowserRouter>
   );
