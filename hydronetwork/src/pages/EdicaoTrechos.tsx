@@ -119,7 +119,7 @@ export default function EdicaoTrechos() {
           </Badge>
           {resumo && (
             <Badge variant="outline" className="font-mono text-[10px]">
-              R$ {resumo.totalCustoBDI.toLocaleString('pt-BR', { maximumFractionDigits: 0 })}
+              R$ {(resumo.totalCustoBDI ?? 0).toLocaleString('pt-BR', { maximumFractionDigits: 0 })}
             </Badge>
           )}
           <Button variant="outline" size="sm" className="font-mono text-xs gap-1" onClick={handleProcessar}>
@@ -200,19 +200,19 @@ export default function EdicaoTrechos() {
               <div className="text-[10px] text-muted-foreground">Trechos</div>
             </Card>
             <Card className="p-3">
-              <div className="text-lg font-bold tabular-nums">{resumo.totalExtensao.toFixed(0)}m</div>
+              <div className="text-lg font-bold tabular-nums">{(resumo.totalExtensao ?? 0).toFixed(0)}m</div>
               <div className="text-[10px] text-muted-foreground">Extensão</div>
             </Card>
             <Card className="p-3">
-              <div className="text-lg font-bold tabular-nums">{resumo.totalVolumeEscavacao.toFixed(0)}m³</div>
+              <div className="text-lg font-bold tabular-nums">{(resumo.totalVolumeEscavacao ?? 0).toFixed(0)}m³</div>
               <div className="text-[10px] text-muted-foreground">Escavação</div>
             </Card>
             <Card className="p-3">
-              <div className="text-lg font-bold tabular-nums">R$ {(resumo.totalCustoBDI / 1000).toFixed(0)}k</div>
+              <div className="text-lg font-bold tabular-nums">R$ {((resumo.totalCustoBDI ?? 0) / 1000).toFixed(0)}k</div>
               <div className="text-[10px] text-muted-foreground">Custo BDI</div>
             </Card>
             <Card className="p-3">
-              <div className="text-lg font-bold tabular-nums">{resumo.totalDias.toFixed(0)}d</div>
+              <div className="text-lg font-bold tabular-nums">{(resumo.totalDias ?? 0).toFixed(0)}d</div>
               <div className="text-[10px] text-muted-foreground">Prazo</div>
             </Card>
           </div>

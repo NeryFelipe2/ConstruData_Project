@@ -35,8 +35,8 @@ import {
   calcularPrecoVenda, analisarViabilidade, gerarCenarios
 } from "@/engine/bdi";
 
-const fmtBRL = (n: number) => n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
-const fmtPct = (n: number) => `${n.toFixed(2)}%`;
+const fmtBRL = (n: number) => (n ?? 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+const fmtPct = (n: number) => `${(n ?? 0).toFixed(2)}%`;
 const genId = () => Math.random().toString(36).substring(2, 10);
 
 const STATUS_COLORS: Record<string, string> = {

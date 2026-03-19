@@ -318,7 +318,7 @@ export default function ControleCampo() {
                       <Popup>
                         <div className="font-mono text-xs space-y-2 min-w-[200px]">
                           <div className="font-bold text-sm">{t.montante} → {t.jusante}</div>
-                          <div className="text-muted-foreground">{t.nomeRua} · {t.extensao.toFixed(1)}m</div>
+                          <div className="text-muted-foreground">{t.nomeRua} · {(t.extensao ?? 0).toFixed(1)}m</div>
                           <div className="flex items-center gap-2">
                             <StatusBadge status={t.statusExec} />
                           </div>
@@ -414,7 +414,7 @@ export default function ControleCampo() {
                             {isDup && <AlertTriangle className="w-3 h-3 text-amber-500 inline mr-1" />}
                             {t.montante} → {t.jusante}
                           </td>
-                          <td className="px-3 py-2 text-muted-foreground">{t.extensao.toFixed(1)}m</td>
+                          <td className="px-3 py-2 text-muted-foreground">{(t.extensao ?? 0).toFixed(1)}m</td>
                           <td className="px-3 py-2 text-muted-foreground max-w-[120px] truncate">{t.nomeRua || '—'}</td>
                           <td className="px-3 py-2"><StatusBadge status={t.statusExec} /></td>
                           <td className="px-3 py-2">

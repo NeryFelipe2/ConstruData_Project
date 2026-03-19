@@ -12,7 +12,7 @@ import { calcCustoTrecho, DEFAULT_SINAPI } from "@/lib/costEngine";
 
 export default function MedicaoPage() {
   const trechos = getTrechos();
-  const fmt = (v: number) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+  const fmt = (v: number) => (v ?? 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 
   const medicoes = trechos.map((t, i) => {
     const custo = calcCustoTrecho(t);

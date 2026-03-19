@@ -103,8 +103,8 @@ export function ProductionChartWidget({
       <div className="bg-popover border p-3 shadow-lg max-w-xs">
         <p className="font-medium mb-2">{dataPoint.dayName}, {dataPoint.dateFormatted}</p>
         <div className="space-y-1 text-sm">
-          <p className="text-blue-500">Planejado Total: {dataPoint.planned.toLocaleString('pt-BR')}</p>
-          <p className="text-green-500 font-medium">Realizado Total: {dataPoint.actual.toLocaleString('pt-BR')}</p>
+          <p className="text-blue-500">Planejado Total: {(dataPoint.planned ?? 0).toLocaleString('pt-BR')}</p>
+          <p className="text-green-500 font-medium">Realizado Total: {(dataPoint.actual ?? 0).toLocaleString('pt-BR')}</p>
           
           {showByService && services.length > 0 && (
             <div className="mt-2 pt-2 border-t space-y-1">
@@ -119,7 +119,7 @@ export function ProductionChartWidget({
                       style={{ backgroundColor: serviceColorMap[service] }}
                     />
                     <span className="text-xs truncate flex-1">{service}:</span>
-                    <span className="text-xs font-medium">{value.toLocaleString('pt-BR')}</span>
+                    <span className="text-xs font-medium">{(value ?? 0).toLocaleString('pt-BR')}</span>
                   </div>
                 );
               })}

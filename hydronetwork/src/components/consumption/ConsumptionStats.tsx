@@ -32,19 +32,19 @@ export function ConsumptionStats({ readings }: ConsumptionStatsProps) {
   const stats = [
     {
       title: "Consumo Diário",
-      value: dailyConsumption.toFixed(2),
+      value: (dailyConsumption ?? 0).toFixed(2),
       icon: Droplets,
       description: "Hoje",
     },
     {
       title: "Consumo Semanal",
-      value: weeklyConsumption.toFixed(2),
+      value: (weeklyConsumption ?? 0).toFixed(2),
       icon: TrendingUp,
       description: "Últimos 7 dias",
     },
     {
       title: "Consumo Mensal",
-      value: monthlyConsumption.toFixed(2),
+      value: (monthlyConsumption ?? 0).toFixed(2),
       icon: Zap,
       description: "Este mês",
     },

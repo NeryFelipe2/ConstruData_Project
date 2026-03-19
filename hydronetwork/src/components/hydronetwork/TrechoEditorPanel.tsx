@@ -27,7 +27,7 @@ const REDE_OPTIONS: { value: TipoRedeManual; label: string; icon: React.ReactNod
   { value: "outro", label: "Outro", icon: <MapPin className="h-4 w-4 inline-block" /> },
 ];
 
-const fmt = (n: number, d = 2) => n.toLocaleString("pt-BR", { minimumFractionDigits: d, maximumFractionDigits: d });
+const fmt = (n: number, d = 2) => (n ?? 0).toLocaleString("pt-BR", { minimumFractionDigits: d, maximumFractionDigits: d });
 
 export function TrechoEditorPanel({ trechos, metadata, onMetadataChange, onTrechosChange }: TrechoEditorPanelProps) {
   const [selected, setSelected] = useState<Set<string>>(new Set());

@@ -338,7 +338,7 @@ export const RecalqueModule = () => {
                 <CardContent className="pt-4 space-y-1">
                   <p className="text-xs text-muted-foreground">Potência Motor</p>
                   <p className="text-2xl font-bold">{result.potenciaComercial} CV</p>
-                  <p className="text-xs">{result.potenciaKW} kW ({result.potenciaCV.toFixed(1)} CV calc.)</p>
+                  <p className="text-xs">{result.potenciaKW} kW ({(result.potenciaCV ?? 0).toFixed(1)} CV calc.)</p>
                 </CardContent>
               </Card>
               <Card className={result.transiente.riscoCavitacao ? "border-[#EF4444]" : ""}>
@@ -437,7 +437,7 @@ export const RecalqueModule = () => {
                         <TableRow><TableCell>Altura Geométrica</TableCell><TableCell>{result.alturaGeometrica}</TableCell><TableCell>m</TableCell></TableRow>
                         <TableRow><TableCell>Perda Sucção</TableCell><TableCell>{result.perdaCargaSuccao}</TableCell><TableCell>m</TableCell></TableRow>
                         <TableRow><TableCell>Perda Recalque</TableCell><TableCell>{result.perdaCargaRecalque}</TableCell><TableCell>m</TableCell></TableRow>
-                        <TableRow><TableCell>Perdas Localizadas</TableCell><TableCell>{(result.perdasLocalizadasSuccao + result.perdasLocalizadasRecalque).toFixed(3)}</TableCell><TableCell>m</TableCell></TableRow>
+                        <TableRow><TableCell>Perdas Localizadas</TableCell><TableCell>{((result.perdasLocalizadasSuccao ?? 0) + (result.perdasLocalizadasRecalque ?? 0)).toFixed(3)}</TableCell><TableCell>m</TableCell></TableRow>
                         <TableRow className="font-bold"><TableCell>AMT Total</TableCell><TableCell>{result.alturaManometricaTotal}</TableCell><TableCell>m</TableCell></TableRow>
                         <TableRow><TableCell>Potência KW</TableCell><TableCell>{result.potenciaKW}</TableCell><TableCell>kW</TableCell></TableRow>
                         <TableRow><TableCell>Potência Motor Comercial</TableCell><TableCell>{result.potenciaComercial}</TableCell><TableCell>CV</TableCell></TableRow>

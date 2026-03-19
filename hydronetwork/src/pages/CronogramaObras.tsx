@@ -119,7 +119,7 @@ export default function CronogramaObras() {
       toast.warning('CPM calculado com avisos', { description: res.warnings[0] });
     } else {
       toast.success(`Cronograma calculado — ${res.duracao} dias uteis`, {
-        description: `Caminho critico: ${res.caminoCritico.length} tarefas · Custo: R$ ${res.custoTotal.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`,
+        description: `Caminho critico: ${res.caminoCritico.length} tarefas · Custo: R$ ${(res.custoTotal ?? 0).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`,
       });
     }
   };
@@ -458,7 +458,7 @@ export default function CronogramaObras() {
             {[
               { label: 'Duracao Total', value: `${result.duracao} dias`, icon: Clock },
               { label: 'Caminho Critico', value: `${result.caminoCritico.length} tarefas`, icon: Flag },
-              { label: 'Custo Total', value: `R$ ${result.custoTotal.toLocaleString('pt-BR', { maximumFractionDigits: 0 })}`, icon: DollarSign },
+              { label: 'Custo Total', value: `R$ ${(result.custoTotal ?? 0).toLocaleString('pt-BR', { maximumFractionDigits: 0 })}`, icon: DollarSign },
               { label: 'Total Tarefas', value: `${result.tasks.length} tarefas`, icon: BarChart3 },
             ].map(({ label, value, icon: Icon }) => (
               <Card key={label}>

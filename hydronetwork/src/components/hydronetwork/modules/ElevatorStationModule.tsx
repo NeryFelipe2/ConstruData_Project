@@ -251,19 +251,19 @@ export const ElevatorStationModule = () => {
             <>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                 <Card className="p-3 text-center">
-                  <div className="text-2xl font-bold text-blue-600">{result.alturaManometricaTotal.toFixed(1)}</div>
+                  <div className="text-2xl font-bold text-blue-600">{(result.alturaManometricaTotal ?? 0).toFixed(1)}</div>
                   <div className="text-xs text-muted-foreground">AMT (m)</div>
                 </Card>
                 <Card className="p-3 text-center">
-                  <div className="text-2xl font-bold text-amber-600">{result.potenciaMotorComercial}</div>
+                  <div className="text-2xl font-bold text-amber-600">{result.potenciaMotorComercial ?? 0}</div>
                   <div className="text-xs text-muted-foreground">Potência (CV)</div>
                 </Card>
                 <Card className="p-3 text-center">
-                  <div className="text-2xl font-bold text-green-600">{result.volumePocoUmido.toFixed(1)}</div>
+                  <div className="text-2xl font-bold text-green-600">{(result.volumePocoUmido ?? 0).toFixed(1)}</div>
                   <div className="text-xs text-muted-foreground">Vol. poço (m³)</div>
                 </Card>
                 <Card className="p-3 text-center">
-                  <div className="text-2xl font-bold text-red-600">{result.vazaoPorBomba.toFixed(1)}</div>
+                  <div className="text-2xl font-bold text-red-600">{(result.vazaoPorBomba ?? 0).toFixed(1)}</div>
                   <div className="text-xs text-muted-foreground">Q/bomba (L/s)</div>
                 </Card>
               </div>
@@ -273,14 +273,14 @@ export const ElevatorStationModule = () => {
                   <Table>
                     <TableBody>
                       <TableRow><TableCell className="font-medium">Altura geométrica</TableCell><TableCell>{result.alturaGeometrica} m</TableCell></TableRow>
-                      <TableRow><TableCell className="font-medium">Perda carga sucção</TableCell><TableCell>{result.perdaCargaSuccao.toFixed(3)} m</TableCell></TableRow>
-                      <TableRow><TableCell className="font-medium">Perda carga recalque</TableCell><TableCell>{result.perdaCargaRecalque.toFixed(3)} m</TableCell></TableRow>
-                      <TableRow><TableCell className="font-medium">Perdas localizadas</TableCell><TableCell>{result.perdasLocalizadas.toFixed(3)} m</TableCell></TableRow>
-                      <TableRow className="font-bold"><TableCell>AMT Total</TableCell><TableCell>{result.alturaManometricaTotal.toFixed(2)} m</TableCell></TableRow>
-                      <TableRow><TableCell className="font-medium">Potência bomba</TableCell><TableCell>{result.potenciaBomba.toFixed(2)} kW ({result.potenciaMotor.toFixed(2)} CV)</TableCell></TableRow>
-                      <TableRow><TableCell className="font-medium">Potência motor comercial</TableCell><TableCell>{result.potenciaMotorComercial} CV</TableCell></TableRow>
-                      <TableRow><TableCell className="font-medium">Velocidade sucção</TableCell><TableCell>{result.velocidadeSuccao.toFixed(3)} m/s</TableCell></TableRow>
-                      <TableRow><TableCell className="font-medium">Velocidade recalque</TableCell><TableCell>{result.velocidadeRecalque.toFixed(3)} m/s</TableCell></TableRow>
+                      <TableRow><TableCell className="font-medium">Perda carga sucção</TableCell><TableCell>{(result.perdaCargaSuccao ?? 0).toFixed(3)} m</TableCell></TableRow>
+                      <TableRow><TableCell className="font-medium">Perda carga recalque</TableCell><TableCell>{(result.perdaCargaRecalque ?? 0).toFixed(3)} m</TableCell></TableRow>
+                      <TableRow><TableCell className="font-medium">Perdas localizadas</TableCell><TableCell>{(result.perdasLocalizadas ?? 0).toFixed(3)} m</TableCell></TableRow>
+                      <TableRow className="font-bold"><TableCell>AMT Total</TableCell><TableCell>{(result.alturaManometricaTotal ?? 0).toFixed(2)} m</TableCell></TableRow>
+                      <TableRow><TableCell className="font-medium">Potência bomba</TableCell><TableCell>{(result.potenciaBomba ?? 0).toFixed(2)} kW ({(result.potenciaMotor ?? 0).toFixed(2)} CV)</TableCell></TableRow>
+                      <TableRow><TableCell className="font-medium">Potência motor comercial</TableCell><TableCell>{result.potenciaMotorComercial ?? 0} CV</TableCell></TableRow>
+                      <TableRow><TableCell className="font-medium">Velocidade sucção</TableCell><TableCell>{(result.velocidadeSuccao ?? 0).toFixed(3)} m/s</TableCell></TableRow>
+                      <TableRow><TableCell className="font-medium">Velocidade recalque</TableCell><TableCell>{(result.velocidadeRecalque ?? 0).toFixed(3)} m/s</TableCell></TableRow>
                       <TableRow><TableCell className="font-medium">Poço úmido</TableCell><TableCell>{result.dimensoesPocoUmido.largura}m × {result.dimensoesPocoUmido.comprimento}m × {result.dimensoesPocoUmido.profundidade}m</TableCell></TableRow>
                     </TableBody>
                   </Table>

@@ -24,7 +24,7 @@ import {
 import { calcularHidraulica, MANNING_TABLE, type HydraulicResult } from '@/lib/engines/hydraulicCalcs';
 import type { TrechoRede, TrechoCalculado } from '@/lib/engines/engineeringTypes';
 
-const fmt = (n: number, d = 2) => n.toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d });
+const fmt = (n: number, d = 2) => (n ?? 0).toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d });
 
 interface Props {
   trechos: (TrechoRede | TrechoCalculado)[];

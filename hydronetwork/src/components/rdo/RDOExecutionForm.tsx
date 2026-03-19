@@ -205,7 +205,7 @@ export function RDOExecutionForm({ rdoId, date, onSave }: RDOExecutionFormProps)
   };
 
   const costSummary = calcCost();
-  const fmtCurrency = (n: number) => n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+  const fmtCurrency = (n: number) => (n ?? 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 
   return (
     <div className="space-y-4">
@@ -244,7 +244,7 @@ export function RDOExecutionForm({ rdoId, date, onSave }: RDOExecutionFormProps)
                       </div>
                       {pct > 0 && <Progress value={pct} className="h-1 mt-1" />}
                     </div>
-                    <Badge variant="outline" className="text-[10px]">{t.extensao.toFixed(0)}m</Badge>
+                    <Badge variant="outline" className="text-[10px]">{(t.extensao ?? 0).toFixed(0)}m</Badge>
                     <Badge variant="outline" className="text-[10px]">{t.material}</Badge>
                     {pct > 0 && <Badge variant={pct >= 100 ? 'default' : 'secondary'} className="text-[10px]">{pct.toFixed(0)}%</Badge>}
                   </div>

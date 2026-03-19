@@ -86,7 +86,7 @@ export function ReadingsTable({ readings, onUpdate }: ReadingsTableProps) {
                     </Badge>
                   </TableCell>
                   <TableCell className="font-mono">
-                    {reading.meter_value.toFixed(2)}
+                    {(reading.meter_value ?? 0).toFixed(2)}
                   </TableCell>
                   <TableCell>{reading.location || "-"}</TableCell>
                   <TableCell>{reading.projects?.name}</TableCell>

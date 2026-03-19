@@ -235,8 +235,8 @@ export const QuantitiesModule = ({ trechos, pontos, onQuantitiesCalculated }: Qu
     toast.success(`Quantitativos SINAPI calculados para ${result.length} trechos`);
   };
 
-  const fmt = (n: number, d = 1) => n.toLocaleString("pt-BR", { minimumFractionDigits: d, maximumFractionDigits: d });
-  const fmtC = (n: number) => n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+  const fmt = (n: number, d = 1) => (n ?? 0).toLocaleString("pt-BR", { minimumFractionDigits: d, maximumFractionDigits: d });
+  const fmtC = (n: number) => (n ?? 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 
   const totals = useMemo(() => {
     const totalCusto = rows.reduce((s, r) => s + r.custoTotal, 0);

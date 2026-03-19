@@ -27,7 +27,7 @@ export default function OrcamentoPage() {
   const totalSemBDI = custos.reduce((s, c) => s + c.custoTotal, 0);
   const totalComBDI = custos.reduce((s, c) => s + c.custoComBDI, 0);
 
-  const fmt = (v: number) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+  const fmt = (v: number) => (v ?? 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 
   return (
     <SidebarProvider>

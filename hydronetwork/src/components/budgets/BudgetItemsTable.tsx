@@ -61,10 +61,10 @@ export const BudgetItemsTable = ({ items, budgetId }: BudgetItemsTableProps) => 
               <TableCell className="font-medium">{item.description}</TableCell>
               <TableCell>{item.unit}</TableCell>
               <TableCell className="text-right">{item.quantity}</TableCell>
-              <TableCell className="text-right">R$ {item.unit_price_material.toFixed(2)}</TableCell>
-              <TableCell className="text-right">R$ {item.unit_price_labor.toFixed(2)}</TableCell>
-              <TableCell className="text-right">{item.bdi_percentage}%</TableCell>
-              <TableCell className="text-right font-medium">R$ {item.total.toFixed(2)}</TableCell>
+              <TableCell className="text-right">R$ {(item.unit_price_material ?? 0).toFixed(2)}</TableCell>
+              <TableCell className="text-right">R$ {(item.unit_price_labor ?? 0).toFixed(2)}</TableCell>
+              <TableCell className="text-right">{item.bdi_percentage ?? 0}%</TableCell>
+              <TableCell className="text-right font-medium">R$ {(item.total ?? 0).toFixed(2)}</TableCell>
               <TableCell className="text-right">
                 <Button
                   variant="ghost"

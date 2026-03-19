@@ -23,7 +23,7 @@ interface Props {
   trechos: (TrechoRede | TrechoCalculado)[];
 }
 
-const fmtN = (n: number, d = 2) => n.toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d });
+const fmtN = (n: number, d = 2) => (n ?? 0).toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d });
 
 // ═══════════════════════════════════════════════════════════════════
 // CROSS SECTION SVG — seção transversal do tubo com lâmina d'água

@@ -105,7 +105,7 @@ export default function ProducaoPage() {
                             <TableRow key={i}>
                               <TableCell className="font-mono text-[10px] px-2">{t.montante}&rarr;{t.jusante}</TableCell>
                               <TableCell className="font-mono text-[10px] px-2 truncate max-w-[100px]">{t.nomeRua}</TableCell>
-                              <TableCell className="font-mono text-[10px] px-2">{t.extensao.toFixed(1)}m</TableCell>
+                              <TableCell className="font-mono text-[10px] px-2">{(t.extensao ?? 0).toFixed(1)}m</TableCell>
                               <TableCell className="font-mono text-[10px] px-2">{(t.metrosExec || 0).toFixed(1)}m</TableCell>
                               <TableCell className="font-mono text-[10px] px-2">{(t.pctConcluido || 0).toFixed(0)}%</TableCell>
                               <TableCell className="font-mono text-[10px] px-2">

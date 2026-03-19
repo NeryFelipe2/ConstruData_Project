@@ -203,10 +203,10 @@ export default function SimulacaoEPANET() {
         {result && (
           <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
             {[
-              { label: 'Demanda Total', value: `${result.summary.totalDemand.toFixed(2)} L/s` },
-              { label: 'Pressão Mín.', value: `${result.summary.minPressure.toFixed(1)} m.c.a.`, warn: result.summary.minPressure < 10 },
-              { label: 'Pressão Máx.', value: `${result.summary.maxPressure.toFixed(1)} m.c.a.` },
-              { label: 'Vel. Máxima', value: `${result.summary.maxVelocity.toFixed(2)} m/s`, warn: result.summary.maxVelocity > 3 },
+              { label: 'Demanda Total', value: `${(result.summary.totalDemand ?? 0).toFixed(2)} L/s` },
+              { label: 'Pressão Mín.', value: `${(result.summary.minPressure ?? 0).toFixed(1)} m.c.a.`, warn: result.summary.minPressure < 10 },
+              { label: 'Pressão Máx.', value: `${(result.summary.maxPressure ?? 0).toFixed(1)} m.c.a.` },
+              { label: 'Vel. Máxima', value: `${(result.summary.maxVelocity ?? 0).toFixed(2)} m/s`, warn: result.summary.maxVelocity > 3 },
               { label: 'Nó Crítico', value: result.summary.criticalNode },
             ].map(item => (
               <Card key={item.label} className={item.warn ? 'border-destructive/50' : ''}>

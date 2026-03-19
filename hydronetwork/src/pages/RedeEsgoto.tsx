@@ -151,7 +151,7 @@ export default function RedeEsgoto() {
                               <>
                                 <TableCell className="font-mono text-[10px] px-2">{t.montante}</TableCell>
                                 <TableCell className="font-mono text-[10px] px-2">{t.jusante}</TableCell>
-                                <TableCell className="font-mono text-[10px] px-2">{t.extensao.toFixed(1)}</TableCell>
+                                <TableCell className="font-mono text-[10px] px-2">{(t.extensao ?? 0).toFixed(1)}</TableCell>
                                 <TableCell className="font-mono text-[10px] px-2">{t.dn}</TableCell>
                                 <TableCell className="font-mono text-[10px] px-2">{t.material}</TableCell>
                                 <TableCell className="font-mono text-[10px] px-2">{t.cotaTerrenoMontante.toFixed(3)}</TableCell>

@@ -254,12 +254,12 @@ export function calculateSummary(trechos: Trecho[], pontos: TopoPoint[]): Projec
 }
 
 // ===== FORMATTING =====
-export function formatCurrency(value: number): string {
-  return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+export function formatCurrency(value: number | null | undefined): string {
+  return (value ?? 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 }
 
-export function formatNumber(value: number, decimals = 2): string {
-  return value.toLocaleString('pt-BR', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+export function formatNumber(value: number | null | undefined, decimals = 2): string {
+  return (value ?? 0).toLocaleString('pt-BR', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
 }
 
 // ===== ALERTS =====

@@ -238,8 +238,8 @@ export const BudgetCostModule = ({ trechos, pontos, quantityRows, quantityParams
     toast.success(`Orçamento calculado para ${result.length} trechos`);
   };
 
-  const fmt = (n: number) => n.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  const fmtC = (n: number) => n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+  const fmt = (n: number) => (n ?? 0).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const fmtC = (n: number) => (n ?? 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 
   // Consolidated summary
   const consolidated = useMemo(() => {

@@ -181,7 +181,7 @@ export default function DashboardSaneamento() {
                             <TableRow key={i}>
                               <TableCell className="font-mono text-[10px] px-2 max-w-[200px] truncate">{r.rua}</TableCell>
                               <TableCell className="font-mono text-[10px] px-2">{r.count}</TableCell>
-                              <TableCell className="font-mono text-[10px] px-2">{r.extensao.toFixed(1)}</TableCell>
+                              <TableCell className="font-mono text-[10px] px-2">{(r.extensao ?? 0).toFixed(1)}</TableCell>
                               <TableCell className="font-mono text-[10px] px-2">
                                 {r.dnMin === r.dnMax ? r.dnMin : `${r.dnMin}-${r.dnMax}`}
                               </TableCell>

@@ -123,7 +123,7 @@ export function CostEngine() {
     toast.success('Catálogo exportado');
   };
 
-  const fmt = (v: number) => `R$ ${v.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`;
+  const fmt = (v: number) => `R$ ${(v ?? 0).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`;
 
   const costChartData = useMemo(() => {
     if (!trechoSummary) return [];
@@ -291,7 +291,7 @@ export function CostEngine() {
                     {trechosCalculados.map((t, i) => (
                       <tr key={i} className="border-t border-border hover:bg-muted/30">
                         <td className="px-2 py-1 text-left font-bold text-primary">{t.montante}→{t.jusante}</td>
-                        <td className="px-2 py-1 text-right">{t.extensao.toFixed(0)}m</td>
+                        <td className="px-2 py-1 text-right">{(t.extensao ?? 0).toFixed(0)}m</td>
                         <td className="px-2 py-1 text-right">{(t.dn * 1000).toFixed(0)}</td>
                         <td className="px-2 py-1 text-right tabular-nums">{fmt(t.custoEscavacao)}</td>
                         <td className="px-2 py-1 text-right tabular-nums">{fmt(t.custoLastro)}</td>

@@ -1525,7 +1525,7 @@ export function TrechoEditModule({ trechos, pontos, quantityRows, quantityParams
     if (currentQuantRows.length === 0) { toast.error("Sem dados para exportar."); return; }
 
     const doc = new jsPDF({ orientation: "landscape" });
-    const fmt = (n: number, d = 2) => n.toLocaleString("pt-BR", { minimumFractionDigits: d, maximumFractionDigits: d });
+    const fmt = (n: number, d = 2) => (n ?? 0).toLocaleString("pt-BR", { minimumFractionDigits: d, maximumFractionDigits: d });
 
     // ── Page 1: Cover + Summary ──
     doc.setFontSize(18);

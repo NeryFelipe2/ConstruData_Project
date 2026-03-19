@@ -43,7 +43,7 @@ interface RDOPlanningModuleProps {
   scheduleResult: ScheduleResult | null;
 }
 
-const fmt = (n: number, d = 1) => n.toLocaleString("pt-BR", { minimumFractionDigits: d, maximumFractionDigits: d });
+const fmt = (n: number, d = 1) => (n ?? 0).toLocaleString("pt-BR", { minimumFractionDigits: d, maximumFractionDigits: d });
 
 export const RDOPlanningModule = ({ pontos, trechos, rdos, scheduleResult }: RDOPlanningModuleProps) => {
   const [rdoSource, setRdoSource] = useState<RDOSource>(() => {

@@ -42,8 +42,8 @@ interface RDOHydroModuleProps {
   onTrechosChange?: (trechos: Trecho[]) => void;
 }
 
-const fmt = (n: number, d = 1) => n.toLocaleString("pt-BR", { minimumFractionDigits: d, maximumFractionDigits: d });
-const fmtCurrency = (n: number) => n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+const fmt = (n: number, d = 1) => (n ?? 0).toLocaleString("pt-BR", { minimumFractionDigits: d, maximumFractionDigits: d });
+const fmtCurrency = (n: number) => (n ?? 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 
 // Financial entries stored in localStorage
 interface FinancialEntry {

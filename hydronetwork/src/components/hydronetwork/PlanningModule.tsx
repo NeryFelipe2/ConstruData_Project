@@ -252,8 +252,8 @@ const BRAZILIAN_HOLIDAYS_2026: Holiday[] = [
   { date: "2026-12-25", name: "Natal" },
 ];
 
-const fmt = (n: number, d = 2) => n.toLocaleString("pt-BR", { minimumFractionDigits: d, maximumFractionDigits: d });
-const fmtCurrency = (n: number) => n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+const fmt = (n: number, d = 2) => (n ?? 0).toLocaleString("pt-BR", { minimumFractionDigits: d, maximumFractionDigits: d });
+const fmtCurrency = (n: number) => (n ?? 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 
 export function PlanningModule({ pontos, trechos, networkSummary, scheduleResult, setScheduleResult }: PlanningModuleProps) {
   // ── Data Loading ──

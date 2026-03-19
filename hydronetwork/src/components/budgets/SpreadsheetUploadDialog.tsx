@@ -429,8 +429,8 @@ export const SpreadsheetUploadDialog = ({ open, onOpenChange, budgetId }: Spread
         
         // Adiciona/atualiza colunas de preço
         exportRow['Material Encontrado'] = item.material_name || '';
-        exportRow['Preço Unitário (R$)'] = item.unit_price.toFixed(2);
-        exportRow['Preço Total (R$)'] = item.total.toFixed(2);
+        exportRow['Preço Unitário (R$)'] = (item.unit_price ?? 0).toFixed(2);
+        exportRow['Preço Total (R$)'] = (item.total ?? 0).toFixed(2);
         exportRow['Status Precificação'] = item.matched ? 'Precificado Automaticamente' : 'Aguardando Preço';
         exportRow['Match'] = item.match_type || '';
         
@@ -539,7 +539,7 @@ export const SpreadsheetUploadDialog = ({ open, onOpenChange, budgetId }: Spread
                   {matchedCount} de {processedItems.length} itens precificados
                 </p>
                 <p className="text-2xl font-bold">
-                  Total: R$ {totalValue.toFixed(2)}
+                  Total: R$ {(totalValue ?? 0).toFixed(2)}
                 </p>
               </div>
               <div className="flex gap-2">
@@ -571,11 +571,11 @@ export const SpreadsheetUploadDialog = ({ open, onOpenChange, budgetId }: Spread
                       <TableCell>{item.unit}</TableCell>
                       <TableCell>
                         <span className={item.unit_price > 0 ? "font-semibold text-green-600" : "text-muted-foreground"}>
-                          R$ {item.unit_price.toFixed(2)}
+                          R$ {(item.unit_price ?? 0).toFixed(2)}
                         </span>
                       </TableCell>
                       <TableCell className="font-semibold">
-                        R$ {item.total.toFixed(2)}
+                        R$ {(item.total ?? 0).toFixed(2)}
                       </TableCell>
                       <TableCell>
                         <Badge 

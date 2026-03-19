@@ -56,8 +56,8 @@ const BENCHMARKS = {
 
 const COLORS = ["#2563eb", "#16a34a", "#ea580c", "#7c3aed", "#dc2626", "#0891b2"];
 
-const fmtBRL = (n: number) => n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
-const fmtNum = (n: number) => n.toLocaleString("pt-BR", { maximumFractionDigits: 1 });
+const fmtBRL = (n: number) => (n ?? 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+const fmtNum = (n: number) => (n ?? 0).toLocaleString("pt-BR", { maximumFractionDigits: 1 });
 
 export const EconomyPanelModule = ({
   trechos,

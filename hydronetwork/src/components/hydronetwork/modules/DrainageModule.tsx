@@ -169,7 +169,7 @@ export const DrainageModule = ({ pontos }: DrainageModuleProps) => {
   const maxQ = results.length > 0 ? Math.max(...results.map(r => r.Q)) : 0;
   const alertCount = results.filter(r => r.status === "WARN").length;
 
-  const fmt = (n: number, d = 1) => n.toLocaleString("pt-BR", { minimumFractionDigits: d, maximumFractionDigits: d });
+  const fmt = (n: number, d = 1) => (n ?? 0).toLocaleString("pt-BR", { minimumFractionDigits: d, maximumFractionDigits: d });
 
   return (
     <div className="space-y-4">

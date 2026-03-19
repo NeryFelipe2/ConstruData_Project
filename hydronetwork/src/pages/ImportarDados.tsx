@@ -481,7 +481,7 @@ export default function ImportarDados() {
                       <TableCell className="font-mono text-xs text-muted-foreground">{i + 1}</TableCell>
                       <TableCell className="font-mono text-xs font-medium">{t.montante}</TableCell>
                       <TableCell className="font-mono text-xs">{t.jusante}</TableCell>
-                      <TableCell className="font-mono text-xs">{t.extensao.toFixed(1)}</TableCell>
+                      <TableCell className="font-mono text-xs">{(t.extensao ?? 0).toFixed(1)}</TableCell>
                       <TableCell className="font-mono text-xs">{t.dn}</TableCell>
                       <TableCell className="font-mono text-xs">
                         {t.cotaTerrenoMontante !== 0 ? t.cotaTerrenoMontante.toFixed(3) : <span className="text-yellow-500">-</span>}

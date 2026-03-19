@@ -136,8 +136,8 @@ export function IntegrationDashboard({ rdos, tasks, plannedBudget = 1000000 }: I
     toast.success(`Exportação ${type.toUpperCase()} concluída`);
   };
 
-  const fmtN = (n: number, d = 0) => n.toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d });
-  const fmtCurrency = (n: number) => n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+  const fmtN = (n: number, d = 0) => (n ?? 0).toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d });
+  const fmtCurrency = (n: number) => (n ?? 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 
   const displayedAlerts = showAllAlerts ? alerts : alerts.slice(0, 8);
   const modulesByCategory = useMemo(() => {

@@ -225,7 +225,7 @@ export function TrechosEditor() {
     toast.success('CSV exportado');
   };
 
-  const fmtN = (n: number, d = 2) => n.toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d });
+  const fmtN = (n: number, d = 2) => (n ?? 0).toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d });
 
   const SortIcon = ({ field }: { field: SortField }) => (
     <ArrowUpDown className={`w-3 h-3 ml-0.5 inline ${sortField === field ? 'text-primary' : 'text-muted-foreground/40'}`} />

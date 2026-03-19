@@ -278,8 +278,8 @@ const HydroNetwork = () => {
                     <strong>{dadosBrutos.length}</strong> trechos carregados
                     {hasCalcs && resumo && (
                       <>
-                        {' · '}<strong>{resumo.totalExtensao.toLocaleString('pt-BR', { maximumFractionDigits: 0 })} m</strong> extensão
-                        {' · '}<strong>R$ {resumo.totalCustoBDI.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</strong>
+                        {' · '}<strong>{(resumo.totalExtensao ?? 0).toLocaleString('pt-BR', { maximumFractionDigits: 0 })} m</strong> extensão
+                        {' · '}<strong>R$ {(resumo.totalCustoBDI ?? 0).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</strong>
                       </>
                     )}
                   </span>
@@ -602,7 +602,7 @@ function WelcomeDashboard({ onLoad, onImport, onAddManual, onNavigateImport }: {
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import type { TrechoCalculado } from '@/lib/engines/engineeringTypes';
 
-const fmtN = (n: number, d = 2) => n.toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d });
+const fmtN = (n: number, d = 2) => (n ?? 0).toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d });
 
 function isCalculado(t: any): t is TrechoCalculado {
   return 'volumeEscavacao' in t;

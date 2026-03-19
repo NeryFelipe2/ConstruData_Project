@@ -318,8 +318,8 @@ export default function DimensionamentoTubulacao() {
                         ['Velocidade', `${pipeResult.velocity} m/s`],
                         ['Perda/km', `${pipeResult.headLoss} m/km`],
                         ['Perda Total', `${pipeResult.totalHeadLoss} m`],
-                        ['Reynolds', pipeResult.reynoldsNumber.toLocaleString()],
-                        ['Fator Atrito', pipeResult.frictionFactor.toFixed(4)],
+                        ['Reynolds', (pipeResult.reynoldsNumber ?? 0).toLocaleString()],
+                        ['Fator Atrito', (pipeResult.frictionFactor ?? 0).toFixed(4)],
                       ].map(([k, v]) => (
                         <div key={k} className="flex justify-between py-1 border-b border-border/30">
                           <span className="text-muted-foreground">{k}</span>

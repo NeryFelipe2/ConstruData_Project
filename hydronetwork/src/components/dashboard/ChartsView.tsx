@@ -9,34 +9,34 @@ interface Props {
 
 const COLORS = ['#0ea5e9', '#06b6d4', '#f59e0b', '#10b981', '#8b5cf6', '#f43f5e', '#64748b'];
 
-const fmtR$ = (v: number) => `R$ ${v.toLocaleString('pt-BR', { maximumFractionDigits: 0 })}`;
+const fmtR$ = (v: number) => `R$ ${(v ?? 0).toLocaleString('pt-BR', { maximumFractionDigits: 0 })}`;
 
 export function ChartsView({ trechos, resumo }: Props) {
   const volumeData = trechos.map(t => ({
     name: `${t.montante}→${t.jusante}`,
-    'Escavação': +t.volumeEscavacao.toFixed(1),
-    'Lastro': +t.volumeLastro.toFixed(1),
-    'Envoltório': +t.volumeEnvoltorio.toFixed(1),
-    'Reaterro': +t.volumeReaterro.toFixed(1),
+    'Escavação': +(t.volumeEscavacao ?? 0).toFixed(1),
+    'Lastro': +(t.volumeLastro ?? 0).toFixed(1),
+    'Envoltório': +(t.volumeEnvoltorio ?? 0).toFixed(1),
+    'Reaterro': +(t.volumeReaterro ?? 0).toFixed(1),
   }));
 
   const custoData = trechos.map(t => ({
     name: `${t.montante}→${t.jusante}`,
-    'Custo BDI': +t.custoTotalBDI.toFixed(0),
+    'Custo BDI': +(t.custoTotalBDI ?? 0).toFixed(0),
   }));
 
   const pieData = [
-    { name: 'Escavação', value: +resumo.totalVolumeEscavacao.toFixed(0) },
-    { name: 'Lastro', value: +resumo.totalVolumeLastro.toFixed(0) },
-    { name: 'Envoltório', value: +resumo.totalVolumeEnvoltorio.toFixed(0) },
-    { name: 'Reaterro', value: +resumo.totalVolumeReaterro.toFixed(0) },
-    { name: 'Excedente', value: +resumo.totalVolumeExcedente.toFixed(0) },
+    { name: 'Escavação', value: +(resumo.totalVolumeEscavacao ?? 0).toFixed(0) },
+    { name: 'Lastro', value: +(resumo.totalVolumeLastro ?? 0).toFixed(0) },
+    { name: 'Envoltório', value: +(resumo.totalVolumeEnvoltorio ?? 0).toFixed(0) },
+    { name: 'Reaterro', value: +(resumo.totalVolumeReaterro ?? 0).toFixed(0) },
+    { name: 'Excedente', value: +(resumo.totalVolumeExcedente ?? 0).toFixed(0) },
   ];
 
   const prazoData = trechos.map(t => ({
     name: `${t.montante}→${t.jusante}`,
-    'Escavação': +t.diasEscavacao.toFixed(1),
-    'Assentamento': +t.diasAssentamento.toFixed(1),
+    'Escavação': +(t.diasEscavacao ?? 0).toFixed(1),
+    'Assentamento': +(t.diasAssentamento ?? 0).toFixed(1),
     'Pavimentação': +t.diasPavimentacao.toFixed(1),
   }));
 

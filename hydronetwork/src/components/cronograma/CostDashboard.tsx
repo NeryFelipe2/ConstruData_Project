@@ -68,7 +68,7 @@ export function CostDashboard({ tasks }: Props) {
     return Array.from(byResource.entries()).map(([name, value]) => ({ name, value }));
   }, [tasks]);
 
-  const fmt = (v: number) => `R$ ${v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  const fmt = (v: number) => `R$ ${(v ?? 0).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
   return (
     <div className="space-y-4">

@@ -150,10 +150,10 @@ export const CreateBudgetDialog = ({ open, onOpenChange, budget }: CreateBudgetD
         item.description,
         item.unit,
         item.quantity,
-        `R$ ${item.unit_price_material.toFixed(2)}`,
-        `R$ ${item.unit_price_labor.toFixed(2)}`,
-        `${item.bdi_percentage}%`,
-        `R$ ${item.total.toFixed(2)}`
+        `R$ ${(item.unit_price_material ?? 0).toFixed(2)}`,
+        `R$ ${(item.unit_price_labor ?? 0).toFixed(2)}`,
+        `${item.bdi_percentage ?? 0}%`,
+        `R$ ${(item.total ?? 0).toFixed(2)}`
       ]) || [],
       foot: [[
         '', '', '', '', '', '', 'TOTAL:',

@@ -285,7 +285,7 @@ export const SwmmModule = ({ pontos, trechos }: SwmmModuleProps) => {
                 <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
                   {[
                     { value: summary.galerias, label: "Galerias", color: "text-blue-600" },
-                    { value: `${summary.extensao.toFixed(1)} m`, label: "Extensão Total", color: "text-green-600" },
+                    { value: `${(summary.extensao ?? 0).toFixed(1)} m`, label: "Extensão Total", color: "text-green-600" },
                     { value: `${summary.areaTotal.toFixed(2)} ha`, label: "Área Total", color: "text-cyan-600" },
                     { value: `${summary.vazaoMax.toFixed(1)} L/s`, label: "Vazão Máxima", color: "text-orange-600" },
                     { value: summary.alertas, label: "Alertas", color: "text-yellow-600" },

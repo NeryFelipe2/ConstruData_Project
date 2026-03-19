@@ -8,8 +8,8 @@ interface Props {
   mode: 'bruto' | 'calculado' | 'quantitativos' | 'custos';
 }
 
-const fmtN = (n: number, d = 2) => n.toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d });
-const fmtR$ = (n: number) => `R$ ${n.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`;
+const fmtN = (n: number, d = 2) => (n ?? 0).toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d });
+const fmtR$ = (n: number) => `R$ ${(n ?? 0).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`;
 
 function isCalculado(t: TrechoRede | TrechoCalculado): t is TrechoCalculado {
   return 'volumeEscavacao' in t;

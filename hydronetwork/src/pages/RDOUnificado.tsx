@@ -55,8 +55,8 @@ import {
 } from '@/lib/engines/rdoIntegration';
 import { gerarCronogramaPadrao, type Task } from '@/lib/engines/projectSchedule';
 
-const fmt = (n: number, d = 1) => n.toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d });
-const fmtCurrency = (n: number) => n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+const fmt = (n: number, d = 1) => (n ?? 0).toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d });
+const fmtCurrency = (n: number) => (n ?? 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 
 const CLIMA_ICONS: Record<ClimaCond, React.ReactNode> = {
   bom: <Sun className="w-4 h-4 text-amber-500" />,

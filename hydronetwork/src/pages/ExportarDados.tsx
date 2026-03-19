@@ -98,7 +98,7 @@ function buildCSV(trechos: Trecho[]): string {
   const rows = trechos.map(t => [
     t.id || `${t.montante}-${t.jusante}`,
     t.montante, t.jusante,
-    t.extensao.toFixed(2), t.dn.toString(), t.material,
+    (t.extensao ?? 0).toFixed(2), t.dn.toString(), t.material,
     t.cotaTerrenoMontante.toFixed(3), t.cotaTerrenoJusante.toFixed(3),
     t.cotaFundoMontante.toFixed(3), t.cotaFundoJusante.toFixed(3),
     t.profundidade.toFixed(2), t.declividade.toFixed(6), t.nomeRua,
@@ -316,7 +316,7 @@ export default function ExportarDados() {
                               <TableCell className="font-mono text-[10px] px-2">{t.id || i + 1}</TableCell>
                               <TableCell className="font-mono text-[10px] px-2">{t.montante}</TableCell>
                               <TableCell className="font-mono text-[10px] px-2">{t.jusante}</TableCell>
-                              <TableCell className="font-mono text-[10px] px-2">{t.extensao.toFixed(1)}</TableCell>
+                              <TableCell className="font-mono text-[10px] px-2">{(t.extensao ?? 0).toFixed(1)}</TableCell>
                               <TableCell className="font-mono text-[10px] px-2">{t.dn}</TableCell>
                               <TableCell className="font-mono text-[10px] px-2">
                                 {t.cotaTerrenoMontante !== 0 ? t.cotaTerrenoMontante.toFixed(3) : <span className="text-yellow-500">-</span>}
