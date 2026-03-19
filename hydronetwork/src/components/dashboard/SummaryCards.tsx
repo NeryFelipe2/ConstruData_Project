@@ -8,17 +8,17 @@ interface Props {
   config: SystemConfig;
 }
 
-const fmt = (n: number) => n.toLocaleString('pt-BR', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
-const fmtR$ = (n: number) => `R$ ${n.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`;
+const fmt = (n: number | null | undefined) => (n ?? 0).toLocaleString('pt-BR', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+const fmtR$ = (n: number | null | undefined) => `R$ ${(n ?? 0).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`;
 
 export function SummaryCards({ resumo, config }: Props) {
   const cards = [
-    { label: 'Trechos', value: resumo.totalTrechos.toString(), unit: 'un', color: 'text-[hsl(210,100%,55%)]' },
+    { label: 'Trechos', value: (resumo.totalTrechos ?? 0).toString(), unit: 'un', color: 'text-[hsl(210,100%,55%)]' },
     { label: 'Extensão Total', value: fmt(resumo.totalExtensao), unit: 'm', color: 'text-[hsl(190,80%,45%)]' },
     { label: 'Vol. Escavação', value: fmt(resumo.totalVolumeEscavacao), unit: 'm³', color: 'text-[hsl(35,95%,55%)]' },
     { label: 'Custo c/ BDI', value: fmtR$(resumo.totalCustoBDI), unit: '', color: 'text-[hsl(160,60%,45%)]' },
     { label: 'Prazo Estimado', value: fmt(resumo.totalDias), unit: 'dias', color: 'text-[hsl(270,60%,55%)]' },
-    { label: 'Alertas', value: `${resumo.trechosComAlerta + resumo.trechosComErro}`, unit: '', color: resumo.trechosComErro > 0 ? 'text-destructive' : 'text-[hsl(35,95%,55%)]' },
+    { label: 'Alertas', value: `${(resumo.trechosComAlerta ?? 0) + (resumo.trechosComErro ?? 0)}`, unit: '', color: (resumo.trechosComErro ?? 0) > 0 ? 'text-destructive' : 'text-[hsl(35,95%,55%)]' },
   ];
 
   return (
