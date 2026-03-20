@@ -141,7 +141,7 @@ export function GisMapTab({
             color: "#8B5CF6",
             weight: 1,
             opacity: 0.5,
-            label: `${c.elevation.toFixed(0)}m`,
+            label: `${(c.elevation ?? 0).toFixed(0)}m`,
           });
         }
       }
@@ -159,7 +159,7 @@ export function GisMapTab({
       x: p.x,
       y: p.y,
       cota: p.cota,
-      label: `${p.id} (${p.cota.toFixed(1)}m)`,
+      label: `${p.id} (${(p.cota ?? 0).toFixed(1)}m)`,
     })),
     [pontos]
   );
@@ -170,7 +170,7 @@ export function GisMapTab({
       from: t.idInicio,
       to: t.idFim,
       color: accentColor,
-      label: `${t.idInicio}→${t.idFim} (${t.comprimento.toFixed(1)}m)`,
+      label: `${t.idInicio}→${t.idFim} (${(t.comprimento ?? 0).toFixed(1)}m)`,
     })),
     [trechos, accentColor]
   );

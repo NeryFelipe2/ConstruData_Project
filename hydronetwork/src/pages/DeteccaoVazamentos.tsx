@@ -32,7 +32,7 @@ export default function DeteccaoVazamentos() {
     setLeakResults(results);
     const total = results.reduce((s, r) => s + r.annualCost, 0);
     toast.success(`${results.length} cenários simulados`, {
-      description: `Custo anual estimado: R$ ${total.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`,
+      description: `Custo anual estimado: R$ ${(total ?? 0).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`,
     });
   };
 
@@ -112,7 +112,7 @@ export default function DeteccaoVazamentos() {
                         <td className="px-3 py-1.5">{s.coefficient}</td>
                         <td className="px-3 py-1.5 font-bold">{res?.leakFlow ?? '—'}</td>
                         <td className="px-3 py-1.5">{res?.annualVolume?.toLocaleString('pt-BR') ?? '—'}</td>
-                        <td className="px-3 py-1.5 font-bold">{res ? `R$ ${res.annualCost.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}` : '—'}</td>
+                        <td className="px-3 py-1.5 font-bold">{res ? `R$ ${(res.annualCost ?? 0).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}` : '—'}</td>
                         <td className="px-3 py-1.5">
                           {res && <Badge className={`text-[10px] ${severityColors[res.severity]}`}>{res.severity}</Badge>}
                         </td>
@@ -170,9 +170,9 @@ export default function DeteccaoVazamentos() {
                     <div className="grid grid-cols-2 gap-2">
                       {[
                         { label: 'Índice de Perdas', value: `${balance.indicePerdas}%`, warn: balance.indicePerdas > 25 },
-                        { label: 'ILI', value: balance.ili.toFixed(2), warn: balance.ili > 4 },
-                        { label: 'Perda Real', value: `${balance.perdaReal.toLocaleString('pt-BR')} m³/mês` },
-                        { label: 'Perda Aparente', value: `${balance.perdaAparente.toLocaleString('pt-BR')} m³/mês` },
+                        { label: 'ILI', value: (balance.ili ?? 0).toFixed(2), warn: balance.ili > 4 },
+                        { label: 'Perda Real', value: `${(balance.perdaReal ?? 0).toLocaleString('pt-BR')} m³/mês` },
+                        { label: 'Perda Aparente', value: `${(balance.perdaAparente ?? 0).toLocaleString('pt-BR')} m³/mês` },
                       ].map(item => (
                         <div key={item.label} className={`rounded p-2.5 ${item.warn ? 'bg-destructive/10 border border-destructive/20' : 'bg-muted/40'}`}>
                           <div className={`font-mono text-base font-bold ${item.warn ? 'text-destructive' : ''}`}>{item.value}</div>

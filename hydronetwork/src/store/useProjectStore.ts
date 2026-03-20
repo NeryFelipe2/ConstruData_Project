@@ -140,7 +140,7 @@ export function processarCalculos(addLogFn: (level: LogEntry['level'], module: s
   const resumo = calcularResumo(calculados);
   state = { ...state, trechosCalculados: calculados, resumo };
   saveState();
-  addLogFn('SUCCESS', 'Sistema', `✅ ${resumo.totalTrechos} trechos processados | R$ ${resumo.totalCustoBDI.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`);
+  addLogFn('SUCCESS', 'Sistema', `✅ ${resumo.totalTrechos} trechos processados | R$ ${(resumo.totalCustoBDI ?? 0).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`);
   return { calculados, resumo };
 }
 

@@ -209,9 +209,9 @@ export function exportGISCSV(
 
     return [
       trechoId, t.idInicio, t.idFim,
-      t.xInicio.toFixed(3), t.yInicio.toFixed(3), t.cotaInicio.toFixed(3),
-      t.xFim.toFixed(3), t.yFim.toFixed(3), t.cotaFim.toFixed(3),
-      t.comprimento.toFixed(2), t.diametroMm, (qr?.prof || 0).toFixed(2),
+      (t.xInicio ?? 0).toFixed(3), (t.yInicio ?? 0).toFixed(3), (t.cotaInicio ?? 0).toFixed(3),
+      (t.xFim ?? 0).toFixed(3), (t.yFim ?? 0).toFixed(3), (t.cotaFim ?? 0).toFixed(3),
+      (t.comprimento ?? 0).toFixed(2), t.diametroMm, (qr?.prof || 0).toFixed(2),
       t.tipoRede, t.material,
       (qr?.escavacao || 0).toFixed(2), (qr?.reaterro || 0).toFixed(2),
       (qr?.botafora || 0).toFixed(2), (qr?.pavimento || 0).toFixed(2),

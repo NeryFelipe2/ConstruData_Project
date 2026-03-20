@@ -148,7 +148,7 @@ export const AddBudgetItemDialog = ({ open, onOpenChange, budgetId }: AddBudgetI
               <SelectContent>
                 {materials?.map((material) => (
                   <SelectItem key={material.id} value={material.id}>
-                    {material.name} - R$ {material.current_price.toFixed(2)}/{material.unit}
+                    {material.name} - R$ {(material.current_price ?? 0).toFixed(2)}/{material.unit}
                   </SelectItem>
                 ))}
               </SelectContent>
@@ -220,19 +220,19 @@ export const AddBudgetItemDialog = ({ open, onOpenChange, budgetId }: AddBudgetI
           <div className="border-t pt-4 space-y-2 text-sm">
             <div className="flex justify-between">
               <span>Subtotal Material:</span>
-              <span>R$ {totals.subtotalMaterial.toFixed(2)}</span>
+              <span>R$ {(totals.subtotalMaterial ?? 0).toFixed(2)}</span>
             </div>
             <div className="flex justify-between">
               <span>Subtotal Mão de Obra:</span>
-              <span>R$ {totals.subtotalLabor.toFixed(2)}</span>
+              <span>R$ {(totals.subtotalLabor ?? 0).toFixed(2)}</span>
             </div>
             <div className="flex justify-between">
               <span>Subtotal BDI:</span>
-              <span>R$ {totals.subtotalBdi.toFixed(2)}</span>
+              <span>R$ {(totals.subtotalBdi ?? 0).toFixed(2)}</span>
             </div>
             <div className="flex justify-between font-bold text-base border-t pt-2">
               <span>TOTAL:</span>
-              <span>R$ {totals.total.toFixed(2)}</span>
+              <span>R$ {(totals.total ?? 0).toFixed(2)}</span>
             </div>
           </div>
 

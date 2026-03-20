@@ -115,7 +115,7 @@ export const CRMDashboard = () => {
           </div>
           <div className="text-xl sm:text-2xl font-bold">{openDeals.length}</div>
           <p className="text-[10px] sm:text-xs text-muted-foreground mt-1 truncate">
-            R$ {totalOpenValue.toLocaleString("pt-BR", { maximumFractionDigits: 0 })}
+            R$ {(totalOpenValue ?? 0).toLocaleString("pt-BR", { maximumFractionDigits: 0 })}
           </p>
         </Card>
 
@@ -125,7 +125,7 @@ export const CRMDashboard = () => {
             <DollarSign className="h-4 w-4 text-muted-foreground hidden sm:block" />
           </div>
           <div className="text-xl sm:text-2xl font-bold text-green-600 truncate">
-            R$ {totalWonValue.toLocaleString("pt-BR", { maximumFractionDigits: 0 })}
+            R$ {(totalWonValue ?? 0).toLocaleString("pt-BR", { maximumFractionDigits: 0 })}
           </div>
           <p className="text-[10px] sm:text-xs text-muted-foreground mt-1">
             {wonDeals.length} ganhas

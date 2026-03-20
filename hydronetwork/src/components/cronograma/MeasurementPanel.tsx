@@ -135,16 +135,16 @@ export function MeasurementPanel({ tasks, onUpdateTaskProgress }: Props) {
                     <td className="px-2 py-1.5 max-w-[160px] truncate">{t.name}</td>
                     <td className="px-2 py-1.5">{t.duration}d</td>
                     <td className="px-2 py-1.5">R$ {(t.unitCost ?? 0).toLocaleString('pt-BR')}</td>
-                    <td className="px-2 py-1.5">R$ {total.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</td>
+                    <td className="px-2 py-1.5">R$ {(total ?? 0).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</td>
                     <td className="px-2 py-1.5">
                       <div className="flex items-center gap-1">
                         <div className="w-12 h-1.5 bg-muted rounded-full overflow-hidden">
                           <div className="h-full bg-primary rounded-full" style={{ width: `${pct}%` }} />
                         </div>
-                        <span className="text-[10px]">{pct.toFixed(0)}%</span>
+                        <span className="text-[10px]">{(pct ?? 0).toFixed(0)}%</span>
                       </div>
                     </td>
-                    <td className="px-2 py-1.5 font-bold">R$ {exec.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</td>
+                    <td className="px-2 py-1.5 font-bold">R$ {(exec ?? 0).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</td>
                     <td className="px-2 py-1.5">
                       {pct >= 100 ? (
                         <Badge variant="default" className="text-[9px] px-1.5 py-0">Concluído</Badge>
@@ -159,11 +159,11 @@ export function MeasurementPanel({ tasks, onUpdateTaskProgress }: Props) {
               })}
               <tr className="border-t-2 border-foreground/20 font-bold bg-muted/30">
                 <td className="px-2 py-1.5" colSpan={4}>TOTAL</td>
-                <td className="px-2 py-1.5">R$ {totalPlanned.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</td>
+                <td className="px-2 py-1.5">R$ {(totalPlanned ?? 0).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</td>
                 <td className="px-2 py-1.5">
                   {totalPlanned > 0 ? `${((totalExecuted / totalPlanned) * 100).toFixed(1)}%` : '0%'}
                 </td>
-                <td className="px-2 py-1.5">R$ {totalExecuted.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</td>
+                <td className="px-2 py-1.5">R$ {(totalExecuted ?? 0).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</td>
                 <td />
               </tr>
             </tbody>

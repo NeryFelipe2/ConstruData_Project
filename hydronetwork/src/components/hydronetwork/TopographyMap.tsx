@@ -197,7 +197,7 @@ export const TopographyMap = ({ pontos, trechos, onTrechosChange, onClearAll, on
       const newId = `P${String(pontos.length + 1).padStart(3, "0")}`;
       const newPoint: PontoTopografico = { id: newId, x: lng, y: lat, cota: 0 };
       onPontosChange([...pontos, newPoint]);
-      toast.success(`Ponto ${newId} adicionado (${lat.toFixed(6)}, ${lng.toFixed(6)})`);
+      toast.success(`Ponto ${newId} adicionado (${(lat ?? 0).toFixed(6)}, ${(lng ?? 0).toFixed(6)})`);
     };
 
     map.on("click", handleMapClick);
@@ -228,11 +228,11 @@ export const TopographyMap = ({ pontos, trechos, onTrechosChange, onClearAll, on
           const deltaYMeters = deltaLat * 111320;
           const newPontos = pontos.map(p => ({ ...p, x: p.x + deltaXMeters, y: p.y + deltaYMeters }));
           onPontosChange(newPontos);
-          toast.success(`${pontos.length} pontos movidos: dX=${deltaXMeters.toFixed(1)}m, dY=${deltaYMeters.toFixed(1)}m`);
+          toast.success(`${pontos.length} pontos movidos: dX=${(deltaXMeters ?? 0).toFixed(1)}m, dY=${(deltaYMeters ?? 0).toFixed(1)}m`);
         } else {
           const newPontos = pontos.map(p => ({ ...p, x: p.x + deltaLng, y: p.y + deltaLat }));
           onPontosChange(newPontos);
-          toast.success(`${pontos.length} pontos movidos: dLat=${deltaLat.toFixed(6)}, dLng=${deltaLng.toFixed(6)}`);
+          toast.success(`${pontos.length} pontos movidos: dLat=${(deltaLat ?? 0).toFixed(6)}, dLng=${(deltaLng ?? 0).toFixed(6)}`);
         }
 
         setBulkMoveMode(false);
@@ -383,9 +383,9 @@ export const TopographyMap = ({ pontos, trechos, onTrechosChange, onClearAll, on
           <strong style="font-size:14px;">${p.id}</strong>
           <hr style="margin:4px 0;border-color:#e2e8f0;">
           <div style="font-size:12px;line-height:1.6;">
-            <b>X:</b> ${p.x.toFixed(3)}<br>
-            <b>Y:</b> ${p.y.toFixed(3)}<br>
-            <b>Cota:</b> ${p.cota.toFixed(3)}m
+            <b>X:</b> ${(p.x ?? 0).toFixed(3)}<br>
+            <b>Y:</b> ${(p.y ?? 0).toFixed(3)}<br>
+            <b>Cota:</b> ${(p.cota ?? 0).toFixed(3)}m
           </div>
         </div>
       `);
@@ -414,14 +414,14 @@ export const TopographyMap = ({ pontos, trechos, onTrechosChange, onClearAll, on
 
       const displayName = t.nomeTrecho || `${t.idInicio} → ${t.idFim}`;
       const redeLabel = t.tipoRedeManual ? ` [${t.tipoRedeManual}]` : "";
-      polyline.bindTooltip(`${displayName}${redeLabel} (${t.comprimento.toFixed(1)}m)`, { sticky: true });
+      polyline.bindTooltip(`${displayName}${redeLabel} (${(t.comprimento ?? 0).toFixed(1)}m)`, { sticky: true });
       polyline.bindPopup(`
         <div style="font-family:sans-serif;min-width:200px;">
           <strong>${displayName}</strong>
           ${t.nomeTrecho ? `<br><span style="font-size:11px;color:#666;">${t.idInicio} → ${t.idFim}</span>` : ""}
           <hr style="margin:4px 0;">
           <div style="font-size:12px;line-height:1.6;">
-            <b>Comprimento:</b> ${t.comprimento.toFixed(2)}m<br>
+            <b>Comprimento:</b> ${(t.comprimento ?? 0).toFixed(2)}m<br>
             <b>Declividade:</b> ${(t.declividade * 100).toFixed(2)}%<br>
             <b>Tipo:</b> ${isGravity ? "Gravidade" : "Elevatória"}<br>
             <b>Rede:</b> ${t.tipoRedeManual || "Nao definida"}<br>
@@ -489,9 +489,9 @@ export const TopographyMap = ({ pontos, trechos, onTrechosChange, onClearAll, on
             <strong style="font-size:14px;">${p.id}</strong>
             <hr style="margin:4px 0;border-color:#e2e8f0;">
             <div style="font-size:12px;line-height:1.6;">
-              <b>X:</b> ${p.x.toFixed(3)}<br>
-              <b>Y:</b> ${p.y.toFixed(3)}<br>
-              <b>Cota:</b> ${p.cota.toFixed(3)}m
+              <b>X:</b> ${(p.x ?? 0).toFixed(3)}<br>
+              <b>Y:</b> ${(p.y ?? 0).toFixed(3)}<br>
+              <b>Cota:</b> ${(p.cota ?? 0).toFixed(3)}m
             </div>
           </div>
         `);
@@ -564,7 +564,7 @@ export const TopographyMap = ({ pontos, trechos, onTrechosChange, onClearAll, on
         });
         if (latLngs.length < 2) continue;
         const line = L.polyline(latLngs, { color, weight: 1.2, opacity: 0.6 });
-        line.bindTooltip(`${contour.elevation.toFixed(1)}m`, { sticky: true });
+        line.bindTooltip(`${(contour.elevation ?? 0).toFixed(1)}m`, { sticky: true });
         line.addTo(map);
         contourLayersRef.current.push(line);
       }
@@ -962,7 +962,7 @@ export const TopographyMap = ({ pontos, trechos, onTrechosChange, onClearAll, on
                   <div>
                     <Label className="text-xs">Trecho</Label>
                     <p className="text-sm font-mono font-semibold">{t.idInicio} &rarr; {t.idFim}</p>
-                    <p className="text-xs text-muted-foreground">{t.comprimento.toFixed(1)}m</p>
+                    <p className="text-xs text-muted-foreground">{(t.comprimento ?? 0).toFixed(1)}m</p>
                   </div>
                   <div>
                     <Label className="text-xs">Nome</Label>
@@ -1027,9 +1027,9 @@ export const TopographyMap = ({ pontos, trechos, onTrechosChange, onClearAll, on
             <div className="flex items-center gap-3 p-2 bg-muted/50 text-sm">
               <MapPin className="h-4 w-4 text-muted-foreground" />
               <span className="font-medium">{pt.id}</span>
-              <span className="text-muted-foreground">X: {pt.x.toFixed(3)}</span>
-              <span className="text-muted-foreground">Y: {pt.y.toFixed(3)}</span>
-              <span className="text-muted-foreground">Cota: {pt.cota.toFixed(3)}m</span>
+              <span className="text-muted-foreground">X: {(pt.x ?? 0).toFixed(3)}</span>
+              <span className="text-muted-foreground">Y: {(pt.y ?? 0).toFixed(3)}</span>
+              <span className="text-muted-foreground">Cota: {(pt.cota ?? 0).toFixed(3)}m</span>
               <Button size="sm" variant="ghost" className="h-6 text-xs ml-auto" onClick={() => setSelectedPoint(null)}>
                 <X className="h-3 w-3" />
               </Button>
@@ -1046,7 +1046,7 @@ export const TopographyMap = ({ pontos, trechos, onTrechosChange, onClearAll, on
                 <div key={i} className="flex items-center justify-between text-xs bg-muted/30 rounded px-2 py-1">
                   <span>
                     {t.nomeTrecho ? <strong>{t.nomeTrecho}: </strong> : null}
-                    {t.idInicio} → {t.idFim} ({t.comprimento.toFixed(1)}m)
+                    {t.idInicio} → {t.idFim} ({(t.comprimento ?? 0).toFixed(1)}m)
                     {t.tipoRedeManual && <span className="ml-1 text-muted-foreground">[{t.tipoRedeManual}]</span>}
                     {t.frenteServico && <span className="ml-1 text-muted-foreground">({t.frenteServico})</span>}
                   </span>

@@ -348,7 +348,7 @@ export const RDOPlanningModule = ({ pontos, trechos, rdos, scheduleResult }: RDO
 
   const handleExportCSV = () => {
     const header = "Trecho;Planejado (m);Executado (m);Progresso (%);Status\n";
-    const rows = segmentAnalysis.map(s => `${s.id};${s.planned.toFixed(2)};${s.executed.toFixed(2)};${s.pct.toFixed(1)};${s.status}`).join("\n");
+    const rows = segmentAnalysis.map(s => `${s.id};${(s.planned ?? 0).toFixed(2)};${(s.executed ?? 0).toFixed(2)};${(s.pct ?? 0).toFixed(1)};${s.status}`).join("\n");
     const blob = new Blob([header + rows], { type: "text/csv" });
     const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "rdo-planejamento.csv"; a.click();
     toast.success("CSV exportado!");

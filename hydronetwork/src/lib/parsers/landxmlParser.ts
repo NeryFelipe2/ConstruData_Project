@@ -79,7 +79,7 @@ export function parseLandXMLData(xmlText: string, log: LogFn): RawTrecho[] {
     trechos.push({
       pvInicio: refStart || `PV-${trechos.length + 1}`,
       pvFim: refEnd || `PV-${trechos.length + 2}`,
-      comprimento_m: +(length.toFixed(2)),
+      comprimento_m: +((length ?? 0).toFixed(2)),
       dn_mm: dn,
       material: 'PVC',
       cotaTerrenoInicio: ctM,
@@ -106,7 +106,7 @@ export function parseLandXMLData(xmlText: string, log: LogFn): RawTrecho[] {
         trechos.push({
           pvInicio: `${name}-INI`,
           pvFim: `${name}-FIM`,
-          comprimento_m: +(length.toFixed(2)),
+          comprimento_m: +((length ?? 0).toFixed(2)),
           dn_mm: 200,
           nomeRua: name,
         });

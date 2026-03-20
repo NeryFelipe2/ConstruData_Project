@@ -105,7 +105,7 @@ const Dashboard360 = () => {
               <div>
                 <p className="text-sm text-muted-foreground">Valor Total</p>
                 <h3 className="text-3xl font-bold font-mono text-foreground mt-2">
-                  R$ {totalRevenue.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
+                  R$ {(totalRevenue ?? 0).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
                 </h3>
               </div>
               <div className="h-12 w-12 bg-accent/10 flex items-center justify-center">

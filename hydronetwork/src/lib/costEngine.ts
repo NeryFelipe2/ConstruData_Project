@@ -52,13 +52,13 @@ export function calcCustoTrecho(t: Trecho, precos: SINAPIPrecos = DEFAULT_SINAPI
   const custoComBDI = custoTotal * bdiMult;
 
   return {
-    custoTubo: +custoTubo.toFixed(2),
-    custoEscav: +custoEscav.toFixed(2),
-    custoReat: +custoReat.toFixed(2),
-    custoPV: +custoPV.toFixed(2),
-    custoPavim: +custoPavim.toFixed(2),
-    custoTotal: +custoTotal.toFixed(2),
-    custoComBDI: +custoComBDI.toFixed(2),
+    custoTubo: +(custoTubo ?? 0).toFixed(2),
+    custoEscav: +(custoEscav ?? 0).toFixed(2),
+    custoReat: +(custoReat ?? 0).toFixed(2),
+    custoPV: +(custoPV ?? 0).toFixed(2),
+    custoPavim: +(custoPavim ?? 0).toFixed(2),
+    custoTotal: +(custoTotal ?? 0).toFixed(2),
+    custoComBDI: +(custoComBDI ?? 0).toFixed(2),
   };
 }
 

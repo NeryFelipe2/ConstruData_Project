@@ -86,8 +86,8 @@ export const SwmmModule = ({ pontos, trechos }: SwmmModuleProps) => {
         const v = vFull * (yD > 0 ? Math.pow(yD, 0.3) : 0);
         return { id: `G${i + 1}`, de: t.idInicio, para: t.idFim, comp: Math.round(t.comprimento * 10) / 10,
           dn: t.diametroMm, slope: parseFloat((S * 100).toFixed(2)),
-          qMax: parseFloat((qAccum * 1000).toFixed(1)), vMax: parseFloat(v.toFixed(3)),
-          yD: parseFloat(yD.toFixed(3)), status: yD > 0.85 || v > 5.0 || v < 0.75 ? "WARN" : "OK" };
+          qMax: parseFloat((qAccum * 1000).toFixed(1)), vMax: parseFloat((v ?? 0).toFixed(3)),
+          yD: parseFloat((yD ?? 0).toFixed(3)), status: yD > 0.85 || v > 5.0 || v < 0.75 ? "WARN" : "OK" };
       });
     }
     return subBacias.map((b, i) => {
@@ -111,7 +111,7 @@ export const SwmmModule = ({ pontos, trechos }: SwmmModuleProps) => {
     for (let t = 0; t <= duration; t += 5) {
       const ratio = t / duration; const qPeak = summary?.vazaoMax || 0;
       const q = qPeak * Math.sin(ratio * Math.PI) * (ratio < 0.4 ? ratio / 0.4 : 1);
-      data.push({ time: t, vazao: parseFloat(q.toFixed(1)), chuva: parseFloat((intensity * (1 - ratio) * 0.8).toFixed(1)) });
+      data.push({ time: t, vazao: parseFloat((q ?? 0).toFixed(1)), chuva: parseFloat((intensity * (1 - ratio) * 0.8).toFixed(1)) });
     }
     return data;
   }, [simulated, duration, summary, intensity]);
@@ -157,7 +157,7 @@ export const SwmmModule = ({ pontos, trechos }: SwmmModuleProps) => {
             </div>
             <div className="bg-muted/50 p-3 text-center">
               <p className="text-xs text-muted-foreground">Intensidade (IDF)</p>
-              <p className="text-lg font-bold text-green-600">{intensity.toFixed(1)} mm/h</p>
+              <p className="text-lg font-bold text-green-600">{(intensity ?? 0).toFixed(1)} mm/h</p>
             </div>
           </CardContent>
         </Card>
@@ -286,8 +286,8 @@ export const SwmmModule = ({ pontos, trechos }: SwmmModuleProps) => {
                   {[
                     { value: summary.galerias, label: "Galerias", color: "text-blue-600" },
                     { value: `${(summary.extensao ?? 0).toFixed(1)} m`, label: "Extensão Total", color: "text-green-600" },
-                    { value: `${summary.areaTotal.toFixed(2)} ha`, label: "Área Total", color: "text-cyan-600" },
-                    { value: `${summary.vazaoMax.toFixed(1)} L/s`, label: "Vazão Máxima", color: "text-orange-600" },
+                    { value: `${(summary.areaTotal ?? 0).toFixed(2)} ha`, label: "Área Total", color: "text-cyan-600" },
+                    { value: `${(summary.vazaoMax ?? 0).toFixed(1)} L/s`, label: "Vazão Máxima", color: "text-orange-600" },
                     { value: summary.alertas, label: "Alertas", color: "text-yellow-600" },
                   ].map((s, i) => (
                     <div key={i} className="bg-muted/50 border p-3 text-center">
@@ -313,9 +313,9 @@ export const SwmmModule = ({ pontos, trechos }: SwmmModuleProps) => {
                         <TableRow key={r.id}>
                           <TableCell className="font-medium">{r.id}</TableCell>
                           <TableCell>{r.de}</TableCell><TableCell>{r.para}</TableCell>
-                          <TableCell>{r.comp.toFixed(1)}</TableCell><TableCell>{r.dn}</TableCell>
-                          <TableCell>{r.slope.toFixed(2)}</TableCell><TableCell>{r.qMax.toFixed(1)}</TableCell>
-                          <TableCell>{r.vMax.toFixed(3)}</TableCell><TableCell>{r.yD.toFixed(3)}</TableCell>
+                          <TableCell>{(r.comp ?? 0).toFixed(1)}</TableCell><TableCell>{r.dn}</TableCell>
+                          <TableCell>{(r.slope ?? 0).toFixed(2)}</TableCell><TableCell>{(r.qMax ?? 0).toFixed(1)}</TableCell>
+                          <TableCell>{(r.vMax ?? 0).toFixed(3)}</TableCell><TableCell>{(r.yD ?? 0).toFixed(3)}</TableCell>
                           <TableCell><Badge className={r.status === "OK" ? "bg-green-500" : "bg-yellow-500"}>{r.status}</Badge></TableCell>
                         </TableRow>
                       ))}

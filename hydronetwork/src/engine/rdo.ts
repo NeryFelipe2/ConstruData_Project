@@ -352,10 +352,10 @@ export function exportRDOTrechoCSV(entries: RDOTrechoDaily[]): string {
   ];
   const rows = entries.map(e => [
     e.data, e.trecho_id, e.trecho_nome,
-    e.comprimento_planejado.toFixed(2), e.comprimento_executado.toFixed(2),
-    e.medicao_planejada.toFixed(2), e.medicao_realizada.toFixed(2),
-    e.custo_planejado.toFixed(2), e.custo_real.toFixed(2),
-    e.desvio_comp.toFixed(2), e.desvio_medicao.toFixed(2), e.desvio_custo.toFixed(2),
+    (e.comprimento_planejado ?? 0).toFixed(2), (e.comprimento_executado ?? 0).toFixed(2),
+    (e.medicao_planejada ?? 0).toFixed(2), (e.medicao_realizada ?? 0).toFixed(2),
+    (e.custo_planejado ?? 0).toFixed(2), (e.custo_real ?? 0).toFixed(2),
+    (e.desvio_comp ?? 0).toFixed(2), (e.desvio_medicao ?? 0).toFixed(2), (e.desvio_custo ?? 0).toFixed(2),
     e.observacao || "",
   ].join(";"));
   return [headers.join(";"), ...rows].join("\n");

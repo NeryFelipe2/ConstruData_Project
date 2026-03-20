@@ -337,7 +337,7 @@ function runHWSimulation(junctions: Junction[], reservoirs: Reservoir[], tanks: 
     }
     const pressure = refHead - j.elevation - cumulativeHf;
     const status = pressure < 10 ? "ERROR" : pressure > 50 ? "ERROR" : "OK";
-    nodeResults.push({ id: j.id, type: "junction", elevation: j.elevation, demand: j.demand, pressure: +pressure.toFixed(2), head: +(refHead - cumulativeHf).toFixed(2), status });
+    nodeResults.push({ id: j.id, type: "junction", elevation: j.elevation, demand: j.demand, pressure: +(pressure ?? 0).toFixed(2), head: +(refHead - cumulativeHf).toFixed(2), status });
   });
 
   // Links
@@ -349,7 +349,7 @@ function runHWSimulation(junctions: Junction[], reservoirs: Reservoir[], tanks: 
     const v = A > 0 ? Math.abs(q / A) : 0;
     const hf = (10.643 * Math.pow(Math.abs(q), 1.852) * p.length) / (Math.pow(p.roughness, 1.852) * Math.pow(D, 4.87));
     const status = v < 0.5 ? "WARN" : v > 3.5 ? "ERROR" : "OK";
-    linkResults.push({ id: p.id, type: "pipe", node1: p.node1, node2: p.node2, length: p.length, diameter: p.diameter, flow: +(fromJ?.demand || 1).toFixed(2), velocity: +v.toFixed(3), headloss: +hf.toFixed(4), status });
+    linkResults.push({ id: p.id, type: "pipe", node1: p.node1, node2: p.node2, length: p.length, diameter: p.diameter, flow: +(fromJ?.demand || 1).toFixed(2), velocity: +(v ?? 0).toFixed(3), headloss: +(hf ?? 0).toFixed(4), status });
   });
 
   // Pumps as links
@@ -531,7 +531,7 @@ export const EpanetProModule = ({ pontos: topoPontos = [], trechos: topoTrechos 
           const nodeType = model.getNodeType(i);
           const type = nodeType === 0 ? "junction" as const : nodeType === 1 ? "reservoir" as const : "tank" as const;
           const status = type === "junction" ? (pressure < 10 ? "ERROR" : pressure > 50 ? "ERROR" : "OK") : "OK";
-          nodeRes.push({ id, type, elevation: elev, demand: +demand.toFixed(2), pressure: +pressure.toFixed(2), head: +head.toFixed(2), status });
+          nodeRes.push({ id, type, elevation: elev, demand: +(demand ?? 0).toFixed(2), pressure: +(pressure ?? 0).toFixed(2), head: +(head ?? 0).toFixed(2), status });
         }
         for (let i = 1; i <= linkCount; i++) {
           const id = model.getLinkId(i);
@@ -656,7 +656,7 @@ export const EpanetProModule = ({ pontos: topoPontos = [], trechos: topoTrechos 
               { icon: <Minus className="h-5 w-5 inline-block text-green-600" />, value: pipes.length, label: "Tubos", color: "text-green-600" },
               { icon: <Zap className="h-5 w-5 inline-block text-purple-600" />, value: pumps.length, label: "Bombas", color: "text-purple-600" },
               { icon: <Wrench className="h-5 w-5 inline-block text-orange-600" />, value: valves.length, label: "Válvulas", color: "text-orange-600" },
-              { icon: <Ruler className="h-5 w-5 inline-block text-indigo-600" />, value: `${totalExtension.toFixed(0)}m`, label: "Extensão", color: "text-indigo-600" },
+              { icon: <Ruler className="h-5 w-5 inline-block text-indigo-600" />, value: `${(totalExtension ?? 0).toFixed(0)}m`, label: "Extensão", color: "text-indigo-600" },
             ].map((s, i) => (
               <div key={i} className="bg-white dark:bg-card border p-2 text-center">
                 <div className="text-lg">{s.icon}</div>
@@ -1009,9 +1009,9 @@ export const EpanetProModule = ({ pontos: topoPontos = [], trechos: topoTrechos 
               {/* Summary cards */}
               <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
                 {[
-                  { label: "Pressão Mín", value: `${results.summary.minPressure.toFixed(1)} mca`, color: results.summary.minPressure < 10 ? "text-red-600" : "text-green-600" },
-                  { label: "Pressão Máx", value: `${results.summary.maxPressure.toFixed(1)} mca`, color: "text-blue-600" },
-                  { label: "Vel. Máx", value: `${results.summary.maxVelocity.toFixed(2)} m/s`, color: results.summary.maxVelocity > 3.5 ? "text-red-600" : "text-green-600" },
+                  { label: "Pressão Mín", value: `${(results.summary.minPressure ?? 0).toFixed(1)} mca`, color: results.summary.minPressure < 10 ? "text-red-600" : "text-green-600" },
+                  { label: "Pressão Máx", value: `${(results.summary.maxPressure ?? 0).toFixed(1)} mca`, color: "text-blue-600" },
+                  { label: "Vel. Máx", value: `${(results.summary.maxVelocity ?? 0).toFixed(2)} m/s`, color: results.summary.maxVelocity > 3.5 ? "text-red-600" : "text-green-600" },
                   { label: "Nós com Erro", value: results.summary.nodeErrors, color: results.summary.nodeErrors > 0 ? "text-red-600" : "text-green-600" },
                   { label: "Tubos com Erro", value: results.summary.linkErrors, color: results.summary.linkErrors > 0 ? "text-yellow-600" : "text-green-600" },
                 ].map((s, i) => (

@@ -136,10 +136,10 @@ const SanitationEngine = () => {
   }, [tipoSolo, tipoEscavacao, tipoPavimento, tipoMaterial, profundidade]);
 
   const formatNumber = (n: number, decimals = 2) =>
-    n.toLocaleString("pt-BR", { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+    (n ?? 0).toLocaleString("pt-BR", { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
 
   const formatCurrency = (n: number) =>
-    n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    (n ?? 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 
   return (
     <SidebarProvider>

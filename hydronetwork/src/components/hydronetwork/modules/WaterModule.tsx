@@ -56,15 +56,15 @@ interface WaterModuleProps {
 
 // ── Map formatters ──
 const formatWaterTooltip = (segId: string, r: WaterSegmentResult) =>
-  `${segId} | DN${r.diametroMm} | V=${r.velocidadeMs.toFixed(2)} m/s | P=${r.pressaoJusante?.toFixed(1) ?? "-"} mca`;
+  `${segId} | DN${r.diametroMm} | V=${(r.velocidadeMs ?? 0).toFixed(2)} m/s | P=${r.pressaoJusante?.toFixed(1) ?? "-"} mca`;
 
 const formatWaterPopup = (segId: string, r: WaterSegmentResult) => `
   <div style="font-size:12px;line-height:1.6">
     <strong>${segId}</strong><br/>
     <b>DN:</b> ${r.diametroMm} mm<br/>
-    <b>V:</b> ${r.velocidadeMs.toFixed(3)} m/s<br/>
-    <b>hf:</b> ${r.perdaCargaM.toFixed(3)} m<br/>
-    <b>J:</b> ${r.perdaCargaUnitaria.toFixed(5)} m/m<br/>
+    <b>V:</b> ${(r.velocidadeMs ?? 0).toFixed(3)} m/s<br/>
+    <b>hf:</b> ${(r.perdaCargaM ?? 0).toFixed(3)} m<br/>
+    <b>J:</b> ${(r.perdaCargaUnitaria ?? 0).toFixed(5)} m/m<br/>
     <b>P jus:</b> ${r.pressaoJusante?.toFixed(1) ?? "-"} mca<br/>
     <b>Status:</b> ${r.atendeNorma ? "OK" : "FALHA"}<br/>
     ${r.observacoes.length > 0 ? `<b>Obs:</b> ${r.observacoes.join("; ")}` : ""}
@@ -550,8 +550,8 @@ export const WaterModule = ({ pontos, trechos, onPontosChange, onTrechosChange }
       let diagnostic = "Nenhum nó dentro do raster MDT.";
       if (extent && nodes.length > 0) {
         const sn = nodes[0];
-        diagnostic += ` Nó exemplo: X=${sn.x.toFixed(2)}, Y=${sn.y.toFixed(2)}.` +
-          ` Raster: X=[${extent.minX.toFixed(0)}..${extent.maxX.toFixed(0)}], Y=[${extent.minY.toFixed(0)}..${extent.maxY.toFixed(0)}].` +
+        diagnostic += ` Nó exemplo: X=${(sn.x ?? 0).toFixed(2)}, Y=${(sn.y ?? 0).toFixed(2)}.` +
+          ` Raster: X=[${(extent.minX ?? 0).toFixed(0)}..${(extent.maxX ?? 0).toFixed(0)}], Y=[${(extent.minY ?? 0).toFixed(0)}..${(extent.maxY ?? 0).toFixed(0)}].` +
           ` Verifique se o CRS dos nós é compatível com o raster.`;
       }
       toast.error(diagnostic);
@@ -641,7 +641,7 @@ export const WaterModule = ({ pontos, trechos, onPontosChange, onTrechosChange }
           from: t.idInicio,
           to: t.idFim,
           color: r ? (r.atendeNorma ? "#22c55e" : "#ef4444") : "#3b82f6",
-          label: r ? `${key} DN${r.diametroMm} V=${r.velocidadeMs.toFixed(2)}` : key,
+          label: r ? `${key} DN${r.diametroMm} V=${(r.velocidadeMs ?? 0).toFixed(2)}` : key,
         };
       });
   }, [waterResults, activeTrechos]);
@@ -1116,9 +1116,9 @@ export const WaterModule = ({ pontos, trechos, onPontosChange, onTrechosChange }
                         <TableRow key={r.id} className={!r.atendeNorma ? "bg-red-50 dark:bg-red-950/20" : ""}>
                           <TableCell className="font-mono text-xs">{r.id}</TableCell>
                           <TableCell className="font-semibold">{r.diametroMm}</TableCell>
-                          <TableCell>{r.velocidadeMs.toFixed(3)}</TableCell>
-                          <TableCell>{r.perdaCargaM.toFixed(3)}</TableCell>
-                          <TableCell>{r.perdaCargaUnitaria.toFixed(5)}</TableCell>
+                          <TableCell>{(r.velocidadeMs ?? 0).toFixed(3)}</TableCell>
+                          <TableCell>{(r.perdaCargaM ?? 0).toFixed(3)}</TableCell>
+                          <TableCell>{(r.perdaCargaUnitaria ?? 0).toFixed(5)}</TableCell>
                           <TableCell>{r.pressaoJusante?.toFixed(1) ?? "-"}</TableCell>
                           <TableCell>
                             {r.atendeNorma

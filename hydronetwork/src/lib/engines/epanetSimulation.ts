@@ -49,11 +49,11 @@ export function gerarINP(trechos: TrechoRede[], titulo: string = 'ConstruData Ne
   }
 
   let inp = `[TITLE]\n${titulo}\n\n[JUNCTIONS]\n;ID\tElev\tDemand\n`;
-  nodes.forEach(n => { inp += `${n.id}\t${n.elevation.toFixed(2)}\t${n.demand}\n`; });
+  nodes.forEach(n => { inp += `${n.id}\t${(n.elevation ?? 0).toFixed(2)}\t${n.demand}\n`; });
   inp += `\n[PIPES]\n;ID\tNode1\tNode2\tLength\tDiameter\tRoughness\n`;
-  links.forEach(l => { inp += `${l.id}\t${l.node1}\t${l.node2}\t${l.length.toFixed(2)}\t${l.diameter.toFixed(0)}\t${l.roughness}\n`; });
+  links.forEach(l => { inp += `${l.id}\t${l.node1}\t${l.node2}\t${(l.length ?? 0).toFixed(2)}\t${(l.diameter ?? 0).toFixed(0)}\t${l.roughness}\n`; });
   inp += `\n[COORDINATES]\n;Node\tX-Coord\tY-Coord\n`;
-  nodes.forEach(n => { if (n.x || n.y) inp += `${n.id}\t${n.x.toFixed(2)}\t${n.y.toFixed(2)}\n`; });
+  nodes.forEach(n => { if (n.x || n.y) inp += `${n.id}\t${(n.x ?? 0).toFixed(2)}\t${(n.y ?? 0).toFixed(2)}\n`; });
   inp += `\n[END]\n`;
 
   return inp;

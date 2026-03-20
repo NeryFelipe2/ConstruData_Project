@@ -113,16 +113,16 @@ const steps = primarySteps;
 
 // ── Map formatters ──
 const formatSewerTooltip = (segId: string, r: SewerSegmentResult) =>
-  `${segId} | DN${r.diametroMm} | V=${r.velocidadeMs.toFixed(2)} m/s | τ=${r.tensaoTrativa.toFixed(2)} Pa`;
+  `${segId} | DN${r.diametroMm} | V=${(r.velocidadeMs ?? 0).toFixed(2)} m/s | τ=${(r.tensaoTrativa ?? 0).toFixed(2)} Pa`;
 
 const formatSewerPopup = (segId: string, r: SewerSegmentResult) => `
   <div style="font-size:12px;line-height:1.6">
     <strong>${segId}</strong><br/>
     <b>DN:</b> ${r.diametroMm} mm<br/>
-    <b>V:</b> ${r.velocidadeMs.toFixed(3)} m/s<br/>
-    <b>V crit:</b> ${r.velocidadeCriticaMs.toFixed(3)} m/s<br/>
-    <b>y/D:</b> ${r.laminaDagua.toFixed(3)}<br/>
-    <b>τ:</b> ${r.tensaoTrativa.toFixed(2)} Pa<br/>
+    <b>V:</b> ${(r.velocidadeMs ?? 0).toFixed(3)} m/s<br/>
+    <b>V crit:</b> ${(r.velocidadeCriticaMs ?? 0).toFixed(3)} m/s<br/>
+    <b>y/D:</b> ${(r.laminaDagua ?? 0).toFixed(3)}<br/>
+    <b>τ:</b> ${(r.tensaoTrativa ?? 0).toFixed(2)} Pa<br/>
     <b>Decliv.:</b> ${(r.declividadeUsada * 100).toFixed(3)}%<br/>
     <b>Status:</b> ${r.atendeNorma ? "OK" : "FALHA"}<br/>
     ${r.observacoes.length > 0 ? `<b>Obs:</b> ${r.observacoes.join("; ")}` : ""}
@@ -622,7 +622,7 @@ export const SewerModule = ({ pontos, trechos, onPontosChange, onTrechosChange }
           from: t.idInicio,
           to: t.idFim,
           color: isPontaSeca ? "#f59e0b" : (r ? (r.atendeNorma ? "#22c55e" : "#ef4444") : "#ef4444"),
-          label: r ? `${key}${isPontaSeca ? " [PS]" : ""} DN${r.diametroMm} V=${r.velocidadeMs.toFixed(2)}` : key,
+          label: r ? `${key}${isPontaSeca ? " [PS]" : ""} DN${r.diametroMm} V=${(r.velocidadeMs ?? 0).toFixed(2)}` : key,
           dashArray: isPontaSeca ? "8 4" : undefined,
         };
       });
@@ -1267,11 +1267,11 @@ export const SewerModule = ({ pontos, trechos, onPontosChange, onTrechosChange }
                           <TableRow key={n.id}>
                             <TableCell className="font-mono text-xs">{n.id}</TableCell>
                             <TableCell className="text-xs">{n.tipo.toUpperCase()}</TableCell>
-                            <TableCell className="text-xs font-medium">{n.cotaTerreno.toFixed(2)}</TableCell>
-                            <TableCell className="text-xs">{n.cotaFundo.toFixed(2)}</TableCell>
-                            <TableCell className="text-xs">{n.profundidade.toFixed(2)}</TableCell>
-                            <TableCell className="text-xs">{n.x.toFixed(1)}</TableCell>
-                            <TableCell className="text-xs">{n.y.toFixed(1)}</TableCell>
+                            <TableCell className="text-xs font-medium">{(n.cotaTerreno ?? 0).toFixed(2)}</TableCell>
+                            <TableCell className="text-xs">{(n.cotaFundo ?? 0).toFixed(2)}</TableCell>
+                            <TableCell className="text-xs">{(n.profundidade ?? 0).toFixed(2)}</TableCell>
+                            <TableCell className="text-xs">{(n.x ?? 0).toFixed(1)}</TableCell>
+                            <TableCell className="text-xs">{(n.y ?? 0).toFixed(1)}</TableCell>
                           </TableRow>
                         ))}
                       </TableBody>
@@ -1495,8 +1495,8 @@ export const SewerModule = ({ pontos, trechos, onPontosChange, onTrechosChange }
             let diagnostic = "Nenhum nó dentro do raster MDT.";
             if (extent && allNodes.length > 0) {
               const sn = allNodes[0];
-              diagnostic += ` Nó exemplo: X=${sn.x.toFixed(2)}, Y=${sn.y.toFixed(2)}.` +
-                ` Raster: X=[${extent.minX.toFixed(0)}..${extent.maxX.toFixed(0)}], Y=[${extent.minY.toFixed(0)}..${extent.maxY.toFixed(0)}].` +
+              diagnostic += ` Nó exemplo: X=${(sn.x ?? 0).toFixed(2)}, Y=${(sn.y ?? 0).toFixed(2)}.` +
+                ` Raster: X=[${(extent.minX ?? 0).toFixed(0)}..${(extent.maxX ?? 0).toFixed(0)}], Y=[${(extent.minY ?? 0).toFixed(0)}..${(extent.maxY ?? 0).toFixed(0)}].` +
                 ` Verifique se o CRS dos nós é compatível com o raster (ex: ambos em UTM ou ambos em lat/lng).`;
             }
             setStepMessage(prev => ({ ...prev, s04: diagnostic }));
@@ -1831,10 +1831,10 @@ export const SewerModule = ({ pontos, trechos, onPontosChange, onTrechosChange }
                             <TableCell className="font-mono text-xs">{r.id}</TableCell>
                             <TableCell className="font-semibold">{r.diametroMm}</TableCell>
                             <TableCell>{r.diametroCalculadoMm}</TableCell>
-                            <TableCell>{r.velocidadeMs.toFixed(3)}</TableCell>
-                            <TableCell>{r.velocidadeCriticaMs.toFixed(3)}</TableCell>
-                            <TableCell>{r.laminaDagua.toFixed(3)}</TableCell>
-                            <TableCell>{r.tensaoTrativa.toFixed(2)}</TableCell>
+                            <TableCell>{(r.velocidadeMs ?? 0).toFixed(3)}</TableCell>
+                            <TableCell>{(r.velocidadeCriticaMs ?? 0).toFixed(3)}</TableCell>
+                            <TableCell>{(r.laminaDagua ?? 0).toFixed(3)}</TableCell>
+                            <TableCell>{(r.tensaoTrativa ?? 0).toFixed(2)}</TableCell>
                             <TableCell>{(r.declividadeUsada * 100).toFixed(3)}</TableCell>
                             <TableCell>
                               {r.atendeNorma
@@ -1976,10 +1976,10 @@ export const SewerModule = ({ pontos, trechos, onPontosChange, onTrechosChange }
                         <TableRow key={a.id} className="bg-red-50 dark:bg-red-950/20">
                           <TableCell className="font-mono text-xs">{a.id}</TableCell>
                           <TableCell className="text-xs">{a.edgeKey}</TableCell>
-                          <TableCell className="text-xs">{a.cotaTerreno.toFixed(2)}</TableCell>
-                          <TableCell className="text-xs">{a.cotaColetor.toFixed(2)}</TableCell>
-                          <TableCell className="text-xs font-semibold text-red-600">{a.recobrimento.toFixed(2)}</TableCell>
-                          <TableCell className="text-xs text-red-600">{a.deficit.toFixed(2)}</TableCell>
+                          <TableCell className="text-xs">{(a.cotaTerreno ?? 0).toFixed(2)}</TableCell>
+                          <TableCell className="text-xs">{(a.cotaColetor ?? 0).toFixed(2)}</TableCell>
+                          <TableCell className="text-xs font-semibold text-red-600">{(a.recobrimento ?? 0).toFixed(2)}</TableCell>
+                          <TableCell className="text-xs text-red-600">{(a.deficit ?? 0).toFixed(2)}</TableCell>
                         </TableRow>
                       ))}
                     </TableBody>
@@ -2042,7 +2042,7 @@ export const SewerModule = ({ pontos, trechos, onPontosChange, onTrechosChange }
             csv += `${r.diametro};${r.quantidade};${r.extensaoTotal};${r.extensaoMedia}\n`;
           }
           const totalExt = diameterSummary.reduce((s, r) => s + r.extensaoTotal, 0);
-          csv += `;TOTAL;${totalExt.toFixed(2)};\n`;
+          csv += `;TOTAL;${(totalExt ?? 0).toFixed(2)};\n`;
           const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
           const url = URL.createObjectURL(blob);
           const a = document.createElement("a"); a.href = url;
@@ -2086,8 +2086,8 @@ export const SewerModule = ({ pontos, trechos, onPontosChange, onTrechosChange }
                         <TableRow key={r.diametro}>
                           <TableCell className="font-semibold">{r.diametro}</TableCell>
                           <TableCell>{r.quantidade}</TableCell>
-                          <TableCell>{r.extensaoTotal.toFixed(2)}</TableCell>
-                          <TableCell>{r.extensaoMedia.toFixed(2)}</TableCell>
+                          <TableCell>{(r.extensaoTotal ?? 0).toFixed(2)}</TableCell>
+                          <TableCell>{(r.extensaoMedia ?? 0).toFixed(2)}</TableCell>
                         </TableRow>
                       ))}
                       <TableRow className="bg-muted/50 font-semibold">

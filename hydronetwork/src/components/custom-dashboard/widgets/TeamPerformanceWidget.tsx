@@ -83,7 +83,7 @@ export function TeamPerformanceWidget({
                     borderRadius: '8px'
                   }}
                   formatter={(value: number) => [
-                    `${value.toFixed(1)} horas`,
+                    `${(value ?? 0).toFixed(1)} horas`,
                     'Total'
                   ]}
                 />
@@ -115,7 +115,7 @@ export function TeamPerformanceWidget({
           <CardTitle className="text-sm font-medium">{title}</CardTitle>
           {showAverage && (
             <Badge variant="secondary">
-              Média: {teamAverage.toFixed(1)}h
+              Média: {(teamAverage ?? 0).toFixed(1)}h
             </Badge>
           )}
         </div>
@@ -166,13 +166,13 @@ export function TeamPerformanceWidget({
                         {employee.days_worked}
                       </TableCell>
                       <TableCell className="text-right font-medium">
-                        {employee.total_production.toFixed(1)}h
+                        {(employee.total_production ?? 0).toFixed(1)}h
                       </TableCell>
                       <TableCell className={cn(
                         "text-right font-medium",
                         getPerformanceColor(employee.average_production, teamAverage)
                       )}>
-                        {employee.average_production.toFixed(1)}h
+                        {(employee.average_production ?? 0).toFixed(1)}h
                       </TableCell>
                       <TableCell>
                         <Progress 

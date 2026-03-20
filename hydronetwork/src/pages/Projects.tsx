@@ -512,7 +512,7 @@ const Projects = () => {
                   <div className="flex items-center gap-2 text-sm text-muted-foreground mt-1">
                     <MapPin className="w-3 h-3" />
                     <span>
-                      Localização: {formData.latitude.toFixed(6)}, {formData.longitude.toFixed(6)}
+                      Localização: {(formData.latitude ?? 0).toFixed(6)}, {(formData.longitude ?? 0).toFixed(6)}
                     </span>
                   </div>
                 )}

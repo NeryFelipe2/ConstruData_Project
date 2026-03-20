@@ -385,7 +385,7 @@ export function trechosParaLPS(trechos: any[]): LPSTrecho[] {
       lpsTrecho.restricoes.push({
         id: `R-${id}-prof`,
         tipo: 'tecnica',
-        descricao: `Profundidade ${lpsTrecho.profundidade.toFixed(1)}m > 3m — escoramento especial`,
+        descricao: `Profundidade ${(lpsTrecho.profundidade ?? 0).toFixed(1)}m > 3m — escoramento especial`,
         responsavel: 'Engenheiro',
         prazo: '',
         status: 'pendente',

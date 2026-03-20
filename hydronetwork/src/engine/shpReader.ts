@@ -89,7 +89,7 @@ export function shpFeaturesToInternal(features: ShpFeature[]): {
   const tolerance = 6;
 
   function getOrCreateNode(x: number, y: number, z: number): string {
-    const key = `${x.toFixed(tolerance)},${y.toFixed(tolerance)}`;
+    const key = `${(x ?? 0).toFixed(tolerance)},${(y ?? 0).toFixed(tolerance)}`;
     if (nodeIndex.has(key)) return nodeIndex.get(key)!;
     const id = `SHP_N${++nodeCounter}`;
     nodeIndex.set(key, id);
@@ -126,7 +126,7 @@ export function shpFeaturesToInternal(features: ShpFeature[]): {
       case "Point": {
         const [x, y, z] = geom.coordinates;
         const id = props.id || props.ID || props.PONTO || `SHP_N${++nodeCounter}`;
-        nodeIndex.set(`${x.toFixed(tolerance)},${y.toFixed(tolerance)}`, id);
+        nodeIndex.set(`${(x ?? 0).toFixed(tolerance)},${(y ?? 0).toFixed(tolerance)}`, id);
         nodes.push({
           id, x, y, z: z || props.cota || props.COTA || props.Z || props.ELEVACAO || 0,
           tipo: "generic",
@@ -138,7 +138,7 @@ export function shpFeaturesToInternal(features: ShpFeature[]): {
         for (const coord of geom.coordinates) {
           const [x, y, z] = coord;
           const id = `SHP_N${++nodeCounter}`;
-          nodeIndex.set(`${x.toFixed(tolerance)},${y.toFixed(tolerance)}`, id);
+          nodeIndex.set(`${(x ?? 0).toFixed(tolerance)},${(y ?? 0).toFixed(tolerance)}`, id);
           nodes.push({
             id, x, y, z: z || props.cota || props.COTA || 0,
             tipo: "generic",

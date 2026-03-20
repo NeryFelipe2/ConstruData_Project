@@ -143,10 +143,10 @@ export function dimensionWaterSegment(
     const localObs: string[] = [];
     let atende = true;
 
-    if (vel < p.velMin) { atende = false; localObs.push(`V (${vel.toFixed(2)} m/s) < mín (${p.velMin})`); }
-    if (vel > p.velMax) { atende = false; localObs.push(`V (${vel.toFixed(2)} m/s) > máx (${p.velMax})`); }
-    if (pressaoJusante < p.pressaoMin) { atende = false; localObs.push(`Pressão (${pressaoJusante.toFixed(1)} mca) < mín (${p.pressaoMin})`); }
-    if (pressaoJusante > p.pressaoMax) { localObs.push(`Pressão (${pressaoJusante.toFixed(1)} mca) > máx (${p.pressaoMax})`); }
+    if (vel < p.velMin) { atende = false; localObs.push(`V (${(vel ?? 0).toFixed(2)} m/s) < mín (${p.velMin})`); }
+    if (vel > p.velMax) { atende = false; localObs.push(`V (${(vel ?? 0).toFixed(2)} m/s) > máx (${p.velMax})`); }
+    if (pressaoJusante < p.pressaoMin) { atende = false; localObs.push(`Pressão (${(pressaoJusante ?? 0).toFixed(1)} mca) < mín (${p.pressaoMin})`); }
+    if (pressaoJusante > p.pressaoMax) { localObs.push(`Pressão (${(pressaoJusante ?? 0).toFixed(1)} mca) > máx (${p.pressaoMax})`); }
 
     const result: WaterSegmentResult = {
       id: input.id,

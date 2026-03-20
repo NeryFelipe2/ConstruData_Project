@@ -269,7 +269,7 @@ export default function ControleCampo() {
         {/* Progress bar */}
         <div className="space-y-1">
           <div className="flex justify-between text-xs font-mono text-muted-foreground">
-            <span>{stats.metrosConcluidos.toFixed(0)}m concluídos de {stats.totalMetros.toFixed(0)}m totais</span>
+            <span>{(stats.metrosConcluidos ?? 0).toFixed(0)}m concluídos de {(stats.totalMetros ?? 0).toFixed(0)}m totais</span>
             <span>{stats.totalMetros > 0 ? ((stats.metrosConcluidos / stats.totalMetros) * 100).toFixed(1) : 0}%</span>
           </div>
           <div className="h-2 bg-muted rounded-full overflow-hidden">

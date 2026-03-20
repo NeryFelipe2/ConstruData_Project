@@ -113,11 +113,11 @@ POINT
 8
 PONTOS
 10
-${p.x.toFixed(4)}
+${(p.x ?? 0).toFixed(4)}
 20
-${p.y.toFixed(4)}
+${(p.y ?? 0).toFixed(4)}
 30
-${p.cota.toFixed(4)}
+${(p.cota ?? 0).toFixed(4)}
 0
 TEXT
 8
@@ -127,7 +127,7 @@ ${(p.x + 1).toFixed(4)}
 20
 ${(p.y + 1).toFixed(4)}
 30
-${p.cota.toFixed(4)}
+${(p.cota ?? 0).toFixed(4)}
 40
 1.5
 1
@@ -150,31 +150,31 @@ LINE
 8
 ${layer}
 10
-${t.xInicio.toFixed(4)}
+${(t.xInicio ?? 0).toFixed(4)}
 20
-${t.yInicio.toFixed(4)}
+${(t.yInicio ?? 0).toFixed(4)}
 30
-${t.cotaInicio.toFixed(4)}
+${(t.cotaInicio ?? 0).toFixed(4)}
 11
-${t.xFim.toFixed(4)}
+${(t.xFim ?? 0).toFixed(4)}
 21
-${t.yFim.toFixed(4)}
+${(t.yFim ?? 0).toFixed(4)}
 31
-${t.cotaFim.toFixed(4)}
+${(t.cotaFim ?? 0).toFixed(4)}
 0
 TEXT
 8
 ANOTACOES
 10
-${midX.toFixed(4)}
+${(midX ?? 0).toFixed(4)}
 20
 ${(midY + 2).toFixed(4)}
 30
-${midZ.toFixed(4)}
+${(midZ ?? 0).toFixed(4)}
 40
 1.2
 1
-${seg.percent.toFixed(0)}% (${seg.executed.toFixed(1)}/${seg.planned.toFixed(1)}m)
+${(seg.percent ?? 0).toFixed(0)}% (${(seg.executed ?? 0).toFixed(1)}/${(seg.planned ?? 0).toFixed(1)}m)
 `;
 }
 

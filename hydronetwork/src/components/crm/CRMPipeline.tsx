@@ -424,7 +424,7 @@ export const CRMPipeline = () => {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-2xl font-bold text-green-700 dark:text-green-300">
-                  R$ {totalOpenValue.toLocaleString("pt-BR", { minimumFractionDigits: 0, maximumFractionDigits: 0 })}
+                  R$ {(totalOpenValue ?? 0).toLocaleString("pt-BR", { minimumFractionDigits: 0, maximumFractionDigits: 0 })}
                 </p>
                 <p className="text-xs text-green-600 dark:text-green-400">Valor Total em Aberto</p>
               </div>
@@ -437,7 +437,7 @@ export const CRMPipeline = () => {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-2xl font-bold text-amber-700 dark:text-amber-300">
-                  R$ {totalWeightedValue.toLocaleString("pt-BR", { minimumFractionDigits: 0, maximumFractionDigits: 0 })}
+                  R$ {(totalWeightedValue ?? 0).toLocaleString("pt-BR", { minimumFractionDigits: 0, maximumFractionDigits: 0 })}
                 </p>
                 <p className="text-xs text-amber-600 dark:text-amber-400">Valor Ponderado</p>
               </div>
@@ -504,7 +504,7 @@ export const CRMPipeline = () => {
                       </div>
                     </div>
                     <p className="text-xs text-muted-foreground">
-                      R$ {totalValue.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}
+                      R$ {(totalValue ?? 0).toLocaleString("pt-BR", { minimumFractionDigits: 2 })}
                     </p>
                   </CardHeader>
                   <CardContent className="space-y-2 min-h-[300px]">

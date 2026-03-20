@@ -64,11 +64,11 @@ import {
 // ── Helpers ──
 
 function fmtC(n: number): string {
-  return n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+  return (n ?? 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 }
 
 function fmt(n: number, d = 2): string {
-  return n.toLocaleString("pt-BR", { minimumFractionDigits: d, maximumFractionDigits: d });
+  return (n ?? 0).toLocaleString("pt-BR", { minimumFractionDigits: d, maximumFractionDigits: d });
 }
 
 // ── Props ──

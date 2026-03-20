@@ -159,7 +159,7 @@ function YDKeyCurve({ selectedResult }: { selectedResult: { result: HydraulicRes
           domain={[0, 1.1]}
         />
         <RTooltip
-          formatter={(value: number, name: string) => [value.toFixed(3), name]}
+          formatter={(value: number, name: string) => [(value ?? 0).toFixed(3), name]}
           labelFormatter={(v) => `Y/D = ${v}%`}
           contentStyle={{ fontSize: 11, background: 'hsl(var(--card))', border: '1px solid hsl(var(--border))' }}
         />

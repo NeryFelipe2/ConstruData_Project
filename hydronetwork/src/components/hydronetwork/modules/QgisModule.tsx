@@ -45,7 +45,7 @@ const generateGeoJSON = (pontos: PontoTopografico[], trechos: Trecho[], layers: 
       if (pE) {
         // Estimate depth from typical pipe cover (1.0m) + pipe diameter
         const coverDepth = 1.0 + (t.diametroMm / 1000);
-        nodeDepthMap.set(t.idFim, +coverDepth.toFixed(2));
+        nodeDepthMap.set(t.idFim, +(coverDepth ?? 0).toFixed(2));
       }
     });
   }
@@ -75,7 +75,7 @@ const generateGeoJSON = (pontos: PontoTopografico[], trechos: Trecho[], layers: 
         id: `T${String(i + 1).padStart(2, "0")}`,
         de: t.idInicio,
         para: t.idFim,
-        comprimento_m: +t.comprimento.toFixed(2),
+        comprimento_m: +(t.comprimento ?? 0).toFixed(2),
         dn_mm: t.diametroMm,
         declividade: +(t.declividade * 100).toFixed(3),
         material: t.material,
@@ -91,9 +91,9 @@ const generateGeoJSON = (pontos: PontoTopografico[], trechos: Trecho[], layers: 
         const vel = slope > 0 && rh > 0 ? (1 / n) * Math.pow(rh, 2 / 3) * Math.pow(slope, 0.5) : 0;
         const vazao = vel * area * 1000; // L/s
         const yd = 0.5; // assume half-full as default
-        props.vazao_ls = +vazao.toFixed(2);
-        props.velocidade_ms = +vel.toFixed(2);
-        props.lamina_yD = +yd.toFixed(3);
+        props.vazao_ls = +(vazao ?? 0).toFixed(2);
+        props.velocidade_ms = +(vel ?? 0).toFixed(2);
+        props.lamina_yD = +(yd ?? 0).toFixed(3);
       }
       if (attrs.quantities) {
         // Derive quantities from real dimensions
@@ -198,7 +198,7 @@ export const QgisModule = ({ pontos = [], trechos = [] }: QgisModuleProps) => {
   const handleExportCSVNodes = () => {
     if (localPontos.length === 0) { toast.error("Sem dados."); return; }
     const header = "id;x;y;cota";
-    const rows = localPontos.map(p => `${p.id};${p.x.toFixed(4)};${p.y.toFixed(4)};${p.cota.toFixed(4)}`);
+    const rows = localPontos.map(p => `${p.id};${(p.x ?? 0).toFixed(4)};${(p.y ?? 0).toFixed(4)};${(p.cota ?? 0).toFixed(4)}`);
     downloadFile([header, ...rows].join("\n"), "nos_rede.csv", "text/csv");
     toast.success("CSV de nós exportado!");
   };
@@ -206,7 +206,7 @@ export const QgisModule = ({ pontos = [], trechos = [] }: QgisModuleProps) => {
   const handleExportCSVTrechos = () => {
     if (localTrechos.length === 0) { toast.error("Sem dados."); return; }
     const header = "de;para;comprimento_m;dn_mm;declividade_pct;material;tipo";
-    const rows = localTrechos.map(t => `${t.idInicio};${t.idFim};${t.comprimento.toFixed(2)};${t.diametroMm};${(t.declividade * 100).toFixed(3)};${t.material};${t.tipoRede}`);
+    const rows = localTrechos.map(t => `${t.idInicio};${t.idFim};${(t.comprimento ?? 0).toFixed(2)};${t.diametroMm};${(t.declividade * 100).toFixed(3)};${t.material};${t.tipoRede}`);
     downloadFile([header, ...rows].join("\n"), "trechos_rede.csv", "text/csv");
     toast.success("CSV de trechos exportado!");
   };
@@ -262,7 +262,7 @@ export const QgisModule = ({ pontos = [], trechos = [] }: QgisModuleProps) => {
             </div>
             <div className="border-2 border-orange-200 bg-white dark:bg-card p-4 text-center">
               <Ruler className="h-8 w-8 mx-auto mb-1 text-orange-500" />
-              <div className="text-2xl font-bold text-orange-600">{totalExtension.toFixed(1)}</div>
+              <div className="text-2xl font-bold text-orange-600">{(totalExtension ?? 0).toFixed(1)}</div>
               <div className="text-xs text-muted-foreground font-medium">EXTENSÃO TOTAL (m)</div>
             </div>
             <div className="border-2 border-purple-200 bg-white dark:bg-card p-4 text-center">
@@ -409,7 +409,7 @@ export const QgisModule = ({ pontos = [], trechos = [] }: QgisModuleProps) => {
                         <TableCell className="font-mono text-xs">T{String(i + 1).padStart(2, "0")}</TableCell>
                         <TableCell>{t.idInicio}</TableCell>
                         <TableCell>{t.idFim}</TableCell>
-                        <TableCell>{t.comprimento.toFixed(2)}</TableCell>
+                        <TableCell>{(t.comprimento ?? 0).toFixed(2)}</TableCell>
                         <TableCell>{t.diametroMm}</TableCell>
                         <TableCell>{(t.declividade * 100).toFixed(3)}</TableCell>
                         <TableCell><Badge variant="outline" className="text-xs">{t.material}</Badge></TableCell>

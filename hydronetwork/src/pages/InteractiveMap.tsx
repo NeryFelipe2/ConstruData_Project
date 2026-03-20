@@ -133,7 +133,7 @@ function getAnnotationSvgIcon(tipo: string, porcentagem: number): L.DivIcon {
     const x = 14 + r * Math.cos(rad);
     const y = 14 + r * Math.sin(rad);
     const large = angle > 180 ? 1 : 0;
-    return `<path d="M14,1 A${r},${r} 0 ${large},1 ${x.toFixed(1)},${y.toFixed(1)}" fill="none" stroke="${color}" stroke-width="1.5" opacity="0.5"/>`;
+    return `<path d="M14,1 A${r},${r} 0 ${large},1 ${(x ?? 0).toFixed(1)},${(y ?? 0).toFixed(1)}" fill="none" stroke="${color}" stroke-width="1.5" opacity="0.5"/>`;
   })() : "";
 
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">${pctArc}${shape}</svg>`;
@@ -705,7 +705,7 @@ export default function InteractiveMap() {
           <strong>${annotation.tipo.charAt(0).toUpperCase() + annotation.tipo.slice(1)}</strong>
           ${annotation.descricao ? `<br/><span style="color:#666">${annotation.descricao}</span>` : ""}
           <br/><strong>Avanco:</strong> ${annotation.porcentagem}%
-          <br/><small>Lat: ${annotation.latitude.toFixed(6)}, Lng: ${annotation.longitude.toFixed(6)}</small>
+          <br/><small>Lat: ${(annotation.latitude ?? 0).toFixed(6)}, Lng: ${(annotation.longitude ?? 0).toFixed(6)}</small>
         </div>
       `);
     });
@@ -1138,7 +1138,7 @@ export default function InteractiveMap() {
                           </span>
                         </div>
                         <div className="text-xs text-muted-foreground">
-                          Lat: {annotation.latitude.toFixed(6)}, Lng: {annotation.longitude.toFixed(6)}
+                          Lat: {(annotation.latitude ?? 0).toFixed(6)}, Lng: {(annotation.longitude ?? 0).toFixed(6)}
                         </div>
                       </CardContent>
                     </Card>

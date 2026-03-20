@@ -106,7 +106,7 @@ export function SurveyResponsesPanel() {
 
       return {
         totalResponses: data.length,
-        avgNps: avgNps.toFixed(1),
+        avgNps: (avgNps ?? 0).toFixed(1),
         npsScore,
         satisfactionRate: data.length > 0 ? Math.round((satisfiedCount / data.length) * 100) : 0,
         recommendRate: data.length > 0
@@ -365,7 +365,7 @@ export function SurveyResponsesPanel() {
                     label="Economia Mensal (R$)"
                     value={
                       selectedResponse.monthly_savings
-                        ? `R$ ${selectedResponse.monthly_savings.toLocaleString("pt-BR")}`
+                        ? `R$ ${(selectedResponse.monthly_savings ?? 0).toLocaleString("pt-BR")}`
                         : "-"
                     }
                   />

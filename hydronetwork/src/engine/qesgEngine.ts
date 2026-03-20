@@ -192,7 +192,7 @@ export function dimensionSewerSegment(
   const iMin = calcMinSlope(input.vazaoLps);
   const slopeUsed = Math.max(slope, iMin);
   if (slope < iMin) {
-    obs.push(`Declividade (${slope.toFixed(6)}) abaixo da mínima (${iMin.toFixed(6)})`);
+    obs.push(`Declividade (${(slope ?? 0).toFixed(6)}) abaixo da mínima (${(iMin ?? 0).toFixed(6)})`);
   }
 
   const tubos = (input.tipoTubo || "PVC").toUpperCase().includes("CONCRETO") ? TUBOS_CONCRETO : TUBOS_PVC;
@@ -211,11 +211,11 @@ export function dimensionSewerSegment(
   const vCrit = calcCriticalVelocity(rh);
 
   let atende = true;
-  if (yd > p.laminaMax) { atende = false; obs.push(`y/D (${yd.toFixed(3)}) excede máximo (${p.laminaMax})`); }
-  if (vel < p.velMin) { atende = false; obs.push(`Velocidade (${vel.toFixed(3)} m/s) abaixo do mínimo (${p.velMin} m/s)`); }
-  if (vel > p.velMax) { atende = false; obs.push(`Velocidade (${vel.toFixed(3)} m/s) acima do máximo (${p.velMax} m/s)`); }
-  if (tensao < p.tensaoMin) { atende = false; obs.push(`Tensão trativa (${tensao.toFixed(3)} Pa) abaixo do mínimo (${p.tensaoMin} Pa)`); }
-  if (vel > vCrit && yd > 0.5) { obs.push(`V > V_crítica (${vCrit.toFixed(2)} m/s) → y/D deveria ser ≤ 0.50`); }
+  if (yd > p.laminaMax) { atende = false; obs.push(`y/D (${(yd ?? 0).toFixed(3)}) excede máximo (${p.laminaMax})`); }
+  if (vel < p.velMin) { atende = false; obs.push(`Velocidade (${(vel ?? 0).toFixed(3)} m/s) abaixo do mínimo (${p.velMin} m/s)`); }
+  if (vel > p.velMax) { atende = false; obs.push(`Velocidade (${(vel ?? 0).toFixed(3)} m/s) acima do máximo (${p.velMax} m/s)`); }
+  if (tensao < p.tensaoMin) { atende = false; obs.push(`Tensão trativa (${(tensao ?? 0).toFixed(3)} Pa) abaixo do mínimo (${p.tensaoMin} Pa)`); }
+  if (vel > vCrit && yd > 0.5) { obs.push(`V > V_crítica (${(vCrit ?? 0).toFixed(2)} m/s) → y/D deveria ser ≤ 0.50`); }
 
   return {
     id: input.id,
@@ -912,8 +912,8 @@ export function exportSewerDxf(
 
   // Draw PVs as circles + text
   for (const n of nodes) {
-    dxf += `0\nCIRCLE\n8\nPVs\n10\n${n.x.toFixed(4)}\n20\n${n.y.toFixed(4)}\n30\n${n.cotaTerreno.toFixed(4)}\n40\n0.5\n`;
-    dxf += `0\nTEXT\n8\nPVs\n10\n${(n.x + 1).toFixed(4)}\n20\n${(n.y + 1).toFixed(4)}\n30\n${n.cotaTerreno.toFixed(4)}\n40\n1.2\n1\n${n.id}\n`;
+    dxf += `0\nCIRCLE\n8\nPVs\n10\n${(n.x ?? 0).toFixed(4)}\n20\n${(n.y ?? 0).toFixed(4)}\n30\n${(n.cotaTerreno ?? 0).toFixed(4)}\n40\n0.5\n`;
+    dxf += `0\nTEXT\n8\nPVs\n10\n${(n.x + 1).toFixed(4)}\n20\n${(n.y + 1).toFixed(4)}\n30\n${(n.cotaTerreno ?? 0).toFixed(4)}\n40\n1.2\n1\n${n.id}\n`;
   }
 
   // Draw edges by diameter layer
@@ -927,13 +927,13 @@ export function exportSewerDxf(
     const toNode = nodes.find(n => n.id === edge.idFim);
     if (!fromNode || !toNode) continue;
 
-    dxf += `0\nLINE\n8\n${layerName}\n10\n${fromNode.x.toFixed(4)}\n20\n${fromNode.y.toFixed(4)}\n30\n${edge.cotaColetorM.toFixed(4)}\n11\n${toNode.x.toFixed(4)}\n21\n${toNode.y.toFixed(4)}\n31\n${edge.cotaColetorJ.toFixed(4)}\n`;
+    dxf += `0\nLINE\n8\n${layerName}\n10\n${(fromNode.x ?? 0).toFixed(4)}\n20\n${(fromNode.y ?? 0).toFixed(4)}\n30\n${(edge.cotaColetorM ?? 0).toFixed(4)}\n11\n${(toNode.x ?? 0).toFixed(4)}\n21\n${(toNode.y ?? 0).toFixed(4)}\n31\n${(edge.cotaColetorJ ?? 0).toFixed(4)}\n`;
 
     // Label at midpoint
     const mx = (fromNode.x + toNode.x) / 2;
     const my = (fromNode.y + toNode.y) / 2;
     const mz = (edge.cotaColetorM + edge.cotaColetorJ) / 2;
-    dxf += `0\nTEXT\n8\n${layerName}\n10\n${mx.toFixed(4)}\n20\n${(my + 1).toFixed(4)}\n30\n${mz.toFixed(4)}\n40\n1.0\n1\n${edge.dcId} DN${dn}\n`;
+    dxf += `0\nTEXT\n8\n${layerName}\n10\n${(mx ?? 0).toFixed(4)}\n20\n${(my + 1).toFixed(4)}\n30\n${(mz ?? 0).toFixed(4)}\n40\n1.0\n1\n${edge.dcId} DN${dn}\n`;
   }
 
   dxf += `0\nENDSEC\n0\nEOF\n`;
@@ -1025,8 +1025,8 @@ export function exportLandXML(
   xml += `      <Structs>\n`;
 
   for (const n of nodes) {
-    xml += `        <Struct name="${n.id}" elevRim="${n.cotaTerreno.toFixed(3)}" elevSump="${n.cotaFundo.toFixed(3)}">\n`;
-    xml += `          <Center>${n.y.toFixed(4)} ${n.x.toFixed(4)}</Center>\n`;
+    xml += `        <Struct name="${n.id}" elevRim="${(n.cotaTerreno ?? 0).toFixed(3)}" elevSump="${(n.cotaFundo ?? 0).toFixed(3)}">\n`;
+    xml += `          <Center>${(n.y ?? 0).toFixed(4)} ${(n.x ?? 0).toFixed(4)}</Center>\n`;
     xml += `        </Struct>\n`;
   }
 
@@ -1039,8 +1039,8 @@ export function exportLandXML(
     const dn = result?.diametroMm || edge.diametro || 150;
     const diamM = dn / 1000;
 
-    xml += `        <Pipe name="${edge.dcId}" refStart="${edge.idInicio}" refEnd="${edge.idFim}" diameter="${diamM.toFixed(3)}" length="${edge.comprimento.toFixed(3)}" material="${edge.key ? 'PVC' : 'PVC'}">\n`;
-    xml += `          <CircPipe diameter="${diamM.toFixed(3)}" />\n`;
+    xml += `        <Pipe name="${edge.dcId}" refStart="${edge.idInicio}" refEnd="${edge.idFim}" diameter="${(diamM ?? 0).toFixed(3)}" length="${(edge.comprimento ?? 0).toFixed(3)}" material="${edge.key ? 'PVC' : 'PVC'}">\n`;
+    xml += `          <CircPipe diameter="${(diamM ?? 0).toFixed(3)}" />\n`;
     xml += `        </Pipe>\n`;
   }
 
@@ -1084,15 +1084,15 @@ export function generateProjectReport(
 ╠══════════════════════════════════════════════════════╣
 ║ Norma Técnica:       ${config.norma.padEnd(30)} ║
 ║ Material Padrão:     ${config.material.padEnd(30)} ║
-║ Manning (n):         ${config.manning.toFixed(4).padEnd(30)} ║
+║ Manning (n):         ${(config.manning ?? 0).toFixed(4).padEnd(30)} ║
 ╠══════════════════════════════════════════════════════╣
 ║ DADOS POPULACIONAIS                                  ║
 ║ Pop. Inicial:        ${String(config.populacaoInicial).padEnd(30)} ║
 ║ Pop. Saturação:      ${String(config.populacaoSaturacao).padEnd(30)} ║
 ║ Per Capita:          ${(config.perCapita + " L/hab.dia").padEnd(30)} ║
-║ K1:                  ${config.k1.toFixed(2).padEnd(30)} ║
-║ K2:                  ${config.k2.toFixed(2).padEnd(30)} ║
-║ Coef. Retorno:       ${config.coefRetorno.toFixed(2).padEnd(30)} ║
+║ K1:                  ${(config.k1 ?? 0).toFixed(2).padEnd(30)} ║
+║ K2:                  ${(config.k2 ?? 0).toFixed(2).padEnd(30)} ║
+║ Coef. Retorno:       ${(config.coefRetorno ?? 0).toFixed(2).padEnd(30)} ║
 ║ Tx. Infiltração:     ${(config.taxaInfiltracao + " L/s.m").padEnd(30)} ║
 ╠══════════════════════════════════════════════════════╣
 ║ CRITÉRIOS HIDRÁULICOS                                ║
@@ -1132,20 +1132,20 @@ export function generateResultsCSV(
       edge.dcId,
       edge.idInicio,
       edge.idFim,
-      edge.comprimento.toFixed(2),
-      edge.cotaTerrenoM.toFixed(2),
-      edge.cotaTerrenoJ.toFixed(2),
-      edge.cotaColetorM.toFixed(2),
-      edge.cotaColetorJ.toFixed(2),
-      prfM.toFixed(2),
-      prfJ.toFixed(2),
+      (edge.comprimento ?? 0).toFixed(2),
+      (edge.cotaTerrenoM ?? 0).toFixed(2),
+      (edge.cotaTerrenoJ ?? 0).toFixed(2),
+      (edge.cotaColetorM ?? 0).toFixed(2),
+      (edge.cotaColetorJ ?? 0).toFixed(2),
+      (prfM ?? 0).toFixed(2),
+      (prfJ ?? 0).toFixed(2),
       r?.diametroMm || edge.diametro,
       r?.diametroCalculadoMm || "",
       (r?.declividadeUsada || edge.declividade || 0).toFixed(6),
-      r?.velocidadeMs.toFixed(3) || "",
-      r?.velocidadeCriticaMs.toFixed(3) || "",
-      r?.laminaDagua.toFixed(4) || "",
-      r?.tensaoTrativa.toFixed(3) || "",
+      r?(.velocidadeMs ?? 0).toFixed(3) || "",
+      r?(.velocidadeCriticaMs ?? 0).toFixed(3) || "",
+      r?(.laminaDagua ?? 0).toFixed(4) || "",
+      r?(.tensaoTrativa ?? 0).toFixed(3) || "",
       r?.atendeNorma ? "OK" : "FALHA",
       r?.observacoes?.join(" | ") || "",
     ].join(";") + "\n";

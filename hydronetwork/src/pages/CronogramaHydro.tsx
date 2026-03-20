@@ -131,7 +131,7 @@ export default function CronogramaHydro() {
             <div className="px-4 pt-3 pb-0 flex gap-3 flex-wrap">
               <div className="flex items-center gap-1.5 text-xs text-muted-foreground bg-muted/40 rounded-lg px-3 py-1.5">
                 <Ruler className="w-3.5 h-3.5" />
-                <span className="font-mono font-semibold text-foreground">{quickStats.totalM.toLocaleString('pt-BR')}m</span>
+                <span className="font-mono font-semibold text-foreground">{(quickStats.totalM ?? 0).toLocaleString('pt-BR')}m</span>
                 <span>total</span>
               </div>
               <div className="flex items-center gap-1.5 text-xs text-muted-foreground bg-muted/40 rounded-lg px-3 py-1.5">
@@ -141,7 +141,7 @@ export default function CronogramaHydro() {
               </div>
               <div className="flex items-center gap-1.5 text-xs text-muted-foreground bg-muted/40 rounded-lg px-3 py-1.5">
                 <Clock className="w-3.5 h-3.5" />
-                <span className="font-mono font-semibold text-foreground">{quickStats.metrosDia.toFixed(1)}m/dia</span>
+                <span className="font-mono font-semibold text-foreground">{(quickStats.metrosDia ?? 0).toFixed(1)}m/dia</span>
                 <span>necessários (2 eq, 1 ano)</span>
               </div>
             </div>

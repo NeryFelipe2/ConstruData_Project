@@ -21,7 +21,7 @@ import "jspdf-autotable";
 import * as XLSX from "xlsx";
 
 const fmt = (n: number, d = 1) =>
-  n.toLocaleString("pt-BR", { minimumFractionDigits: d, maximumFractionDigits: d });
+  (n ?? 0).toLocaleString("pt-BR", { minimumFractionDigits: d, maximumFractionDigits: d });
 
 const statusLabel: Record<RDOStatus, string> = {
   rascunho: "Rascunho",

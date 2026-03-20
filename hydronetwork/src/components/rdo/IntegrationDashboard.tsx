@@ -190,7 +190,7 @@ export function IntegrationDashboard({ rdos, tasks, plannedBudget = 1000000 }: I
                 <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${evm.cpi >= 1 ? 'bg-emerald-500/10' : 'bg-red-500/10'}`}>
                   {evm.cpi >= 1 ? <TrendingUp className="w-4 h-4 text-emerald-500" /> : <TrendingDown className="w-4 h-4 text-red-500" />}
                 </div>
-                <div><div className="text-xs text-muted-foreground">CPI</div><div className={`font-bold text-lg ${evm.cpi >= 1 ? 'text-emerald-600' : 'text-red-600'}`}>{evm.cpi.toFixed(2)}</div></div>
+                <div><div className="text-xs text-muted-foreground">CPI</div><div className={`font-bold text-lg ${evm.cpi >= 1 ? 'text-emerald-600' : 'text-red-600'}`}>{(evm.cpi ?? 0).toFixed(2)}</div></div>
               </div>
             </Card>
             <Card className="p-3">
@@ -198,7 +198,7 @@ export function IntegrationDashboard({ rdos, tasks, plannedBudget = 1000000 }: I
                 <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${evm.spi >= 1 ? 'bg-emerald-500/10' : 'bg-orange-500/10'}`}>
                   <Clock className={`w-4 h-4 ${evm.spi >= 1 ? 'text-emerald-500' : 'text-orange-500'}`} />
                 </div>
-                <div><div className="text-xs text-muted-foreground">SPI</div><div className={`font-bold text-lg ${evm.spi >= 1 ? 'text-emerald-600' : 'text-orange-600'}`}>{evm.spi.toFixed(2)}</div></div>
+                <div><div className="text-xs text-muted-foreground">SPI</div><div className={`font-bold text-lg ${evm.spi >= 1 ? 'text-emerald-600' : 'text-orange-600'}`}>{(evm.spi ?? 0).toFixed(2)}</div></div>
               </div>
             </Card>
             <Card className="p-3 hover:border-primary/50 transition-colors cursor-pointer" onClick={() => setShowAllAlerts(!showAllAlerts)}>
@@ -266,7 +266,7 @@ export function IntegrationDashboard({ rdos, tasks, plannedBudget = 1000000 }: I
                 <div className="space-y-1">
                   <div className="flex justify-between text-xs"><span>CV</span><span className={`font-mono font-bold ${evm.cv >= 0 ? 'text-emerald-600' : 'text-red-600'}`}>{evm.cv >= 0 ? '+' : ''}{fmtCurrency(evm.cv)}</span></div>
                   <div className="flex justify-between text-xs"><span>SV</span><span className={`font-mono font-bold ${evm.sv >= 0 ? 'text-emerald-600' : 'text-orange-600'}`}>{evm.sv >= 0 ? '+' : ''}{fmtCurrency(evm.sv)}</span></div>
-                  <div className="flex justify-between text-xs"><span>TCPI</span><span className="font-mono font-bold">{evm.tcpi.toFixed(2)}</span></div>
+                  <div className="flex justify-between text-xs"><span>TCPI</span><span className="font-mono font-bold">{(evm.tcpi ?? 0).toFixed(2)}</span></div>
                 </div>
                 <div className={`p-2 rounded-lg text-center ${evm.cpi >= 1 && evm.spi >= 1 ? 'bg-emerald-500/10 text-emerald-700' : evm.cpi < 0.9 || evm.spi < 0.9 ? 'bg-red-500/10 text-red-700' : 'bg-amber-500/10 text-amber-700'}`}>
                   <div className="text-[10px] uppercase font-medium">Status</div>
@@ -524,7 +524,7 @@ export function IntegrationDashboard({ rdos, tasks, plannedBudget = 1000000 }: I
                 <Card className="p-3">
                   <div className="text-[10px] text-muted-foreground uppercase mb-2">Indicadores Avançados</div>
                   <div className="space-y-1.5 text-xs">
-                    <div className="flex justify-between"><span>TCPI (To-Complete):</span><span className="font-mono font-bold">{evm.tcpi.toFixed(2)}</span></div>
+                    <div className="flex justify-between"><span>TCPI (To-Complete):</span><span className="font-mono font-bold">{(evm.tcpi ?? 0).toFixed(2)}</span></div>
                     <div className="flex justify-between"><span>VAC:</span><span className={`font-mono font-bold ${evm.vac >= 0 ? 'text-emerald-600' : 'text-red-600'}`}>{fmtCurrency(evm.vac)}</span></div>
                     <div className="flex justify-between"><span>ETC:</span><span className="font-mono font-bold">{fmtCurrency(evm.etc)}</span></div>
                     <div className="flex justify-between"><span>EAC:</span><span className="font-mono font-bold">{fmtCurrency(evm.eac)}</span></div>

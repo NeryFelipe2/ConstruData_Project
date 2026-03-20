@@ -308,7 +308,7 @@ export const CoordinateTransformDialog: React.FC<CoordinateTransformDialogProps>
             {(deltaX !== 0 || deltaY !== 0) && (
               <Alert className="py-2">
                 <AlertDescription className="text-xs">
-                  Deslocamento: X{deltaX >= 0 ? "+" : ""}{deltaX.toFixed(2)}m, Y{deltaY >= 0 ? "+" : ""}{deltaY.toFixed(2)}m
+                  Deslocamento: X{deltaX >= 0 ? "+" : ""}{(deltaX ?? 0).toFixed(2)}m, Y{deltaY >= 0 ? "+" : ""}{(deltaY ?? 0).toFixed(2)}m
                 </AlertDescription>
               </Alert>
             )}

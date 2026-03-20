@@ -44,14 +44,14 @@ export function calcularFatores(
     fator *= 0.50;
     alertas.push({
       tipo: 'ESCORAMENTO_PESADO',
-      msg: `Prof ${prof.toFixed(2)}m > 2.50m — escoramento pesado obrigatório`,
+      msg: `Prof ${(prof ?? 0).toFixed(2)}m > 2.50m — escoramento pesado obrigatório`,
       trecho: trecho.id,
     });
   } else if (prof > profMaxManual) {
     fator *= 0.70;
     alertas.push({
       tipo: 'ESCAVACAO_MECANICA',
-      msg: `Prof ${prof.toFixed(2)}m > ${profMaxManual}m — retroescavadeira necessária`,
+      msg: `Prof ${(prof ?? 0).toFixed(2)}m > ${profMaxManual}m — retroescavadeira necessária`,
       trecho: trecho.id,
     });
   }

@@ -52,11 +52,11 @@ export function KPIWidget({
     
     switch (format) {
       case 'percent':
-        return `${val.toFixed(1)}%`;
+        return `${(val ?? 0).toFixed(1)}%`;
       case 'currency':
-        return val.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        return (val ?? 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
       default:
-        return val.toLocaleString('pt-BR');
+        return (val ?? 0).toLocaleString('pt-BR');
     }
   };
 

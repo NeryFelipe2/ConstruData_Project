@@ -806,7 +806,7 @@ export const BdiModule = () => {
                               <XAxis dataKey="nome" tick={{ fontSize: 10 }} />
                               <YAxis yAxisId="left" tickFormatter={v => `${(v / 1e6).toFixed(0)}M`} />
                               <YAxis yAxisId="right" orientation="right" tickFormatter={v => `${v}%`} />
-                              <RechartsTooltip formatter={(v: number, name: string) => name === 'margemPercent' ? `${v.toFixed(1)}%` : fmtBRL(v)} />
+                              <RechartsTooltip formatter={(v: number, name: string) => name === 'margemPercent' ? `${(v ?? 0).toFixed(1)}%` : fmtBRL(v)} />
                               <Bar yAxisId="left" dataKey="precoVenda" fill="#3b82f6" name="Preço Venda" />
                               <Line yAxisId="right" dataKey="margemPercent" stroke="#22c55e" strokeWidth={2} name="Margem %" />
                               {valorEdital > 0 && <ReferenceLine yAxisId="left" y={valorEdital} stroke="#ef4444" strokeDasharray="5 5" label="Edital" />}

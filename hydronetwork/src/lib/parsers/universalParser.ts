@@ -563,7 +563,7 @@ export function parseCSV(texto: string, arquivo: string, log: LogFn = noop): Raw
   const withCotas = trechos.filter(t => (t.cotaTerrenoInicio ?? 0) !== 0).length;
   const withCoords = trechos.filter(t => (t.coordX_inicio ?? 0) !== 0).length;
   const totalExt = trechos.reduce((s, t) => s + t.comprimento_m, 0);
-  log(`[OK] ${trechos.length} trechos | ${totalExt.toFixed(0)}m total | ${withCotas} com cotas | ${withCoords} com coordenadas`);
+  log(`[OK] ${trechos.length} trechos | ${(totalExt ?? 0).toFixed(0)}m total | ${withCotas} com cotas | ${withCoords} com coordenadas`);
 
   return { trechos, nucleos: [], formato: 'csv', arquivo };
 }

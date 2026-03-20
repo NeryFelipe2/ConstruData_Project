@@ -340,7 +340,7 @@ async function parseTIFContentAsync(buffer: ArrayBuffer, fileName: string): Prom
       fieldsSet.add(`${tifResult.width}×${tifResult.height} px`);
       if (tifResult.grid.pixelSize) {
         const res = Math.abs(tifResult.grid.pixelSize[0]);
-        fieldsSet.add(`${res.toFixed(2)} m/px`);
+        fieldsSet.add(`${(res ?? 0).toFixed(2)} m/px`);
       }
     }
 
@@ -372,7 +372,7 @@ function runPostParseValidation(points: ParsedPoint[], edges: ParsedEdge[]): Val
   // 1. Duplicate points (same x,y within 0.001 tolerance)
   const coordMap = new Map<string, string[]>();
   for (const p of points) {
-    const key = `${p.x.toFixed(3)}_${p.y.toFixed(3)}`;
+    const key = `${(p.x ?? 0).toFixed(3)}_${(p.y ?? 0).toFixed(3)}`;
     if (!coordMap.has(key)) coordMap.set(key, []);
     coordMap.get(key)!.push(p.id);
   }
@@ -418,7 +418,7 @@ function runPostParseValidation(points: ParsedPoint[], edges: ParsedEdge[]): Val
       type: 'warning', category: 'Coordenadas Fora da Faixa',
       message: `${outOfRange.length} ponto(s) com coordenadas possivelmente invalidas`,
       count: outOfRange.length,
-      details: outOfRange.slice(0, 5).map(p => `${p.id}: X=${p.x.toFixed(2)}, Y=${p.y.toFixed(2)}`),
+      details: outOfRange.slice(0, 5).map(p => `${p.id}: X=${(p.x ?? 0).toFixed(2)}, Y=${(p.y ?? 0).toFixed(2)}`),
     });
   }
 
@@ -427,10 +427,10 @@ function runPostParseValidation(points: ParsedPoint[], edges: ParsedEdge[]): Val
     const edgePointKeys = new Set<string>();
     for (const e of edges) {
       for (const c of e.coordinates) {
-        edgePointKeys.add(`${c[0].toFixed(3)}_${c[1].toFixed(3)}`);
+        edgePointKeys.add(`${(c[0] ?? 0).toFixed(3)}_${(c[1] ?? 0).toFixed(3)}`);
       }
     }
-    const isolatedPoints = points.filter(p => !edgePointKeys.has(`${p.x.toFixed(3)}_${p.y.toFixed(3)}`));
+    const isolatedPoints = points.filter(p => !edgePointKeys.has(`${(p.x ?? 0).toFixed(3)}_${(p.y ?? 0).toFixed(3)}`));
     if (isolatedPoints.length > 0) {
       issues.push({
         type: 'info', category: 'Pontos Isolados (Gaps)',
@@ -840,8 +840,8 @@ export const UnifiedImportPanel: React.FC<UnifiedImportPanelProps> = ({ onImport
 
     // Helper: get or create a PontoTopografico for a coordinate, deduplicating by position
     const getOrCreatePonto = (x: number, y: number, z: number, baseId: string): PontoTopografico => {
-      const key = `${x.toFixed(4)}_${y.toFixed(4)}`;
-      const existing = pontosTopo.find(p => `${p.x.toFixed(4)}_${p.y.toFixed(4)}` === key);
+      const key = `${(x ?? 0).toFixed(4)}_${(y ?? 0).toFixed(4)}`;
+      const existing = pontosTopo.find(p => `${(p.x ?? 0).toFixed(4)}_${(p.y ?? 0).toFixed(4)}` === key);
       if (existing) return existing;
       const ponto: PontoTopografico = { id: baseId, x, y, cota: z || 0 };
       seen.add(key);
@@ -1165,7 +1165,7 @@ export const UnifiedImportPanel: React.FC<UnifiedImportPanelProps> = ({ onImport
                               {p.properties.color !== undefined && <span className="inline-block w-2 h-2 mr-1 align-middle" style={{ backgroundColor: getDxfColor(p.properties.color) }} />}
                               <Badge variant="outline" className="text-[10px]">{p.properties.entityType || 'POINT'}</Badge>
                             </td>
-                            <td className="px-2 py-1 text-center font-mono">{p.x.toFixed(1)}, {p.y.toFixed(1)}</td>
+                            <td className="px-2 py-1 text-center font-mono">{(p.x ?? 0).toFixed(1)}, {(p.y ?? 0).toFixed(1)}</td>
                             <td className="px-2 py-1 text-center text-muted-foreground">—</td>
                             <td className="px-2 py-1">{p.layer}</td>
                             <td className="px-2 py-1 text-muted-foreground truncate max-w-[80px]">{p.sourceFile}</td>
@@ -1205,7 +1205,7 @@ export const UnifiedImportPanel: React.FC<UnifiedImportPanelProps> = ({ onImport
                               <Badge variant="outline" className="text-[10px]">{e.type}</Badge>
                             </td>
                             <td className="px-2 py-1 text-center">{e.coordinates.length} vertices</td>
-                            <td className="px-2 py-1 text-center font-mono">{edgeLen > 0 ? edgeLen.toFixed(1) : '—'}</td>
+                            <td className="px-2 py-1 text-center font-mono">{edgeLen > 0 ? (edgeLen ?? 0).toFixed(1) : '—'}</td>
                             <td className="px-2 py-1">{e.layer}</td>
                             <td className="px-2 py-1 text-muted-foreground truncate max-w-[80px]">{e.sourceFile}</td>
                             <td className="px-2 py-1 text-center">
@@ -1282,7 +1282,7 @@ export const UnifiedImportPanel: React.FC<UnifiedImportPanelProps> = ({ onImport
                 }, 0);
                 const vertexCount = selEdges.reduce((acc, e) => acc + e.coordinates.length, 0);
                 const totalLen = selEdges.reduce((acc, e) => acc + (e.properties.length ?? calculateEdgeLength(e.coordinates)), 0);
-                return `${selEdges.length} entidades selecionadas → ${vertexCount} vertices, ~${trechoCount} trechos reais${totalLen > 0 ? `, ${totalLen.toFixed(1)} comprimento total` : ''}`;
+                return `${selEdges.length} entidades selecionadas → ${vertexCount} vertices, ~${trechoCount} trechos reais${totalLen > 0 ? `, ${(totalLen ?? 0).toFixed(1)} comprimento total` : ''}`;
               })()}
             </div>
           )}

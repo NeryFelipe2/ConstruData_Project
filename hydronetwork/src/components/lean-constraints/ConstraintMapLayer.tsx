@@ -46,7 +46,7 @@ export function ConstraintMapLayer({ constraints, onCreateAtLocation }: Constrai
       if (placingModeRef.current && onCreateAtLocation) {
         onCreateAtLocation(e.latlng.lat, e.latlng.lng);
         setPlacingMode(false);
-        toast.success(`Localização selecionada: ${e.latlng.lat.toFixed(6)}, ${e.latlng.lng.toFixed(6)}`);
+        toast.success(`Localização selecionada: ${(e.latlng.lat ?? 0).toFixed(6)}, ${(e.latlng.lng ?? 0).toFixed(6)}`);
       }
     });
 

@@ -87,7 +87,7 @@ export default function ResilienciaRede() {
         {resilience && (
           <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
             {[
-              { label: 'Índice Todini', value: resilience.todiniIndex.toFixed(3), warn: resilience.todiniIndex < 0.3 },
+              { label: 'Índice Todini', value: (resilience.todiniIndex ?? 0).toFixed(3), warn: resilience.todiniIndex < 0.3 },
               { label: 'Confiabilidade', value: `${(resilience.systemReliability * 100).toFixed(0)}%`, warn: resilience.systemReliability < 0.8 },
               { label: 'Satisfação Demanda', value: `${(resilience.demandSatisfactionRatio * 100).toFixed(0)}%` },
               { label: 'Pressão Média', value: `${resilience.averageNodePressure} m` },
@@ -189,11 +189,11 @@ export default function ResilienciaRede() {
                   <CardHeader className="pb-3"><CardTitle className="font-mono text-sm">Indicadores de Rede</CardTitle></CardHeader>
                   <CardContent className="space-y-2 font-mono text-xs">
                     {[
-                      ['Índice Todini (Ir)', resilience.todiniIndex.toFixed(4)],
-                      ['Resiliência Modificada', resilience.networkResilience.toFixed(4)],
+                      ['Índice Todini (Ir)', (resilience.todiniIndex ?? 0).toFixed(4)],
+                      ['Resiliência Modificada', (resilience.networkResilience ?? 0).toFixed(4)],
                       ['Confiabilidade Hidráulica', `${(resilience.systemReliability * 100).toFixed(1)}%`],
                       ['Razão Satisfação Demanda', `${(resilience.demandSatisfactionRatio * 100).toFixed(1)}%`],
-                      ['Índice de Redundância', resilience.redundancyIndex.toFixed(2)],
+                      ['Índice de Redundância', (resilience.redundancyIndex ?? 0).toFixed(2)],
                       ['Densidade da Rede', `${resilience.networkDensity} tubos/nó`],
                     ].map(([k, v]) => (
                       <div key={k} className="flex justify-between py-1 border-b border-border/30">

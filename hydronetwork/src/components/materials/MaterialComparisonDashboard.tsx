@@ -195,7 +195,7 @@ export const MaterialComparisonDashboard = ({ projectId }: MaterialComparisonDas
             <Package className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{stats.totalSolicitado.toFixed(2)}</div>
+            <div className="text-2xl font-bold">{(stats.totalSolicitado ?? 0).toFixed(2)}</div>
             <p className="text-xs text-muted-foreground">Soma de todos os pedidos</p>
           </CardContent>
         </Card>
@@ -206,7 +206,7 @@ export const MaterialComparisonDashboard = ({ projectId }: MaterialComparisonDas
             <TrendingDown className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{stats.totalUsado.toFixed(2)}</div>
+            <div className="text-2xl font-bold">{(stats.totalUsado ?? 0).toFixed(2)}</div>
             <p className="text-xs text-muted-foreground">Soma do consumo real</p>
           </CardContent>
         </Card>
@@ -218,7 +218,7 @@ export const MaterialComparisonDashboard = ({ projectId }: MaterialComparisonDas
           </CardHeader>
           <CardContent>
             <div className={`text-2xl font-bold ${stats.eficiencia > 100 ? 'text-destructive' : 'text-green-600'}`}>
-              {stats.eficiencia.toFixed(1)}%
+              {(stats.eficiencia ?? 0).toFixed(1)}%
             </div>
             <p className="text-xs text-muted-foreground">
               {stats.eficiencia > 100 ? 'Consumo acima do pedido' : 'Dentro do planejado'}
@@ -270,16 +270,16 @@ export const MaterialComparisonDashboard = ({ projectId }: MaterialComparisonDas
                 <div className="flex-1">
                   <div className="font-semibold">{item.material}</div>
                   <div className="text-sm text-muted-foreground">
-                    Solicitado: {item.solicitado.toFixed(2)} {item.unit} | 
-                    Usado: {item.usado.toFixed(2)} {item.unit}
+                    Solicitado: {(item.solicitado ?? 0).toFixed(2)} {item.unit} | 
+                    Usado: {(item.usado ?? 0).toFixed(2)} {item.unit}
                   </div>
                 </div>
                 <div className="text-right">
                   <div className={`text-lg font-bold ${item.diferenca < 0 ? 'text-destructive' : 'text-green-600'}`}>
-                    {item.diferenca >= 0 ? '+' : ''}{item.diferenca.toFixed(2)} {item.unit}
+                    {item.diferenca >= 0 ? '+' : ''}{(item.diferenca ?? 0).toFixed(2)} {item.unit}
                   </div>
                   <div className="text-sm text-muted-foreground">
-                    {item.percentualUso.toFixed(1)}% utilizado
+                    {(item.percentualUso ?? 0).toFixed(1)}% utilizado
                   </div>
                 </div>
               </div>

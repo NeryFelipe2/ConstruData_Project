@@ -93,7 +93,7 @@ const MaterialsDashboard = () => {
               <TrendingUp className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold">R$ {totalValue.toFixed(2)}</div>
+              <div className="text-2xl font-bold">R$ {(totalValue ?? 0).toFixed(2)}</div>
             </CardContent>
           </Card>
 
@@ -156,7 +156,7 @@ const MaterialsDashboard = () => {
                   <CartesianGrid strokeDasharray="3 3" />
                   <XAxis dataKey="name" angle={-45} textAnchor="end" height={100} />
                   <YAxis />
-                  <Tooltip formatter={(value: number) => `R$ ${value.toFixed(2)}`} />
+                  <Tooltip formatter={(value: number) => `R$ ${(value ?? 0).toFixed(2)}`} />
                   <Bar dataKey="value" fill="hsl(var(--primary))" />
                 </BarChart>
               </ResponsiveContainer>

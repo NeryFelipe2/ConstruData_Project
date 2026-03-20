@@ -66,7 +66,7 @@ export default function GeoAIAnalise() {
     }
     const res = analisarBacia(basinInputs.areaKm2, basinInputs.comprimentoKm, basinInputs.desnivel, basinInputs.landUse, basinInputs.soilType);
     setBasinResult(res);
-    toast.success('Análise hidrológica concluída', { description: `Q25 = ${res.q25.toFixed(3)} m³/s · Tc = ${res.tc_kirpich.toFixed(1)} min` });
+    toast.success('Análise hidrológica concluída', { description: `Q25 = ${(res.q25 ?? 0).toFixed(3)} m³/s · Tc = ${(res.tc_kirpich ?? 0).toFixed(1)} min` });
   };
 
   const updateTerrain = (k: keyof typeof terrainInputs, v: string) => {
@@ -289,9 +289,9 @@ export default function GeoAIAnalise() {
                   <CardContent className="space-y-3">
                     <div className="grid grid-cols-3 gap-2">
                       {[
-                        { label: 'Q₁₀ (m³/s)', value: basinResult.q10.toFixed(3) },
-                        { label: 'Q₂₅ (m³/s)', value: basinResult.q25.toFixed(3), highlight: true },
-                        { label: 'Q₁₀₀ (m³/s)', value: basinResult.q100.toFixed(3), warn: true },
+                        { label: 'Q₁₀ (m³/s)', value: (basinResult.q10 ?? 0).toFixed(3) },
+                        { label: 'Q₂₅ (m³/s)', value: (basinResult.q25 ?? 0).toFixed(3), highlight: true },
+                        { label: 'Q₁₀₀ (m³/s)', value: (basinResult.q100 ?? 0).toFixed(3), warn: true },
                       ].map(item => (
                         <div key={item.label} className={`rounded p-2.5 text-center ${item.highlight ? 'bg-primary/10 border border-primary/20' : item.warn ? 'bg-destructive/10 border border-destructive/20' : 'bg-muted/40'}`}>
                           <div className={`font-mono text-lg font-bold ${item.highlight ? 'text-primary' : item.warn ? 'text-destructive' : ''}`}>{item.value}</div>

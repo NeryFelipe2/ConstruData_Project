@@ -210,7 +210,7 @@ export default function MaterialControl() {
                   <TableRow key={idx}>
                     <TableCell className="font-medium">{item.material_name}</TableCell>
                     <TableCell>
-                      {item.total_used.toFixed(2)} {item.unit}
+                      {(item.total_used ?? 0).toFixed(2)} {item.unit}
                     </TableCell>
                   </TableRow>
                 ))}

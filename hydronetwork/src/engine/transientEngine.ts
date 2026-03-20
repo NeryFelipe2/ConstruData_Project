@@ -376,7 +376,7 @@ export function runTransientSimulation(input: TransientInput): TransientResult {
   const maxSteps = 100000;
   if (totalSteps > maxSteps) {
     dt = input.scenario.duration / maxSteps;
-    warnings.push(`Passo de tempo ajustado para ${dt.toFixed(4)}s (máximo ${maxSteps} passos)`);
+    warnings.push(`Passo de tempo ajustado para ${(dt ?? 0).toFixed(4)}s (máximo ${maxSteps} passos)`);
   }
 
   // ── Step 3: Build pipe sections ──
@@ -865,7 +865,7 @@ export function quickTransientAnalysis(
     recommendations.push("RISCO DE CAVITAÇÃO: pressão mínima negativa. Instale ventosa ou câmara de ar.");
   }
   if (isfast) {
-    recommendations.push(`Fechamento RÁPIDO (Tf=${closureTime.toFixed(1)}s < Tc=${Tc.toFixed(1)}s). Considere fechamento lento.`);
+    recommendations.push(`Fechamento RÁPIDO (Tf=${(closureTime ?? 0).toFixed(1)}s < Tc=${(Tc ?? 0).toFixed(1)}s). Considere fechamento lento.`);
   }
   if (maxP > steadyPressure * 1.5) {
     recommendations.push("Sobrepressão > 50% da pressão estática. Considere dispositivos de proteção.");
@@ -876,7 +876,7 @@ export function quickTransientAnalysis(
 
   // NBR 12215 compliance
   if (closureTime < Tc) {
-    recommendations.push(`NBR 12215: tempo de fechamento deve ser ≥ ${Tc.toFixed(1)}s (2L/a) para evitar golpe total.`);
+    recommendations.push(`NBR 12215: tempo de fechamento deve ser ≥ ${(Tc ?? 0).toFixed(1)}s (2L/a) para evitar golpe total.`);
   }
 
   // CAESB requirements

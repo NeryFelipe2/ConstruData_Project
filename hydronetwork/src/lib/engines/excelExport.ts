@@ -12,9 +12,9 @@ declare var XLSX: any;
 /** Export HTML dashboard */
 export function exportarHTML(trechos: TrechoCalculado[], resumo: ResumoGeral, config: SystemConfig, logs: any[] = []) {
   const html = `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Dashboard SABESP</title></head><body>
-<h1>${config.projeto.nome}</h1><p>${resumo.totalTrechos} trechos | ${resumo.totalExtensao.toFixed(0)}m | R$ ${resumo.totalCustoBDI.toFixed(2)}</p>
+<h1>${config.projeto.nome}</h1><p>${resumo.totalTrechos} trechos | ${(resumo.totalExtensao ?? 0).toFixed(0)}m | R$ ${(resumo.totalCustoBDI ?? 0).toFixed(2)}</p>
 <table border="1"><tr><th>Trecho</th><th>Ext</th><th>DN</th><th>Custo BDI</th></tr>
-${trechos.map(t => `<tr><td>${t.montante}→${t.jusante}</td><td>${t.extensao}m</td><td>${t.dn * 1000}mm</td><td>R$ ${t.custoTotalBDI.toFixed(2)}</td></tr>`).join('')}
+${trechos.map(t => `<tr><td>${t.montante}→${t.jusante}</td><td>${t.extensao}m</td><td>${t.dn * 1000}mm</td><td>R$ ${(t.custoTotalBDI ?? 0).toFixed(2)}</td></tr>`).join('')}
 </table></body></html>`;
   const blob = new Blob([html], { type: 'text/html' });
   const a = document.createElement('a');
@@ -54,37 +54,37 @@ function doExport(XLSX: any, trechos: TrechoCalculado[], resumo: ResumoGeral, co
   // Aba 2: Quantitativos
   const quant = trechos.map(t => ({
     'Trecho': `${t.montante}-${t.jusante}`,
-    'Escav (m³)': +t.volumeEscavacao.toFixed(2),
-    'Lastro (m³)': +t.volumeLastro.toFixed(2),
-    'Envolt (m³)': +t.volumeEnvoltorio.toFixed(2),
-    'Reat (m³)': +t.volumeReaterro.toFixed(2),
-    'Exc (m³)': +t.volumeExcedente.toFixed(2),
-    'Asfalto (m²)': +t.areaPavimentacaoAsfalto.toFixed(2),
-    'Passeio (m²)': +t.areaPavimentacaoPasseio.toFixed(2),
+    'Escav (m³)': +(t.volumeEscavacao ?? 0).toFixed(2),
+    'Lastro (m³)': +(t.volumeLastro ?? 0).toFixed(2),
+    'Envolt (m³)': +(t.volumeEnvoltorio ?? 0).toFixed(2),
+    'Reat (m³)': +(t.volumeReaterro ?? 0).toFixed(2),
+    'Exc (m³)': +(t.volumeExcedente ?? 0).toFixed(2),
+    'Asfalto (m²)': +(t.areaPavimentacaoAsfalto ?? 0).toFixed(2),
+    'Passeio (m²)': +(t.areaPavimentacaoPasseio ?? 0).toFixed(2),
   }));
   XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(quant), 'Quantitativos');
 
   // Aba 3: Custos
   const custos = trechos.map(t => ({
     'Trecho': `${t.montante}-${t.jusante}`,
-    'Escav (R$)': +t.custoEscavacao.toFixed(2),
-    'Lastro (R$)': +t.custoLastro.toFixed(2),
-    'Reat (R$)': +t.custoReaterro.toFixed(2),
-    'Assent (R$)': +t.custoAssentamento.toFixed(2),
+    'Escav (R$)': +(t.custoEscavacao ?? 0).toFixed(2),
+    'Lastro (R$)': +(t.custoLastro ?? 0).toFixed(2),
+    'Reat (R$)': +(t.custoReaterro ?? 0).toFixed(2),
+    'Assent (R$)': +(t.custoAssentamento ?? 0).toFixed(2),
     'Pav (R$)': +(t.custoPavimentacaoAsfalto + t.custoPavimentacaoPasseio).toFixed(2),
-    'Total (R$)': +t.custoTotal.toFixed(2),
-    'Total BDI (R$)': +t.custoTotalBDI.toFixed(2),
+    'Total (R$)': +(t.custoTotal ?? 0).toFixed(2),
+    'Total BDI (R$)': +(t.custoTotalBDI ?? 0).toFixed(2),
   }));
   XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(custos), 'Custos');
 
   // Aba 4: Resumo
   const res = [
     { 'Item': 'Trechos', 'Valor': resumo.totalTrechos, 'Unidade': 'un' },
-    { 'Item': 'Extensao', 'Valor': +resumo.totalExtensao.toFixed(2), 'Unidade': 'm' },
-    { 'Item': 'Vol Escavacao', 'Valor': +resumo.totalVolumeEscavacao.toFixed(2), 'Unidade': 'm³' },
-    { 'Item': 'Custo s/BDI', 'Valor': +resumo.totalCusto.toFixed(2), 'Unidade': 'R$' },
-    { 'Item': 'Custo c/BDI', 'Valor': +resumo.totalCustoBDI.toFixed(2), 'Unidade': 'R$' },
-    { 'Item': 'Prazo', 'Valor': +resumo.totalDias.toFixed(1), 'Unidade': 'dias' },
+    { 'Item': 'Extensao', 'Valor': +(resumo.totalExtensao ?? 0).toFixed(2), 'Unidade': 'm' },
+    { 'Item': 'Vol Escavacao', 'Valor': +(resumo.totalVolumeEscavacao ?? 0).toFixed(2), 'Unidade': 'm³' },
+    { 'Item': 'Custo s/BDI', 'Valor': +(resumo.totalCusto ?? 0).toFixed(2), 'Unidade': 'R$' },
+    { 'Item': 'Custo c/BDI', 'Valor': +(resumo.totalCustoBDI ?? 0).toFixed(2), 'Unidade': 'R$' },
+    { 'Item': 'Prazo', 'Valor': +(resumo.totalDias ?? 0).toFixed(1), 'Unidade': 'dias' },
     { 'Item': 'Projeto', 'Valor': config.projeto.nome, 'Unidade': '' },
     { 'Item': 'BDI', 'Valor': `${config.bdi.percentual}%`, 'Unidade': '' },
   ];

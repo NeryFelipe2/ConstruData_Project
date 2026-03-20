@@ -64,9 +64,9 @@ export const ServiceComparisonChart = ({ data }: ServiceComparisonChartProps) =>
           }}
           formatter={(value: any, name: string) => {
             if (name === 'completionRate') {
-              return [`${value.toFixed(1)}%`, 'Taxa de Conclusão'];
+              return [`${(value ?? 0).toFixed(1)}%`, 'Taxa de Conclusão'];
             }
-            return [value.toFixed(2), name === 'planned' ? 'Planejado' : 'Realizado'];
+            return [(value ?? 0).toFixed(2), name === 'planned' ? 'Planejado' : 'Realizado'];
           }}
         />
         <Legend />

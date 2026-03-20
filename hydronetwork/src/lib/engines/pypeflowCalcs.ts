@@ -143,8 +143,8 @@ export function dimensionarTubulacao(
 
     alternatives.push({
       dn: pipe.dn_mm,
-      velocity: +V.toFixed(3),
-      headLoss: +hf_km.toFixed(3),
+      velocity: +(V ?? 0).toFixed(3),
+      headLoss: +(hf_km ?? 0).toFixed(3),
       cost: pipe.preco_m,
       status,
     });
@@ -176,11 +176,11 @@ export function dimensionarTubulacao(
     recommendedDN: bestDN.dn_mm,
     internalDiameter: bestDN.di_mm ?? Math.round(bestDN.dn_mm * 0.88),
     material: bestDN.material,
-    velocity: +V.toFixed(3),
-    headLoss: +hf_km.toFixed(3),
-    totalHeadLoss: +hf_total.toFixed(3),
+    velocity: +(V ?? 0).toFixed(3),
+    headLoss: +(hf_km ?? 0).toFixed(3),
+    totalHeadLoss: +(hf_total ?? 0).toFixed(3),
     reynoldsNumber: Math.round(Re),
-    frictionFactor: +f.toFixed(6),
+    frictionFactor: +(f ?? 0).toFixed(6),
     status,
     alternatives,
   };
@@ -208,10 +208,10 @@ export function selecionarBomba(
 
   return {
     model,
-    power: +P_kW.toFixed(2),
+    power: +(P_kW ?? 0).toFixed(2),
     efficiency: Math.round(rendimento * 100),
-    npshAvailable: +npshAvail.toFixed(2),
-    npshRequired: +npshReq.toFixed(2),
+    npshAvailable: +(npshAvail ?? 0).toFixed(2),
+    npshRequired: +(npshReq ?? 0).toFixed(2),
     cavitationRisk: npshAvail < npshReq,
     flow: Q_lps,
     head: Hman,
@@ -230,7 +230,7 @@ export function calcularPerdaLocalizada(
     totalK += k;
     return { type: `${f.type} (x${f.quantity})`, k, loss };
   });
-  return { headLoss: +perdaLocalizada(totalK, V).toFixed(4), totalK: +totalK.toFixed(2), details };
+  return { headLoss: +perdaLocalizada(totalK, V).toFixed(4), totalK: +(totalK ?? 0).toFixed(2), details };
 }
 
 // ── Compat aliases ──

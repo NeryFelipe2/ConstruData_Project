@@ -186,10 +186,10 @@ export function ProductionTableWidget({
                           >
                             {actual > 0 ? (
                               <div className="flex flex-col">
-                                <span className="font-medium">{actual.toLocaleString('pt-BR')}</span>
+                                <span className="font-medium">{(actual ?? 0).toLocaleString('pt-BR')}</span>
                                 {planned > 0 && (
                                   <span className="text-xs text-muted-foreground">
-                                    /{planned.toLocaleString('pt-BR')}
+                                    /{(planned ?? 0).toLocaleString('pt-BR')}
                                   </span>
                                 )}
                               </div>
@@ -205,7 +205,7 @@ export function ProductionTableWidget({
                           getCompletionColor(rowTotal.actual, rowTotal.planned)
                         )}>
                           <div className="flex flex-col">
-                            <span>{rowTotal.actual.toLocaleString('pt-BR')}</span>
+                            <span>{(rowTotal.actual ?? 0).toLocaleString('pt-BR')}</span>
                             {rowTotal.planned > 0 && (
                               <Badge variant="outline" className="text-xs mt-1">
                                 {((rowTotal.actual / rowTotal.planned) * 100).toFixed(0)}%
@@ -234,10 +234,10 @@ export function ProductionTableWidget({
                           )}
                         >
                           <div className="flex flex-col">
-                            <span>{actual.toLocaleString('pt-BR')}</span>
+                            <span>{(actual ?? 0).toLocaleString('pt-BR')}</span>
                             {planned > 0 && (
                               <span className="text-xs text-muted-foreground">
-                                /{planned.toLocaleString('pt-BR')}
+                                /{(planned ?? 0).toLocaleString('pt-BR')}
                               </span>
                             )}
                           </div>
@@ -249,7 +249,7 @@ export function ProductionTableWidget({
                       getCompletionColor(grandTotal.actual, grandTotal.planned)
                     )}>
                       <div className="flex flex-col">
-                        <span className="text-lg">{grandTotal.actual.toLocaleString('pt-BR')}</span>
+                        <span className="text-lg">{(grandTotal.actual ?? 0).toLocaleString('pt-BR')}</span>
                         {grandTotal.planned > 0 && (
                           <Badge className="mt-1">
                             {((grandTotal.actual / grandTotal.planned) * 100).toFixed(0)}% da meta

@@ -199,7 +199,7 @@ export default function CronogramaObras() {
 
       const excId = `T${taskIdx}`;
       newTasks.push({
-        id: excId, wbs: `${taskIdx + 1}`, name: `Escavacao — ${rua} (${totalExt.toFixed(0)}m)`,
+        id: excId, wbs: `${taskIdx + 1}`, name: `Escavacao — ${rua} (${(totalExt ?? 0).toFixed(0)}m)`,
         duration: diasExc, predecessors: [prevId], resourceName: 'Escavacao',
         unitCost: Math.round(totalCusto * 0.3 / diasExc), percentComplete: 0,
         trechoIndices: indices, frenteServico: rua,
@@ -237,7 +237,7 @@ export default function CronogramaObras() {
 
     const totalExt = trechosCalculados.reduce((s, t) => s + t.extensao, 0);
     toast.success(`Cronograma gerado: ${newTasks.length} tarefas vinculadas a ${trechosCalculados.length} trechos`, {
-      description: `${totalExt.toFixed(0)} m · ${Object.keys(byStreet).length} frentes de servico`,
+      description: `${(totalExt ?? 0).toFixed(0)} m · ${Object.keys(byStreet).length} frentes de servico`,
     });
   };
 

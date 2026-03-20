@@ -86,7 +86,7 @@ export const RDOFormComplete = ({ rdos, setRdos, trechos = [], onComplete }: RDO
     }
     navigator.geolocation.getCurrentPosition(
       (pos) => {
-        setForm(p => ({ ...p, lat: pos.coords.latitude.toFixed(6), lng: pos.coords.longitude.toFixed(6) }));
+        setForm(p => ({ ...p, lat: (pos.coords.latitude ?? 0).toFixed(6), lng: (pos.coords.longitude ?? 0).toFixed(6) }));
         toast.success("Coordenadas obtidas!");
       },
       () => toast.error("Erro ao obter GPS.")

@@ -72,7 +72,7 @@ export default function RedeEsgoto() {
               <div>
                 <h1 className="text-2xl font-bold font-mono">Rede de Esgoto</h1>
                 <p className="text-sm text-muted-foreground font-mono">
-                  {trechos.length} trechos | {ruas.size} ruas | {totalExt.toFixed(0)}m
+                  {trechos.length} trechos | {ruas.size} ruas | {(totalExt ?? 0).toFixed(0)}m
                 </p>
               </div>
               <div className="flex items-center gap-2">
@@ -139,7 +139,7 @@ export default function RedeEsgoto() {
                                 <TableCell className="px-1"><Input className="h-6 text-[10px] font-mono w-16" type="number" step="0.001" value={t.cotaTerrenoJusante} onChange={e => handleFieldChange(realIdx, 'cotaTerrenoJusante', e.target.value)} /></TableCell>
                                 <TableCell className="px-1"><Input className="h-6 text-[10px] font-mono w-16" type="number" step="0.001" value={t.cotaFundoMontante} onChange={e => handleFieldChange(realIdx, 'cotaFundoMontante', e.target.value)} /></TableCell>
                                 <TableCell className="px-1"><Input className="h-6 text-[10px] font-mono w-16" type="number" step="0.001" value={t.cotaFundoJusante} onChange={e => handleFieldChange(realIdx, 'cotaFundoJusante', e.target.value)} /></TableCell>
-                                <TableCell className="font-mono text-[10px] px-2">{t.profundidade.toFixed(2)}</TableCell>
+                                <TableCell className="font-mono text-[10px] px-2">{(t.profundidade ?? 0).toFixed(2)}</TableCell>
                                 <TableCell className="px-1"><Input className="h-6 text-[10px] font-mono w-24" value={t.nomeRua} onChange={e => handleFieldChange(realIdx, 'nomeRua', e.target.value)} /></TableCell>
                                 <TableCell className="px-1">
                                   <Button size="sm" variant="ghost" className="h-5 w-5 p-0" onClick={() => setEditIdx(null)}>
@@ -154,11 +154,11 @@ export default function RedeEsgoto() {
                                 <TableCell className="font-mono text-[10px] px-2">{(t.extensao ?? 0).toFixed(1)}</TableCell>
                                 <TableCell className="font-mono text-[10px] px-2">{t.dn}</TableCell>
                                 <TableCell className="font-mono text-[10px] px-2">{t.material}</TableCell>
-                                <TableCell className="font-mono text-[10px] px-2">{t.cotaTerrenoMontante.toFixed(3)}</TableCell>
-                                <TableCell className="font-mono text-[10px] px-2">{t.cotaTerrenoJusante.toFixed(3)}</TableCell>
-                                <TableCell className="font-mono text-[10px] px-2">{t.cotaFundoMontante.toFixed(3)}</TableCell>
-                                <TableCell className="font-mono text-[10px] px-2">{t.cotaFundoJusante.toFixed(3)}</TableCell>
-                                <TableCell className="font-mono text-[10px] px-2">{t.profundidade.toFixed(2)}</TableCell>
+                                <TableCell className="font-mono text-[10px] px-2">{(t.cotaTerrenoMontante ?? 0).toFixed(3)}</TableCell>
+                                <TableCell className="font-mono text-[10px] px-2">{(t.cotaTerrenoJusante ?? 0).toFixed(3)}</TableCell>
+                                <TableCell className="font-mono text-[10px] px-2">{(t.cotaFundoMontante ?? 0).toFixed(3)}</TableCell>
+                                <TableCell className="font-mono text-[10px] px-2">{(t.cotaFundoJusante ?? 0).toFixed(3)}</TableCell>
+                                <TableCell className="font-mono text-[10px] px-2">{(t.profundidade ?? 0).toFixed(2)}</TableCell>
                                 <TableCell className="font-mono text-[10px] px-2 truncate max-w-[120px]">{t.nomeRua}</TableCell>
                                 <TableCell className="px-1">
                                   <div className="flex gap-0.5">

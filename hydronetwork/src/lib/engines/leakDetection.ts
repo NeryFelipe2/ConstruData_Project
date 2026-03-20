@@ -95,8 +95,8 @@ export function analisarVazaoMinNoturna(
   const classificacao = classificarILI(ili);
   const perdaLinear = extensaoRede_km > 0 ? carl / extensaoRede_km : 0;
 
-  if (ili > 4) alertas.push(`ILI = ${ili.toFixed(1)} — classe ${classificacao} (acima do recomendado)`);
-  if (perdaLinear > 10) alertas.push(`Perda linear ${perdaLinear.toFixed(1)} m³/km/dia — acima do aceitavel`);
+  if (ili > 4) alertas.push(`ILI = ${(ili ?? 0).toFixed(1)} — classe ${classificacao} (acima do recomendado)`);
+  if (perdaLinear > 10) alertas.push(`Perda linear ${(perdaLinear ?? 0).toFixed(1)} m³/km/dia — acima do aceitavel`);
 
   return { ili, carl_m3dia: carl, uarl_m3dia: uarl, vazaoMinNoturna_ls: vazaoMin_ls, fatorNoiteDia: fnd, perdaLinear_m3kmdia: perdaLinear, classificacao, alertas };
 }

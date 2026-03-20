@@ -90,8 +90,8 @@ export function calcularHidraulica(params: HydraulicParams): HydraulicResult {
   const atendeVelocMax = velocidadeEfetiva <= Math.min(velocidadeCritica, VELOCIDADE_MAX);
   const atendeYDMax = relacaoYD <= YD_MAX;
 
-  if (!atendeTensaoMin) alertas.push(`Tensao trativa ${tensaoTrativa.toFixed(2)} Pa < min ${TENSAO_TRATIVA_MIN} Pa`);
-  if (!atendeVelocMax) alertas.push(`Velocidade ${velocidadeEfetiva.toFixed(2)} m/s > max ${VELOCIDADE_MAX} m/s`);
+  if (!atendeTensaoMin) alertas.push(`Tensao trativa ${(tensaoTrativa ?? 0).toFixed(2)} Pa < min ${TENSAO_TRATIVA_MIN} Pa`);
+  if (!atendeVelocMax) alertas.push(`Velocidade ${(velocidadeEfetiva ?? 0).toFixed(2)} m/s > max ${VELOCIDADE_MAX} m/s`);
   if (!atendeYDMax) alertas.push(`Y/D = ${(relacaoYD * 100).toFixed(1)}% > max ${YD_MAX * 100}%`);
   if (I <= 0) alertas.push('Declividade nula ou negativa');
 

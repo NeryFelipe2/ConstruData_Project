@@ -449,7 +449,7 @@ export default function ImportarDados() {
                     {previewTrechos.length} trechos detectados
                   </h2>
                   <p className="text-xs text-muted-foreground font-mono mt-0.5">
-                    {previewInfo.fileName} ({previewInfo.format}) | {totalExt.toFixed(0)}m total | {ruas} ruas | {withCotas} com cotas
+                    {previewInfo.fileName} ({previewInfo.format}) | {(totalExt ?? 0).toFixed(0)}m total | {ruas} ruas | {withCotas} com cotas
                   </p>
                 </div>
               </div>
@@ -484,12 +484,12 @@ export default function ImportarDados() {
                       <TableCell className="font-mono text-xs">{(t.extensao ?? 0).toFixed(1)}</TableCell>
                       <TableCell className="font-mono text-xs">{t.dn}</TableCell>
                       <TableCell className="font-mono text-xs">
-                        {t.cotaTerrenoMontante !== 0 ? t.cotaTerrenoMontante.toFixed(3) : <span className="text-yellow-500">-</span>}
+                        {t.cotaTerrenoMontante !== 0 ? (t.cotaTerrenoMontante ?? 0).toFixed(3) : <span className="text-yellow-500">-</span>}
                       </TableCell>
                       <TableCell className="font-mono text-xs">
-                        {t.cotaFundoMontante !== 0 ? t.cotaFundoMontante.toFixed(3) : <span className="text-yellow-500">-</span>}
+                        {t.cotaFundoMontante !== 0 ? (t.cotaFundoMontante ?? 0).toFixed(3) : <span className="text-yellow-500">-</span>}
                       </TableCell>
-                      <TableCell className="font-mono text-xs">{t.profundidade.toFixed(2)}</TableCell>
+                      <TableCell className="font-mono text-xs">{(t.profundidade ?? 0).toFixed(2)}</TableCell>
                       <TableCell className="font-mono text-xs">
                         {t.declividade > 0 ? (t.declividade * 1000).toFixed(2) + ' ‰' : '-'}
                       </TableCell>

@@ -227,25 +227,25 @@ export const TransientModule = () => {
         <Card>
           <CardContent className="pt-3 text-center">
             <p className="text-[10px] text-muted-foreground">Celeridade (a)</p>
-            <p className="text-xl font-bold text-primary">{waveSpeed.toFixed(0)} m/s</p>
+            <p className="text-xl font-bold text-primary">{(waveSpeed ?? 0).toFixed(0)} m/s</p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="pt-3 text-center">
             <p className="text-[10px] text-muted-foreground">Joukowsky (ΔH)</p>
-            <p className="text-xl font-bold text-primary">{joukowsky.toFixed(1)} m</p>
+            <p className="text-xl font-bold text-primary">{(joukowsky ?? 0).toFixed(1)} m</p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="pt-3 text-center">
             <p className="text-[10px] text-muted-foreground">Tempo Crítico (2L/a)</p>
-            <p className="text-xl font-bold">{Tc.toFixed(2)} s</p>
+            <p className="text-xl font-bold">{(Tc ?? 0).toFixed(2)} s</p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="pt-3 text-center">
             <p className="text-[10px] text-muted-foreground">Velocidade</p>
-            <p className="text-xl font-bold">{velocity.toFixed(2)} m/s</p>
+            <p className="text-xl font-bold">{(velocity ?? 0).toFixed(2)} m/s</p>
           </CardContent>
         </Card>
       </div>
@@ -302,7 +302,7 @@ export const TransientModule = () => {
                 <div><Label className="text-xs">Tempo de fechamento/evento (s)</Label><Input type="number" step="0.5" value={closureTime} onChange={e => setClosureTime(Number(e.target.value))} /></div>
                 <div className="bg-muted/50 rounded p-2 text-xs space-y-1">
                   <p className="font-semibold">Referência NBR 12215:</p>
-                  <p>Tempo fechamento ≥ 2L/a = {Tc.toFixed(2)}s para evitar golpe total</p>
+                  <p>Tempo fechamento ≥ 2L/a = {(Tc ?? 0).toFixed(2)}s para evitar golpe total</p>
                   <p>Pressão máx. admissível ≤ PN da tubulação</p>
                   <p>Pressão mín. &gt; 0 mca (evitar cavitação)</p>
                 </div>

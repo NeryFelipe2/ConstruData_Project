@@ -88,7 +88,7 @@ export default function OrcamentoPage() {
                             <TableRow key={i}>
                               <TableCell className="font-mono text-[10px] px-2">{c.trecho}</TableCell>
                               <TableCell className="font-mono text-[10px] px-2 truncate max-w-[100px]">{c.rua}</TableCell>
-                              <TableCell className="font-mono text-[10px] px-2">{c.ext.toFixed(1)}m</TableCell>
+                              <TableCell className="font-mono text-[10px] px-2">{(c.ext ?? 0).toFixed(1)}m</TableCell>
                               <TableCell className="font-mono text-[10px] px-2">{fmt(c.custoTubo)}</TableCell>
                               <TableCell className="font-mono text-[10px] px-2">{fmt(c.custoEscav)}</TableCell>
                               <TableCell className="font-mono text-[10px] px-2">{fmt(c.custoReat)}</TableCell>

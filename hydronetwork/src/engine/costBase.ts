@@ -265,8 +265,8 @@ export function exportCostBaseToCSV(base: CostBase): string {
       item.codigo,
       `"${item.descricao}"`,
       item.unidade,
-      item.custoUnitario.toFixed(2),
-      item.produtividade.toFixed(2),
+      (item.custoUnitario ?? 0).toFixed(2),
+      (item.produtividade ?? 0).toFixed(2),
       `"${item.composicao}"`,
       item.categoria,
     ].join(";"));

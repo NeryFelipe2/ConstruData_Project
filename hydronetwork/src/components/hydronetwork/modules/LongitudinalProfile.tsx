@@ -201,7 +201,7 @@ export function LongitudinalProfile({
               <YAxis label={{ value: "Cota (m)", angle: -90, position: "insideLeft" }} />
               <Tooltip
                 formatter={(value: number, name: string) => [
-                  `${value.toFixed(2)} m`,
+                  `${(value ?? 0).toFixed(2)} m`,
                   name === "cota" ? "Terreno" : name === "linhaP" ? "Linha Piezométrica" : name,
                 ]}
               />
@@ -214,7 +214,7 @@ export function LongitudinalProfile({
           <div className="flex gap-3 mt-2 flex-wrap">
             {pressureData.map(p => (
               <Badge key={p.nodeId} variant="outline" className="text-xs">
-                {p.nodeId}: {p.pressao.toFixed(1)} mca
+                {p.nodeId}: {(p.pressao ?? 0).toFixed(1)} mca
               </Badge>
             ))}
           </div>
@@ -365,10 +365,10 @@ export function LongitudinalProfile({
                 {activeData.map((p, i) => (
                   <tr key={`${p.nodeId}-${i}`} className="border-b hover:bg-muted/50">
                     <td className="px-2 py-1 font-mono">{p.nodeId}</td>
-                    <td className="px-2 py-1 text-right">{p.distancia.toFixed(1)}</td>
-                    <td className="px-2 py-1 text-right">{p.cotaTerreno.toFixed(2)}</td>
-                    <td className="px-2 py-1 text-right">{p.cotaColetor.toFixed(2)}</td>
-                    <td className="px-2 py-1 text-right">{p.profundidade.toFixed(2)}</td>
+                    <td className="px-2 py-1 text-right">{(p.distancia ?? 0).toFixed(1)}</td>
+                    <td className="px-2 py-1 text-right">{(p.cotaTerreno ?? 0).toFixed(2)}</td>
+                    <td className="px-2 py-1 text-right">{(p.cotaColetor ?? 0).toFixed(2)}</td>
+                    <td className="px-2 py-1 text-right">{(p.profundidade ?? 0).toFixed(2)}</td>
                     <td className="px-2 py-1 text-right">{p.diametro || "—"}</td>
                     <td className="px-2 py-1 text-right">{p.declividade ? (p.declividade * 100).toFixed(3) + "%" : "—"}</td>
                   </tr>
@@ -391,12 +391,12 @@ function ProfileTooltip({ active, payload, label }: any) {
 
   return (
     <div className="bg-background border p-2 shadow-lg text-xs space-y-1">
-      <p className="font-medium">{data.nodeId} — {data.distancia.toFixed(1)} m</p>
-      <p>Terreno: <span className="font-mono">{data.cotaTerreno.toFixed(2)} m</span></p>
-      <p>Coletor: <span className="font-mono">{data.cotaColetor.toFixed(2)} m</span></p>
-      <p>Coroa: <span className="font-mono">{data.cotaCoroa.toFixed(2)} m</span></p>
-      <p>Lâmina: <span className="font-mono">{data.laminaDagua.toFixed(2)} m</span></p>
-      <p>Prof: <span className="font-mono">{data.profundidade.toFixed(2)} m</span></p>
+      <p className="font-medium">{data.nodeId} — {(data.distancia ?? 0).toFixed(1)} m</p>
+      <p>Terreno: <span className="font-mono">{(data.cotaTerreno ?? 0).toFixed(2)} m</span></p>
+      <p>Coletor: <span className="font-mono">{(data.cotaColetor ?? 0).toFixed(2)} m</span></p>
+      <p>Coroa: <span className="font-mono">{(data.cotaCoroa ?? 0).toFixed(2)} m</span></p>
+      <p>Lâmina: <span className="font-mono">{(data.laminaDagua ?? 0).toFixed(2)} m</span></p>
+      <p>Prof: <span className="font-mono">{(data.profundidade ?? 0).toFixed(2)} m</span></p>
       {data.diametro > 0 && <p>DN: <span className="font-mono">{data.diametro} mm</span></p>}
     </div>
   );

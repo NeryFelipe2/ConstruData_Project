@@ -496,7 +496,7 @@ const BudgetPricing = () => {
     });
 
     if (bestMatch) {
-      console.log(`[MATCH SIMILARIDADE ${bestMatch.similarity.toFixed(1)}%] ${description} → ${bestMatch.material.name}`);
+      console.log(`[MATCH SIMILARIDADE ${(bestMatch.similarity ?? 0).toFixed(1)}%] ${description} → ${bestMatch.material.name}`);
       return { 
         material: bestMatch.material, 
         matchType: 'Similaridade', 
@@ -771,7 +771,7 @@ const BudgetPricing = () => {
           } else if (match.matchType === 'Parcial') {
             matchTypeLabel = `Aguardando aprovação (parcial)`;
           } else if (match.matchType === 'Similaridade') {
-            matchTypeLabel = `Aguardando aprovação (${match.similarity.toFixed(0)}%)`;
+            matchTypeLabel = `Aguardando aprovação (${(match.similarity ?? 0).toFixed(0)}%)`;
           }
 
           const newItem: ProcessedItem = {
@@ -871,7 +871,7 @@ const BudgetPricing = () => {
           material_id: material.id,
           material_name: material.name,
           matched: true,
-          match_type: `Aprovado (${pending.match.similarity.toFixed(0)}%)`,
+          match_type: `Aprovado (${(pending.match.similarity ?? 0).toFixed(0)}%)`,
           needsApproval: false,
           approved: true,
         };
@@ -1047,7 +1047,7 @@ const BudgetPricing = () => {
       'Preço Unitário: Preço do Material (MAT)': '',
       'Preço da Mão de Obra (MDO)': '',
       'Preço Unitário Total': '',
-      'Total do Item': totalValue.toFixed(2),
+      'Total do Item': (totalValue ?? 0).toFixed(2),
       'Status Precificação': '',
     };
     exportData.push(totalRow);
@@ -1174,7 +1174,7 @@ const BudgetPricing = () => {
                   {matchedCount} de {processedItems.length} itens precificados
                 </p>
                 <p className="text-2xl font-bold">
-                  Total: R$ {totalValue.toFixed(2)}
+                  Total: R$ {(totalValue ?? 0).toFixed(2)}
                 </p>
               </div>
               <Badge variant={matchedCount === processedItems.length ? "default" : "secondary"}>
@@ -1208,21 +1208,21 @@ const BudgetPricing = () => {
                       <TableCell>{item.unit}</TableCell>
                       <TableCell>
                         <span className={item.unit_price_material > 0 ? "text-blue-600" : "text-muted-foreground"}>
-                          R$ {item.unit_price_material.toFixed(2)}
+                          R$ {(item.unit_price_material ?? 0).toFixed(2)}
                         </span>
                       </TableCell>
                       <TableCell>
                         <span className={item.unit_price_labor > 0 ? "text-orange-600" : "text-muted-foreground"}>
-                          R$ {item.unit_price_labor.toFixed(2)}
+                          R$ {(item.unit_price_labor ?? 0).toFixed(2)}
                         </span>
                       </TableCell>
                       <TableCell>
                         <span className={item.unit_price > 0 ? "font-semibold text-green-600" : "text-muted-foreground"}>
-                          R$ {item.unit_price.toFixed(2)}
+                          R$ {(item.unit_price ?? 0).toFixed(2)}
                         </span>
                       </TableCell>
                       <TableCell className="font-semibold">
-                        R$ {item.total.toFixed(2)}
+                        R$ {(item.total ?? 0).toFixed(2)}
                       </TableCell>
                       <TableCell>
                         <Badge 

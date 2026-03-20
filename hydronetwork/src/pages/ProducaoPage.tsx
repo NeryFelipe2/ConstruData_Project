@@ -50,8 +50,8 @@ export default function ProducaoPage() {
               <>
                 <div className="grid grid-cols-5 gap-3">
                   {[
-                    { label: 'Planejado', val: `${totalPlan.toFixed(0)}m` },
-                    { label: 'Executado', val: `${totalExec.toFixed(0)}m` },
+                    { label: 'Planejado', val: `${(totalPlan ?? 0).toFixed(0)}m` },
+                    { label: 'Executado', val: `${(totalExec ?? 0).toFixed(0)}m` },
                     { label: 'PPC Geral', val: `${ppcGeral}%` },
                     { label: 'Concluidos', val: String(concluidos) },
                     { label: 'Em Andamento', val: String(emAndamento) },

@@ -130,12 +130,12 @@ export function gerarCronogramaFisicoFinanceiro(
 
     cronograma.push({
       mes: m,
-      execucao: +execAcum.toFixed(6),
-      custoDireto: +custoDireto.toFixed(2),
-      custoIndireto: +custoIndireto.toFixed(2),
-      reservaTecnica: +reserva.toFixed(2),
-      totalMes: +totalMes.toFixed(2),
-      acumulado: +acumulado.toFixed(2),
+      execucao: +(execAcum ?? 0).toFixed(6),
+      custoDireto: +(custoDireto ?? 0).toFixed(2),
+      custoIndireto: +(custoIndireto ?? 0).toFixed(2),
+      reservaTecnica: +(reserva ?? 0).toFixed(2),
+      totalMes: +(totalMes ?? 0).toFixed(2),
+      acumulado: +(acumulado ?? 0).toFixed(2),
     });
   }
 
@@ -268,13 +268,13 @@ function doExport(
     ['Número de boosters', resumoPlan.numBoosters],
     ['Número de poço de visita', resumoPlan.numPVs],
     ['Número de hidrômetros', resumoPlan.numHidrometros],
-    ['Volume de escavação (m³)', +resumoPlan.volEscavacao.toFixed(3)],
-    ['Volume de reaterro (m³)', +resumoPlan.volReaterro.toFixed(3)],
-    ['Área de restauração (m²)', +resumoPlan.areaRestauracao.toFixed(3)],
+    ['Volume de escavação (m³)', +(resumoPlan.volEscavacao ?? 0).toFixed(3)],
+    ['Volume de reaterro (m³)', +(resumoPlan.volReaterro ?? 0).toFixed(3)],
+    ['Área de restauração (m²)', +(resumoPlan.areaRestauracao ?? 0).toFixed(3)],
     ['Rede por diâmetro (m)', ''],
   ];
   Object.entries(resumoPlan.redePorDN).sort(([a], [b]) => +a - +b).forEach(([dn, metros]) => {
-    resumoData.push([`DN ${dn}`, +metros.toFixed(3)]);
+    resumoData.push([`DN ${dn}`, +(metros ?? 0).toFixed(3)]);
   });
   XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(resumoData), 'RESUMO_QUANTITATIVO');
 
@@ -322,11 +322,11 @@ function doExport(
     ['INDICADORES', ''],
     ['', ''],
     ['', ''],
-    ['Custo por ligação (R$)', +resumoPlan.custoPorLigacao.toFixed(2)],
-    ['Custo por metro de rede (R$/m)', +resumoPlan.custoPorMetro.toFixed(2)],
+    ['Custo por ligação (R$)', +(resumoPlan.custoPorLigacao ?? 0).toFixed(2)],
+    ['Custo por metro de rede (R$/m)', +(resumoPlan.custoPorMetro ?? 0).toFixed(2)],
     ['Índice de atendimento (%)', 1],
     ['Eficiência hidráulica (%)', +(resumoPlan.eficienciaHidraulica).toFixed(4)],
-    ['Extensão total (m)', +resumoPlan.extensaoTotal.toFixed(2)],
+    ['Extensão total (m)', +(resumoPlan.extensaoTotal ?? 0).toFixed(2)],
     ['Total de trechos', trechos.length],
     ['BDI (%)', config.bdi.percentual],
     ['Projeto', config.projeto.nome],

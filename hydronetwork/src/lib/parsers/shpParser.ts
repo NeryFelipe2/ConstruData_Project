@@ -110,7 +110,7 @@ export async function parseSHPData(buffer: ArrayBuffer, fileName: string, log: L
               const dy = geom.coordinates[i][1] - geom.coordinates[i - 1][1];
               len += Math.sqrt(dx * dx + dy * dy);
             }
-            extensao = +(len.toFixed(2));
+            extensao = +((len ?? 0).toFixed(2));
           }
         } else if (geom.type === 'Point' && geom.coordinates) {
           coordX = geom.coordinates[0];

@@ -59,7 +59,7 @@ export default function NotasGeradas() {
               <div>
                 <h1 className="text-2xl font-bold font-mono">Notas de Servico Geradas</h1>
                 <p className="text-sm text-muted-foreground font-mono">
-                  {osList.length} NS | {totalExt.toFixed(0)}m | {totalOK}/{osList.length} OK
+                  {osList.length} NS | {(totalExt ?? 0).toFixed(0)}m | {totalOK}/{osList.length} OK
                 </p>
               </div>
               <div className="flex items-center gap-2">
@@ -124,9 +124,9 @@ export default function NotasGeradas() {
                               <TableCell className="font-mono text-[10px]">{ns.pvJus}</TableCell>
                               <TableCell className="font-mono text-[10px]">{ns.extensao}m</TableCell>
                               <TableCell className="font-mono text-[10px]">{ns.dn} {ns.mat}</TableCell>
-                              <TableCell className="font-mono text-[10px]">{ns.rv.tot.toFixed(1)}</TableCell>
-                              <TableCell className="font-mono text-[10px]">{ns.hidro.hrMin.toFixed(2)}</TableCell>
-                              <TableCell className="font-mono text-[10px]">{ns.hidro.ttMin.toFixed(2)}</TableCell>
+                              <TableCell className="font-mono text-[10px]">{(ns.rv.tot ?? 0).toFixed(1)}</TableCell>
+                              <TableCell className="font-mono text-[10px]">{(ns.hidro.hrMin ?? 0).toFixed(2)}</TableCell>
+                              <TableCell className="font-mono text-[10px]">{(ns.hidro.ttMin ?? 0).toFixed(2)}</TableCell>
                               <TableCell>
                                 {ok ? <CheckCircle className="h-3 w-3 text-green-500" /> : <AlertCircle className="h-3 w-3 text-red-500" />}
                               </TableCell>

@@ -180,8 +180,8 @@ export function fillNodeElevations(nodeIds?: string[]): {
     if (extent && targetNodes.length > 0) {
       const sampleNode = targetNodes[0];
       diagnostic = `Nenhum nó dentro do raster. ` +
-        `Nó exemplo: X=${sampleNode.x.toFixed(2)}, Y=${sampleNode.y.toFixed(2)}. ` +
-        `Raster: X=[${extent.minX.toFixed(2)}..${extent.maxX.toFixed(2)}], Y=[${extent.minY.toFixed(2)}..${extent.maxY.toFixed(2)}]. ` +
+        `Nó exemplo: X=${(sampleNode.x ?? 0).toFixed(2)}, Y=${(sampleNode.y ?? 0).toFixed(2)}. ` +
+        `Raster: X=[${(extent.minX ?? 0).toFixed(2)}..${(extent.maxX ?? 0).toFixed(2)}], Y=[${(extent.minY ?? 0).toFixed(2)}..${(extent.maxY ?? 0).toFixed(2)}]. ` +
         `Verifique se o CRS dos nós é o mesmo do raster MDT.`;
     }
   }

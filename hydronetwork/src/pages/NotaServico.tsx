@@ -187,10 +187,10 @@ export default function NotaServico() {
                             <div><Label className="text-[10px]">Jusante</Label><p>{trechos[selectedTrecho].jusante}</p></div>
                             <div><Label className="text-[10px]">Extensao</Label><p>{trechos[selectedTrecho].extensao}m</p></div>
                             <div><Label className="text-[10px]">DN</Label><p>{trechos[selectedTrecho].dn}mm {trechos[selectedTrecho].material}</p></div>
-                            <div><Label className="text-[10px]">CT Mont</Label><p>{trechos[selectedTrecho].cotaTerrenoMontante.toFixed(3)}</p></div>
-                            <div><Label className="text-[10px]">CT Jus</Label><p>{trechos[selectedTrecho].cotaTerrenoJusante.toFixed(3)}</p></div>
-                            <div><Label className="text-[10px]">CF Mont</Label><p>{trechos[selectedTrecho].cotaFundoMontante.toFixed(3)}</p></div>
-                            <div><Label className="text-[10px]">CF Jus</Label><p>{trechos[selectedTrecho].cotaFundoJusante.toFixed(3)}</p></div>
+                            <div><Label className="text-[10px]">CT Mont</Label><p>{(trechos[selectedTrecho].cotaTerrenoMontante ?? 0).toFixed(3)}</p></div>
+                            <div><Label className="text-[10px]">CT Jus</Label><p>{(trechos[selectedTrecho].cotaTerrenoJusante ?? 0).toFixed(3)}</p></div>
+                            <div><Label className="text-[10px]">CF Mont</Label><p>{(trechos[selectedTrecho].cotaFundoMontante ?? 0).toFixed(3)}</p></div>
+                            <div><Label className="text-[10px]">CF Jus</Label><p>{(trechos[selectedTrecho].cotaFundoJusante ?? 0).toFixed(3)}</p></div>
                           </div>
                         )}
 
@@ -226,18 +226,18 @@ export default function NotaServico() {
                             {activeNS.estacoes.map((e, i) => (
                               <TableRow key={i} className={e.ok ? '' : 'bg-red-50'}>
                                 <TableCell className="font-mono text-[10px] px-2 font-bold">{e.nome}</TableCell>
-                                <TableCell className="font-mono text-[10px] px-2">{e.dP.toFixed(1)}</TableCell>
-                                <TableCell className="font-mono text-[10px] px-2">{e.dA.toFixed(1)}</TableCell>
-                                <TableCell className="font-mono text-[10px] px-2">{e.CT.toFixed(3)}</TableCell>
-                                <TableCell className="font-mono text-[10px] px-2">{e.Ip.toFixed(2)}</TableCell>
-                                <TableCell className="font-mono text-[10px] px-2">{e.GI.toFixed(3)}</TableCell>
-                                <TableCell className="font-mono text-[10px] px-2">{e.GS.toFixed(3)}</TableCell>
-                                <TableCell className="font-mono text-[10px] px-2">{e.PGI.toFixed(2)}</TableCell>
-                                <TableCell className="font-mono text-[10px] px-2">{e.HR.toFixed(2)}</TableCell>
-                                <TableCell className="font-mono text-[10px] px-2">{e.vT.toFixed(2)}</TableCell>
-                                <TableCell className="font-mono text-[10px] px-2">{e.vel.toFixed(3)}</TableCell>
-                                <TableCell className="font-mono text-[10px] px-2">{e.yd.toFixed(1)}%</TableCell>
-                                <TableCell className="font-mono text-[10px] px-2">{e.tt.toFixed(2)}</TableCell>
+                                <TableCell className="font-mono text-[10px] px-2">{(e.dP ?? 0).toFixed(1)}</TableCell>
+                                <TableCell className="font-mono text-[10px] px-2">{(e.dA ?? 0).toFixed(1)}</TableCell>
+                                <TableCell className="font-mono text-[10px] px-2">{(e.CT ?? 0).toFixed(3)}</TableCell>
+                                <TableCell className="font-mono text-[10px] px-2">{(e.Ip ?? 0).toFixed(2)}</TableCell>
+                                <TableCell className="font-mono text-[10px] px-2">{(e.GI ?? 0).toFixed(3)}</TableCell>
+                                <TableCell className="font-mono text-[10px] px-2">{(e.GS ?? 0).toFixed(3)}</TableCell>
+                                <TableCell className="font-mono text-[10px] px-2">{(e.PGI ?? 0).toFixed(2)}</TableCell>
+                                <TableCell className="font-mono text-[10px] px-2">{(e.HR ?? 0).toFixed(2)}</TableCell>
+                                <TableCell className="font-mono text-[10px] px-2">{(e.vT ?? 0).toFixed(2)}</TableCell>
+                                <TableCell className="font-mono text-[10px] px-2">{(e.vel ?? 0).toFixed(3)}</TableCell>
+                                <TableCell className="font-mono text-[10px] px-2">{(e.yd ?? 0).toFixed(1)}%</TableCell>
+                                <TableCell className="font-mono text-[10px] px-2">{(e.tt ?? 0).toFixed(2)}</TableCell>
                                 <TableCell className="font-mono text-[10px] px-2">
                                   {e.ok ? <CheckCircle className="h-3 w-3 text-green-500" /> : <AlertCircle className="h-3 w-3 text-red-500" />}
                                 </TableCell>
@@ -296,7 +296,7 @@ export default function NotaServico() {
                         <Card key={v.label}>
                           <CardContent className="pt-4 text-center">
                             <p className="font-mono text-[10px] text-muted-foreground">{v.label}</p>
-                            <p className={`font-mono text-lg font-bold ${v.color} rounded px-2 py-1 mt-1`}>{v.val.toFixed(2)}</p>
+                            <p className={`font-mono text-lg font-bold ${v.color} rounded px-2 py-1 mt-1`}>{(v.val ?? 0).toFixed(2)}</p>
                             <p className="font-mono text-[10px] text-muted-foreground">m3</p>
                           </CardContent>
                         </Card>
@@ -332,14 +332,14 @@ export default function NotaServico() {
                   <div className="space-y-4">
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                       {[
-                        { label: 'Recobrimento Min', val: `${activeNS.hidro.hrMin.toFixed(2)}m`, ok: activeNS.hidro.hrOk, ref: '>= 0.90m (NBR 9649)' },
-                        { label: 'Tensao Trativa Min', val: `${activeNS.hidro.ttMin.toFixed(2)} Pa`, ok: activeNS.hidro.ttOk, ref: '>= 1.0 Pa' },
-                        { label: 'Vel. Maxima', val: `${activeNS.hidro.velMax.toFixed(3)} m/s`, ok: activeNS.hidro.vMaxOk, ref: '<= 5.0 m/s' },
-                        { label: 'Vel. Minima', val: `${activeNS.hidro.velMin.toFixed(3)} m/s`, ok: activeNS.hidro.vMinOk, ref: '>= 0.6 m/s' },
-                        { label: 'Decl. Media', val: `${activeNS.hidro.dM.toFixed(2)}\u2030`, ok: activeNS.hidro.iOk, ref: '>= 0.5\u2030' },
-                        { label: 'Vazao Projeto', val: `${activeNS.hidro.q.toFixed(3)} L/s`, ok: true, ref: '' },
-                        { label: 'Prof. Maxima', val: `${activeNS.hidro.pMax.toFixed(2)}m`, ok: activeNS.hidro.pMax <= 6, ref: '<= 6.0m' },
-                        { label: 'Prof. Media', val: `${activeNS.hidro.pMed.toFixed(2)}m`, ok: true, ref: '' },
+                        { label: 'Recobrimento Min', val: `${(activeNS.hidro.hrMin ?? 0).toFixed(2)}m`, ok: activeNS.hidro.hrOk, ref: '>= 0.90m (NBR 9649)' },
+                        { label: 'Tensao Trativa Min', val: `${(activeNS.hidro.ttMin ?? 0).toFixed(2)} Pa`, ok: activeNS.hidro.ttOk, ref: '>= 1.0 Pa' },
+                        { label: 'Vel. Maxima', val: `${(activeNS.hidro.velMax ?? 0).toFixed(3)} m/s`, ok: activeNS.hidro.vMaxOk, ref: '<= 5.0 m/s' },
+                        { label: 'Vel. Minima', val: `${(activeNS.hidro.velMin ?? 0).toFixed(3)} m/s`, ok: activeNS.hidro.vMinOk, ref: '>= 0.6 m/s' },
+                        { label: 'Decl. Media', val: `${(activeNS.hidro.dM ?? 0).toFixed(2)}\u2030`, ok: activeNS.hidro.iOk, ref: '>= 0.5\u2030' },
+                        { label: 'Vazao Projeto', val: `${(activeNS.hidro.q ?? 0).toFixed(3)} L/s`, ok: true, ref: '' },
+                        { label: 'Prof. Maxima', val: `${(activeNS.hidro.pMax ?? 0).toFixed(2)}m`, ok: activeNS.hidro.pMax <= 6, ref: '<= 6.0m' },
+                        { label: 'Prof. Media', val: `${(activeNS.hidro.pMed ?? 0).toFixed(2)}m`, ok: true, ref: '' },
                       ].map(h => (
                         <Card key={h.label}>
                           <CardContent className="pt-4">

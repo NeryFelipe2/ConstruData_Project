@@ -85,7 +85,7 @@ export function calcularTrecho(t: TrechoRede, cfg: SystemConfig, log?: LogFn): T
   const diasPavimentacao = areaTotal / p.prodPavimM2d;
   const diasTotalTrecho = diasEscavacao + diasAssentamento + diasPavimentacao;
 
-  if (log) log(`[Calc] ${id}: R$${custoTotalBDI.toFixed(0)} | ${diasTotalTrecho.toFixed(1)}d`);
+  if (log) log(`[Calc] ${id}: R$${(custoTotalBDI ?? 0).toFixed(0)} | ${(diasTotalTrecho ?? 0).toFixed(1)}d`);
 
   const status = alertas.some(a => a.toLowerCase().includes('erro')) ? 'erro' :
     alertas.length > 0 ? 'alerta' : 'ok';
@@ -132,7 +132,7 @@ export function calcularTodos(trechos: TrechoRede[], cfg: SystemConfig, log?: Lo
   const calculados = trechos.map(t => calcularTrecho(t, cfg, log));
   const resumo = calcularResumo(calculados);
   if (log) {
-    log(`[OK] ${resumo.totalTrechos} trechos | ${resumo.totalExtensao.toFixed(0)}m | R$${resumo.totalCustoBDI.toFixed(0)} (BDI) | ${resumo.totalDias.toFixed(0)} dias`);
+    log(`[OK] ${resumo.totalTrechos} trechos | ${(resumo.totalExtensao ?? 0).toFixed(0)}m | R$${(resumo.totalCustoBDI ?? 0).toFixed(0)} (BDI) | ${(resumo.totalDias ?? 0).toFixed(0)} dias`);
   }
   return { calculados, resumo };
 }

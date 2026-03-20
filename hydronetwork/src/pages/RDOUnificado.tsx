@@ -376,8 +376,8 @@ export default function RDOUnificado() {
                               {fmt(m.percentExec)}%
                             </Badge>
                           </TableCell>
-                          <TableCell className="text-xs text-right font-mono">{m.valorMedido.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</TableCell>
-                          <TableCell className="text-xs text-right font-mono">{m.valorAcumulado.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</TableCell>
+                          <TableCell className="text-xs text-right font-mono">{(m.valorMedido ?? 0).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</TableCell>
+                          <TableCell className="text-xs text-right font-mono">{(m.valorAcumulado ?? 0).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</TableCell>
                         </TableRow>
                       ))}
                     </TableBody>
@@ -414,7 +414,7 @@ export default function RDOUnificado() {
                       />
                       <RTooltip
                         contentStyle={{ fontSize: 11, fontFamily: 'monospace', background: 'hsl(var(--card))', border: '1px solid hsl(var(--border))' }}
-                        formatter={(value: number) => [`${value.toFixed(1)}%`]}
+                        formatter={(value: number) => [`${(value ?? 0).toFixed(1)}%`]}
                       />
                       <Area
                         type="monotone"
@@ -839,7 +839,7 @@ function DashboardView({ metrics, rdos, financials }: { metrics: DashboardMetric
                 <YAxis tick={{ fontSize: 11 }} stroke="hsl(var(--muted-foreground))" domain={[0, 100]} />
                 <RTooltip
                   contentStyle={{ background: 'hsl(var(--card))', border: '1px solid hsl(var(--border))' }}
-                  formatter={(v: number) => `${v.toFixed(1)}%`}
+                  formatter={(v: number) => `${(v ?? 0).toFixed(1)}%`}
                 />
                 <Bar dataKey="value" name="% Concluido" fill="hsl(var(--primary))" radius={[4, 4, 0, 0]} />
               </BarChart>
@@ -870,7 +870,7 @@ function DashboardView({ metrics, rdos, financials }: { metrics: DashboardMetric
                 </Pie>
                 <RTooltip
                   contentStyle={{ background: 'hsl(var(--card))', border: '1px solid hsl(var(--border))' }}
-                  formatter={(v: number) => `${v.toFixed(1)}%`}
+                  formatter={(v: number) => `${(v ?? 0).toFixed(1)}%`}
                 />
                 <Legend wrapperStyle={{ fontSize: 11 }} />
               </PieChart>

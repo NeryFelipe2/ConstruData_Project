@@ -15,7 +15,7 @@ export function analisarBacia(area_km2: number, L_m: number, H_m: number, CN: nu
   const tc = 57 * Math.pow(L_m / 1000, 3) / H_m; // Kirpich
   const i = 1500 / (tc + 20); // IDF simplificada (mm/h)
   const Q = (C * i * area_km2) / 3.6; // Racional
-  return { area_km2, tc_min: +tc.toFixed(1), Q_m3s: +Q.toFixed(3), CN, C };
+  return { area_km2, tc_min: +(tc ?? 0).toFixed(1), Q_m3s: +(Q ?? 0).toFixed(3), CN, C };
 }
 export const LAND_USE_OPTIONS: { value: LandUseType; label: string; C: number }[] = [
   { value: 'urbano', label: 'Urbano Denso', C: 0.85 },
@@ -60,7 +60,7 @@ export function priorizarNucleos(nucleos: NucleoGeo[]): PriorizacaoResult {
     if (eficiencia > maxEf * 0.7) justificativa += 'Boa relacao ligacoes/metro. ';
     if (n.custoEstimado < maxCusto * 0.3) justificativa += 'Custo baixo. ';
 
-    return { tag: n.tag, score: +score.toFixed(1), justificativa: justificativa.trim() || 'Prioridade normal' };
+    return { tag: n.tag, score: +(score ?? 0).toFixed(1), justificativa: justificativa.trim() || 'Prioridade normal' };
   }).sort((a, b) => b.score - a.score);
 
   // Simple K-means clustering (k=3)

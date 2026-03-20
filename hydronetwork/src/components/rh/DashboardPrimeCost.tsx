@@ -184,7 +184,7 @@ export const DashboardPrimeCost = () => {
             <div className="text-2xl font-bold">{formatarMoeda(primeCost)}</div>
             <div className="flex items-center gap-2 mt-1">
               <Badge variant={primeCostPercent <= metaPrimeCost ? "default" : "destructive"}>
-                {primeCostPercent.toFixed(1)}%
+                {(primeCostPercent ?? 0).toFixed(1)}%
               </Badge>
               <span className="text-xs text-muted-foreground">meta: {metaPrimeCost}%</span>
             </div>
@@ -200,7 +200,7 @@ export const DashboardPrimeCost = () => {
             <div className="text-2xl font-bold">{formatarMoeda(cmoTotal)}</div>
             <div className="flex items-center gap-2 mt-1">
               <Badge variant={cmoPercent <= metaCMO ? "default" : "secondary"}>
-                {cmoPercent.toFixed(1)}%
+                {(cmoPercent ?? 0).toFixed(1)}%
               </Badge>
               <span className="text-xs text-muted-foreground">meta: {metaCMO}%</span>
             </div>
@@ -216,7 +216,7 @@ export const DashboardPrimeCost = () => {
             <div className="text-2xl font-bold">{formatarMoeda(cmvTotal)}</div>
             <div className="flex items-center gap-2 mt-1">
               <Badge variant={cmvPercent <= metaCMV ? "default" : "secondary"}>
-                {cmvPercent.toFixed(1)}%
+                {(cmvPercent ?? 0).toFixed(1)}%
               </Badge>
               <span className="text-xs text-muted-foreground">meta: {metaCMV}%</span>
             </div>
@@ -229,7 +229,7 @@ export const DashboardPrimeCost = () => {
             <Target className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{scorePerformance.toFixed(0)}</div>
+            <div className="text-2xl font-bold">{(scorePerformance ?? 0).toFixed(0)}</div>
             <Progress value={scorePerformance} className="mt-2" />
           </CardContent>
         </Card>

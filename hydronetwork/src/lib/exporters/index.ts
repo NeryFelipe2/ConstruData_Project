@@ -92,11 +92,11 @@ export function gerarRelatorioMD(result: PipelineResult, cfg: ConfigProjeto): st
   const top10 = [...ativos].sort((a, b) => b.custoTotal - a.custoTotal).slice(0, 10);
 
   const heatmapRows = result.heatmap
-    .map(h => `| ${h.nivel} | ${h.nucleos} | ${h.ligacoes.toLocaleString('pt-BR')} | R$ ${h.custo.toLocaleString('pt-BR', { minimumFractionDigits: 0 })} |`)
+    .map(h => `| ${h.nivel} | ${h.nucleos} | ${(h.ligacoes ?? 0).toLocaleString('pt-BR')} | R$ ${(h.custo ?? 0).toLocaleString('pt-BR', { minimumFractionDigits: 0 })} |`)
     .join('\n');
 
   const top10Rows = top10
-    .map((n, i) => `| ${i + 1} | ${n.tag} | ${n.nome.substring(0, 40)} | ${n.ligTotal.toLocaleString('pt-BR')} | R$ ${n.custoTotal.toLocaleString('pt-BR', { minimumFractionDigits: 0 })} | ${n.urgencia} |`)
+    .map((n, i) => `| ${i + 1} | ${n.tag} | ${n.nome.substring(0, 40)} | ${(n.ligTotal ?? 0).toLocaleString('pt-BR')} | R$ ${(n.custoTotal ?? 0).toLocaleString('pt-BR', { minimumFractionDigits: 0 })} | ${n.urgencia} |`)
     .join('\n');
 
   const now = new Date();
@@ -111,11 +111,11 @@ export function gerarRelatorioMD(result: PipelineResult, cfg: ConfigProjeto): st
 | Núcleos mapeados | ${result.nucleos.length} |
 | Núcleos ativos | ${ativos.length} |
 | Trechos | ${r?.totalTrechos || 0} |
-| Extensão total | ${r?.extensaoTotal_m.toLocaleString('pt-BR')} m |
-| Ligações ÁGUA | ${totalLigAgua.toLocaleString('pt-BR')} |
-| Ligações ESGOTO | ${totalLigEsg.toLocaleString('pt-BR')} |
-| **TOTAL LIGAÇÕES** | **${r?.ligacoesTotal.toLocaleString('pt-BR')}** |
-| **CUSTO TOTAL** | **R$ ${r?.custoTotal.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}** |
+| Extensão total | ${r?(.extensaoTotal_m ?? 0).toLocaleString('pt-BR')} m |
+| Ligações ÁGUA | ${(totalLigAgua ?? 0).toLocaleString('pt-BR')} |
+| Ligações ESGOTO | ${(totalLigEsg ?? 0).toLocaleString('pt-BR')} |
+| **TOTAL LIGAÇÕES** | **${r?(.ligacoesTotal ?? 0).toLocaleString('pt-BR')}** |
+| **CUSTO TOTAL** | **R$ ${r?(.custoTotal ?? 0).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}** |
 | Equipes | ${r?.numEquipes || 0} |
 | Semanas | ${r?.totalSemanas || 0} |
 

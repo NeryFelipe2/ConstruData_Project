@@ -605,7 +605,7 @@ export function PlanningModule({ pontos, trechos, networkSummary, scheduleResult
     const avgDaily = hist.length > 0 ? hist.reduce((s, h) => s + h.labor, 0) / hist.length : 0;
     const totalHH = hist.reduce((s, h) => s + h.labor * horasTrabalho, 0);
     const equipDays = hist.reduce((s, h) => s + h.equipment, 0);
-    return { peakLabor, avgDaily: parseFloat(avgDaily.toFixed(1)), totalHH, equipDays };
+    return { peakLabor, avgDaily: parseFloat((avgDaily ?? 0).toFixed(1)), totalHH, equipDays };
   }, [scheduleResult, horasTrabalho]);
 
   // ── Inverse Calculator ──
@@ -1421,7 +1421,7 @@ export function PlanningModule({ pontos, trechos, networkSummary, scheduleResult
                         <XAxis dataKey="id" fontSize={10} />
                         <YAxis yAxisId="left" tickFormatter={v => fmtCurrency(v)} fontSize={9} />
                         <YAxis yAxisId="right" orientation="right" domain={[0, 100]} tickFormatter={v => `${v}%`} fontSize={10} />
-                        <RechartsTooltip formatter={(v: number, name: string) => name === "% Acumulado" ? `${v.toFixed(1)}%` : fmtCurrency(v)} />
+                        <RechartsTooltip formatter={(v: number, name: string) => name === "% Acumulado" ? `${(v ?? 0).toFixed(1)}%` : fmtCurrency(v)} />
                         <Legend />
                         <Bar yAxisId="left" dataKey="cost" name="Custo" fill="#3b82f6" radius={[2, 2, 0, 0]} />
                         <Line yAxisId="right" type="monotone" dataKey="cumPercent" name="% Acumulado" stroke="#ef4444" strokeWidth={2} dot={{ r: 3 }} />
@@ -1475,7 +1475,7 @@ export function PlanningModule({ pontos, trechos, networkSummary, scheduleResult
                     <CartesianGrid strokeDasharray="3 3" />
                     <XAxis dataKey="day" tickFormatter={d => `D${d}`} fontSize={10} />
                     <YAxis domain={[0, 100]} tickFormatter={v => `${v}%`} fontSize={10} />
-                    <RechartsTooltip formatter={(v: number) => `${v.toFixed(1)}%`} />
+                    <RechartsTooltip formatter={(v: number) => `${(v ?? 0).toFixed(1)}%`} />
                     <Legend />
                     <Area type="monotone" dataKey="physicalPercent" name="Físico Previsto" stroke="#3b82f6" fill="#3b82f6" fillOpacity={0.15} strokeWidth={2} />
                     <Area type="monotone" dataKey="financialPercent" name="Financeiro Previsto" stroke="#22c55e" fill="#22c55e" fillOpacity={0.15} strokeWidth={2} />

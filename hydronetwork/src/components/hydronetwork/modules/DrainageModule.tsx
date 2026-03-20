@@ -161,7 +161,7 @@ export const DrainageModule = ({ pontos }: DrainageModuleProps) => {
     }
 
     setResults(res);
-    toast.success(`Drenagem calculada: ${res.length} galerias, i=${intensidade.toFixed(1)} mm/h`);
+    toast.success(`Drenagem calculada: ${res.length} galerias, i=${(intensidade ?? 0).toFixed(1)} mm/h`);
   };
 
   const totalComp = results.reduce((s, r) => s + r.comp, 0);
@@ -235,7 +235,7 @@ export const DrainageModule = ({ pontos }: DrainageModuleProps) => {
                       {Object.entries(RUNOFF_COEFFICIENTS).map(([k, v]) => (
                         <TableRow key={k}>
                           <TableCell className="text-xs">{k}</TableCell>
-                          <TableCell className="font-medium">{v.toFixed(2)}</TableCell>
+                          <TableCell className="font-medium">{(v ?? 0).toFixed(2)}</TableCell>
                         </TableRow>
                       ))}
                     </TableBody>
@@ -332,10 +332,10 @@ export const DrainageModule = ({ pontos }: DrainageModuleProps) => {
                       {nodes.map(n => (
                         <TableRow key={n.id}>
                           <TableCell className="font-medium">{n.id}</TableCell>
-                          <TableCell>{n.x.toFixed(1)}</TableCell>
-                          <TableCell>{n.y.toFixed(1)}</TableCell>
-                          <TableCell>{n.cota.toFixed(2)}</TableCell>
-                          <TableCell>{n.areaContrib.toFixed(2)}</TableCell>
+                          <TableCell>{(n.x ?? 0).toFixed(1)}</TableCell>
+                          <TableCell>{(n.y ?? 0).toFixed(1)}</TableCell>
+                          <TableCell>{(n.cota ?? 0).toFixed(2)}</TableCell>
+                          <TableCell>{(n.areaContrib ?? 0).toFixed(2)}</TableCell>
                           <TableCell className="text-xs">{n.tipoSuperficie}</TableCell>
                           <TableCell>{(RUNOFF_COEFFICIENTS[n.tipoSuperficie] ?? 0.70).toFixed(2)}</TableCell>
                           <TableCell><Button size="icon" variant="ghost" onClick={() => setNodes(nodes.filter(nd => nd.id !== n.id))}><Trash2 className="h-4 w-4 text-destructive" /></Button></TableCell>
@@ -419,10 +419,10 @@ export const DrainageModule = ({ pontos }: DrainageModuleProps) => {
                             <TableCell>{r.para}</TableCell>
                             <TableCell>{fmt(r.comp, 1)}</TableCell>
                             <TableCell>{r.dn}</TableCell>
-                            <TableCell>{r.i.toFixed(4)}</TableCell>
-                            <TableCell>{r.Q.toFixed(4)}</TableCell>
+                            <TableCell>{(r.i ?? 0).toFixed(4)}</TableCell>
+                            <TableCell>{(r.Q ?? 0).toFixed(4)}</TableCell>
                             <TableCell>{fmt(r.V, 3)}</TableCell>
-                            <TableCell>{r.yD.toFixed(3)}</TableCell>
+                            <TableCell>{(r.yD ?? 0).toFixed(3)}</TableCell>
                             <TableCell>
                               {r.status === "OK" ? (
                                 <Badge className="bg-green-500/20 text-green-700"><CheckCircle className="h-3 w-3 mr-1" />OK</Badge>

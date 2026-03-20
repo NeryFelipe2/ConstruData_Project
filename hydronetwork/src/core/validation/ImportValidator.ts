@@ -32,7 +32,7 @@ export function validateProject(): ValidationIssue[] {
   // Check duplicate node positions
   const nodePositions = new Map<string, string>();
   project.nodes.forEach((node) => {
-    const key = `${node.x.toFixed(3)},${node.y.toFixed(3)}`;
+    const key = `${(node.x ?? 0).toFixed(3)},${(node.y ?? 0).toFixed(3)}`;
     if (nodePositions.has(key)) {
       issues.push({
         type: "duplicate_node",
@@ -70,7 +70,7 @@ export function validateProject(): ValidationIssue[] {
       issues.push({
         type: "negative_z",
         severity: "warning",
-        message: `Nó ${node.id}: Z muito negativo (${node.z.toFixed(2)})`,
+        message: `Nó ${node.id}: Z muito negativo (${(node.z ?? 0).toFixed(2)})`,
         elementId: node.id,
       });
     }

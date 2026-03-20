@@ -90,7 +90,7 @@ const SentimentDashboard = () => {
                       <Smile className="w-5 h-5 text-primary" />
                     </div>
                     <div>
-                      <p className="text-2xl font-black">{stats.avgScore.toFixed(1)}<span className="text-sm text-muted-foreground font-normal">/5</span></p>
+                      <p className="text-2xl font-black">{(stats.avgScore ?? 0).toFixed(1)}<span className="text-sm text-muted-foreground font-normal">/5</span></p>
                       <p className="text-xs text-muted-foreground">Índice de Felicidade</p>
                     </div>
                   </CardContent>

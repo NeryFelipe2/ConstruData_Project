@@ -246,7 +246,7 @@ export function RDOExecutionForm({ rdoId, date, onSave }: RDOExecutionFormProps)
                     </div>
                     <Badge variant="outline" className="text-[10px]">{(t.extensao ?? 0).toFixed(0)}m</Badge>
                     <Badge variant="outline" className="text-[10px]">{t.material}</Badge>
-                    {pct > 0 && <Badge variant={pct >= 100 ? 'default' : 'secondary'} className="text-[10px]">{pct.toFixed(0)}%</Badge>}
+                    {pct > 0 && <Badge variant={pct >= 100 ? 'default' : 'secondary'} className="text-[10px]">{(pct ?? 0).toFixed(0)}%</Badge>}
                   </div>
                 );
               })}
@@ -261,10 +261,10 @@ export function RDOExecutionForm({ rdoId, date, onSave }: RDOExecutionFormProps)
             <Card className="p-3 bg-muted/30">
               <div className="text-[10px] font-mono text-muted-foreground uppercase mb-1">Quantitativos automáticos</div>
               <div className="grid grid-cols-4 gap-2 text-[10px] font-mono">
-                <div><span className="text-muted-foreground">Escavação:</span> {autoQuantitativos.escavacao.toFixed(1)}m³</div>
-                <div><span className="text-muted-foreground">Reaterro:</span> {autoQuantitativos.reaterro.toFixed(1)}m³</div>
-                <div><span className="text-muted-foreground">Tubulação:</span> {autoQuantitativos.tubulacao.toFixed(1)}m</div>
-                <div><span className="text-muted-foreground">Pavimento:</span> {autoQuantitativos.pavimento.toFixed(1)}m²</div>
+                <div><span className="text-muted-foreground">Escavação:</span> {(autoQuantitativos.escavacao ?? 0).toFixed(1)}m³</div>
+                <div><span className="text-muted-foreground">Reaterro:</span> {(autoQuantitativos.reaterro ?? 0).toFixed(1)}m³</div>
+                <div><span className="text-muted-foreground">Tubulação:</span> {(autoQuantitativos.tubulacao ?? 0).toFixed(1)}m</div>
+                <div><span className="text-muted-foreground">Pavimento:</span> {(autoQuantitativos.pavimento ?? 0).toFixed(1)}m²</div>
               </div>
             </Card>
           )}

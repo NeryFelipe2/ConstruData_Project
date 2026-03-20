@@ -81,7 +81,7 @@ export const ProjectLibreModule = ({ pontos = [], trechos = [] }: ProjectLibreMo
     trechos.forEach((t, i) => {
       const dur = Math.max(1, Math.ceil(t.comprimento / prodPerDay));
       newTasks.push({
-        id: `T${i + 1}`, name: `Trecho ${t.idInicio}-${t.idFim} (${t.comprimento.toFixed(1)}m)`,
+        id: `T${i + 1}`, name: `Trecho ${t.idInicio}-${t.idFim} (${(t.comprimento ?? 0).toFixed(1)}m)`,
         duration: dur, start: currentDate, resource: "",
         predecessors: i > 0 ? `T${i}` : "", progress: 0, color: COLORS[i % COLORS.length],
       });

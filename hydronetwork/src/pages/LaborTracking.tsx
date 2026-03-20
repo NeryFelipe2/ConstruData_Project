@@ -129,7 +129,7 @@ export default function LaborTracking() {
               </CardHeader>
               <CardContent>
                 <div className="text-2xl font-bold">
-                  {stats.totalHours.toFixed(2)}h
+                  {(stats.totalHours ?? 0).toFixed(2)}h
                 </div>
               </CardContent>
             </Card>
@@ -143,7 +143,7 @@ export default function LaborTracking() {
               </CardHeader>
               <CardContent>
                 <div className="text-2xl font-bold">
-                  R$ {stats.totalCost.toFixed(2)}
+                  R$ {(stats.totalCost ?? 0).toFixed(2)}
                 </div>
               </CardContent>
             </Card>

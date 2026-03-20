@@ -214,16 +214,16 @@ export function checkWaterNetwork(input: WaterNetworkInput): CAESBCheckResult[] 
   input.velocities.forEach((v, i) => {
     if (v < CAESB_WATER.velocityMin) {
       results.push(check(
-        "Velocidade", `Trecho ${i + 1}: velocidade ${v.toFixed(2)} m/s abaixo do mínimo`,
+        "Velocidade", `Trecho ${i + 1}: velocidade ${(v ?? 0).toFixed(2)} m/s abaixo do mínimo`,
         "CAESB NTS 181 §5.3", "warning",
-        `${v.toFixed(2)} m/s`, `${CAESB_WATER.velocityMin} - ${CAESB_WATER.velocityMax} m/s`,
+        `${(v ?? 0).toFixed(2)} m/s`, `${CAESB_WATER.velocityMin} - ${CAESB_WATER.velocityMax} m/s`,
         "Reduzir diâmetro ou aumentar vazão para atingir velocidade mínima"
       ));
     } else if (v > CAESB_WATER.velocityMax) {
       results.push(check(
-        "Velocidade", `Trecho ${i + 1}: velocidade ${v.toFixed(2)} m/s acima do máximo`,
+        "Velocidade", `Trecho ${i + 1}: velocidade ${(v ?? 0).toFixed(2)} m/s acima do máximo`,
         "CAESB NTS 181 §5.3", "critical",
-        `${v.toFixed(2)} m/s`, `≤ ${CAESB_WATER.velocityMax} m/s`,
+        `${(v ?? 0).toFixed(2)} m/s`, `≤ ${CAESB_WATER.velocityMax} m/s`,
         "Aumentar diâmetro para reduzir velocidade"
       ));
     }
@@ -233,9 +233,9 @@ export function checkWaterNetwork(input: WaterNetworkInput): CAESBCheckResult[] 
   input.pressuresMin.forEach((p, i) => {
     if (p < CAESB_WATER.pressureDynMin) {
       results.push(check(
-        "Pressão Mínima", `Nó ${i + 1}: pressão dinâmica ${p.toFixed(1)} mca < mínimo`,
+        "Pressão Mínima", `Nó ${i + 1}: pressão dinâmica ${(p ?? 0).toFixed(1)} mca < mínimo`,
         "CAESB NTS 181 §4.2 / NBR 12218", "critical",
-        `${p.toFixed(1)} mca`, `≥ ${CAESB_WATER.pressureDynMin} mca`,
+        `${(p ?? 0).toFixed(1)} mca`, `≥ ${CAESB_WATER.pressureDynMin} mca`,
         "Verificar cotas piezométricas. Considerar booster ou reservatório elevado."
       ));
     }
@@ -244,9 +244,9 @@ export function checkWaterNetwork(input: WaterNetworkInput): CAESBCheckResult[] 
   input.pressuresMax.forEach((p, i) => {
     if (p > CAESB_WATER.pressureMax) {
       results.push(check(
-        "Pressão Máxima", `Nó ${i + 1}: pressão estática ${p.toFixed(1)} mca > máximo`,
+        "Pressão Máxima", `Nó ${i + 1}: pressão estática ${(p ?? 0).toFixed(1)} mca > máximo`,
         "CAESB NTS 181 §4.2", "critical",
-        `${p.toFixed(1)} mca`, `≤ ${CAESB_WATER.pressureMax} mca`,
+        `${(p ?? 0).toFixed(1)} mca`, `≤ ${CAESB_WATER.pressureMax} mca`,
         "Instalar válvula redutora de pressão (VRP) ou setorizar a rede"
       ));
     }
@@ -256,9 +256,9 @@ export function checkWaterNetwork(input: WaterNetworkInput): CAESBCheckResult[] 
   input.coverDepth.forEach((d, i) => {
     if (d < CAESB_WATER.coverDepthMin) {
       results.push(check(
-        "Recobrimento", `Trecho ${i + 1}: recobrimento ${d.toFixed(2)}m < mínimo`,
+        "Recobrimento", `Trecho ${i + 1}: recobrimento ${(d ?? 0).toFixed(2)}m < mínimo`,
         "CAESB NTS 181 §6.1", "warning",
-        `${d.toFixed(2)}m`, `≥ ${CAESB_WATER.coverDepthMin}m`,
+        `${(d ?? 0).toFixed(2)}m`, `≥ ${CAESB_WATER.coverDepthMin}m`,
         "Aprofundar tubulação ou usar proteção mecânica"
       ));
     }
@@ -332,17 +332,17 @@ export function checkSewerNetwork(input: SewerNetworkInput): CAESBCheckResult[] 
   input.velocities.forEach((v, i) => {
     if (v < CAESB_SEWER.velocityMin) {
       results.push(check(
-        "Velocidade", `Trecho ${i + 1}: ${v.toFixed(2)} m/s < mínimo de auto-limpeza`,
+        "Velocidade", `Trecho ${i + 1}: ${(v ?? 0).toFixed(2)} m/s < mínimo de auto-limpeza`,
         "CAESB NTS 183 §5.2", "warning",
-        `${v.toFixed(2)} m/s`, `≥ ${CAESB_SEWER.velocityMin} m/s`,
+        `${(v ?? 0).toFixed(2)} m/s`, `≥ ${CAESB_SEWER.velocityMin} m/s`,
         "Aumentar declividade ou reduzir diâmetro"
       ));
     }
     if (v > CAESB_SEWER.velocityCritical) {
       results.push(check(
-        "Velocidade", `Trecho ${i + 1}: ${v.toFixed(2)} m/s > limite prático CAESB`,
+        "Velocidade", `Trecho ${i + 1}: ${(v ?? 0).toFixed(2)} m/s > limite prático CAESB`,
         "CAESB NTS 183 §5.2", "critical",
-        `${v.toFixed(2)} m/s`, `≤ ${CAESB_SEWER.velocityCritical} m/s`,
+        `${(v ?? 0).toFixed(2)} m/s`, `≤ ${CAESB_SEWER.velocityCritical} m/s`,
         "Reduzir declividade, usar degraus ou tubo de queda"
       ));
     }
@@ -352,9 +352,9 @@ export function checkSewerNetwork(input: SewerNetworkInput): CAESBCheckResult[] 
   input.tractiveStress.forEach((t, i) => {
     if (t < CAESB_SEWER.tractiveStressMin) {
       results.push(check(
-        "Tensão Trativa", `Trecho ${i + 1}: ${t.toFixed(2)} Pa < mínimo CAESB`,
+        "Tensão Trativa", `Trecho ${i + 1}: ${(t ?? 0).toFixed(2)} Pa < mínimo CAESB`,
         "CAESB NTS 183 §5.3 / NBR 9649", "critical",
-        `${t.toFixed(2)} Pa`, `≥ ${CAESB_SEWER.tractiveStressMin} Pa`,
+        `${(t ?? 0).toFixed(2)} Pa`, `≥ ${CAESB_SEWER.tractiveStressMin} Pa`,
         "Aumentar declividade para garantir autolimpeza"
       ));
     }
@@ -376,9 +376,9 @@ export function checkSewerNetwork(input: SewerNetworkInput): CAESBCheckResult[] 
   input.depthsUpstream.forEach((d, i) => {
     if (d < CAESB_SEWER.depthMin) {
       results.push(check(
-        "Profundidade PV", `PV montante ${i + 1}: ${d.toFixed(2)}m < mínimo CAESB`,
+        "Profundidade PV", `PV montante ${i + 1}: ${(d ?? 0).toFixed(2)}m < mínimo CAESB`,
         "CAESB NTS 183 §6.2", "warning",
-        `${d.toFixed(2)}m`, `≥ ${CAESB_SEWER.depthMin}m`,
+        `${(d ?? 0).toFixed(2)}m`, `≥ ${CAESB_SEWER.depthMin}m`,
         "Aprofundar PV para atender recobrimento mínimo"
       ));
     }
@@ -391,9 +391,9 @@ export function checkSewerNetwork(input: SewerNetworkInput): CAESBCheckResult[] 
       : CAESB_SEWER.manholeSpacingMax;
     if (s > maxS) {
       results.push(check(
-        "Espaçamento PV", `Trecho ${i + 1}: ${s.toFixed(0)}m > máximo ${maxS}m`,
+        "Espaçamento PV", `Trecho ${i + 1}: ${(s ?? 0).toFixed(0)}m > máximo ${maxS}m`,
         "CAESB NTS 183 §6.4", "warning",
-        `${s.toFixed(0)}m`, `≤ ${maxS}m`,
+        `${(s ?? 0).toFixed(0)}m`, `≤ ${maxS}m`,
         "Adicionar PV intermediário"
       ));
     }
@@ -461,9 +461,9 @@ export function checkTransient(input: TransientInput): CAESBCheckResult[] {
   // 3. Minimum pressure (cavitation)
   if (input.minPressure < CAESB_TRANSIENT.minPressureAllowed) {
     results.push(check(
-      "Subpressão / Cavitação", `Pressão mínima ${input.minPressure.toFixed(1)} mca — RISCO DE CAVITAÇÃO`,
+      "Subpressão / Cavitação", `Pressão mínima ${(input.minPressure ?? 0).toFixed(1)} mca — RISCO DE CAVITAÇÃO`,
       "CAESB NTS 182 §8.4 / NBR 12215", "critical",
-      `${input.minPressure.toFixed(1)} mca`, `≥ ${CAESB_TRANSIENT.minPressureAllowed} mca`,
+      `${(input.minPressure ?? 0).toFixed(1)} mca`, `≥ ${CAESB_TRANSIENT.minPressureAllowed} mca`,
       "Instalar ventosa de admissão de ar ou câmara de ar"
     ));
   }
@@ -479,7 +479,7 @@ export function checkTransient(input: TransientInput): CAESBCheckResult[] {
     ));
   } else {
     results.push(check(
-      "Classe de Pressão", `PN ${input.pressureClass} atende pressão máxima de ${input.maxPressure.toFixed(0)} mca`,
+      "Classe de Pressão", `PN ${input.pressureClass} atende pressão máxima de ${(input.maxPressure ?? 0).toFixed(0)} mca`,
       "CAESB NTS 182 §7.2", "ok",
       `PN ${input.pressureClass}`, `≥ PN ${requiredPN}`
     ));
@@ -499,10 +499,10 @@ export function checkTransient(input: TransientInput): CAESBCheckResult[] {
   const Tc = (2 * input.length) / input.waveSpeed;
   if (input.closureTime < Tc) {
     results.push(check(
-      "Tempo Crítico", `Fechamento em ${input.closureTime.toFixed(1)}s < Tc=${Tc.toFixed(1)}s — golpe total`,
+      "Tempo Crítico", `Fechamento em ${(input.closureTime ?? 0).toFixed(1)}s < Tc=${(Tc ?? 0).toFixed(1)}s — golpe total`,
       "NBR 12215 §9.2", "critical",
-      `${input.closureTime.toFixed(1)}s`, `≥ ${Tc.toFixed(1)}s`,
-      `Aumentar tempo de fechamento para ≥ ${Tc.toFixed(1)}s ou usar fechamento lento`
+      `${(input.closureTime ?? 0).toFixed(1)}s`, `≥ ${(Tc ?? 0).toFixed(1)}s`,
+      `Aumentar tempo de fechamento para ≥ ${(Tc ?? 0).toFixed(1)}s ou usar fechamento lento`
     ));
   }
 
@@ -524,16 +524,16 @@ export function checkElevatorStation(input: ElevatorStationInput): CAESBCheckRes
     : CAESB_ELEVATOR.suctionVelocityMaxSewer;
   if (input.suctionVelocity > suctionMax) {
     results.push(check(
-      "Velocidade de Sucção", `${input.suctionVelocity.toFixed(2)} m/s > máximo ${suctionMax} m/s`,
+      "Velocidade de Sucção", `${(input.suctionVelocity ?? 0).toFixed(2)} m/s > máximo ${suctionMax} m/s`,
       "CAESB NTS 182 §6.2 / NBR 12214", "critical",
-      `${input.suctionVelocity.toFixed(2)} m/s`, `≤ ${suctionMax} m/s`,
+      `${(input.suctionVelocity ?? 0).toFixed(2)} m/s`, `≤ ${suctionMax} m/s`,
       "Aumentar diâmetro da tubulação de sucção"
     ));
   } else {
     results.push(check(
-      "Velocidade de Sucção", `${input.suctionVelocity.toFixed(2)} m/s dentro do limite`,
+      "Velocidade de Sucção", `${(input.suctionVelocity ?? 0).toFixed(2)} m/s dentro do limite`,
       "CAESB NTS 182 §6.2", "ok",
-      `${input.suctionVelocity.toFixed(2)} m/s`, `≤ ${suctionMax} m/s`
+      `${(input.suctionVelocity ?? 0).toFixed(2)} m/s`, `≤ ${suctionMax} m/s`
     ));
   }
 
@@ -546,9 +546,9 @@ export function checkElevatorStation(input: ElevatorStationInput): CAESBCheckRes
     : CAESB_ELEVATOR.dischargeVelocityMaxSewer;
   if (input.dischargeVelocity < dischMin || input.dischargeVelocity > dischMax) {
     results.push(check(
-      "Velocidade de Recalque", `${input.dischargeVelocity.toFixed(2)} m/s fora da faixa`,
+      "Velocidade de Recalque", `${(input.dischargeVelocity ?? 0).toFixed(2)} m/s fora da faixa`,
       "CAESB NTS 182 §6.3 / NBR 12214", "warning",
-      `${input.dischargeVelocity.toFixed(2)} m/s`, `${dischMin} - ${dischMax} m/s`,
+      `${(input.dischargeVelocity ?? 0).toFixed(2)} m/s`, `${dischMin} - ${dischMax} m/s`,
       "Ajustar diâmetro da tubulação de recalque"
     ));
   }
@@ -557,16 +557,16 @@ export function checkElevatorStation(input: ElevatorStationInput): CAESBCheckRes
   const npshMargin = input.npshAvailable - input.npshRequired;
   if (npshMargin < CAESB_ELEVATOR.npshMargin) {
     results.push(check(
-      "NPSH", `Margem NPSH = ${npshMargin.toFixed(2)}m < mínimo ${CAESB_ELEVATOR.npshMargin}m`,
+      "NPSH", `Margem NPSH = ${(npshMargin ?? 0).toFixed(2)}m < mínimo ${CAESB_ELEVATOR.npshMargin}m`,
       "CAESB NTS 182 §6.5 / NBR 12214", "critical",
-      `${npshMargin.toFixed(2)}m`, `≥ ${CAESB_ELEVATOR.npshMargin}m`,
+      `${(npshMargin ?? 0).toFixed(2)}m`, `≥ ${CAESB_ELEVATOR.npshMargin}m`,
       "Reduzir perdas na sucção ou abaixar bomba (afogamento)"
     ));
   } else {
     results.push(check(
-      "NPSH", `Margem NPSH = ${npshMargin.toFixed(2)}m — sem risco de cavitação`,
+      "NPSH", `Margem NPSH = ${(npshMargin ?? 0).toFixed(2)}m — sem risco de cavitação`,
       "CAESB NTS 182 §6.5", "ok",
-      `${npshMargin.toFixed(2)}m`, `≥ ${CAESB_ELEVATOR.npshMargin}m`
+      `${(npshMargin ?? 0).toFixed(2)}m`, `≥ ${CAESB_ELEVATOR.npshMargin}m`
     ));
   }
 

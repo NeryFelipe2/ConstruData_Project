@@ -79,7 +79,7 @@ export const PriceHistoryChart = () => {
               <XAxis dataKey="date" />
               <YAxis />
               <Tooltip 
-                formatter={(value: number) => `R$ ${value.toFixed(2)}`}
+                formatter={(value: number) => `R$ ${(value ?? 0).toFixed(2)}`}
               />
               <Legend />
               <Line 

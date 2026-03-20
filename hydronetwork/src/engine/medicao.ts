@@ -554,15 +554,15 @@ export function exportMedicaoCSV(medicoes: TrechoMedicao[]): string {
 
   const rows = medicoes.map(m => [
     m.trecho_id, m.inicio, m.fim,
-    m.comprimento.toFixed(2), m.dn, m.prof.toFixed(2),
+    (m.comprimento ?? 0).toFixed(2), m.dn, (m.prof ?? 0).toFixed(2),
     m.tipo_rede, m.material,
-    m.escavacao_m3.toFixed(2), m.reaterro_m3.toFixed(2),
-    m.bota_fora_m3.toFixed(2), m.pavimento_m2.toFixed(2),
-    m.med_total.toFixed(2), m.cus_total.toFixed(2),
-    m.margem.toFixed(2), m.margem_pct.toFixed(1),
+    (m.escavacao_m3 ?? 0).toFixed(2), (m.reaterro_m3 ?? 0).toFixed(2),
+    (m.bota_fora_m3 ?? 0).toFixed(2), (m.pavimento_m2 ?? 0).toFixed(2),
+    (m.med_total ?? 0).toFixed(2), (m.cus_total ?? 0).toFixed(2),
+    (m.margem ?? 0).toFixed(2), (m.margem_pct ?? 0).toFixed(1),
     m.prazo_dias, m.data_inicio, m.data_fim,
-    m.qtd_executada.toFixed(2), m.pct_executado.toFixed(1),
-    m.med_realizada.toFixed(2), m.custo_real.toFixed(2),
+    (m.qtd_executada ?? 0).toFixed(2), (m.pct_executado ?? 0).toFixed(1),
+    (m.med_realizada ?? 0).toFixed(2), (m.custo_real ?? 0).toFixed(2),
   ].join(";"));
 
   return [headers.join(";"), ...rows].join("\n");

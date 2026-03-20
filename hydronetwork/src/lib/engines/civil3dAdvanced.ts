@@ -30,7 +30,7 @@ export function gerarLISPInsertPVs(trechos: TrechoRede[]): string {
   let lisp = `;;; ConstruData — Inserir PVs no Civil 3D\n;;; Gerado em ${new Date().toISOString()}\n;;; ${pvs.size} PVs\n\n(defun C:CDT-INSERT-PVS (/ pt nome)\n  (command "._UNDO" "_Begin")\n  (setvar "CMDECHO" 0)\n`;
 
   pvs.forEach((pv, nome) => {
-    lisp += `  (command "._INSERT" "PV_BLOCK" (list ${pv.x.toFixed(4)} ${pv.y.toFixed(4)} ${pv.ct.toFixed(4)}) 1 1 0)\n`;
+    lisp += `  (command "._INSERT" "PV_BLOCK" (list ${(pv.x ?? 0).toFixed(4)} ${(pv.y ?? 0).toFixed(4)} ${(pv.ct ?? 0).toFixed(4)}) 1 1 0)\n`;
     lisp += `  (command "._-MTEXT" (list ${(pv.x + 1).toFixed(4)} ${(pv.y + 1).toFixed(4)}) "h" "0.5" "" "${nome}" "")\n`;
   });
 
@@ -44,7 +44,7 @@ export function gerarSCRTrechos(trechos: TrechoRede[]): string {
 
   trechos.forEach(t => {
     if (t.coordX && (t.coordXJusante ?? 0) !== 0) {
-      scr += `_LINE ${t.coordX.toFixed(4)},${t.coordY.toFixed(4)} ${(t.coordXJusante ?? 0).toFixed(4)},${(t.coordYJusante ?? 0).toFixed(4)} \n`;
+      scr += `_LINE ${(t.coordX ?? 0).toFixed(4)},${(t.coordY ?? 0).toFixed(4)} ${(t.coordXJusante ?? 0).toFixed(4)},${(t.coordYJusante ?? 0).toFixed(4)} \n`;
     }
   });
 
@@ -59,13 +59,13 @@ export function gerarXMLProSaneamento(trechos: TrechoRede[]): string {
     xml += `    <Trecho id="${i + 1}">\n`;
     xml += `      <Montante>${t.montante}</Montante>\n`;
     xml += `      <Jusante>${t.jusante}</Jusante>\n`;
-    xml += `      <Extensao>${t.extensao.toFixed(2)}</Extensao>\n`;
+    xml += `      <Extensao>${(t.extensao ?? 0).toFixed(2)}</Extensao>\n`;
     xml += `      <DN>${(t.dn * 1000).toFixed(0)}</DN>\n`;
     xml += `      <Material>${t.material}</Material>\n`;
-    xml += `      <CotaTerMont>${t.cotaTerrenoMontante.toFixed(3)}</CotaTerMont>\n`;
-    xml += `      <CotaTerJus>${t.cotaTerrenoJusante.toFixed(3)}</CotaTerJus>\n`;
-    xml += `      <CotaColMont>${t.cotaFundoMontante.toFixed(3)}</CotaColMont>\n`;
-    xml += `      <CotaColJus>${t.cotaFundoJusante.toFixed(3)}</CotaColJus>\n`;
+    xml += `      <CotaTerMont>${(t.cotaTerrenoMontante ?? 0).toFixed(3)}</CotaTerMont>\n`;
+    xml += `      <CotaTerJus>${(t.cotaTerrenoJusante ?? 0).toFixed(3)}</CotaTerJus>\n`;
+    xml += `      <CotaColMont>${(t.cotaFundoMontante ?? 0).toFixed(3)}</CotaColMont>\n`;
+    xml += `      <CotaColJus>${(t.cotaFundoJusante ?? 0).toFixed(3)}</CotaColJus>\n`;
     xml += `    </Trecho>\n`;
   });
 

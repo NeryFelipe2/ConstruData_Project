@@ -97,7 +97,7 @@ export function gerarOSPorRua(trechos: TrechoRede[], contrato: string): OrdemSer
       bairro: '',
       pvMontante: grupo[0].montante,
       pvJusante: grupo[grupo.length - 1].jusante,
-      extensao: +extTotal.toFixed(2),
+      extensao: +(extTotal ?? 0).toFixed(2),
       dn: grupo[0].dn * 1000,
       material: grupo[0].material,
       profMedia: grupo.reduce((s, t) => s + t.profundidade, 0) / grupo.length,

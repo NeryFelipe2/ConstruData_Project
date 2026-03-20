@@ -384,7 +384,7 @@ export function ImportPreview({ trechos: initialTrechos, sourceFormat, fileName,
             </h3>
             <p className="text-xs text-muted-foreground font-mono mt-1">
               <Badge variant="outline" className="text-[10px] mr-2">{sourceFormat}</Badge>
-              {fileName} — {trechos.length} trechos | {totalExt.toFixed(1)}m | DN: {dns.map(d => `${d}mm`).join(', ')} | {withCoords} georref. | {withElevs} com cotas
+              {fileName} — {trechos.length} trechos | {(totalExt ?? 0).toFixed(1)}m | DN: {dns.map(d => `${d}mm`).join(', ')} | {withCoords} georref. | {withElevs} com cotas
             </p>
           </div>
           <div className="flex gap-2">
@@ -443,7 +443,7 @@ export function ImportPreview({ trechos: initialTrechos, sourceFormat, fileName,
                       const val = trecho[f.key as keyof TrechoRede];
                       const safeVal = (typeof val === 'object' || typeof val === 'boolean') ? '—' : val;
                       const displayVal = f.type === 'number' 
-                        ? (typeof safeVal === 'number' && safeVal !== 0 ? safeVal.toFixed(f.key === 'coordX' || f.key === 'coordY' ? 2 : 3) : '—')
+                        ? (typeof safeVal === 'number' && safeVal !== 0 ? (safeVal ?? 0).toFixed(f.key === 'coordX' || f.key === 'coordY' ? 2 : 3) : '—')
                         : (safeVal || '—');
 
                       return (

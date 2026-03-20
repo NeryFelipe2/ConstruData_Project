@@ -402,8 +402,8 @@ export const RDOHydroModule = ({ pontos, trechos, rdos, setRdos, onPontosChange,
       body: [
         ["Total de RDOs", String(rdos.length)],
         ["Progresso Geral", `${fmt(progressPercent)}%`],
-        ["Metros Executados", `${totalExecuted.toFixed(2)} m`],
-        ["Total Planejado", `${totalPlanned.toFixed(2)} m`],
+        ["Metros Executados", `${(totalExecuted ?? 0).toFixed(2)} m`],
+        ["Total Planejado", `${(totalPlanned ?? 0).toFixed(2)} m`],
         ["Restante", `${(totalPlanned - totalExecuted).toFixed(2)} m`],
       ],
       theme: "grid",
@@ -418,9 +418,9 @@ export const RDOHydroModule = ({ pontos, trechos, rdos, setRdos, onPontosChange,
       startY: y,
       head: [["Sistema", "Planejado (m)", "Executado (m)", "Progresso (%)"]],
       body: [
-        ["Agua", aguaP.planned.toFixed(2), aguaP.executed.toFixed(2), `${fmt(aguaP.percent)}%`],
-        ["Esgoto", esgotoP.planned.toFixed(2), esgotoP.executed.toFixed(2), `${fmt(esgotoP.percent)}%`],
-        ["Drenagem", drenagemP.planned.toFixed(2), drenagemP.executed.toFixed(2), `${fmt(drenagemP.percent)}%`],
+        ["Agua", (aguaP.planned ?? 0).toFixed(2), (aguaP.executed ?? 0).toFixed(2), `${fmt(aguaP.percent)}%`],
+        ["Esgoto", (esgotoP.planned ?? 0).toFixed(2), (esgotoP.executed ?? 0).toFixed(2), `${fmt(esgotoP.percent)}%`],
+        ["Drenagem", (drenagemP.planned ?? 0).toFixed(2), (drenagemP.executed ?? 0).toFixed(2), `${fmt(drenagemP.percent)}%`],
       ],
       theme: "grid",
       headStyles: { fillColor: [34, 197, 94] },
@@ -439,7 +439,7 @@ export const RDOHydroModule = ({ pontos, trechos, rdos, setRdos, onPontosChange,
         body: activeSegments.map(seg => {
           const pct = seg.planned > 0 ? (seg.executed / seg.planned) * 100 : 0;
           const status = pct >= 100 ? "Concluido" : pct > 0 ? "Em Execucao" : "Nao Iniciado";
-          return [seg.id, seg.system, seg.planned.toFixed(2), seg.executed.toFixed(2), `${fmt(pct)}%`, status];
+          return [seg.id, seg.system, (seg.planned ?? 0).toFixed(2), (seg.executed ?? 0).toFixed(2), `${fmt(pct)}%`, status];
         }),
         theme: "grid",
         headStyles: { fillColor: [139, 92, 246] },
@@ -456,7 +456,7 @@ export const RDOHydroModule = ({ pontos, trechos, rdos, setRdos, onPontosChange,
       (doc as any).autoTable({
         startY: y,
         head: [["Servico", "Quantidade", "Unidade"]],
-        body: topServices.map(s => [s.name, s.qty.toFixed(2), s.unit]),
+        body: topServices.map(s => [s.name, (s.qty ?? 0).toFixed(2), s.unit]),
         theme: "grid",
         headStyles: { fillColor: [245, 158, 11] },
       });
@@ -477,8 +477,8 @@ export const RDOHydroModule = ({ pontos, trechos, rdos, setRdos, onPontosChange,
           ["Valor Agregado (EV)", fmtCurrency(EV)],
           ["Custo Real (AC)", fmtCurrency(AC)],
           ["Valor Planejado (PV)", fmtCurrency(PV)],
-          ["CPI (Desempenho Custo)", CPI.toFixed(2)],
-          ["SPI (Desempenho Prazo)", SPI.toFixed(2)],
+          ["CPI (Desempenho Custo)", (CPI ?? 0).toFixed(2)],
+          ["SPI (Desempenho Prazo)", (SPI ?? 0).toFixed(2)],
           ["Variacao Custo (CV)", fmtCurrency(CV)],
           ["Variacao Prazo (SV)", fmtCurrency(SV)],
           ["Estimativa Final (EAC)", fmtCurrency(EAC)],
@@ -528,7 +528,7 @@ export const RDOHydroModule = ({ pontos, trechos, rdos, setRdos, onPontosChange,
             rdo.status,
             String(rdo.services.length),
             String(rdo.segments.length),
-            metros.toFixed(2),
+            (metros ?? 0).toFixed(2),
           ];
         }),
         theme: "grid",
@@ -553,7 +553,7 @@ export const RDOHydroModule = ({ pontos, trechos, rdos, setRdos, onPontosChange,
           (doc as any).autoTable({
             startY: y,
             head: [["Servico", "Quantidade", "Unidade", "Equipamento", "Funcionario"]],
-            body: rdo.services.map(s => [s.serviceName, s.quantity.toFixed(2), s.unit, s.equipment || "-", s.employeeName || "-"]),
+            body: rdo.services.map(s => [s.serviceName, (s.quantity ?? 0).toFixed(2), s.unit, s.equipment || "-", s.employeeName || "-"]),
             theme: "grid",
             styles: { fontSize: 8 },
           });
@@ -565,7 +565,7 @@ export const RDOHydroModule = ({ pontos, trechos, rdos, setRdos, onPontosChange,
           (doc as any).autoTable({
             startY: y,
             head: [["Trecho", "Sistema", "Planejado (m)", "Exec. Anterior (m)", "Exec. Hoje (m)", "Total (m)"]],
-            body: rdo.segments.map(s => [s.segmentName, s.system, s.plannedTotal.toFixed(2), s.executedBefore.toFixed(2), s.executedToday.toFixed(2), (s.executedBefore + s.executedToday).toFixed(2)]),
+            body: rdo.segments.map(s => [s.segmentName, s.system, (s.plannedTotal ?? 0).toFixed(2), (s.executedBefore ?? 0).toFixed(2), (s.executedToday ?? 0).toFixed(2), (s.executedBefore + s.executedToday).toFixed(2)]),
             theme: "grid",
             styles: { fontSize: 8 },
           });
@@ -798,14 +798,14 @@ export const RDOHydroModule = ({ pontos, trechos, rdos, setRdos, onPontosChange,
                     <div key={i} className="space-y-1">
                       <div className="flex items-center justify-between">
                         <span className="text-sm font-medium">{s.name}</span>
-                        <Badge variant="outline">{s.qty.toLocaleString("pt-BR")} {s.unit}</Badge>
+                        <Badge variant="outline">{(s.qty ?? 0).toLocaleString("pt-BR")} {s.unit}</Badge>
                       </div>
                       <div className="w-full h-2 bg-muted overflow-hidden">
                         <div className="h-full bg-blue-500 transition-all" style={{ width: `${barWidth}%` }} />
                       </div>
                       {s.planned > 0 && (
                         <div className="text-xs text-muted-foreground">
-                          Planejado: {s.planned.toLocaleString("pt-BR")} {s.unit} ({((s.qty / s.planned) * 100).toFixed(0)}%)
+                          Planejado: {(s.planned ?? 0).toLocaleString("pt-BR")} {s.unit} ({((s.qty / s.planned) * 100).toFixed(0)}%)
                         </div>
                       )}
                     </div>
@@ -925,8 +925,8 @@ export const RDOHydroModule = ({ pontos, trechos, rdos, setRdos, onPontosChange,
                         <TableCell>{sysIcon} {seg.system}</TableCell>
                         <TableCell className="text-xs text-muted-foreground">{seg.frente || "-"}</TableCell>
                         <TableCell className="text-xs text-muted-foreground">{seg.lote || "-"}</TableCell>
-                        <TableCell>{seg.planned.toFixed(2)}</TableCell>
-                        <TableCell>{seg.executed.toFixed(2)}</TableCell>
+                        <TableCell>{(seg.planned ?? 0).toFixed(2)}</TableCell>
+                        <TableCell>{(seg.executed ?? 0).toFixed(2)}</TableCell>
                         <TableCell>
                           <div className="flex items-center gap-2">
                             <div className="w-24 h-2 bg-muted overflow-hidden">
@@ -1037,14 +1037,14 @@ export const RDOHydroModule = ({ pontos, trechos, rdos, setRdos, onPontosChange,
                 <Card className="border-l-4 border-l-blue-500">
                   <CardContent className="pt-3">
                     <div className="text-xs text-muted-foreground">CPI (Custo)</div>
-                    <div className={`text-2xl font-bold ${CPI >= 1 ? "text-green-600" : "text-red-600"}`}>{CPI.toFixed(2)}</div>
+                    <div className={`text-2xl font-bold ${CPI >= 1 ? "text-green-600" : "text-red-600"}`}>{(CPI ?? 0).toFixed(2)}</div>
                     <div className="text-xs text-muted-foreground">EV / AC</div>
                   </CardContent>
                 </Card>
                 <Card className="border-l-4 border-l-purple-500">
                   <CardContent className="pt-3">
                     <div className="text-xs text-muted-foreground">SPI (Prazo)</div>
-                    <div className={`text-2xl font-bold ${SPI >= 1 ? "text-green-600" : "text-red-600"}`}>{SPI.toFixed(2)}</div>
+                    <div className={`text-2xl font-bold ${SPI >= 1 ? "text-green-600" : "text-red-600"}`}>{(SPI ?? 0).toFixed(2)}</div>
                     <div className="text-xs text-muted-foreground">EV / PV</div>
                   </CardContent>
                 </Card>
@@ -1072,7 +1072,7 @@ export const RDOHydroModule = ({ pontos, trechos, rdos, setRdos, onPontosChange,
                     <div><div className="text-xs text-muted-foreground">EAC (Estimativa)</div><div className="text-lg font-bold">{fmtCurrency(EAC)}</div><div className="text-xs text-muted-foreground">Custo estimado final</div></div>
                     <div><div className="text-xs text-muted-foreground">ETC (A Completar)</div><div className="text-lg font-bold">{fmtCurrency(ETC)}</div><div className="text-xs text-muted-foreground">Custo restante</div></div>
                     <div><div className="text-xs text-muted-foreground">VAC (Variação)</div><div className={`text-lg font-bold ${VAC >= 0 ? "text-green-600" : "text-red-600"}`}>{fmtCurrency(VAC)}</div><div className="text-xs text-muted-foreground">BAC - EAC</div></div>
-                    <div><div className="text-xs text-muted-foreground">TCPI</div><div className="text-lg font-bold">{TCPI.toFixed(2)}</div><div className="text-xs text-muted-foreground">Desempenho necessário</div></div>
+                    <div><div className="text-xs text-muted-foreground">TCPI</div><div className="text-lg font-bold">{(TCPI ?? 0).toFixed(2)}</div><div className="text-xs text-muted-foreground">Desempenho necessário</div></div>
                   </div>
                 </CardContent>
               </Card>

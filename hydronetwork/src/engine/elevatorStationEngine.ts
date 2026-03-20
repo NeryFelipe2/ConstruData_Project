@@ -163,9 +163,9 @@ export function dimensionElevatorStation(input: StationInput): StationResult {
   const vRecalque = pipeVelocity(qM3s, dRecalqueM);
 
   // Velocity checks (NBR 12214)
-  if (vSuccao > 1.5) obs.push(`Velocidade de sucção alta: ${vSuccao.toFixed(2)} m/s (máx. 1.5 m/s)`);
-  if (vRecalque > 3.0) obs.push(`Velocidade de recalque alta: ${vRecalque.toFixed(2)} m/s (máx. 3.0 m/s)`);
-  if (vRecalque < 0.6) obs.push(`Velocidade de recalque baixa: ${vRecalque.toFixed(2)} m/s (mín. 0.6 m/s)`);
+  if (vSuccao > 1.5) obs.push(`Velocidade de sucção alta: ${(vSuccao ?? 0).toFixed(2)} m/s (máx. 1.5 m/s)`);
+  if (vRecalque > 3.0) obs.push(`Velocidade de recalque alta: ${(vRecalque ?? 0).toFixed(2)} m/s (máx. 3.0 m/s)`);
+  if (vRecalque < 0.6) obs.push(`Velocidade de recalque baixa: ${(vRecalque ?? 0).toFixed(2)} m/s (mín. 0.6 m/s)`);
 
   // Head losses
   const hfSuccao = hwHeadloss(qM3s, dSuccaoM, input.comprimentoSuccao, input.coefHW);

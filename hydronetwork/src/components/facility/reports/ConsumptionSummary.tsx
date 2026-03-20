@@ -60,7 +60,7 @@ export function ConsumptionSummary({ consumption }: ConsumptionSummaryProps) {
               <div>
                 <p className="text-sm text-muted-foreground">{item.type}</p>
                 <p className="text-2xl font-bold">
-                  {item.value.toFixed(2)} {item.unit}
+                  {(item.value ?? 0).toFixed(2)} {item.unit}
                 </p>
               </div>
             </div>

@@ -76,7 +76,7 @@ export const EpanetModule = ({ pontos, trechos }: EpanetModuleProps) => {
         cumulativeHf += hf;
       }
       const pressao = nodes[0].cota - n.cota - cumulativeHf;
-      return { ...n, pressao: parseFloat(pressao.toFixed(2)), hf: parseFloat(cumulativeHf.toFixed(4)) };
+      return { ...n, pressao: parseFloat((pressao ?? 0).toFixed(2)), hf: parseFloat((cumulativeHf ?? 0).toFixed(4)) };
     });
   }, [simulated, nodes, links]);
 
@@ -88,7 +88,7 @@ export const EpanetModule = ({ pontos, trechos }: EpanetModuleProps) => {
       const D = l.dn / 1000;
       const v = hazenWilliamsVelocity(q, D);
       const hf = hazenWilliamsHeadloss(q, D, l.comp, l.c);
-      return { ...l, q: node?.demanda || 2, v: parseFloat(v.toFixed(3)), hf: parseFloat(hf.toFixed(4)), status: v > 3.5 ? "WARN" : "OK" };
+      return { ...l, q: node?.demanda || 2, v: parseFloat((v ?? 0).toFixed(3)), hf: parseFloat((hf ?? 0).toFixed(4)), status: v > 3.5 ? "WARN" : "OK" };
     });
   }, [simulated, links, nodes]);
 
@@ -216,15 +216,15 @@ export const EpanetModule = ({ pontos, trechos }: EpanetModuleProps) => {
               {simulated && summary ? (
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   <div className="bg-muted/50 border p-4 text-center">
-                    <div className="text-2xl font-bold text-blue-600">{summary.demandaTotal.toFixed(1)}</div>
+                    <div className="text-2xl font-bold text-blue-600">{(summary.demandaTotal ?? 0).toFixed(1)}</div>
                     <div className="text-xs font-semibold text-muted-foreground">DEMANDA TOTAL (L/S)</div>
                   </div>
                   <div className="bg-muted/50 border p-4 text-center">
-                    <div className="text-2xl font-bold text-green-600">{summary.pressaoMin.toFixed(1)}</div>
+                    <div className="text-2xl font-bold text-green-600">{(summary.pressaoMin ?? 0).toFixed(1)}</div>
                     <div className="text-xs font-semibold text-muted-foreground">PRESSÃO MÍN (MCA)</div>
                   </div>
                   <div className="bg-muted/50 border p-4 text-center">
-                    <div className="text-2xl font-bold text-yellow-600">{summary.velMax.toFixed(2)}</div>
+                    <div className="text-2xl font-bold text-yellow-600">{(summary.velMax ?? 0).toFixed(2)}</div>
                     <div className="text-xs font-semibold text-muted-foreground">VELOCIDADE MÁX (M/S)</div>
                   </div>
                 </div>
@@ -245,9 +245,9 @@ export const EpanetModule = ({ pontos, trechos }: EpanetModuleProps) => {
                       {nodeResults.map(n => (
                         <TableRow key={n.id}>
                           <TableCell className="font-medium">{n.id}</TableCell>
-                          <TableCell>{n.cota.toFixed(3)}</TableCell>
-                          <TableCell>{n.demanda.toFixed(1)}</TableCell>
-                          <TableCell>{n.pressao.toFixed(2)}</TableCell>
+                          <TableCell>{(n.cota ?? 0).toFixed(3)}</TableCell>
+                          <TableCell>{(n.demanda ?? 0).toFixed(1)}</TableCell>
+                          <TableCell>{(n.pressao ?? 0).toFixed(2)}</TableCell>
                           <TableCell><Badge className={n.pressao >= 10 ? "bg-green-500" : "bg-yellow-500"}>{n.pressao >= 10 ? "OK" : "WARN"}</Badge></TableCell>
                         </TableRow>
                       ))}
@@ -272,9 +272,9 @@ export const EpanetModule = ({ pontos, trechos }: EpanetModuleProps) => {
                         <TableRow key={l.id}>
                           <TableCell className="font-medium">{l.id}</TableCell>
                           <TableCell>{l.de}</TableCell><TableCell>{l.para}</TableCell>
-                          <TableCell>{l.comp.toFixed(1)}</TableCell><TableCell>{l.dn}</TableCell>
-                          <TableCell>{l.q.toFixed(2)}</TableCell><TableCell>{l.v.toFixed(3)}</TableCell>
-                          <TableCell>{l.hf.toFixed(4)}</TableCell>
+                          <TableCell>{(l.comp ?? 0).toFixed(1)}</TableCell><TableCell>{l.dn}</TableCell>
+                          <TableCell>{(l.q ?? 0).toFixed(2)}</TableCell><TableCell>{(l.v ?? 0).toFixed(3)}</TableCell>
+                          <TableCell>{(l.hf ?? 0).toFixed(4)}</TableCell>
                           <TableCell><Badge className={l.status === "OK" ? "bg-green-500" : "bg-yellow-500"}>{l.status}</Badge></TableCell>
                         </TableRow>
                       ))}
@@ -327,10 +327,10 @@ export const EpanetModule = ({ pontos, trechos }: EpanetModuleProps) => {
         <Card>
           <CardHeader className="pb-2"><CardTitle className="text-sm">Propriedades: {selectedElement.id}</CardTitle></CardHeader>
           <CardContent className="text-sm space-y-1">
-            <p><strong>X:</strong> {selectedElement.x.toFixed(3)}</p>
-            <p><strong>Y:</strong> {selectedElement.y.toFixed(3)}</p>
-            <p><strong>Cota:</strong> {selectedElement.cota.toFixed(3)} m</p>
-            <p><strong>Demanda:</strong> {selectedElement.demanda.toFixed(1)} L/s</p>
+            <p><strong>X:</strong> {(selectedElement.x ?? 0).toFixed(3)}</p>
+            <p><strong>Y:</strong> {(selectedElement.y ?? 0).toFixed(3)}</p>
+            <p><strong>Cota:</strong> {(selectedElement.cota ?? 0).toFixed(3)} m</p>
+            <p><strong>Demanda:</strong> {(selectedElement.demanda ?? 0).toFixed(1)} L/s</p>
           </CardContent>
         </Card>
       )}

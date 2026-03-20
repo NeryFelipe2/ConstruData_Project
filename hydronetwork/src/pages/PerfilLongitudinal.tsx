@@ -18,12 +18,12 @@ export default function PerfilLongitudinal() {
     let distAcum = 0;
 
     for (const t of trechos) {
-      data.push({ dist: +distAcum.toFixed(1), CT: t.cotaTerrenoMontante, CF: t.cotaFundoMontante, nome: t.montante });
+      data.push({ dist: +(distAcum ?? 0).toFixed(1), CT: t.cotaTerrenoMontante, CF: t.cotaFundoMontante, nome: t.montante });
       distAcum += t.extensao;
     }
     // Ultimo ponto (jusante do ultimo trecho)
     const last = trechos[trechos.length - 1];
-    data.push({ dist: +distAcum.toFixed(1), CT: last.cotaTerrenoJusante, CF: last.cotaFundoJusante, nome: last.jusante });
+    data.push({ dist: +(distAcum ?? 0).toFixed(1), CT: last.cotaTerrenoJusante, CF: last.cotaFundoJusante, nome: last.jusante });
 
     return data;
   }, [trechos]);
@@ -40,7 +40,7 @@ export default function PerfilLongitudinal() {
             <div>
               <h1 className="text-2xl font-bold font-mono">Perfil Longitudinal</h1>
               <p className="text-sm text-muted-foreground font-mono">
-                Rede inteira — {trechos.length} trechos | {totalExt.toFixed(0)}m | {ruas.size} ruas
+                Rede inteira — {trechos.length} trechos | {(totalExt ?? 0).toFixed(0)}m | {ruas.size} ruas
               </p>
             </div>
 
@@ -57,7 +57,7 @@ export default function PerfilLongitudinal() {
               <>
                 <div className="grid grid-cols-4 gap-3">
                   {[
-                    { label: 'Extensao Total', val: `${totalExt.toFixed(0)}m` },
+                    { label: 'Extensao Total', val: `${(totalExt ?? 0).toFixed(0)}m` },
                     { label: 'CT Max', val: `${Math.max(...trechos.map(t => Math.max(t.cotaTerrenoMontante, t.cotaTerrenoJusante))).toFixed(2)}m` },
                     { label: 'CF Min', val: `${Math.min(...trechos.filter(t => t.cotaFundoJusante !== 0).map(t => Math.min(t.cotaFundoMontante, t.cotaFundoJusante))).toFixed(2)}m` },
                     { label: 'Ruas', val: String(ruas.size) },

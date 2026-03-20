@@ -258,12 +258,12 @@ function round2(n: number): number {
 
 function fmt(n: number): string {
   if (n == null || isNaN(n)) return "0,00";
-  return n.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  return (n ?? 0).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
 
 function fmtC(n: number): string {
   if (n == null || isNaN(n)) return "R$ 0,00";
-  return n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+  return (n ?? 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 }
 
 /** Compute full cost subtotal from a cost row + quant row. */
@@ -2493,7 +2493,7 @@ export function TrechoEditModule({ trechos, pontos, quantityRows, quantityParams
                               <TableCell className={`text-xs font-bold ${m.margem >= 0 ? "text-green-700" : "text-red-700"}`}>
                                 {fmtC(m.margem)}
                               </TableCell>
-                              <TableCell className="text-xs">{m.pct_executado.toFixed(0)}%</TableCell>
+                              <TableCell className="text-xs">{(m.pct_executado ?? 0).toFixed(0)}%</TableCell>
                             </TableRow>
                           );
                         })}
@@ -2517,7 +2517,7 @@ export function TrechoEditModule({ trechos, pontos, quantityRows, quantityParams
                   <div className={`rounded p-3 text-center ${medicaoSummary.margem_total >= 0 ? "bg-green-50" : "bg-red-50"}`}>
                     <p className="text-xs text-muted-foreground">Margem Total</p>
                     <p className={`font-bold text-lg ${medicaoSummary.margem_total >= 0 ? "text-green-700" : "text-red-700"}`}>
-                      {fmtC(medicaoSummary.margem_total)} ({medicaoSummary.margem_pct.toFixed(1)}%)
+                      {fmtC(medicaoSummary.margem_total)} ({(medicaoSummary.margem_pct ?? 0).toFixed(1)}%)
                     </p>
                   </div>
                   <div className="bg-muted/50 rounded p-3 text-center">
@@ -2607,7 +2607,7 @@ export function TrechoEditModule({ trechos, pontos, quantityRows, quantityParams
                               <TableCell className="text-xs">
                                 <div className="flex items-center gap-1">
                                   <Progress value={pctExec} className="w-12 h-2" />
-                                  <span className="text-[10px]">{pctExec.toFixed(0)}%</span>
+                                  <span className="text-[10px]">{(pctExec ?? 0).toFixed(0)}%</span>
                                 </div>
                               </TableCell>
                               <TableCell><EditCell value={row.prioridade} onChange={v => updateScheduleField(row.id, "prioridade", v as number)} /></TableCell>
@@ -2742,7 +2742,7 @@ export function TrechoEditModule({ trechos, pontos, quantityRows, quantityParams
                           <CartesianGrid strokeDasharray="3 3" />
                           <XAxis dataKey="dia" fontSize={10} tickFormatter={v => `D${v}`} />
                           <YAxis fontSize={10} tickFormatter={v => `${v}%`} domain={[0, 100]} />
-                          <RechartsTooltip formatter={(v: number) => `${v.toFixed(1)}%`} />
+                          <RechartsTooltip formatter={(v: number) => `${(v ?? 0).toFixed(1)}%`} />
                           <Legend />
                           <Area type="monotone" dataKey="fisicoAcum" stroke="#2563eb" fill="#2563eb" fillOpacity={0.15} name="Físico (%)" />
                           <Area type="monotone" dataKey="financeiroAcum" stroke="#16a34a" fill="#16a34a" fillOpacity={0.15} name="Financeiro (%)" />

@@ -234,7 +234,7 @@ export const CRMReports = () => {
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">
-              R$ {totalOpenValue.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}
+              R$ {(totalOpenValue ?? 0).toLocaleString("pt-BR", { minimumFractionDigits: 2 })}
             </div>
             <p className="text-xs text-muted-foreground">
               {deals.filter(d => d.status === "open").length} oportunidades
@@ -249,7 +249,7 @@ export const CRMReports = () => {
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold text-green-600">
-              R$ {totalWonValue.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}
+              R$ {(totalWonValue ?? 0).toLocaleString("pt-BR", { minimumFractionDigits: 2 })}
             </div>
             <p className="text-xs text-muted-foreground">
               {wonDeals.length} oportunidades ganhas
@@ -303,7 +303,7 @@ export const CRMReports = () => {
                 <Tooltip 
                   formatter={(value: number, name: string) => [
                     name === "value" 
-                      ? `R$ ${value.toLocaleString("pt-BR")}` 
+                      ? `R$ ${(value ?? 0).toLocaleString("pt-BR")}` 
                       : value,
                     name === "value" ? "Valor" : "Quantidade"
                   ]}

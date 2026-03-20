@@ -58,7 +58,7 @@ export default function Civil3DAvancado() {
       setProfile(prf);
     }
 
-    toast.success(`Alignment criado: ${alg.totalLength.toFixed(1)}m · ${alg.curves.length} curvas`);
+    toast.success(`Alignment criado: ${(alg.totalLength ?? 0).toFixed(1)}m · ${alg.curves.length} curvas`);
   };
 
   const calcEarthwork = () => {
@@ -75,7 +75,7 @@ export default function Civil3DAvancado() {
     const res = calcularVolumesMovimentoTerra(sections);
     setEarthwork(res);
     const last = res[res.length - 1];
-    toast.success(`Volumes: Corte ${last.cutVolume.toFixed(0)} m³ · Aterro ${last.fillVolume.toFixed(0)} m³`);
+    toast.success(`Volumes: Corte ${(last.cutVolume ?? 0).toFixed(0)} m³ · Aterro ${(last.fillVolume ?? 0).toFixed(0)} m³`);
   };
 
   const exportXML = () => {
@@ -144,7 +144,7 @@ export default function Civil3DAvancado() {
               { label: 'Triângulos', value: surface.stats.triangleCount },
               { label: 'Elevação', value: `${surface.stats.minElevation} - ${surface.stats.maxElevation} m` },
               { label: 'Declividade Média', value: `${surface.stats.avgSlope}%` },
-              { label: 'Área 3D', value: `${surface.stats.area3D.toFixed(0)} m²` },
+              { label: 'Área 3D', value: `${(surface.stats.area3D ?? 0).toFixed(0)} m²` },
             ].map(item => (
               <Card key={item.label}>
                 <CardContent className="pt-3 pb-3 text-center">
@@ -211,7 +211,7 @@ export default function Civil3DAvancado() {
               <div className="space-y-3">
                 <div className="grid grid-cols-3 gap-3">
                   <Card><CardContent className="pt-3 pb-3 text-center">
-                    <div className="font-mono text-base font-bold">{alignment.totalLength.toFixed(1)} m</div>
+                    <div className="font-mono text-base font-bold">{(alignment.totalLength ?? 0).toFixed(1)} m</div>
                     <div className="text-[10px] font-mono text-muted-foreground uppercase">Comprimento</div>
                   </CardContent></Card>
                   <Card><CardContent className="pt-3 pb-3 text-center">
@@ -235,11 +235,11 @@ export default function Civil3DAvancado() {
                     <tbody>
                       {alignment.stations.map((s, i) => (
                         <tr key={i} className="border-t border-border hover:bg-muted/30">
-                          <td className="px-3 py-1.5 font-bold">{s.station.toFixed(2)}</td>
-                          <td className="px-3 py-1.5">{s.x.toFixed(2)}</td>
-                          <td className="px-3 py-1.5">{s.y.toFixed(2)}</td>
-                          <td className="px-3 py-1.5">{s.direction.toFixed(1)}°</td>
-                          <td className="px-3 py-1.5">{s.radius ? `${s.radius.toFixed(0)}m` : '∞'}</td>
+                          <td className="px-3 py-1.5 font-bold">{(s.station ?? 0).toFixed(2)}</td>
+                          <td className="px-3 py-1.5">{(s.x ?? 0).toFixed(2)}</td>
+                          <td className="px-3 py-1.5">{(s.y ?? 0).toFixed(2)}</td>
+                          <td className="px-3 py-1.5">{(s.direction ?? 0).toFixed(1)}°</td>
+                          <td className="px-3 py-1.5">{s.radius ? `${(s.radius ?? 0).toFixed(0)}m` : '∞'}</td>
                         </tr>
                       ))}
                     </tbody>

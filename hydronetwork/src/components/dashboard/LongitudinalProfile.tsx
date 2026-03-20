@@ -201,7 +201,7 @@ export function LongitudinalProfile({ trechos }: Props) {
       <Card className="overflow-hidden" ref={containerRef}>
         <CardHeader className="pb-2">
           <CardTitle className="text-sm flex items-center gap-2">
-            <TrendingDown className="w-4 h-4" /> Perfil Longitudinal — {nodes.length - 1} trechos · {maxDist.toFixed(0)} m
+            <TrendingDown className="w-4 h-4" /> Perfil Longitudinal — {nodes.length - 1} trechos · {(maxDist ?? 0).toFixed(0)} m
           </CardTitle>
         </CardHeader>
         <CardContent className="p-0 overflow-x-auto">
@@ -244,7 +244,7 @@ export function LongitudinalProfile({ trechos }: Props) {
               return (
                 <path
                   key={`pipe-${i}`}
-                  d={`M${x1.toFixed(1)},${y1Top.toFixed(1)} L${x2.toFixed(1)},${y2Top.toFixed(1)}`}
+                  d={`M${(x1 ?? 0).toFixed(1)},${(y1Top ?? 0).toFixed(1)} L${(x2 ?? 0).toFixed(1)},${(y2Top ?? 0).toFixed(1)}`}
                   fill="none"
                   stroke="hsl(var(--primary))"
                   strokeWidth={1}
@@ -301,15 +301,15 @@ export function LongitudinalProfile({ trechos }: Props) {
                 </text>
                 {/* Terrain elevation */}
                 <text x={xScale(n.distAcum)} y={HEIGHT - MARGIN.bottom + 26} textAnchor="middle" fontSize={8} fill="hsl(35, 80%, 50%)">
-                  CT {n.cotaTerreno.toFixed(2)}
+                  CT {(n.cotaTerreno ?? 0).toFixed(2)}
                 </text>
                 {/* Invert elevation */}
                 <text x={xScale(n.distAcum)} y={HEIGHT - MARGIN.bottom + 37} textAnchor="middle" fontSize={8} fill="hsl(var(--primary))">
-                  CF {n.cotaFundo.toFixed(2)}
+                  CF {(n.cotaFundo ?? 0).toFixed(2)}
                 </text>
                 {/* Depth */}
                 <text x={xScale(n.distAcum)} y={HEIGHT - MARGIN.bottom + 48} textAnchor="middle" fontSize={7} fill="hsl(var(--muted-foreground))">
-                  h={n.profundidade.toFixed(2)}m
+                  h={(n.profundidade ?? 0).toFixed(2)}m
                 </text>
                 {/* Distance */}
                 {i > 0 && (
@@ -318,7 +318,7 @@ export function LongitudinalProfile({ trechos }: Props) {
                     y={HEIGHT - MARGIN.bottom + 62}
                     textAnchor="middle" fontSize={7} fill="hsl(var(--muted-foreground))"
                   >
-                    L={n.extensaoTrecho.toFixed(1)}m
+                    L={(n.extensaoTrecho ?? 0).toFixed(1)}m
                   </text>
                 )}
                 {/* DN label between nodes */}
@@ -347,7 +347,7 @@ export function LongitudinalProfile({ trechos }: Props) {
             {/* Y axis labels */}
             {gridElevs.filter((_, i) => i % 2 === 0).map(e => (
               <text key={`ya-${e}`} x={MARGIN.left - 6} y={yScale(e) + 3} textAnchor="end" fontSize={8} fill="hsl(var(--muted-foreground))">
-                {e.toFixed(1)}
+                {(e ?? 0).toFixed(1)}
               </text>
             ))}
 
@@ -389,10 +389,10 @@ export function LongitudinalProfile({ trechos }: Props) {
                 />
                 {[
                   `PV: ${nodes[hoveredNode].id}`,
-                  `CT: ${nodes[hoveredNode].cotaTerreno.toFixed(2)} m`,
-                  `CF: ${nodes[hoveredNode].cotaFundo.toFixed(2)} m`,
-                  `Prof: ${nodes[hoveredNode].profundidade.toFixed(2)} m`,
-                  `Dist: ${nodes[hoveredNode].distAcum.toFixed(1)} m`,
+                  `CT: ${(nodes[hoveredNode].cotaTerreno ?? 0).toFixed(2)} m`,
+                  `CF: ${(nodes[hoveredNode].cotaFundo ?? 0).toFixed(2)} m`,
+                  `Prof: ${(nodes[hoveredNode].profundidade ?? 0).toFixed(2)} m`,
+                  `Dist: ${(nodes[hoveredNode].distAcum ?? 0).toFixed(1)} m`,
                 ].map((text, j) => (
                   <text
                     key={j}
@@ -419,15 +419,15 @@ export function LongitudinalProfile({ trechos }: Props) {
         <div className="grid grid-cols-2 md:grid-cols-5 gap-3 text-xs">
           <div className="p-2 bg-muted/20 rounded">
             <span className="text-muted-foreground">Extensão Total</span>
-            <div className="font-bold">{maxDist.toFixed(1)} m</div>
+            <div className="font-bold">{(maxDist ?? 0).toFixed(1)} m</div>
           </div>
           <div className="p-2 bg-muted/20 rounded">
             <span className="text-muted-foreground">Cota Máx. Terreno</span>
-            <div className="font-bold">{maxElev.toFixed(2)} m</div>
+            <div className="font-bold">{(maxElev ?? 0).toFixed(2)} m</div>
           </div>
           <div className="p-2 bg-muted/20 rounded">
             <span className="text-muted-foreground">Cota Mín. Fundo</span>
-            <div className="font-bold">{minElev.toFixed(2)} m</div>
+            <div className="font-bold">{(minElev ?? 0).toFixed(2)} m</div>
           </div>
           <div className="p-2 bg-muted/20 rounded">
             <span className="text-muted-foreground">Desnível</span>

@@ -228,13 +228,13 @@ export function dimensionRecalque(input: RecalqueInput): RecalqueResult {
 
   // Velocity checks
   if (input.tipo === "esgoto") {
-    if (vRecalque < 0.6) obs.push(`V recalque (${vRecalque.toFixed(2)} m/s) abaixo do mínimo 0.6 m/s (esgoto)`);
-    if (vRecalque > 3.0) obs.push(`V recalque (${vRecalque.toFixed(2)} m/s) acima do máximo 3.0 m/s`);
-    if (vSuccao > 1.5) obs.push(`V sucção (${vSuccao.toFixed(2)} m/s) acima do máximo 1.5 m/s`);
+    if (vRecalque < 0.6) obs.push(`V recalque (${(vRecalque ?? 0).toFixed(2)} m/s) abaixo do mínimo 0.6 m/s (esgoto)`);
+    if (vRecalque > 3.0) obs.push(`V recalque (${(vRecalque ?? 0).toFixed(2)} m/s) acima do máximo 3.0 m/s`);
+    if (vSuccao > 1.5) obs.push(`V sucção (${(vSuccao ?? 0).toFixed(2)} m/s) acima do máximo 1.5 m/s`);
   } else {
-    if (vRecalque < 0.5) obs.push(`V recalque (${vRecalque.toFixed(2)} m/s) abaixo do mínimo 0.5 m/s`);
-    if (vRecalque > 2.5) obs.push(`V recalque (${vRecalque.toFixed(2)} m/s) acima do máximo 2.5 m/s (NBR 12215)`);
-    if (vSuccao > 1.5) obs.push(`V sucção (${vSuccao.toFixed(2)} m/s) acima do máximo 1.5 m/s`);
+    if (vRecalque < 0.5) obs.push(`V recalque (${(vRecalque ?? 0).toFixed(2)} m/s) abaixo do mínimo 0.5 m/s`);
+    if (vRecalque > 2.5) obs.push(`V recalque (${(vRecalque ?? 0).toFixed(2)} m/s) acima do máximo 2.5 m/s (NBR 12215)`);
+    if (vSuccao > 1.5) obs.push(`V sucção (${(vSuccao ?? 0).toFixed(2)} m/s) acima do máximo 1.5 m/s`);
   }
 
   // Geometric head
@@ -266,7 +266,7 @@ export function dimensionRecalque(input: RecalqueInput): RecalqueResult {
   const npshDisp = patm - pv - hfSuccao - hlSuccao - hSuccaoGeom;
 
   if (npshDisp < 2.0) {
-    obs.push(`NPSH disponível (${npshDisp.toFixed(2)} m) muito baixo — risco de cavitação na bomba`);
+    obs.push(`NPSH disponível (${(npshDisp ?? 0).toFixed(2)} m) muito baixo — risco de cavitação na bomba`);
   }
 
   // Bresse economic diameter
@@ -303,7 +303,7 @@ export function dimensionRecalque(input: RecalqueInput): RecalqueResult {
     recsTransiente.push("RISCO DE CAVITAÇÃO: pressão mínima negativa. Instale ventosa ou câmara de ar.");
   }
   if (closureTime < tempoCritico) {
-    recsTransiente.push(`Fechamento RÁPIDO (${closureTime.toFixed(1)}s < Tc=${tempoCritico.toFixed(1)}s).`);
+    recsTransiente.push(`Fechamento RÁPIDO (${(closureTime ?? 0).toFixed(1)}s < Tc=${(tempoCritico ?? 0).toFixed(1)}s).`);
   }
   if (golpeJoukowsky > AMT * 0.3) {
     recsTransiente.push("Golpe de aríete > 30% do AMT. Considere proteção antitransiente.");
@@ -523,8 +523,8 @@ export function dimensionBooster(input: BoosterInput): BoosterResult {
   const potCV = potKW / 0.7355;
   const potenciaComercial = nextCommercialPower(potCV / input.numBombas);
 
-  if (V > 2.5) obs.push(`Velocidade alta: ${V.toFixed(2)} m/s (máx. 2.5 m/s)`);
-  if (V < 0.5) obs.push(`Velocidade baixa: ${V.toFixed(2)} m/s (mín. 0.5 m/s)`);
+  if (V > 2.5) obs.push(`Velocidade alta: ${(V ?? 0).toFixed(2)} m/s (máx. 2.5 m/s)`);
+  if (V < 0.5) obs.push(`Velocidade baixa: ${(V ?? 0).toFixed(2)} m/s (mín. 0.5 m/s)`);
 
   let atendeNorma = true;
   if (V > 2.5 || V < 0.5) atendeNorma = false;

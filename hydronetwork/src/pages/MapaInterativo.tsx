@@ -183,7 +183,7 @@ const MapaInterativo = () => {
                 <b>Prof:</b> ${t.profundidade?.toFixed(2) || '—'}m<br/>
                 ${t.nomeRua ? `<b>Rua:</b> ${t.nomeRua}<br/>` : ''}
                 ${t.vinculado ? '✅ Vinculado via XDATA' : '⚠️ Sem vínculo PV'}
-                ${'custoTotalBDI' in t ? `<br/><b>Custo BDI:</b> R$ ${(t as any).custoTotalBDI.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}` : ''}
+                ${'custoTotalBDI' in t ? `<br/><b>Custo BDI:</b> R$ ${((t as any).custoTotalBDI ?? 0).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}` : ''}
                 ${t.statusExec ? `<br/><hr style="margin:4px 0;border-color:#e5e7eb"/><b>Execução:</b> <span style="color:${execColors[t.statusExec]}">${t.statusExec.replace('_', ' ')}</span>${t.responsavel ? ` — ${t.responsavel}` : ''}` : ''}
               </div>
             `);
@@ -222,7 +222,7 @@ const MapaInterativo = () => {
                   <b>Tipo:</b> ${tData.tipoAcessorio}<br/>
                   ${tData.nomeRua ? `<b>Rua:</b> ${tData.nomeRua}<br/>` : ''}
                 ` : ''}
-                <b>Coord:</b> ${pos[0].toFixed(6)}, ${pos[1].toFixed(6)}
+                <b>Coord:</b> ${(pos[0] ?? 0).toFixed(6)}, ${(pos[1] ?? 0).toFixed(6)}
               </div>
             `);
         }

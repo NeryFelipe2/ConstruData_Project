@@ -61,7 +61,7 @@ export default function Backup() {
   const formatFileSize = (bytes: number | null) => {
     if (!bytes) return "N/A";
     const mb = bytes / (1024 * 1024);
-    return `${mb.toFixed(2)} MB`;
+    return `${(mb ?? 0).toFixed(2)} MB`;
   };
 
   const getStatusBadge = (status: string) => {

@@ -77,8 +77,8 @@ export function vols(B: number, die: number, PGI: number) {
 export const r2 = (v: number) => Math.round(v * 100) / 100;
 export const r3 = (v: number) => Math.round(v * 1000) / 1000;
 export const r4 = (v: number) => Math.round(v * 10000) / 10000;
-export const f2 = (v: number) => v.toFixed(2);
-export const f3 = (v: number) => v.toFixed(3);
+export const f2 = (v: number) => (v ?? 0).toFixed(2);
+export const f3 = (v: number) => (v ?? 0).toFixed(3);
 
 export interface Estacao {
   nome: string; isPV: boolean; dP: number; dA: number;

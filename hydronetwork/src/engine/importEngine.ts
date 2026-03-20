@@ -92,7 +92,7 @@ export function validateUTMCoordinates(x: number, y: number): { valid: boolean; 
   if (validX && validY) return { valid: true };
   return {
     valid: false,
-    warning: `Coordenadas fora da faixa UTM esperada (X: 100000-900000, Y: 1000000-10000000). X=${x.toFixed(3)}, Y=${y.toFixed(3)}. Possível erro de interpretação de separador decimal.`
+    warning: `Coordenadas fora da faixa UTM esperada (X: 100000-900000, Y: 1000000-10000000). X=${(x ?? 0).toFixed(3)}, Y=${(y ?? 0).toFixed(3)}. Possível erro de interpretação de separador decimal.`
   };
 }
 
@@ -883,7 +883,7 @@ export function parseGeoJSONToInternal(content: string, numericFormat: NumericFo
   const tolerance = 6;
 
   function getOrCreateNode(x: number, y: number, z: number): string {
-    const key = `${x.toFixed(tolerance)},${y.toFixed(tolerance)}`;
+    const key = `${(x ?? 0).toFixed(tolerance)},${(y ?? 0).toFixed(tolerance)}`;
     if (nodeIndex.has(key)) return nodeIndex.get(key)!;
     const id = `GJ_N${++nodeCounter}`;
     nodeIndex.set(key, id);
@@ -917,7 +917,7 @@ export function parseGeoJSONToInternal(content: string, numericFormat: NumericFo
       case "Point": {
         const [x, y, z] = geom.coordinates;
         const id = props.id || props.ID || `GJ_N${++nodeCounter}`;
-        nodeIndex.set(`${x.toFixed(tolerance)},${y.toFixed(tolerance)}`, id);
+        nodeIndex.set(`${(x ?? 0).toFixed(tolerance)},${(y ?? 0).toFixed(tolerance)}`, id);
         nodes.push({ id, x, y, z: z || 0, tipo: "generic", properties: { ...props, _source: "GeoJSON" } });
         break;
       }
@@ -925,7 +925,7 @@ export function parseGeoJSONToInternal(content: string, numericFormat: NumericFo
         for (const coord of geom.coordinates) {
           const [x, y, z] = coord;
           const id = `GJ_N${++nodeCounter}`;
-          nodeIndex.set(`${x.toFixed(tolerance)},${y.toFixed(tolerance)}`, id);
+          nodeIndex.set(`${(x ?? 0).toFixed(tolerance)},${(y ?? 0).toFixed(tolerance)}`, id);
           nodes.push({ id, x, y, z: z || 0, tipo: "generic", properties: { ...props, _source: "GeoJSON" } });
         }
         break;
@@ -1007,7 +1007,7 @@ export function parseDXFToInternal(
   }
 
   function getOrCreateNode(x: number, y: number, z: number, layer?: string): string {
-    const key = `${x.toFixed(snapDecimals)},${y.toFixed(snapDecimals)}`;
+    const key = `${(x ?? 0).toFixed(snapDecimals)},${(y ?? 0).toFixed(snapDecimals)}`;
     if (nodeIndex.has(key)) return nodeIndex.get(key)!;
     const id = `DXF_N${++nodeCounter}`;
     nodeIndex.set(key, id);

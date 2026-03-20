@@ -105,8 +105,8 @@ export default function DashboardSaneamento() {
   const kpiCards = [
     { label: "Total Trechos", value: kpis.totalTrechos.toString(), icon: Ruler, color: "text-blue-600", bg: "bg-blue-100" },
     { label: "Total Ruas", value: kpis.totalRuas.toString(), icon: MapPin, color: "text-purple-600", bg: "bg-purple-100" },
-    { label: "Extensao Total", value: `${kpis.extensaoTotal.toFixed(0)}m`, icon: ArrowDownUp, color: "text-green-600", bg: "bg-green-100" },
-    { label: "% Com Cotas", value: `${kpis.pctCotas.toFixed(1)}%`, icon: CheckCircle, color: "text-cyan-600", bg: "bg-cyan-100" },
+    { label: "Extensao Total", value: `${(kpis.extensaoTotal ?? 0).toFixed(0)}m`, icon: ArrowDownUp, color: "text-green-600", bg: "bg-green-100" },
+    { label: "% Com Cotas", value: `${(kpis.pctCotas ?? 0).toFixed(1)}%`, icon: CheckCircle, color: "text-cyan-600", bg: "bg-cyan-100" },
     { label: "Custo Estimado", value: `R$ ${(kpis.custoTotal / 1000).toFixed(0)}k`, icon: DollarSign, color: "text-amber-600", bg: "bg-amber-100" },
     { label: "Hidraulica OK", value: `${kpis.hydroOk}/${kpis.totalTrechos}`, icon: Droplets, color: "text-teal-600", bg: "bg-teal-100" },
   ];

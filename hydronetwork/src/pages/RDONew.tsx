@@ -247,8 +247,8 @@ const RDONew = () => {
     if ("geolocation" in navigator) {
       navigator.geolocation.getCurrentPosition(
         async (position) => {
-          const lat = position.coords.latitude.toFixed(6);
-          const lng = position.coords.longitude.toFixed(6);
+          const lat = (position.coords.latitude ?? 0).toFixed(6);
+          const lng = (position.coords.longitude ?? 0).toFixed(6);
           setLocation(`${lat}, ${lng}`);
           toast.success("Localização obtida com sucesso!");
           

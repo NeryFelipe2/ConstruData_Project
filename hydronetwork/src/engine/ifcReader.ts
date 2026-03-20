@@ -188,7 +188,7 @@ export function ifcToInternal(result: IfcParseResult): {
   const snapDecimals = 3;
 
   function getOrCreateNode(x: number, y: number, z: number, props?: Record<string, any>): string {
-    const key = `${x.toFixed(snapDecimals)},${y.toFixed(snapDecimals)}`;
+    const key = `${(x ?? 0).toFixed(snapDecimals)},${(y ?? 0).toFixed(snapDecimals)}`;
     if (nodeIndex.has(key)) return nodeIndex.get(key)!;
     const id = `IFC_N${++nodeCounter}`;
     nodeIndex.set(key, id);

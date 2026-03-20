@@ -78,8 +78,8 @@ export function CostDashboard({ tasks }: Props) {
           { label: 'Orçamento Planejado', value: fmt(summary.totalPlanned), icon: DollarSign, color: 'text-primary' },
           { label: 'Valor Executado', value: fmt(summary.totalExecuted), icon: TrendingUp, color: 'text-green-600' },
           { label: 'Variância', value: fmt(summary.variance), icon: summary.variance >= 0 ? TrendingUp : TrendingDown, color: summary.variance >= 0 ? 'text-green-600' : 'text-destructive' },
-          { label: 'Variância %', value: `${summary.variancePercent.toFixed(1)}%`, icon: BarChart3, color: summary.variancePercent >= 0 ? 'text-green-600' : 'text-destructive' },
-          { label: 'Avanço Médio', value: `${summary.avgProgress.toFixed(1)}%`, icon: PieChart, color: 'text-primary' },
+          { label: 'Variância %', value: `${(summary.variancePercent ?? 0).toFixed(1)}%`, icon: BarChart3, color: summary.variancePercent >= 0 ? 'text-green-600' : 'text-destructive' },
+          { label: 'Avanço Médio', value: `${(summary.avgProgress ?? 0).toFixed(1)}%`, icon: PieChart, color: 'text-primary' },
         ].map(({ label, value, icon: Icon, color }) => (
           <Card key={label}>
             <CardContent className="pt-3 pb-3 flex items-center gap-3">

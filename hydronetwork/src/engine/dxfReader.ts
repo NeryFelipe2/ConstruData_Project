@@ -165,7 +165,7 @@ export function parseDxfToPoints(text: string): (PontoTopografico & { layer?: st
 
   const addPoint = (x: number, y: number, z: number, layer?: string, entityType?: string) => {
     if (isNaN(x) || isNaN(y)) return;
-    const key = `${x.toFixed(4)}_${y.toFixed(4)}`;
+    const key = `${(x ?? 0).toFixed(4)}_${(y ?? 0).toFixed(4)}`;
     if (!pointsMap.has(key)) {
       const id = layer ? `${layer}_${autoId}` : `P${String(autoId).padStart(3, "0")}`;
       autoId++;

@@ -213,8 +213,8 @@ export function calculateTrechos(
       index: i + 1,
       id_inicio: p1.id,
       id_fim: p2.id,
-      comprimento: parseFloat(comprimento.toFixed(2)),
-      declividade: parseFloat(declividade.toFixed(6)),
+      comprimento: parseFloat((comprimento ?? 0).toFixed(2)),
+      declividade: parseFloat((declividade ?? 0).toFixed(6)),
       declividade_percentual: parseFloat((declividade * 100).toFixed(2)),
       tipo_rede,
       diametro_mm: config.diametro,
@@ -237,8 +237,8 @@ export function calculateSummary(trechos: Trecho[], pontos: TopoPoint[]): Projec
 
   return {
     totalTrechos: trechos.length,
-    comprimentoTotal: parseFloat(comprimentoTotal.toFixed(2)),
-    custoTotal: parseFloat(custoTotal.toFixed(2)),
+    comprimentoTotal: parseFloat((comprimentoTotal ?? 0).toFixed(2)),
+    custoTotal: parseFloat((custoTotal ?? 0).toFixed(2)),
     custoMedio: comprimentoTotal > 0 ? parseFloat((custoTotal / comprimentoTotal).toFixed(2)) : 0,
     gravityCount: gravity.length,
     gravityLength: parseFloat(gravity.reduce((s, t) => s + t.comprimento, 0).toFixed(2)),

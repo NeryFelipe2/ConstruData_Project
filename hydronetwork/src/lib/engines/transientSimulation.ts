@@ -52,12 +52,12 @@ export function calcularTransiente(params: TransientParams, pressaoEstatica_mca:
   if (tipo === 'fechamento_instantaneo' || (tempoFechamento_s !== undefined && tempoFechamento_s <= Tc)) {
     deltaH = joukowski(a, V0_ms);
     if (tempoFechamento_s !== undefined && tempoFechamento_s <= Tc) {
-      alertas.push(`Fechamento rapido (Tf=${tempoFechamento_s?.toFixed(2)}s <= Tc=${Tc.toFixed(2)}s) — golpe total`);
+      alertas.push(`Fechamento rapido (Tf=${tempoFechamento_s?.toFixed(2)}s <= Tc=${(Tc ?? 0).toFixed(2)}s) — golpe total`);
     }
   } else if (tempoFechamento_s !== undefined && tempoFechamento_s > Tc) {
     // Michaud: ΔH = 2LV/(gTf)
     deltaH = (2 * L_m * V0_ms) / (G * tempoFechamento_s);
-    alertas.push(`Fechamento lento (Tf=${tempoFechamento_s.toFixed(2)}s > Tc=${Tc.toFixed(2)}s) — golpe atenuado`);
+    alertas.push(`Fechamento lento (Tf=${(tempoFechamento_s ?? 0).toFixed(2)}s > Tc=${(Tc ?? 0).toFixed(2)}s) — golpe atenuado`);
   } else {
     deltaH = joukowski(a, V0_ms);
   }
@@ -67,8 +67,8 @@ export function calcularTransiente(params: TransientParams, pressaoEstatica_mca:
   const pressaoMax = pressaoEstatica_mca + sobrepressao;
   const pressaoMin = pressaoEstatica_mca + subpressao;
 
-  if (pressaoMin < 0) alertas.push(`Subpressao negativa: ${pressaoMin.toFixed(1)} mca — risco de cavitacao/colapso`);
-  if (pressaoMax > pressaoEstatica_mca * 2) alertas.push(`Sobrepressao > 2x estatica: ${pressaoMax.toFixed(1)} mca`);
+  if (pressaoMin < 0) alertas.push(`Subpressao negativa: ${(pressaoMin ?? 0).toFixed(1)} mca — risco de cavitacao/colapso`);
+  if (pressaoMax > pressaoEstatica_mca * 2) alertas.push(`Sobrepressao > 2x estatica: ${(pressaoMax ?? 0).toFixed(1)} mca`);
 
   // Classe de resistência do tubo
   let classe = 'PN 6';

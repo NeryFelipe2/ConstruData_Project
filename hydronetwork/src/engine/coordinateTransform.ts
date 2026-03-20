@@ -84,8 +84,8 @@ export function validateUTMRange(x: number, y: number): { valid: boolean; warnin
   const validY = y >= 1000000 && y <= 10000000;
   if (validX && validY) return { valid: true };
   const issues: string[] = [];
-  if (!validX) issues.push(`X=${x.toFixed(0)} fora da faixa 100.000-900.000`);
-  if (!validY) issues.push(`Y=${y.toFixed(0)} fora da faixa 1.000.000-10.000.000`);
+  if (!validX) issues.push(`X=${(x ?? 0).toFixed(0)} fora da faixa 100.000-900.000`);
+  if (!validY) issues.push(`Y=${(y ?? 0).toFixed(0)} fora da faixa 1.000.000-10.000.000`);
   return {
     valid: false,
     warning: `Coordenadas fora da faixa UTM esperada. ${issues.join("; ")}. Possível erro de CRS ou escala.`

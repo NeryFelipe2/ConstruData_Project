@@ -204,7 +204,7 @@ export const ConsolidatedReportsView = ({ projectId, isDemoMode = false }: Conso
     csvContent += `Total de RDOs,${summary.rdosCount}\n`;
     csvContent += `Serviços Únicos,${summary.uniqueServices}\n`;
     csvContent += `Total de Serviços Executados,${summary.totalServices}\n`;
-    csvContent += `Quantidade Total Produzida,${summary.totalQuantity.toFixed(2)}\n\n`;
+    csvContent += `Quantidade Total Produzida,${(summary.totalQuantity ?? 0).toFixed(2)}\n\n`;
     csvContent += `DETALHAMENTO POR DATA\n`;
     csvContent += `Data,Local,Serviço,Quantidade,Unidade\n`;
 
@@ -361,7 +361,7 @@ export const ConsolidatedReportsView = ({ projectId, isDemoMode = false }: Conso
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <div className="text-3xl font-bold text-green-600">{summary.totalQuantity.toFixed(2)}</div>
+            <div className="text-3xl font-bold text-green-600">{(summary.totalQuantity ?? 0).toFixed(2)}</div>
           </CardContent>
         </Card>
       </div>
@@ -419,7 +419,7 @@ export const ConsolidatedReportsView = ({ projectId, isDemoMode = false }: Conso
                     </div>
                     <div className="text-right">
                       <div className="text-2xl font-bold text-primary">
-                        {day.totalQuantity.toFixed(2)}
+                        {(day.totalQuantity ?? 0).toFixed(2)}
                       </div>
                       <div className="text-xs text-muted-foreground">
                         Total Produzido

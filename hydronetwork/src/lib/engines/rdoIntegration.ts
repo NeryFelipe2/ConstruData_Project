@@ -106,9 +106,9 @@ export function gerarMedicoesMensais(
       numMedicao: i + 1,
       metrosExecutados: metrosMes,
       metrosAcumulados: acumMetros,
-      percentExec: +pctExec.toFixed(2),
-      valorMedido: +valorMes.toFixed(2),
-      valorAcumulado: +acumValor.toFixed(2),
+      percentExec: +(pctExec ?? 0).toFixed(2),
+      valorMedido: +(valorMes ?? 0).toFixed(2),
+      valorAcumulado: +(acumValor ?? 0).toFixed(2),
       percentFinanceiro: custoTotal > 0 ? +((acumValor / custoTotal) * 100).toFixed(2) : 0,
     };
   });
@@ -132,7 +132,7 @@ export function gerarCurvaS(
 
     return {
       mesRef: m.mesRef,
-      planejado: +planejado.toFixed(2),
+      planejado: +(planejado ?? 0).toFixed(2),
       executado: m.percentExec,
       desvio: +(m.percentExec - planejado).toFixed(2),
     };

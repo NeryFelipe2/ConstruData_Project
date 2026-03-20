@@ -524,8 +524,8 @@ export function AttributeTableEditor({
                               onChange={e => updateSewerNode(n.id, "vazaoConcentrada", parseFloat(e.target.value) || 0)}
                             />
                           </TableCell>
-                          <TableCell className="text-xs">{n.x.toFixed(1)}</TableCell>
-                          <TableCell className="text-xs">{n.y.toFixed(1)}</TableCell>
+                          <TableCell className="text-xs">{(n.x ?? 0).toFixed(1)}</TableCell>
+                          <TableCell className="text-xs">{(n.y ?? 0).toFixed(1)}</TableCell>
                         </TableRow>
                       ))}
                     </TableBody>
@@ -574,7 +574,7 @@ export function AttributeTableEditor({
                           </TableCell>
                           <TableCell className="font-mono text-xs">{e.idInicio}</TableCell>
                           <TableCell className="font-mono text-xs">{e.idFim}</TableCell>
-                          <TableCell className="text-xs">{e.comprimento.toFixed(1)}</TableCell>
+                          <TableCell className="text-xs">{(e.comprimento ?? 0).toFixed(1)}</TableCell>
                           <TableCell>
                             <Input
                               type="number"
@@ -720,8 +720,8 @@ export function AttributeTableEditor({
                               onChange={e => updateWaterNode(n.id, "demanda", parseFloat(e.target.value) || 0)}
                             />
                           </TableCell>
-                          <TableCell className="text-xs">{n.x.toFixed(1)}</TableCell>
-                          <TableCell className="text-xs">{n.y.toFixed(1)}</TableCell>
+                          <TableCell className="text-xs">{(n.x ?? 0).toFixed(1)}</TableCell>
+                          <TableCell className="text-xs">{(n.y ?? 0).toFixed(1)}</TableCell>
                           <TableCell>
                             <Input
                               className="h-7 text-xs w-24"
@@ -772,7 +772,7 @@ export function AttributeTableEditor({
                           </TableCell>
                           <TableCell className="font-mono text-xs">{e.idInicio}</TableCell>
                           <TableCell className="font-mono text-xs">{e.idFim}</TableCell>
-                          <TableCell className="text-xs">{e.comprimento.toFixed(1)}</TableCell>
+                          <TableCell className="text-xs">{(e.comprimento ?? 0).toFixed(1)}</TableCell>
                           <TableCell>
                             <Input
                               type="number"

@@ -71,7 +71,7 @@ export function ProjectResults({ project, onBack, onEdit }: ProjectResultsProps)
         const prev = project.pontos[i - 1];
         dist += Math.sqrt((p.x - prev.x) ** 2 + (p.y - prev.y) ** 2);
       }
-      return { id: p.id, distancia: parseFloat(dist.toFixed(2)), cota: p.cota };
+      return { id: p.id, distancia: parseFloat((dist ?? 0).toFixed(2)), cota: p.cota };
     });
   }, [project.pontos]);
 

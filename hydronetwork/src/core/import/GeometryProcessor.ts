@@ -47,8 +47,8 @@ export function findOrCreateNode(
   counter: { value: number },
   extraProps?: Record<string, any>
 ): string {
-  const key = `${x.toFixed(tolerance >= 1 ? 1 : Math.max(0, Math.ceil(-Math.log10(tolerance))))}` +
-    `,${y.toFixed(tolerance >= 1 ? 1 : Math.max(0, Math.ceil(-Math.log10(tolerance))))}`;
+  const key = `${(x ?? 0).toFixed(tolerance >= 1 ? 1 : Math.max(0, Math.ceil(-Math.log10(tolerance))))}` +
+    `,${(y ?? 0).toFixed(tolerance >= 1 ? 1 : Math.max(0, Math.ceil(-Math.log10(tolerance))))}`;
 
   if (nodeIndex.has(key)) return nodeIndex.get(key)!;
 
@@ -97,7 +97,7 @@ export function processLinearGeometries(
   const snapDecimals = Math.max(0, Math.ceil(-Math.log10(tolerance)));
 
   function getOrCreate(x: number, y: number, z: number, extraProps?: Record<string, any>): string {
-    const key = `${x.toFixed(snapDecimals)},${y.toFixed(snapDecimals)}`;
+    const key = `${(x ?? 0).toFixed(snapDecimals)},${(y ?? 0).toFixed(snapDecimals)}`;
     if (nodeIndex.has(key)) return nodeIndex.get(key)!;
     const id = `${prefix}N${++nodeCounter.value}`;
     nodeIndex.set(key, id);

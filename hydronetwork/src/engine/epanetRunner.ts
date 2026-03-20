@@ -109,7 +109,7 @@ export function buildINPString(input: EpanetInput): string {
   lines.push("[JUNCTIONS]");
   lines.push(";ID\tElev\tDemand\tPattern");
   for (const j of input.junctions) {
-    lines.push(`${j.id}\t${j.elevation.toFixed(2)}\t${j.demand.toFixed(4)}\t${j.pattern || ""}`);
+    lines.push(`${j.id}\t${(j.elevation ?? 0).toFixed(2)}\t${(j.demand ?? 0).toFixed(4)}\t${j.pattern || ""}`);
   }
   lines.push("");
 
@@ -117,7 +117,7 @@ export function buildINPString(input: EpanetInput): string {
   lines.push("[RESERVOIRS]");
   lines.push(";ID\tHead");
   for (const r of input.reservoirs) {
-    lines.push(`${r.id}\t${r.head.toFixed(2)}`);
+    lines.push(`${r.id}\t${(r.head ?? 0).toFixed(2)}`);
   }
   lines.push("");
 
@@ -125,7 +125,7 @@ export function buildINPString(input: EpanetInput): string {
   lines.push("[TANKS]");
   lines.push(";ID\tElevation\tInitLevel\tMinLevel\tMaxLevel\tDiameter\tMinVol");
   for (const t of input.tanks) {
-    lines.push(`${t.id}\t${t.elevation.toFixed(2)}\t${t.initLevel.toFixed(2)}\t${t.minLevel.toFixed(2)}\t${t.maxLevel.toFixed(2)}\t${t.diameter.toFixed(2)}\t0`);
+    lines.push(`${t.id}\t${(t.elevation ?? 0).toFixed(2)}\t${(t.initLevel ?? 0).toFixed(2)}\t${(t.minLevel ?? 0).toFixed(2)}\t${(t.maxLevel ?? 0).toFixed(2)}\t${(t.diameter ?? 0).toFixed(2)}\t0`);
   }
   lines.push("");
 
@@ -133,7 +133,7 @@ export function buildINPString(input: EpanetInput): string {
   lines.push("[PIPES]");
   lines.push(";ID\tNode1\tNode2\tLength\tDiameter\tRoughness\tMinorLoss\tStatus");
   for (const p of input.pipes) {
-    lines.push(`${p.id}\t${p.node1}\t${p.node2}\t${p.length.toFixed(2)}\t${p.diameter.toFixed(1)}\t${p.roughness}\t0\t${p.status || "OPEN"}`);
+    lines.push(`${p.id}\t${p.node1}\t${p.node2}\t${(p.length ?? 0).toFixed(2)}\t${(p.diameter ?? 0).toFixed(1)}\t${p.roughness}\t0\t${p.status || "OPEN"}`);
   }
   lines.push("");
 

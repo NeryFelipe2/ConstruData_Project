@@ -103,14 +103,14 @@ export function validarEscalaCLT(
   if (horasTrabalhadas > limiteTotal) {
     alertas.push({
       tipo: 'bloqueio',
-      mensagem: `Jornada de ${horasTrabalhadas.toFixed(1)}h excede limite de ${limiteTotal}h`,
+      mensagem: `Jornada de ${(horasTrabalhadas ?? 0).toFixed(1)}h excede limite de ${limiteTotal}h`,
       regra: 'Art. 59 CLT - Máximo 2h extras/dia'
     });
   } else if (horasTrabalhadas > config.jornada_diaria_padrao) {
     const extras = horasTrabalhadas - config.jornada_diaria_padrao;
     alertas.push({
       tipo: 'alerta',
-      mensagem: `${extras.toFixed(1)}h extras serão computadas`,
+      mensagem: `${(extras ?? 0).toFixed(1)}h extras serão computadas`,
       regra: 'Art. 59 CLT - Horas extras'
     });
   }
@@ -134,7 +134,7 @@ export function validarEscalaCLT(
   if (horasDescansoAnterior > 0 && horasDescansoAnterior < config.descanso_entre_jornadas) {
     alertas.push({
       tipo: 'bloqueio',
-      mensagem: `Descanso de ${horasDescansoAnterior.toFixed(1)}h é menor que ${config.descanso_entre_jornadas}h`,
+      mensagem: `Descanso de ${(horasDescansoAnterior ?? 0).toFixed(1)}h é menor que ${config.descanso_entre_jornadas}h`,
       regra: 'Art. 66 CLT - Descanso entre jornadas'
     });
   }
@@ -158,7 +158,7 @@ export function validarEscalaCLT(
   if (horasNoturnas > 0) {
     alertas.push({
       tipo: 'info',
-      mensagem: `${horasNoturnas.toFixed(1)}h noturnas (+${config.percentual_adicional_noturno}%)`,
+      mensagem: `${(horasNoturnas ?? 0).toFixed(1)}h noturnas (+${config.percentual_adicional_noturno}%)`,
       regra: 'Art. 73 CLT - Adicional noturno'
     });
   }

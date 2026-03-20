@@ -374,7 +374,7 @@ const Inventory = () => {
     doc.text(`Data: ${new Date().toLocaleDateString('pt-BR')}`, 14, 32);
     doc.text(`Total de Itens: ${filteredItems.length}`, 14, 38);
     doc.text(`Itens com Estoque Baixo: ${lowStockItems.length}`, 14, 44);
-    doc.text(`Valor Total: R$ ${totalValue.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`, 14, 50);
+    doc.text(`Valor Total: R$ ${(totalValue ?? 0).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`, 14, 50);
 
     const tableData = filteredItems.map(item => {
       const needsToBuy = Math.max(0, item.minimum_stock - item.quantity_available);
@@ -486,7 +486,7 @@ const Inventory = () => {
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">
-                R$ {totalValue.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
+                R$ {(totalValue ?? 0).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
               </div>
             </CardContent>
           </Card>

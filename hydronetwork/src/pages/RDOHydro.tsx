@@ -688,7 +688,7 @@ function DashboardView({ metrics, rdos, financials }: { metrics: DashboardMetric
                 <YAxis tick={{ fontSize: 11 }} stroke="hsl(var(--muted-foreground))" domain={[0, 100]} />
                 <RTooltip 
                   contentStyle={{ background: 'hsl(var(--card))', border: '1px solid hsl(var(--border))' }}
-                  formatter={(v: number) => `${v.toFixed(1)}%`}
+                  formatter={(v: number) => `${(v ?? 0).toFixed(1)}%`}
                 />
                 <Bar dataKey="value" name="% Concluído" fill="hsl(var(--primary))" radius={[4, 4, 0, 0]} />
               </BarChart>
@@ -719,7 +719,7 @@ function DashboardView({ metrics, rdos, financials }: { metrics: DashboardMetric
                 </Pie>
                 <RTooltip 
                   contentStyle={{ background: 'hsl(var(--card))', border: '1px solid hsl(var(--border))' }}
-                  formatter={(v: number) => `${v.toFixed(1)}%`}
+                  formatter={(v: number) => `${(v ?? 0).toFixed(1)}%`}
                 />
                 <Legend wrapperStyle={{ fontSize: 11 }} />
               </PieChart>

@@ -283,7 +283,7 @@ export const EscalasCLT = () => {
                 <Clock className="h-5 w-5 text-blue-600" />
               </div>
               <div>
-                <p className="text-2xl font-bold text-blue-700 dark:text-blue-300">{totalHoras.toFixed(0)}h</p>
+                <p className="text-2xl font-bold text-blue-700 dark:text-blue-300">{(totalHoras ?? 0).toFixed(0)}h</p>
                 <p className="text-xs text-blue-600 dark:text-blue-400">Total de Horas</p>
               </div>
             </div>
@@ -296,7 +296,7 @@ export const EscalasCLT = () => {
                 <AlertTriangle className="h-5 w-5 text-amber-600" />
               </div>
               <div>
-                <p className="text-2xl font-bold text-amber-700 dark:text-amber-300">{totalExtras.toFixed(1)}h</p>
+                <p className="text-2xl font-bold text-amber-700 dark:text-amber-300">{(totalExtras ?? 0).toFixed(1)}h</p>
                 <p className="text-xs text-amber-600 dark:text-amber-400">Horas Extras</p>
               </div>
             </div>

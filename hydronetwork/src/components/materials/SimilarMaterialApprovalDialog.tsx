@@ -176,7 +176,7 @@ export function SimilarMaterialApprovalDialog({
                             match.matchType === 'Parcial' ? 'secondary' : 'outline'}
                   >
                     {match.matchType === 'Similaridade' 
-                      ? `${match.similarity.toFixed(0)}% similar` 
+                      ? `${(match.similarity ?? 0).toFixed(0)}% similar` 
                       : match.matchType}
                   </Badge>
                 </div>
@@ -242,7 +242,7 @@ export function SimilarMaterialApprovalDialog({
                   <div className="ml-auto">
                     <p className="text-xs text-muted-foreground">Total</p>
                     <p className="text-green-600 font-bold text-lg">
-                      R$ {totalPrice.toFixed(2)}
+                      R$ {(totalPrice ?? 0).toFixed(2)}
                     </p>
                   </div>
                 </div>

@@ -115,7 +115,7 @@ export function NetworkMapView<TResult extends SegmentResultBase>({
         fillOpacity: MAP_DEFAULTS.markerFillOpacity,
       })
         .addTo(map)
-        .bindTooltip(`${p.id} (${p.cota.toFixed(2)}m)`, { direction: "top" });
+        .bindTooltip(`${p.id} (${(p.cota ?? 0).toFixed(2)}m)`, { direction: "top" });
     });
 
     if (bounds.length > 0) map.fitBounds(L.latLngBounds(bounds), { padding: MAP_DEFAULTS.fitBoundsPadding });

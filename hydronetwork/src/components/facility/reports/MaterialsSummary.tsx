@@ -118,7 +118,7 @@ export function MaterialsSummary({ requests, movements }: MaterialsSummaryProps)
                 {usedMaterials.map((material, index) => (
                   <TableRow key={index}>
                     <TableCell>{material.material}</TableCell>
-                    <TableCell className="font-mono">{material.quantity.toFixed(2)}</TableCell>
+                    <TableCell className="font-mono">{(material.quantity ?? 0).toFixed(2)}</TableCell>
                     <TableCell>{material.unit}</TableCell>
                   </TableRow>
                 ))}

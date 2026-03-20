@@ -37,7 +37,7 @@ export function ChartsView({ trechos, resumo }: Props) {
     name: `${t.montante}→${t.jusante}`,
     'Escavação': +(t.diasEscavacao ?? 0).toFixed(1),
     'Assentamento': +(t.diasAssentamento ?? 0).toFixed(1),
-    'Pavimentação': +t.diasPavimentacao.toFixed(1),
+    'Pavimentação': +(t.diasPavimentacao ?? 0).toFixed(1),
   }));
 
   return (

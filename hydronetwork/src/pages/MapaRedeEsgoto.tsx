@@ -180,9 +180,9 @@ export default function MapaRedeEsgoto() {
                                   <div className="font-mono text-xs space-y-1">
                                     <p className="font-bold">{line.trecho.montante} &rarr; {line.trecho.jusante}</p>
                                     <p>Rua: {line.trecho.nomeRua || "-"}</p>
-                                    <p>Ext: {line.trecho.extensao.toFixed(1)}m | DN: {line.trecho.dn}mm</p>
+                                    <p>Ext: {(line.trecho.extensao ?? 0).toFixed(1)}m | DN: {line.trecho.dn}mm</p>
                                     <p>Material: {line.trecho.material}</p>
-                                    <p>CF Mont: {line.trecho.cotaFundoMontante.toFixed(3)} | CF Jus: {line.trecho.cotaFundoJusante.toFixed(3)}</p>
+                                    <p>CF Mont: {(line.trecho.cotaFundoMontante ?? 0).toFixed(3)} | CF Jus: {(line.trecho.cotaFundoJusante ?? 0).toFixed(3)}</p>
                                     <p>Decl: {(line.trecho.declividade * 1000).toFixed(2)} mm/m</p>
                                   </div>
                                 </Popup>
@@ -208,8 +208,8 @@ export default function MapaRedeEsgoto() {
                                 <Popup>
                                   <div className="font-mono text-xs space-y-1">
                                     <p className="font-bold">{pv.nome}</p>
-                                    <p>CT: {pv.ct !== 0 ? pv.ct.toFixed(3) : "-"}</p>
-                                    <p>CF: {pv.cf !== 0 ? pv.cf.toFixed(3) : "-"}</p>
+                                    <p>CT: {pv.ct !== 0 ? (pv.ct ?? 0).toFixed(3) : "-"}</p>
+                                    <p>CF: {pv.cf !== 0 ? (pv.cf ?? 0).toFixed(3) : "-"}</p>
                                     <p>Prof: {pv.ct !== 0 && pv.cf !== 0 ? (pv.ct - pv.cf).toFixed(2) : "-"}m</p>
                                   </div>
                                 </Popup>

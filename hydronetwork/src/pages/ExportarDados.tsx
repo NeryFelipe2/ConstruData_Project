@@ -99,9 +99,9 @@ function buildCSV(trechos: Trecho[]): string {
     t.id || `${t.montante}-${t.jusante}`,
     t.montante, t.jusante,
     (t.extensao ?? 0).toFixed(2), t.dn.toString(), t.material,
-    t.cotaTerrenoMontante.toFixed(3), t.cotaTerrenoJusante.toFixed(3),
-    t.cotaFundoMontante.toFixed(3), t.cotaFundoJusante.toFixed(3),
-    t.profundidade.toFixed(2), t.declividade.toFixed(6), t.nomeRua,
+    (t.cotaTerrenoMontante ?? 0).toFixed(3), (t.cotaTerrenoJusante ?? 0).toFixed(3),
+    (t.cotaFundoMontante ?? 0).toFixed(3), (t.cotaFundoJusante ?? 0).toFixed(3),
+    (t.profundidade ?? 0).toFixed(2), (t.declividade ?? 0).toFixed(6), t.nomeRua,
     (t.coordX ?? 0).toFixed(3), (t.coordY ?? 0).toFixed(3),
     (t.coordXJusante ?? 0).toFixed(3), (t.coordYJusante ?? 0).toFixed(3),
   ].join(";"));
@@ -319,10 +319,10 @@ export default function ExportarDados() {
                               <TableCell className="font-mono text-[10px] px-2">{(t.extensao ?? 0).toFixed(1)}</TableCell>
                               <TableCell className="font-mono text-[10px] px-2">{t.dn}</TableCell>
                               <TableCell className="font-mono text-[10px] px-2">
-                                {t.cotaTerrenoMontante !== 0 ? t.cotaTerrenoMontante.toFixed(3) : <span className="text-yellow-500">-</span>}
+                                {t.cotaTerrenoMontante !== 0 ? (t.cotaTerrenoMontante ?? 0).toFixed(3) : <span className="text-yellow-500">-</span>}
                               </TableCell>
                               <TableCell className="font-mono text-[10px] px-2">
-                                {t.cotaFundoMontante !== 0 ? t.cotaFundoMontante.toFixed(3) : <span className="text-yellow-500">-</span>}
+                                {t.cotaFundoMontante !== 0 ? (t.cotaFundoMontante ?? 0).toFixed(3) : <span className="text-yellow-500">-</span>}
                               </TableCell>
                               <TableCell className="font-mono text-[10px] px-2 truncate max-w-[120px]">{t.nomeRua}</TableCell>
                             </TableRow>

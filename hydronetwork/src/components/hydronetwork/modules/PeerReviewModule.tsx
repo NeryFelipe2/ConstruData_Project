@@ -81,8 +81,8 @@ export const PeerReviewModule = ({ pontos = [], trechos = [], onReviewComplete }
     newRules.push({
       id: "R02", rule: "Velocidade dentro dos limites (0.6 - 5.0 m/s)", category: "Hidráulica",
       status: velFails.length === 0 ? "pass" : velFails.some(v => v.V < 0.6) ? "fail" : "warn",
-      detail: velFails.length === 0 ? "Todas as velocidades estão dentro dos limites normativos." : `${velFails.length} trecho(s) fora dos limites: ${velFails.slice(0, 3).map(v => `${v.trecho} (${v.V.toFixed(2)} m/s)`).join(", ")}`,
-      value: velFails.length > 0 ? `${velFails[0].V.toFixed(2)} m/s` : "OK",
+      detail: velFails.length === 0 ? "Todas as velocidades estão dentro dos limites normativos." : `${velFails.length} trecho(s) fora dos limites: ${velFails.slice(0, 3).map(v => `${v.trecho} (${(v.V ?? 0).toFixed(2)} m/s)`).join(", ")}`,
+      value: velFails.length > 0 ? `${(velFails[0].V ?? 0).toFixed(2)} m/s` : "OK",
       limit: "0.6–5.0 m/s",
     });
 
@@ -101,7 +101,7 @@ export const PeerReviewModule = ({ pontos = [], trechos = [], onReviewComplete }
       id: "R03", rule: "Lâmina y/D ≤ 0.75", category: "Hidráulica",
       status: ydFails.length === 0 ? "pass" : "warn",
       detail: ydFails.length === 0 ? "Todos os trechos com lâmina dentro do limite." : `${ydFails.length} trecho(s) com lâmina acima de 0.75.`,
-      value: ydFails.length > 0 ? ydFails[0].yD.toFixed(3) : "OK",
+      value: ydFails.length > 0 ? (ydFails[0].yD ?? 0).toFixed(3) : "OK",
       limit: "≤ 0.75",
     });
 
@@ -116,7 +116,7 @@ export const PeerReviewModule = ({ pontos = [], trechos = [], onReviewComplete }
       id: "R04", rule: "Profundidade mínima de cobrimento ≥ 0.65m", category: "Construção",
       status: shallowTrechos.length === 0 ? "pass" : "warn",
       detail: shallowTrechos.length === 0 ? "Cobrimento mínimo atendido em todos os trechos." : `${shallowTrechos.length} trecho(s) podem ter cobrimento insuficiente.`,
-      value: shallowTrechos.length > 0 ? `${shallowTrechos[0].depth.toFixed(2)}m` : "OK",
+      value: shallowTrechos.length > 0 ? `${(shallowTrechos[0].depth ?? 0).toFixed(2)}m` : "OK",
       limit: "≥ 0.65m",
     });
 

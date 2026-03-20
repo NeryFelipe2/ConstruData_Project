@@ -267,8 +267,8 @@ const ProductionControl = () => {
     const rows = data.map(item => [
       item.date,
       item.service_name,
-      item.planned.toFixed(2),
-      item.actual.toFixed(2),
+      (item.planned ?? 0).toFixed(2),
+      (item.actual ?? 0).toFixed(2),
       item.unit,
       item.construction_site || 'N/A',
       item.employee_name || 'N/A'
@@ -507,7 +507,7 @@ const ProductionControl = () => {
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold text-primary">
-                {summaryStats.totalPlanned.toFixed(2)}
+                {(summaryStats.totalPlanned ?? 0).toFixed(2)}
               </div>
             </CardContent>
           </Card>
@@ -518,7 +518,7 @@ const ProductionControl = () => {
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold text-secondary">
-                {summaryStats.totalActual.toFixed(2)}
+                {(summaryStats.totalActual ?? 0).toFixed(2)}
               </div>
             </CardContent>
           </Card>
@@ -533,7 +533,7 @@ const ProductionControl = () => {
                   summaryStats.completionRate >= 100 ? 'text-green-600' : 
                   summaryStats.completionRate >= 80 ? 'text-yellow-600' : 'text-red-600'
                 }`}>
-                  {summaryStats.completionRate.toFixed(1)}%
+                  {(summaryStats.completionRate ?? 0).toFixed(1)}%
                 </div>
                 <TrendingUp className="w-5 h-5" />
               </div>

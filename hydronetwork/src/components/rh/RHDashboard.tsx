@@ -103,9 +103,9 @@ export const RHDashboard = () => {
             <span className="text-xs sm:text-sm font-medium text-muted-foreground">Horas</span>
             <Clock className="h-4 w-4 text-muted-foreground hidden sm:block" />
           </div>
-          <div className="text-xl sm:text-2xl font-bold">{totalHorasTrabalhadas.toFixed(0)}h</div>
+          <div className="text-xl sm:text-2xl font-bold">{(totalHorasTrabalhadas ?? 0).toFixed(0)}h</div>
           <p className="text-[10px] sm:text-xs text-muted-foreground mt-1">
-            {totalHorasExtras.toFixed(0)}h extras
+            {(totalHorasExtras ?? 0).toFixed(0)}h extras
           </p>
         </Card>
 

@@ -337,7 +337,7 @@ export const EconomyPanelModule = ({
     const timeData = comparisonData.map(c => ({
       "Etapa": c.etapa,
       "Manual (horas)": c.manual,
-      "Plataforma (horas)": c.plataforma.toFixed(2),
+      "Plataforma (horas)": (c.plataforma ?? 0).toFixed(2),
       "Economia (horas)": (c.manual - c.plataforma).toFixed(2),
       "Reducao (%)": `${(((c.manual - c.plataforma) / c.manual) * 100).toFixed(0)}%`,
     }));
@@ -348,18 +348,18 @@ export const EconomyPanelModule = ({
       const ms = platformData.medicaoSummary;
       const platformSheet = [
         { "Metrica": "Total de Trechos", "Valor": ms.total_trechos },
-        { "Metrica": "Extensao Total (m)", "Valor": ms.extensao_total.toFixed(2) },
-        { "Metrica": "Medicao Total (R$)", "Valor": ms.medicao_total.toFixed(2) },
-        { "Metrica": "Custo Total (R$)", "Valor": ms.custo_total.toFixed(2) },
-        { "Metrica": "Margem Total (R$)", "Valor": ms.margem_total.toFixed(2) },
-        { "Metrica": "Margem (%)", "Valor": ms.margem_pct.toFixed(1) },
+        { "Metrica": "Extensao Total (m)", "Valor": (ms.extensao_total ?? 0).toFixed(2) },
+        { "Metrica": "Medicao Total (R$)", "Valor": (ms.medicao_total ?? 0).toFixed(2) },
+        { "Metrica": "Custo Total (R$)", "Valor": (ms.custo_total ?? 0).toFixed(2) },
+        { "Metrica": "Margem Total (R$)", "Valor": (ms.margem_total ?? 0).toFixed(2) },
+        { "Metrica": "Margem (%)", "Valor": (ms.margem_pct ?? 0).toFixed(1) },
         { "Metrica": "Prazo Total (dias)", "Valor": ms.prazo_total_dias },
         { "Metrica": "Itens de Medicao", "Valor": ms.itens_count },
         { "Metrica": "", "Valor": "" },
-        { "Metrica": "Executado (m)", "Valor": platformData.totalExecutado.toFixed(2) },
-        { "Metrica": "% Executado", "Valor": platformData.pctExecutado.toFixed(1) },
-        { "Metrica": "Medicao Realizada (R$)", "Valor": platformData.medicaoRealizada.toFixed(2) },
-        { "Metrica": "Custo Real (R$)", "Valor": platformData.custoReal.toFixed(2) },
+        { "Metrica": "Executado (m)", "Valor": (platformData.totalExecutado ?? 0).toFixed(2) },
+        { "Metrica": "% Executado", "Valor": (platformData.pctExecutado ?? 0).toFixed(1) },
+        { "Metrica": "Medicao Realizada (R$)", "Valor": (platformData.medicaoRealizada ?? 0).toFixed(2) },
+        { "Metrica": "Custo Real (R$)", "Valor": (platformData.custoReal ?? 0).toFixed(2) },
       ];
       XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(platformSheet), "Dados Reais Plataforma");
     }
@@ -370,15 +370,15 @@ export const EconomyPanelModule = ({
         "Trecho": m.trecho_id,
         "Inicio": m.inicio,
         "Fim": m.fim,
-        "Comp (m)": m.comprimento.toFixed(2),
+        "Comp (m)": (m.comprimento ?? 0).toFixed(2),
         "DN": m.dn,
         "Tipo Rede": m.tipo_rede,
-        "Medicao (R$)": m.med_total.toFixed(2),
-        "Custo (R$)": m.cus_total.toFixed(2),
-        "Margem (R$)": m.margem.toFixed(2),
-        "Margem (%)": m.margem_pct.toFixed(1),
-        "Executado (m)": m.qtd_executada.toFixed(2),
-        "% Exec.": m.pct_executado.toFixed(1),
+        "Medicao (R$)": (m.med_total ?? 0).toFixed(2),
+        "Custo (R$)": (m.cus_total ?? 0).toFixed(2),
+        "Margem (R$)": (m.margem ?? 0).toFixed(2),
+        "Margem (%)": (m.margem_pct ?? 0).toFixed(1),
+        "Executado (m)": (m.qtd_executada ?? 0).toFixed(2),
+        "% Exec.": (m.pct_executado ?? 0).toFixed(1),
       }));
       XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(trechoData), "Medicao por Trecho");
     }
@@ -601,7 +601,7 @@ export const EconomyPanelModule = ({
               <div className={`rounded p-2 text-center ${platformData.margemReal >= 0 ? "bg-green-50" : "bg-red-50"}`}>
                 <p className="text-[10px] text-muted-foreground">Margem</p>
                 <p className={`font-bold text-sm ${platformData.margemReal >= 0 ? "text-green-700" : "text-red-700"}`}>
-                  {fmtBRL(platformData.margemReal)} ({platformData.margemPctReal.toFixed(1)}%)
+                  {fmtBRL(platformData.margemReal)} ({(platformData.margemPctReal ?? 0).toFixed(1)}%)
                 </p>
               </div>
               <div className="bg-muted/50 rounded p-2 text-center">
@@ -610,7 +610,7 @@ export const EconomyPanelModule = ({
               </div>
               <div className="bg-muted/50 rounded p-2 text-center">
                 <p className="text-[10px] text-muted-foreground">Execucao</p>
-                <p className="font-semibold text-sm">{platformData.pctExecutado.toFixed(1)}%</p>
+                <p className="font-semibold text-sm">{(platformData.pctExecutado ?? 0).toFixed(1)}%</p>
               </div>
             </div>
           </CardContent>
@@ -1369,7 +1369,7 @@ export const EconomyPanelModule = ({
                             <TableRow key={r.id}>
                               <TableCell className="text-xs font-mono">{r.id}</TableCell>
                               <TableCell className="text-xs max-w-[180px] truncate" title={r.trecho}>{r.trecho}</TableCell>
-                              <TableCell className="text-xs">{r.comp.toFixed(2)}</TableCell>
+                              <TableCell className="text-xs">{(r.comp ?? 0).toFixed(2)}</TableCell>
                               <TableCell className="text-xs">{r.dn}</TableCell>
                               <TableCell className="text-xs font-medium">{fmtBRL(r.custoTotal)}</TableCell>
                             </TableRow>
@@ -1418,9 +1418,9 @@ export const EconomyPanelModule = ({
                                 {fmtBRL(m.margem)}
                               </TableCell>
                               <TableCell className={`text-xs ${m.margem_pct >= 0 ? "text-green-600" : "text-red-600"}`}>
-                                {m.margem_pct.toFixed(1)}%
+                                {(m.margem_pct ?? 0).toFixed(1)}%
                               </TableCell>
-                              <TableCell className="text-xs">{m.pct_executado.toFixed(0)}%</TableCell>
+                              <TableCell className="text-xs">{(m.pct_executado ?? 0).toFixed(0)}%</TableCell>
                             </TableRow>
                           ))}
                         </TableBody>
@@ -1450,7 +1450,7 @@ export const EconomyPanelModule = ({
                   <CartesianGrid strokeDasharray="3 3" />
                   <XAxis type="number" fontSize={10} tickFormatter={v => `${v}h`} />
                   <YAxis dataKey="etapa" type="category" fontSize={11} width={120} />
-                  <RechartsTooltip formatter={(v: number) => `${v.toFixed(1)}h`} />
+                  <RechartsTooltip formatter={(v: number) => `${(v ?? 0).toFixed(1)}h`} />
                   <Legend />
                   <Bar dataKey="manual" fill="#ef4444" name="Manual" />
                   <Bar dataKey="plataforma" fill="#22c55e" name="HydroNetwork" />
@@ -1479,12 +1479,12 @@ export const EconomyPanelModule = ({
                       <TableRow key={c.etapa}>
                         <TableCell className="font-medium">{c.etapa}</TableCell>
                         <TableCell className="text-red-600">{c.manual}h ({(c.manual / 8).toFixed(1)} dias)</TableCell>
-                        <TableCell className="text-green-600">{c.plataforma < 1 ? `${(c.plataforma * 60).toFixed(0)} min` : `${c.plataforma.toFixed(1)}h`}</TableCell>
+                        <TableCell className="text-green-600">{c.plataforma < 1 ? `${(c.plataforma * 60).toFixed(0)} min` : `${(c.plataforma ?? 0).toFixed(1)}h`}</TableCell>
                         <TableCell className="font-semibold">{(c.manual - c.plataforma).toFixed(1)}h</TableCell>
                         <TableCell>
                           <div className="flex items-center gap-2">
                             <Progress value={pct} className="w-20 h-2" />
-                            <span className="text-xs font-medium text-green-600">{pct.toFixed(0)}%</span>
+                            <span className="text-xs font-medium text-green-600">{(pct ?? 0).toFixed(0)}%</span>
                           </div>
                         </TableCell>
                       </TableRow>
@@ -1493,8 +1493,8 @@ export const EconomyPanelModule = ({
                   <TableRow className="bg-muted/50 font-bold">
                     <TableCell>TOTAL</TableCell>
                     <TableCell>{economy.manualHoursPerProject}h</TableCell>
-                    <TableCell>{economy.platformHoursPerProject.toFixed(1)}h</TableCell>
-                    <TableCell>{economy.hoursSavedPerProject.toFixed(1)}h</TableCell>
+                    <TableCell>{(economy.platformHoursPerProject ?? 0).toFixed(1)}h</TableCell>
+                    <TableCell>{(economy.hoursSavedPerProject ?? 0).toFixed(1)}h</TableCell>
                     <TableCell>
                       <Badge className="bg-green-600">
                         {((economy.hoursSavedPerProject / economy.manualHoursPerProject) * 100).toFixed(0)}%

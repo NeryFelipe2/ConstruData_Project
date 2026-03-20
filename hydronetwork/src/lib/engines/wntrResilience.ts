@@ -92,7 +92,7 @@ export function analisarResiliencia(nodes: NodeData[], links: LinkData[], pumpEn
   const redundancy = calcularRedundancia(nodes, links);
   const criticalNodes = identificarNosCriticos(nodes, links);
 
-  if (todini < 0.3) alertas.push(`Todini Index baixo: ${todini.toFixed(3)} (min recomendado: 0.3)`);
+  if (todini < 0.3) alertas.push(`Todini Index baixo: ${(todini ?? 0).toFixed(3)} (min recomendado: 0.3)`);
   if (redundancy < 0.1) alertas.push('Rede com baixa redundancia — risco de desabastecimento em falha');
   if (criticalNodes.length > 0) alertas.push(`${criticalNodes.length} nos criticos identificados`);
 

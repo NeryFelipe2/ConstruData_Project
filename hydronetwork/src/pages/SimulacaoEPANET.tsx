@@ -53,7 +53,7 @@ export default function SimulacaoEPANET() {
         setResult(res);
         if (res.converged) {
           toast.success(`Simulação convergida em ${res.iterations} iterações`, {
-            description: `Pressão mínima: ${res.summary.minPressure.toFixed(1)} m.c.a. | Demanda total: ${res.summary.totalDemand.toFixed(2)} L/s`,
+            description: `Pressão mínima: ${(res.summary.minPressure ?? 0).toFixed(1)} m.c.a. | Demanda total: ${(res.summary.totalDemand ?? 0).toFixed(2)} L/s`,
           });
         } else {
           toast.warning('Simulação não convergiu', { description: 'Verifique a topologia da rede e as condições de contorno.' });

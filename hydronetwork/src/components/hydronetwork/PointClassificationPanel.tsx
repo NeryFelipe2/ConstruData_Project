@@ -177,7 +177,7 @@ export const PointClassificationPanel = ({
                     return (
                       <TableRow key={p.id}>
                         <TableCell className="font-medium text-xs">{p.id}</TableCell>
-                        <TableCell className="text-xs">{p.cota.toFixed(3)}</TableCell>
+                        <TableCell className="text-xs">{(p.cota ?? 0).toFixed(3)}</TableCell>
                         <TableCell>
                           {type ? (
                             <Badge variant="outline" className="text-xs flex items-center gap-1 w-fit">

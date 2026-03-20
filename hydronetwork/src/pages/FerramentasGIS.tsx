@@ -294,7 +294,7 @@ export default function FerramentasGIS() {
             id: `prox-${i}-${j}`,
             type: 'proximity',
             severity: 'medium',
-            description: `PVs muito próximos: ${allPoints[i].id} ↔ ${allPoints[j].id} (${dist.toFixed(1)}m)`,
+            description: `PVs muito próximos: ${allPoints[i].id} ↔ ${allPoints[j].id} (${(dist ?? 0).toFixed(1)}m)`,
             location: p1,
             features: [allPoints[i].id, allPoints[j].id],
           });
@@ -393,7 +393,7 @@ ${placemarks}
     const headers = ['id', 'geometry_type', 'x', 'y', ...fields];
     const rows = layer.features.map(f => {
       const centroid = f.coordinates.reduce((acc, c) => [acc[0] + c[0], acc[1] + c[1]], [0, 0]).map(v => v / f.coordinates.length);
-      return [f.id, f.type, centroid[0].toFixed(2), centroid[1].toFixed(2), ...[...fields].map(k => String(f.properties[k] ?? ''))].join(';');
+      return [f.id, f.type, (centroid[0] ?? 0).toFixed(2), (centroid[1] ?? 0).toFixed(2), ...[...fields].map(k => String(f.properties[k] ?? ''))].join(';');
     });
     const csv = [headers.join(';'), ...rows].join('\n');
     const blob = new Blob([csv], { type: 'text/csv' });
@@ -661,8 +661,8 @@ ${placemarks}
                                 <TableRow key={r.featureId}>
                                   <TableCell className="font-mono text-xs font-bold">{r.featureId}</TableCell>
                                   <TableCell className="font-mono text-xs">{r.nearestFeatureId}</TableCell>
-                                  <TableCell className="text-right tabular-nums text-xs">{r.distance.toFixed(1)}</TableCell>
-                                  <TableCell className="text-right tabular-nums text-xs">{r.bearing.toFixed(1)}°</TableCell>
+                                  <TableCell className="text-right tabular-nums text-xs">{(r.distance ?? 0).toFixed(1)}</TableCell>
+                                  <TableCell className="text-right tabular-nums text-xs">{(r.bearing ?? 0).toFixed(1)}°</TableCell>
                                 </TableRow>
                               ))}
                             </TableBody>
@@ -760,7 +760,7 @@ ${placemarks}
                               <div className="text-[10px] text-muted-foreground mt-0.5">
                                 Tipo: <Badge variant="outline" className="text-[9px]">{c.type}</Badge>
                                 {' · '}Severidade: <Badge variant={c.severity === 'high' ? 'destructive' : 'secondary'} className="text-[9px]">{c.severity}</Badge>
-                                {c.location && <> {' · '}Coord: ({c.location[0].toFixed(0)}, {c.location[1].toFixed(0)})</>}
+                                {c.location && <> {' · '}Coord: ({(c.location[0] ?? 0).toFixed(0)}, {(c.location[1] ?? 0).toFixed(0)})</>}
                               </div>
                             </div>
                           </div>
@@ -813,7 +813,7 @@ ${placemarks}
                         <div className="p-2 bg-primary/5 rounded border border-primary/20">
                           <div className="text-[10px] text-muted-foreground mb-1">Resultado:</div>
                           <div className="font-mono text-xs font-bold">
-                            X: {coordResult.x.toFixed(6)} · Y: {coordResult.y.toFixed(6)}
+                            X: {(coordResult.x ?? 0).toFixed(6)} · Y: {(coordResult.y ?? 0).toFixed(6)}
                           </div>
                         </div>
                       )}
@@ -858,8 +858,8 @@ ${placemarks}
                           {[
                             ['Features', layerStats.featureCount],
                             ['Tipo', layerStats.geometryType],
-                            ['Área Total', `${layerStats.totalArea.toFixed(0)} m²`],
-                            ['Comprimento Total', `${layerStats.totalLength.toFixed(0)} m`],
+                            ['Área Total', `${(layerStats.totalArea ?? 0).toFixed(0)} m²`],
+                            ['Comprimento Total', `${(layerStats.totalLength ?? 0).toFixed(0)} m`],
                           ].map(([k, v]) => (
                             <div key={String(k)} className="flex justify-between py-1 border-b border-border/30">
                               <span className="text-muted-foreground">{k}</span>
@@ -867,7 +867,7 @@ ${placemarks}
                             </div>
                           ))}
                           <div className="mt-2 p-2 bg-muted/20 rounded text-[10px]">
-                            <strong>BBox:</strong> ({layerStats.boundingBox.minX.toFixed(0)}, {layerStats.boundingBox.minY.toFixed(0)}) → ({layerStats.boundingBox.maxX.toFixed(0)}, {layerStats.boundingBox.maxY.toFixed(0)})
+                            <strong>BBox:</strong> ({(layerStats.boundingBox.minX ?? 0).toFixed(0)}, {(layerStats.boundingBox.minY ?? 0).toFixed(0)}) → ({(layerStats.boundingBox.maxX ?? 0).toFixed(0)}, {(layerStats.boundingBox.maxY ?? 0).toFixed(0)})
                           </div>
                         </div>
                       </Card>
@@ -882,7 +882,7 @@ ${placemarks}
                                 <div className="grid grid-cols-2 gap-1 text-[10px]">
                                   <span>Min: <strong>{stats.min}</strong></span>
                                   <span>Max: <strong>{stats.max}</strong></span>
-                                  <span>Média: <strong>{stats.mean.toFixed(1)}</strong></span>
+                                  <span>Média: <strong>{(stats.mean ?? 0).toFixed(1)}</strong></span>
                                   <span>Soma: <strong>{stats.sum}</strong></span>
                                 </div>
                               </div>
@@ -1022,7 +1022,7 @@ function WorkspaceCanvas({ layers, selectedLayerId, tool }: { layers: ManagedLay
       <CardHeader className="pb-2">
         <CardTitle className="text-sm flex items-center gap-2">
           <Map className="w-4 h-4" /> Visualização Espacial
-          <Badge variant="outline" className="text-[9px] ml-auto">{bounds.minX.toFixed(0)}, {bounds.minY.toFixed(0)} → {bounds.maxX.toFixed(0)}, {bounds.maxY.toFixed(0)}</Badge>
+          <Badge variant="outline" className="text-[9px] ml-auto">{(bounds.minX ?? 0).toFixed(0)}, {(bounds.minY ?? 0).toFixed(0)} → {(bounds.maxX ?? 0).toFixed(0)}, {(bounds.maxY ?? 0).toFixed(0)}</Badge>
         </CardTitle>
       </CardHeader>
       <CardContent className="p-0">
@@ -1153,7 +1153,7 @@ function SlopeMapView({ cells }: { cells: SlopeCell[] }) {
                   <rect key={i} x={x} y={y} width={30} height={30} rx={3}
                     fill={classColors[cell.classification] || '#888'} opacity={0.7}
                   >
-                    <title>{cell.classification}: {cell.slope.toFixed(1)}%</title>
+                    <title>{cell.classification}: {(cell.slope ?? 0).toFixed(1)}%</title>
                   </rect>
                 );
               })}

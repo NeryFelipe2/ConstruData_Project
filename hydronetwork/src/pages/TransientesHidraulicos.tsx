@@ -104,7 +104,7 @@ export default function TransientesHidraulicos() {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
           <Card>
             <CardContent className="pt-3 pb-3 text-center">
-              <div className="font-mono text-lg font-bold text-foreground">{quickJoukowsky.toFixed(1)} m</div>
+              <div className="font-mono text-lg font-bold text-foreground">{(quickJoukowsky ?? 0).toFixed(1)} m</div>
               <div className="text-[10px] font-mono text-muted-foreground uppercase">Joukowsky (ΔH)</div>
             </CardContent>
           </Card>

@@ -2030,7 +2030,7 @@ export const MaterialImportDialog = ({ open, onOpenChange }: MaterialImportDialo
                              </span>
                            </div>
                          ) : material.current_price ? (
-                           `R$ ${material.current_price.toFixed(2)}`
+                           `R$ ${(material.current_price ?? 0).toFixed(2)}`
                          ) : (
                            <span className="text-muted-foreground">-</span>
                          )}

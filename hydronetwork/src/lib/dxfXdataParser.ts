@@ -134,7 +134,7 @@ export function parseDxfXdata(textoCompleto: string): ParseResult {
     const pv: RawPV = {
       nome, tipo: tipoTxt || 'PI', num,
       x: e.x ?? 0, y: e.y ?? 0,
-      ct: +finalCT.toFixed(4), cf: +finalCF.toFixed(4), prof: +finalProf.toFixed(4),
+      ct: +(finalCT ?? 0).toFixed(4), cf: +(finalCF ?? 0).toFixed(4), prof: +(finalProf ?? 0).toFixed(4),
       handle: e.handle, nomeRua,
     };
 
@@ -198,7 +198,7 @@ export function parseDxfXdata(textoCompleto: string): ParseResult {
     if (pv1Name && pv2Name && pv1Name !== pv2Name) {
       tubos.push({
         pvIni: pv1Name, pvFim: pv2Name,
-        ext: +ext.toFixed(2), dn, material, rua,
+        ext: +(ext ?? 0).toFixed(2), dn, material, rua,
         x1, y1, x2, y2,
         handleMont, handleJus,
       });

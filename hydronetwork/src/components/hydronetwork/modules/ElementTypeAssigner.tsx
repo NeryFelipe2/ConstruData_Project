@@ -154,9 +154,9 @@ export function ElementTypeAssigner({
                   {pontos.map(p => (
                     <TableRow key={p.id}>
                       <TableCell className="font-mono text-xs">{p.id}</TableCell>
-                      <TableCell className="text-xs">{p.x.toFixed(1)}</TableCell>
-                      <TableCell className="text-xs">{p.y.toFixed(1)}</TableCell>
-                      <TableCell className="text-xs">{p.cota.toFixed(2)}</TableCell>
+                      <TableCell className="text-xs">{(p.x ?? 0).toFixed(1)}</TableCell>
+                      <TableCell className="text-xs">{(p.y ?? 0).toFixed(1)}</TableCell>
+                      <TableCell className="text-xs">{(p.cota ?? 0).toFixed(2)}</TableCell>
                       <TableCell>
                         <Select
                           value={assignments.nodeTypes.get(p.id) || ""}
@@ -206,7 +206,7 @@ export function ElementTypeAssigner({
                       <TableRow key={key}>
                         <TableCell className="font-mono text-xs">{t.idInicio}</TableCell>
                         <TableCell className="font-mono text-xs">{t.idFim}</TableCell>
-                        <TableCell className="text-xs">{t.comprimento.toFixed(1)}</TableCell>
+                        <TableCell className="text-xs">{(t.comprimento ?? 0).toFixed(1)}</TableCell>
                         <TableCell className="text-xs">{(t.declividade * 100).toFixed(3)}%</TableCell>
                         <TableCell>
                           <Select

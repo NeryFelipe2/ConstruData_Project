@@ -90,6 +90,6 @@ export function validateUTMCoordinates(x: number, y: number): { valid: boolean; 
   if (validX && validY) return { valid: true };
   return {
     valid: false,
-    warning: `Coordenadas fora da faixa UTM esperada (X: 100000-900000, Y: 1000000-10000000). X=${x.toFixed(3)}, Y=${y.toFixed(3)}. Possível erro de interpretação de separador decimal.`,
+    warning: `Coordenadas fora da faixa UTM esperada (X: 100000-900000, Y: 1000000-10000000). X=${(x ?? 0).toFixed(3)}, Y=${(y ?? 0).toFixed(3)}. Possível erro de interpretação de separador decimal.`,
   };
 }

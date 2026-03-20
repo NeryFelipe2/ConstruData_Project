@@ -111,12 +111,12 @@ export const RDOProgressMap = ({ pontos, trechos, rdos }: RDOProgressMapProps) =
           <hr style="margin: 4px 0; border-color: #e2e8f0;">
           <div style="font-size: 12px; line-height: 1.8;">
             <b>Status:</b> <span style="color: ${color}; font-weight: bold;">${seg.status}</span><br>
-            <b>Planejado:</b> ${seg.planned.toFixed(1)}m<br>
-            <b>Executado:</b> ${seg.executed.toFixed(1)}m<br>
+            <b>Planejado:</b> ${(seg.planned ?? 0).toFixed(1)}m<br>
+            <b>Executado:</b> ${(seg.executed ?? 0).toFixed(1)}m<br>
             <div style="background: #f1f5f9; border-radius: 4px; height: 8px; margin: 4px 0; overflow: hidden;">
               <div style="width: ${Math.min(seg.percent, 100)}%; height: 100%; background: ${color}; border-radius: 4px;"></div>
             </div>
-            <b>${seg.percent.toFixed(1)}%</b>
+            <b>${(seg.percent ?? 0).toFixed(1)}%</b>
             ${seg.lastRDO ? `<br><b>Último RDO:</b> ${new Date(seg.lastRDO).toLocaleDateString("pt-BR")}` : ""}
           </div>
         </div>

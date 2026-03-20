@@ -291,9 +291,9 @@ export const NodeMapWidget = ({
             ${n.label ? `<br><em style="font-size:11px;color:#888;">${n.label}</em>` : ""}
             <hr style="margin:4px 0;border-color:#e2e8f0;">
             <div style="font-size:11px;line-height:1.5;">
-              <b>X:</b> ${n.x.toFixed(3)}<br>
-              <b>Y:</b> ${n.y.toFixed(3)}
-              ${n.cota !== undefined ? `<br><b>Cota:</b> ${n.cota.toFixed(3)}m` : ""}
+              <b>X:</b> ${(n.x ?? 0).toFixed(3)}<br>
+              <b>Y:</b> ${(n.y ?? 0).toFixed(3)}
+              ${n.cota !== undefined ? `<br><b>Cota:</b> ${(n.cota ?? 0).toFixed(3)}m` : ""}
               ${demandaInfo}
             </div>
           </div>

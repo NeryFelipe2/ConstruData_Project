@@ -199,7 +199,7 @@ export const PerfilLongitudinal = ({ pontos, trechos }: PerfilLongitudinalProps)
     img.src = "data:image/svg+xml;base64," + btoa(new TextEncoder().encode(svgData).reduce((s, b) => s + String.fromCharCode(b), ""));
   }, []);
 
-  const fmt = (n: number, d = 2) => n.toFixed(d);
+  const fmt = (n: number, d = 2) => (n ?? 0).toFixed(d);
 
   if (pontos.length === 0) {
     return (

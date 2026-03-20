@@ -136,8 +136,8 @@ export default function DimensionamentoTubulacao() {
       return {
         id: t.id || `${t.montante}-${t.jusante}`,
         dn: t.dn_mm || 100,
-        velocity: +V.toFixed(3),
-        headLoss: +hf.toFixed(3),
+        velocity: +(V ?? 0).toFixed(3),
+        headLoss: +(hf ?? 0).toFixed(3),
         pressure: '-',
         atende,
       };
@@ -372,7 +372,7 @@ export default function DimensionamentoTubulacao() {
                             <td className="px-3 py-1.5 font-bold">{alt.dn}{alt.dn === pipeResult.recommendedDN ? ' ✓' : ''}</td>
                             <td className="px-3 py-1.5">{alt.velocity}</td>
                             <td className="px-3 py-1.5">{alt.headLoss}</td>
-                            <td className="px-3 py-1.5">R$ {alt.cost.toFixed(2)}</td>
+                            <td className="px-3 py-1.5">R$ {(alt.cost ?? 0).toFixed(2)}</td>
                             <td className="px-3 py-1.5"><Badge className={`text-[10px] ${statusColors[alt.status] ?? ''}`}>{alt.status}</Badge></td>
                           </tr>
                         ))}
@@ -421,7 +421,7 @@ export default function DimensionamentoTubulacao() {
                 <CardHeader className="pb-3"><CardTitle className="font-mono text-sm">Resultado — Perdas Localizadas</CardTitle></CardHeader>
                 <CardContent className="space-y-3">
                   <div className="text-center py-3">
-                    <div className="font-mono text-3xl font-bold text-primary">{localizedLoss.headLoss.toFixed(3)} m</div>
+                    <div className="font-mono text-3xl font-bold text-primary">{(localizedLoss.headLoss ?? 0).toFixed(3)} m</div>
                     <div className="font-mono text-xs text-muted-foreground">Perda de carga localizada total</div>
                     <div className="font-mono text-sm text-foreground mt-1">Sum K = {localizedLoss.totalK}</div>
                   </div>
@@ -430,7 +430,7 @@ export default function DimensionamentoTubulacao() {
                     {localizedLoss.details.map((d, i) => (
                       <div key={i} className="flex justify-between py-1 border-b border-border/30">
                         <span className="text-muted-foreground">{d.type}</span>
-                        <span>K={d.k.toFixed(2)} · hf={d.loss.toFixed(4)}m</span>
+                        <span>K={(d.k ?? 0).toFixed(2)} · hf={(d.loss ?? 0).toFixed(4)}m</span>
                       </div>
                     ))}
                   </div>
@@ -594,8 +594,8 @@ export default function DimensionamentoTubulacao() {
                             return (
                               <tr key={n.nodeId} className="border-t border-border">
                                 <td className="px-2 py-1 font-bold">{n.nodeId}</td>
-                                <td className={`px-2 py-1 font-bold ${pColor}`}>{n.pressure.toFixed(2)}</td>
-                                <td className="px-2 py-1">{n.head.toFixed(2)}</td>
+                                <td className={`px-2 py-1 font-bold ${pColor}`}>{(n.pressure ?? 0).toFixed(2)}</td>
+                                <td className="px-2 py-1">{(n.head ?? 0).toFixed(2)}</td>
                                 <td className="px-2 py-1">{(n.demand * 1000).toFixed(2)}</td>
                               </tr>
                             );
@@ -623,8 +623,8 @@ export default function DimensionamentoTubulacao() {
                             <tr key={l.linkId} className="border-t border-border">
                               <td className="px-2 py-1 font-bold">{l.linkId}</td>
                               <td className="px-2 py-1">{(l.flow * 1000).toFixed(2)}</td>
-                              <td className="px-2 py-1">{l.velocity.toFixed(3)}</td>
-                              <td className="px-2 py-1">{l.headloss.toFixed(3)}</td>
+                              <td className="px-2 py-1">{(l.velocity ?? 0).toFixed(3)}</td>
+                              <td className="px-2 py-1">{(l.headloss ?? 0).toFixed(3)}</td>
                             </tr>
                           ))}
                         </tbody>
@@ -644,7 +644,7 @@ export default function DimensionamentoTubulacao() {
                     {epanetNodes.map(n => {
                       const bg = n.pressure < 10 ? 'bg-red-500' : n.pressure < 15 ? 'bg-yellow-500' : n.pressure < 30 ? 'bg-green-500' : 'bg-blue-500';
                       return (
-                        <div key={n.nodeId} className="flex flex-col items-center gap-0.5" title={`${n.nodeId}: ${n.pressure.toFixed(1)} mca`}>
+                        <div key={n.nodeId} className="flex flex-col items-center gap-0.5" title={`${n.nodeId}: ${(n.pressure ?? 0).toFixed(1)} mca`}>
                           <div className={`w-6 h-6 rounded-full ${bg} flex items-center justify-center text-[8px] font-mono text-white font-bold`}>
                             {Math.round(n.pressure)}
                           </div>

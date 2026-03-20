@@ -15,10 +15,10 @@ interface RDODashboardViewProps {
 }
 
 const fmt = (n: number, d = 1) =>
-  n.toLocaleString("pt-BR", { minimumFractionDigits: d, maximumFractionDigits: d });
+  (n ?? 0).toLocaleString("pt-BR", { minimumFractionDigits: d, maximumFractionDigits: d });
 
 const fmtCurrency = (n: number) =>
-  n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+  (n ?? 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 
 export const RDODashboardView = ({ metrics, rdoCount }: RDODashboardViewProps) => {
   // Mock data for donut chart (based on metrics)
@@ -49,8 +49,8 @@ export const RDODashboardView = ({ metrics, rdoCount }: RDODashboardViewProps) =
     { metric: "PV (Planned Value)", value: fmtCurrency(pv) },
     { metric: "EV (Earned Value)", value: fmtCurrency(ev) },
     { metric: "AC (Actual Cost)", value: fmtCurrency(ac) },
-    { metric: "SPI (Schedule Performance Index)", value: spi.toFixed(2), badge: spi >= 1 ? "success" : "warning" },
-    { metric: "CPI (Cost Performance Index)", value: cpi.toFixed(2), badge: cpi >= 1 ? "success" : "warning" },
+    { metric: "SPI (Schedule Performance Index)", value: (spi ?? 0).toFixed(2), badge: spi >= 1 ? "success" : "warning" },
+    { metric: "CPI (Cost Performance Index)", value: (cpi ?? 0).toFixed(2), badge: cpi >= 1 ? "success" : "warning" },
     { metric: "EAC (Estimate at Completion)", value: fmtCurrency(eac) },
     { metric: "VAC (Variance at Completion)", value: fmtCurrency(vac), badge: vac >= 0 ? "success" : "destructive" },
   ];

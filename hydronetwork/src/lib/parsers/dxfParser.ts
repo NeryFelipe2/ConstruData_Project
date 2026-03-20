@@ -288,7 +288,7 @@ function buildTrechos(tubos: RawTuboData[], pvMap: Map<string, PVInfo>): RawTrec
     trechos.push({
       pvInicio: pvM?.name || `PT-${tubo.handle}A`,
       pvFim: pvJ?.name || `PT-${tubo.handle}B`,
-      comprimento_m: +(ext.toFixed(2)),
+      comprimento_m: +((ext ?? 0).toFixed(2)),
       dn_mm: dn,
       material: (tubo.material || 'PVC').replace('Tubo ', ''),
       cotaTerrenoInicio: ctM,
@@ -338,7 +338,7 @@ function fallbackGeometryParse(text: string, layers: Set<string>, log: LogFn): R
             idx++;
             trechos.push({
               pvInicio: `PT-${idx}A`, pvFim: `PT-${idx}B`,
-              comprimento_m: +(ext.toFixed(2)), dn_mm: 200,
+              comprimento_m: +((ext ?? 0).toFixed(2)), dn_mm: 200,
               coordX_inicio: startX, coordY_inicio: startY,
               coordX_fim: endX, coordY_fim: endY,
             });
@@ -352,7 +352,7 @@ function fallbackGeometryParse(text: string, layers: Set<string>, log: LogFn): R
             idx++;
             trechos.push({
               pvInicio: `PT-${idx}A`, pvFim: `PT-${idx}B`,
-              comprimento_m: +(ext.toFixed(2)), dn_mm: 200,
+              comprimento_m: +((ext ?? 0).toFixed(2)), dn_mm: 200,
               coordX_inicio: verts[0].x, coordY_inicio: verts[0].y,
               coordX_fim: verts[verts.length - 1].x, coordY_fim: verts[verts.length - 1].y,
             });
