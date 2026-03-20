@@ -831,11 +831,11 @@ function parseDXFBasico(texto: string, log: LogFn): RawTrecho[] {
 // ============================================================================
 // DISPATCHER UNIVERSAL
 // ============================================================================
-export function parseUniversal(
+export async function parseUniversal(
   conteudo: string | ArrayBuffer,
   nomeArquivo: string,
   log: LogFn = noop
-): RawImport {
+): Promise<RawImport> {
   const formato = detectarFormato(nomeArquivo);
   log(`[Parser] Formato: ${formato} | Arquivo: ${nomeArquivo}`);
 
@@ -856,14 +856,29 @@ export function parseUniversal(
     case 'dxf':
       return parseDXF(conteudo as string, nomeArquivo, log);
 
-    case 'dwg':
-      throw new Error('DWG requer processamento no Backend (Python). Ative o modo Backend.');
+    case 'dwg': {
+      const { parseDWGData } = await import('./dwgParser');
+      const trechos = parseDWGData(conteudo as ArrayBuffer, nomeArquivo, log);
+      return { trechos, nucleos: [], formato, arquivo: nomeArquivo };
+    }
 
-    case 'shp':
-      throw new Error('SHP requer biblioteca shpjs. Use GeoJSON ou XLSX como alternativa.');
+    case 'shp': {
+      const { parseSHPData } = await import('./shpParser');
+      const trechos = await parseSHPData(conteudo as ArrayBuffer, nomeArquivo, log);
+      return { trechos, nucleos: [], formato, arquivo: nomeArquivo };
+    }
 
-    case 'ifc':
-      throw new Error('IFC requer processamento especializado. Em desenvolvimento.');
+    case 'ifc': {
+      const { parseIFCData } = await import('./ifcParser');
+      const trechos = await parseIFCData(conteudo as ArrayBuffer, nomeArquivo, log);
+      return { trechos, nucleos: [], formato, arquivo: nomeArquivo };
+    }
+
+    case 'gpkg': {
+      const { parseGPKGData } = await import('./gpkgParser');
+      const trechos = await parseGPKGData(conteudo as ArrayBuffer, nomeArquivo, log);
+      return { trechos, nucleos: [], formato, arquivo: nomeArquivo };
+    }
 
     default:
       throw new Error(`Formato nao suportado: ${formato} (${nomeArquivo})`);

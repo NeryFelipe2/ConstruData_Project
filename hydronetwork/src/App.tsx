@@ -78,6 +78,7 @@ const SimulacaoEPANET = lazy(() => import("./pages/SimulacaoEPANET"));
 const TransientesHidraulicos = lazy(() => import("./pages/TransientesHidraulicos"));
 const ResilienciaRede = lazy(() => import("./pages/ResilienciaRede"));
 const DeteccaoVazamentos = lazy(() => import("./pages/DeteccaoVazamentos"));
+const EpanetDesktop = lazy(() => import("./pages/EpanetDesktop"));
 const DimensionamentoTubulacao = lazy(() => import("./pages/DimensionamentoTubulacao"));
 const FerramentasGIS = lazy(() => import("./pages/FerramentasGIS"));
 const GeoAIAnalise = lazy(() => import("./pages/GeoAIAnalise"));
@@ -219,8 +220,9 @@ const AppContent = () => {
           <Route path="/hydronetwork/rdo-historico" element={<ProtectedRoute><RDOUnificado /></ProtectedRoute>} />
           <Route path="/hydronetwork/fotos-validacao" element={<ProtectedRoute><RDOUnificado /></ProtectedRoute>} />
           {/* Simulação */}
-          <Route path="/hydronetwork/epanet" element={<ProtectedRoute><SimulacaoEPANET /></ProtectedRoute>} />
-          <Route path="/hydronetwork/epanet-pro" element={<ProtectedRoute><DeteccaoVazamentos /></ProtectedRoute>} />
+          <Route path="/hydronetwork/epanet" element={<ProtectedRoute><EpanetDesktop /></ProtectedRoute>} />
+          <Route path="/hydronetwork/epanet-pro" element={<ProtectedRoute><EpanetDesktop /></ProtectedRoute>} />
+          <Route path="/hydronetwork/deteccao-vazamentos" element={<ProtectedRoute><DeteccaoVazamentos /></ProtectedRoute>} />
           <Route path="/hydronetwork/swmm" element={<ProtectedRoute><SimulacaoEPANET /></ProtectedRoute>} />
           <Route path="/hydronetwork/elevatoria" element={<ProtectedRoute><Civil3DAvancado /></ProtectedRoute>} />
           <Route path="/hydronetwork/recalque" element={<ProtectedRoute><ResilienciaRede /></ProtectedRoute>} />

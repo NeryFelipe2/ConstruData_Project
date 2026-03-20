@@ -68,8 +68,8 @@ const sections: SidebarSection[] = [
     key: "simulacao",
     label: "Simulação",
     items: [
-      { title: "EPANET", url: "/hydronetwork/epanet", icon: Beaker },
-      { title: "EPANET PRO", url: "/hydronetwork/epanet-pro", icon: Beaker },
+      { title: "EPANET 2.3", url: "/hydronetwork/epanet", icon: Beaker },
+      { title: "Detecção Vazamentos", url: "/hydronetwork/deteccao-vazamentos", icon: Beaker },
       { title: "SWMM", url: "/hydronetwork/swmm", icon: Waves },
       { title: "Elevatória", url: "/hydronetwork/elevatoria", icon: Activity },
       { title: "Recalque / Booster", url: "/hydronetwork/recalque", icon: Activity },

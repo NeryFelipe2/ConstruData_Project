@@ -37,7 +37,7 @@ export interface ProjectState {
   heatmap: PipelineResult['heatmap'];
 
   // ── Actions ──
-  importarArquivo: (conteudo: string | ArrayBuffer, nomeArquivo: string) => void;
+  importarArquivo: (conteudo: string | ArrayBuffer, nomeArquivo: string) => Promise<void>;
   importarRaw: (raw: RawImport) => void;
   recalcularTudo: () => void;
   editarTrecho: (id: string, campos: Partial<Trecho>) => void;
@@ -86,10 +86,10 @@ export function createProjectStore(
   return {
     ...ESTADO_INICIAL,
 
-    importarArquivo(conteudo, nomeArquivo) {
+    async importarArquivo(conteudo, nomeArquivo) {
       set({ carregando: true, etapaPipeline: 'Parsing...', erros: [] });
       try {
-        const raw = parseUniversal(conteudo, nomeArquivo);
+        const raw = await parseUniversal(conteudo, nomeArquivo);
         get().importarRaw(raw);
       } catch (e: any) {
         set({ carregando: false, erros: [e.message] });

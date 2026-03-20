@@ -18,6 +18,7 @@ import {
 import { parseDXFData } from "@/lib/parsers/dxfParser";
 import { parseDWGData } from "@/lib/parsers/dwgParser";
 import { parseSHPData } from "@/lib/parsers/shpParser";
+import { parseGPKGData } from "@/lib/parsers/gpkgParser";
 import { parseIFCData } from "@/lib/parsers/ifcParser";
 import { parseLandXMLData } from "@/lib/parsers/landxmlParser";
 import { setTrechos, getTrechos, loadDemoData, type Trecho } from "@/lib/store";
@@ -234,6 +235,29 @@ export default function ImportarDados() {
           }
         } catch (err: any) {
           addLog('ERROR', 'Sistema', `Erro SHP: ${err.message}`);
+          toast.error(err.message);
+        }
+      };
+      reader.readAsArrayBuffer(file);
+      return;
+    }
+
+    // GPKG — GeoPackage (SQLite spatial)
+    if (ext === 'gpkg') {
+      addLog('INFO', 'Sistema', 'Lendo GeoPackage...');
+      const reader = new FileReader();
+      reader.onload = async (ev) => {
+        try {
+          const buffer = ev.target?.result as ArrayBuffer;
+          const trechos = await parseGPKGData(buffer, file.name, logFn);
+          if (trechos.length > 0) {
+            showPreview(rawToStore(trechos), 'GPKG', file.name);
+          } else {
+            addLog('ERROR', 'Sistema', 'Nenhum trecho encontrado no GeoPackage');
+            toast.error('Nenhum trecho encontrado');
+          }
+        } catch (err: any) {
+          addLog('ERROR', 'Sistema', `Erro GPKG: ${err.message}`);
           toast.error(err.message);
         }
       };
@@ -591,6 +615,13 @@ export default function ImportarDados() {
             label="SHP / ZIP"
             desc={"Shapefile (QGIS, ArcGIS)\nshpjs no browser"}
             accept=".shp,.zip"
+            onUpload={handleFileUpload}
+          />
+          <FormatCard
+            icon={Layers}
+            label="GeoPackage"
+            desc={"QGIS, ArcGIS Pro\nSQLite + geometria"}
+            accept=".gpkg"
             onUpload={handleFileUpload}
           />
           <FormatCard
