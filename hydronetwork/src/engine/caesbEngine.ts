@@ -364,9 +364,9 @@ export function checkSewerNetwork(input: SewerNetworkInput): CAESBCheckResult[] 
   input.waterLevel.forEach((yd, i) => {
     if (yd > CAESB_SEWER.waterLevelMax) {
       results.push(check(
-        "Lâmina d'Água", `Trecho ${i + 1}: Y/D = ${(yd * 100).toFixed(0)}% > 75%`,
+        "Lâmina d'Água", `Trecho ${i + 1}: Y/D = ${((yd * 100) ?? 0).toFixed(0)}% > 75%`,
         "CAESB NTS 183 §5.1 / NBR 9649", "critical",
-        `${(yd * 100).toFixed(0)}%`, `≤ 75%`,
+        `${((yd * 100) ?? 0).toFixed(0)}%`, `≤ 75%`,
         "Aumentar diâmetro do trecho"
       ));
     }
@@ -405,9 +405,9 @@ export function checkSewerNetwork(input: SewerNetworkInput): CAESBCheckResult[] 
     const minSlope = dn <= 150 ? CAESB_SEWER.slopeMinDN150 : CAESB_SEWER.slopeMinDN200;
     if (sl < minSlope) {
       results.push(check(
-        "Declividade", `Trecho ${i + 1} (DN${dn}): declividade ${(sl * 1000).toFixed(1)}‰ < mínimo`,
+        "Declividade", `Trecho ${i + 1} (DN${dn}): declividade ${((sl * 1000) ?? 0).toFixed(1)}‰ < mínimo`,
         "CAESB NTS 183 §5.4", "critical",
-        `${(sl * 1000).toFixed(1)}‰`, `≥ ${(minSlope * 1000).toFixed(1)}‰`,
+        `${((sl * 1000) ?? 0).toFixed(1)}‰`, `≥ ${((minSlope * 1000) ?? 0).toFixed(1)}‰`,
         "Ajustar cotas dos PVs para aumentar declividade"
       ));
     }
@@ -445,16 +445,16 @@ export function checkTransient(input: TransientInput): CAESBCheckResult[] {
   const surgePercent = ((input.maxPressure - input.steadyPressure) / input.steadyPressure);
   if (surgePercent > CAESB_TRANSIENT.maxSurgePercent) {
     results.push(check(
-      "Sobrepressão", `Sobrepressão de ${(surgePercent * 100).toFixed(0)}% > limite CAESB (${CAESB_TRANSIENT.maxSurgePercent * 100}%)`,
+      "Sobrepressão", `Sobrepressão de ${((surgePercent * 100) ?? 0).toFixed(0)}% > limite CAESB (${CAESB_TRANSIENT.maxSurgePercent * 100}%)`,
       "CAESB NTS 182 §8.3", "critical",
-      `${(surgePercent * 100).toFixed(0)}%`, `≤ ${CAESB_TRANSIENT.maxSurgePercent * 100}%`,
+      `${((surgePercent * 100) ?? 0).toFixed(0)}%`, `≤ ${CAESB_TRANSIENT.maxSurgePercent * 100}%`,
       "Instalar dispositivo antitransiente (TAU, ventosa, câmara de ar)"
     ));
   } else {
     results.push(check(
-      "Sobrepressão", `Sobrepressão de ${(surgePercent * 100).toFixed(0)}% dentro do limite`,
+      "Sobrepressão", `Sobrepressão de ${((surgePercent * 100) ?? 0).toFixed(0)}% dentro do limite`,
       "CAESB NTS 182 §8.3", "ok",
-      `${(surgePercent * 100).toFixed(0)}%`, `≤ ${CAESB_TRANSIENT.maxSurgePercent * 100}%`
+      `${((surgePercent * 100) ?? 0).toFixed(0)}%`, `≤ ${CAESB_TRANSIENT.maxSurgePercent * 100}%`
     ));
   }
 

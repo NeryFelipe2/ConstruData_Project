@@ -422,7 +422,7 @@ export const TopographyMap = ({ pontos, trechos, onTrechosChange, onClearAll, on
           <hr style="margin:4px 0;">
           <div style="font-size:12px;line-height:1.6;">
             <b>Comprimento:</b> ${(t.comprimento ?? 0).toFixed(2)}m<br>
-            <b>Declividade:</b> ${(t.declividade * 100).toFixed(2)}%<br>
+            <b>Declividade:</b> ${((t.declividade * 100) ?? 0).toFixed(2)}%<br>
             <b>Tipo:</b> ${isGravity ? "Gravidade" : "Elevatória"}<br>
             <b>Rede:</b> ${t.tipoRedeManual || "Nao definida"}<br>
             ${t.frenteServico ? `<b>Frente:</b> ${t.frenteServico}<br>` : ""}

@@ -913,7 +913,7 @@ export function exportSewerDxf(
   // Draw PVs as circles + text
   for (const n of nodes) {
     dxf += `0\nCIRCLE\n8\nPVs\n10\n${(n.x ?? 0).toFixed(4)}\n20\n${(n.y ?? 0).toFixed(4)}\n30\n${(n.cotaTerreno ?? 0).toFixed(4)}\n40\n0.5\n`;
-    dxf += `0\nTEXT\n8\nPVs\n10\n${(n.x + 1).toFixed(4)}\n20\n${(n.y + 1).toFixed(4)}\n30\n${(n.cotaTerreno ?? 0).toFixed(4)}\n40\n1.2\n1\n${n.id}\n`;
+    dxf += `0\nTEXT\n8\nPVs\n10\n${((n.x + 1) ?? 0).toFixed(4)}\n20\n${((n.y + 1) ?? 0).toFixed(4)}\n30\n${(n.cotaTerreno ?? 0).toFixed(4)}\n40\n1.2\n1\n${n.id}\n`;
   }
 
   // Draw edges by diameter layer
@@ -933,7 +933,7 @@ export function exportSewerDxf(
     const mx = (fromNode.x + toNode.x) / 2;
     const my = (fromNode.y + toNode.y) / 2;
     const mz = (edge.cotaColetorM + edge.cotaColetorJ) / 2;
-    dxf += `0\nTEXT\n8\n${layerName}\n10\n${(mx ?? 0).toFixed(4)}\n20\n${(my + 1).toFixed(4)}\n30\n${(mz ?? 0).toFixed(4)}\n40\n1.0\n1\n${edge.dcId} DN${dn}\n`;
+    dxf += `0\nTEXT\n8\n${layerName}\n10\n${(mx ?? 0).toFixed(4)}\n20\n${((my + 1) ?? 0).toFixed(4)}\n30\n${(mz ?? 0).toFixed(4)}\n40\n1.0\n1\n${edge.dcId} DN${dn}\n`;
   }
 
   dxf += `0\nENDSEC\n0\nEOF\n`;
@@ -1141,7 +1141,7 @@ export function generateResultsCSV(
       (prfJ ?? 0).toFixed(2),
       r?.diametroMm || edge.diametro,
       r?.diametroCalculadoMm || "",
-      (r?.declividadeUsada || edge.declividade || 0).toFixed(6),
+      ((r?.declividadeUsada || edge.declividade || 0) ?? 0).toFixed(6),
       r?(.velocidadeMs ?? 0).toFixed(3) || "",
       r?(.velocidadeCriticaMs ?? 0).toFixed(3) || "",
       r?(.laminaDagua ?? 0).toFixed(4) || "",

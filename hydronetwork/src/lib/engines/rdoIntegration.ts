@@ -109,7 +109,7 @@ export function gerarMedicoesMensais(
       percentExec: +(pctExec ?? 0).toFixed(2),
       valorMedido: +(valorMes ?? 0).toFixed(2),
       valorAcumulado: +(acumValor ?? 0).toFixed(2),
-      percentFinanceiro: custoTotal > 0 ? +((acumValor / custoTotal) * 100).toFixed(2) : 0,
+      percentFinanceiro: custoTotal > 0 ? +(((acumValor / custoTotal) * 100) ?? 0).toFixed(2) : 0,
     };
   });
 }
@@ -134,7 +134,7 @@ export function gerarCurvaS(
       mesRef: m.mesRef,
       planejado: +(planejado ?? 0).toFixed(2),
       executado: m.percentExec,
-      desvio: +(m.percentExec - planejado).toFixed(2),
+      desvio: +((m.percentExec - planejado) ?? 0).toFixed(2),
     };
   });
 }

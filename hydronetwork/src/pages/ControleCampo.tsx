@@ -259,7 +259,7 @@ export default function ControleCampo() {
                 </div>
                 <div className="text-xl font-mono font-bold">{count}</div>
                 <div className="text-[10px] text-muted-foreground">
-                  {dadosBrutos.filter(t => (t.statusExec || 'planejado') === s).reduce((s, t) => s + t.extensao, 0).toFixed(0)}m
+                  {(dadosBrutos.filter(t => (t.statusExec || 'planejado') === s).reduce((s, t) => s + t.extensao, 0) ?? 0).toFixed(0)}m
                 </div>
               </button>
             );
@@ -270,7 +270,7 @@ export default function ControleCampo() {
         <div className="space-y-1">
           <div className="flex justify-between text-xs font-mono text-muted-foreground">
             <span>{(stats.metrosConcluidos ?? 0).toFixed(0)}m concluídos de {(stats.totalMetros ?? 0).toFixed(0)}m totais</span>
-            <span>{stats.totalMetros > 0 ? ((stats.metrosConcluidos / stats.totalMetros) * 100).toFixed(1) : 0}%</span>
+            <span>{stats.totalMetros > 0 ? (((stats.metrosConcluidos / stats.totalMetros) * 100) ?? 0).toFixed(1) : 0}%</span>
           </div>
           <div className="h-2 bg-muted rounded-full overflow-hidden">
             <div className="h-full bg-green-500 transition-all duration-500"

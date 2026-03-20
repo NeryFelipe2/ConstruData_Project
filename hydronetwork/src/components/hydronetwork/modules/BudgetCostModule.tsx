@@ -561,7 +561,7 @@ export const BudgetCostModule = ({ trechos, pontos, quantityRows, quantityParams
                     ]}>
                       <CartesianGrid strokeDasharray="3 3" />
                       <XAxis dataKey="name" fontSize={10} />
-                      <YAxis fontSize={10} tickFormatter={v => `R$${(v/1000).toFixed(0)}k`} />
+                      <YAxis fontSize={10} tickFormatter={v => `R$${((v/1000) ?? 0).toFixed(0)}k`} />
                       <RechartsTooltip formatter={(v: number) => fmtC(v)} />
                       <Bar dataKey="valor" fill="hsl(210, 70%, 50%)" name="Custo (R$)" />
                     </BarChart>
@@ -606,7 +606,7 @@ export const BudgetCostModule = ({ trechos, pontos, quantityRows, quantityParams
                     <ComposedChart data={curvaABC}>
                       <CartesianGrid strokeDasharray="3 3" />
                       <XAxis dataKey="item" fontSize={10} />
-                      <YAxis yAxisId="left" fontSize={10} tickFormatter={v => `R$${(v/1000).toFixed(0)}k`} />
+                      <YAxis yAxisId="left" fontSize={10} tickFormatter={v => `R$${((v/1000) ?? 0).toFixed(0)}k`} />
                       <YAxis yAxisId="right" orientation="right" fontSize={10} tickFormatter={v => `${v}%`} domain={[0, 100]} />
                       <RechartsTooltip />
                       <Legend />

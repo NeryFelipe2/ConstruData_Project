@@ -52,7 +52,7 @@ export function calcularTransiente(params: TransientParams, pressaoEstatica_mca:
   if (tipo === 'fechamento_instantaneo' || (tempoFechamento_s !== undefined && tempoFechamento_s <= Tc)) {
     deltaH = joukowski(a, V0_ms);
     if (tempoFechamento_s !== undefined && tempoFechamento_s <= Tc) {
-      alertas.push(`Fechamento rapido (Tf=${tempoFechamento_s?.toFixed(2)}s <= Tc=${(Tc ?? 0).toFixed(2)}s) — golpe total`);
+      alertas.push(`Fechamento rapido (Tf=${(tempoFechamento_s ?? 0).toFixed(2)}s <= Tc=${(Tc ?? 0).toFixed(2)}s) — golpe total`);
     }
   } else if (tempoFechamento_s !== undefined && tempoFechamento_s > Tc) {
     // Michaud: ΔH = 2LV/(gTf)

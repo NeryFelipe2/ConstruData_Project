@@ -144,12 +144,12 @@ export default function ImportarDados() {
     clearLogs();
 
     if (file.size > MAX_FILE_SIZE) {
-      toast.error(`Arquivo muito grande (${(file.size / 1024 / 1024).toFixed(1)}MB > 50MB)`);
+      toast.error(`Arquivo muito grande (${((file.size / 1024 / 1024) ?? 0).toFixed(1)}MB > 50MB)`);
       return;
     }
 
     const ext = file.name.split('.').pop()?.toLowerCase() || '';
-    addLog('INFO', 'Sistema', `Arquivo: ${file.name} (${(file.size / 1024).toFixed(1)} KB)`);
+    addLog('INFO', 'Sistema', `Arquivo: ${file.name} (${((file.size / 1024) ?? 0).toFixed(1)} KB)`);
 
     // DWG — try browser extraction first, then backend
     if (ext === 'dwg') {
@@ -491,7 +491,7 @@ export default function ImportarDados() {
                       </TableCell>
                       <TableCell className="font-mono text-xs">{(t.profundidade ?? 0).toFixed(2)}</TableCell>
                       <TableCell className="font-mono text-xs">
-                        {t.declividade > 0 ? (t.declividade * 1000).toFixed(2) + ' ‰' : '-'}
+                        {t.declividade > 0 ? ((t.declividade * 1000) ?? 0).toFixed(2) + ' ‰' : '-'}
                       </TableCell>
                       <TableCell className="font-mono text-xs truncate max-w-[150px]">{t.nomeRua}</TableCell>
                     </TableRow>
@@ -741,7 +741,7 @@ export default function ImportarDados() {
               <div className="flex-1">
                 <p className="font-mono text-sm font-medium">{storedTrechos.length} trechos em memoria</p>
                 <p className="text-xs text-muted-foreground font-mono">
-                  {storedTrechos.reduce((s, t) => s + t.extensao, 0).toFixed(0)}m total |{' '}
+                  {(storedTrechos.reduce((s, t) => s + t.extensao, 0) ?? 0).toFixed(0)}m total |{' '}
                   {new Set(storedTrechos.map(t => t.nomeRua).filter(Boolean)).size} ruas
                 </p>
               </div>

@@ -60,7 +60,7 @@ export const exportGeoJSON = exportarGeoJSON;
 /** Export as CSV-GIS (compatibility) */
 export function exportCSVGIS(trechos: TrechoRede[], nome: string = 'rede') {
   const header = 'montante;jusante;extensao;dn_mm;material;ct_mont;ct_jus;cf_mont;cf_jus;coordX;coordY;rua';
-  const rows = trechos.map(t => [t.montante, t.jusante, (t.extensao ?? 0).toFixed(2), (t.dn * 1000).toFixed(0), t.material, (t.cotaTerrenoMontante ?? 0).toFixed(3), (t.cotaTerrenoJusante ?? 0).toFixed(3), (t.cotaFundoMontante ?? 0).toFixed(3), (t.cotaFundoJusante ?? 0).toFixed(3), (t.coordX ?? 0).toFixed(2), (t.coordY ?? 0).toFixed(2), t.nomeRua].join(';'));
+  const rows = trechos.map(t => [t.montante, t.jusante, (t.extensao ?? 0).toFixed(2), ((t.dn * 1000) ?? 0).toFixed(0), t.material, (t.cotaTerrenoMontante ?? 0).toFixed(3), (t.cotaTerrenoJusante ?? 0).toFixed(3), (t.cotaFundoMontante ?? 0).toFixed(3), (t.cotaFundoJusante ?? 0).toFixed(3), (t.coordX ?? 0).toFixed(2), (t.coordY ?? 0).toFixed(2), t.nomeRua].join(';'));
   const csv = [header, ...rows].join('\n');
   const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
   const a = document.createElement('a');

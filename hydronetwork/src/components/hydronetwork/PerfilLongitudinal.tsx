@@ -143,19 +143,19 @@ export const PerfilLongitudinal = ({ pontos, trechos }: PerfilLongitudinalProps)
 
   const terrainPath = useMemo(() => {
     if (profileNodes.length < 2) return "";
-    return profileNodes.map((n, i) => `${i === 0 ? "M" : "L"}${scaleX(n.cumulativeDist).toFixed(1)},${scaleY(n.cotaTerreno).toFixed(1)}`).join(" ");
+    return profileNodes.map((n, i) => `${i === 0 ? "M" : "L"}${(scaleX(n.cumulativeDist) ?? 0).toFixed(1)},${(scaleY(n.cotaTerreno) ?? 0).toFixed(1)}`).join(" ");
   }, [profileNodes, scaleX, scaleY]);
 
   const pipePath = useMemo(() => {
     if (profileNodes.length < 2) return "";
-    return profileNodes.map((n, i) => `${i === 0 ? "M" : "L"}${scaleX(n.cumulativeDist).toFixed(1)},${scaleY(n.cotaTubo).toFixed(1)}`).join(" ");
+    return profileNodes.map((n, i) => `${i === 0 ? "M" : "L"}${(scaleX(n.cumulativeDist) ?? 0).toFixed(1)},${(scaleY(n.cotaTubo) ?? 0).toFixed(1)}`).join(" ");
   }, [profileNodes, scaleX, scaleY]);
 
   // Fill area between terrain and pipe
   const fillPath = useMemo(() => {
     if (profileNodes.length < 2) return "";
-    const top = profileNodes.map((n, i) => `${i === 0 ? "M" : "L"}${scaleX(n.cumulativeDist).toFixed(1)},${scaleY(n.cotaTerreno).toFixed(1)}`).join(" ");
-    const bottom = [...profileNodes].reverse().map((n) => `L${scaleX(n.cumulativeDist).toFixed(1)},${scaleY(n.cotaTubo).toFixed(1)}`).join(" ");
+    const top = profileNodes.map((n, i) => `${i === 0 ? "M" : "L"}${(scaleX(n.cumulativeDist) ?? 0).toFixed(1)},${(scaleY(n.cotaTerreno) ?? 0).toFixed(1)}`).join(" ");
+    const bottom = [...profileNodes].reverse().map((n) => `L${(scaleX(n.cumulativeDist) ?? 0).toFixed(1)},${(scaleY(n.cotaTubo) ?? 0).toFixed(1)}`).join(" ");
     return `${top} ${bottom} Z`;
   }, [profileNodes, scaleX, scaleY]);
 
@@ -327,7 +327,7 @@ export const PerfilLongitudinal = ({ pontos, trechos }: PerfilLongitudinalProps)
                       DN{seg.diameter}
                     </text>
                     <text x={midX} y={svgHeight - margin.bottom + 62} textAnchor="middle" fontSize={8} fill="#475569">
-                      {(seg.slope * 100).toFixed(2)}%
+                      {((seg.slope * 100) ?? 0).toFixed(2)}%
                     </text>
                     <text x={midX} y={svgHeight - margin.bottom + 74} textAnchor="middle" fontSize={8} fill="#475569">
                       {fmt(seg.length, 1)}m
@@ -343,7 +343,7 @@ export const PerfilLongitudinal = ({ pontos, trechos }: PerfilLongitudinalProps)
                           DN{seg.diameter} · {seg.material}
                         </text>
                         <text x={midX} y={midY - 4} textAnchor="middle" fontSize={9} fill="#fff">
-                          L={fmt(seg.length, 1)}m · i={( seg.slope * 100).toFixed(2)}%
+                          L={fmt(seg.length, 1)}m · i={(( seg.slope * 100) ?? 0).toFixed(2)}%
                         </text>
                       </>
                     )}
@@ -406,7 +406,7 @@ export const PerfilLongitudinal = ({ pontos, trechos }: PerfilLongitudinalProps)
                       <TableCell className="text-red-600">{fmt(n.profundidade, 2)}m</TableCell>
                       <TableCell>{seg ? `DN${seg.diameter}` : "—"}</TableCell>
                       <TableCell className={seg && seg.slope < 0 ? "text-destructive font-medium" : ""}>
-                        {seg ? `${(seg.slope * 100).toFixed(2)}%` : "—"}
+                        {seg ? `${((seg.slope * 100) ?? 0).toFixed(2)}%` : "—"}
                       </TableCell>
                       <TableCell>{seg ? `${fmt(seg.length, 1)}m` : "—"}</TableCell>
                       <TableCell>{seg ? <Badge variant="outline" className="text-[10px]">{seg.material}</Badge> : "—"}</TableCell>

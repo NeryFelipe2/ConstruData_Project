@@ -283,12 +283,12 @@ export default function SimulacaoEPANET() {
                           ) : '—'}
                         </td>
                         <td className="px-3 py-1.5 text-muted-foreground">
-                          {res ? res.headCalc?.toFixed(2) ?? '—' : '—'}
+                          {res ? (res.headCalc ?? 0).toFixed(2) ?? '—' : '—'}
                         </td>
                         <td className="px-3 py-1.5">
                           {res ? (
                             <span className={`font-bold ${(res.pressure ?? 0) < 10 ? 'text-destructive' : 'text-green-700'}`}>
-                              {res.pressure?.toFixed(1)} m
+                              {(res.pressure ?? 0).toFixed(1)} m
                             </span>
                           ) : '—'}
                         </td>
@@ -352,9 +352,9 @@ export default function SimulacaoEPANET() {
                           <Input type="number" className="h-7 w-20 text-xs" value={pipe.roughness}
                             onChange={e => updatePipe(pipe.id, 'roughness', parseFloat(e.target.value) || 0)} />
                         </td>
-                        <td className="px-3 py-1.5 text-muted-foreground">{res ? res.flow?.toFixed(3) ?? '—' : '—'}</td>
-                        <td className="px-3 py-1.5 text-muted-foreground">{res ? res.velocity?.toFixed(3) ?? '—' : '—'}</td>
-                        <td className="px-3 py-1.5 text-muted-foreground">{res ? res.headLoss?.toFixed(3) ?? '—' : '—'}</td>
+                        <td className="px-3 py-1.5 text-muted-foreground">{res ? (res.flow ?? 0).toFixed(3) ?? '—' : '—'}</td>
+                        <td className="px-3 py-1.5 text-muted-foreground">{res ? (res.velocity ?? 0).toFixed(3) ?? '—' : '—'}</td>
+                        <td className="px-3 py-1.5 text-muted-foreground">{res ? (res.headLoss ?? 0).toFixed(3) ?? '—' : '—'}</td>
                         <td className="px-3 py-1.5">
                           {res?.status && (
                             <span className={`inline-flex px-2 py-0.5 rounded-sm border text-[10px] font-mono ${statusColor[res.status] ?? ''}`}>
@@ -389,9 +389,9 @@ export default function SimulacaoEPANET() {
                         <div key={n.id} className="flex items-center justify-between py-1 border-b border-border/50 last:border-0">
                           <span className="font-mono text-xs font-bold">{n.id}</span>
                           <div className="flex items-center gap-3 font-mono text-xs">
-                            <span className="text-muted-foreground">Carga: {n.headCalc?.toFixed(2)} m</span>
+                            <span className="text-muted-foreground">Carga: {(n.headCalc ?? 0).toFixed(2)} m</span>
                             <span className={`font-bold ${(n.pressure ?? 0) < 10 ? 'text-destructive' : 'text-green-700'}`}>
-                              {n.pressure?.toFixed(2)} m.c.a.
+                              {(n.pressure ?? 0).toFixed(2)} m.c.a.
                             </span>
                           </div>
                         </div>
@@ -409,8 +409,8 @@ export default function SimulacaoEPANET() {
                         <div key={p.id} className="flex items-center justify-between py-1 border-b border-border/50 last:border-0">
                           <span className="font-mono text-xs font-bold">{p.id}</span>
                           <div className="flex items-center gap-3 font-mono text-xs">
-                            <span className="text-muted-foreground">{p.flow?.toFixed(3)} L/s</span>
-                            <span className="text-muted-foreground">{p.velocity?.toFixed(3)} m/s</span>
+                            <span className="text-muted-foreground">{(p.flow ?? 0).toFixed(3)} L/s</span>
+                            <span className="text-muted-foreground">{(p.velocity ?? 0).toFixed(3)} m/s</span>
                             <span className={`inline-flex px-1.5 py-0.5 rounded-sm border text-[10px] ${statusColor[p.status ?? 'OK'] ?? ''}`}>
                               {p.status}
                             </span>

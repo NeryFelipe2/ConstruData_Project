@@ -123,7 +123,7 @@ const formatSewerPopup = (segId: string, r: SewerSegmentResult) => `
     <b>V crit:</b> ${(r.velocidadeCriticaMs ?? 0).toFixed(3)} m/s<br/>
     <b>y/D:</b> ${(r.laminaDagua ?? 0).toFixed(3)}<br/>
     <b>τ:</b> ${(r.tensaoTrativa ?? 0).toFixed(2)} Pa<br/>
-    <b>Decliv.:</b> ${(r.declividadeUsada * 100).toFixed(3)}%<br/>
+    <b>Decliv.:</b> ${((r.declividadeUsada * 100) ?? 0).toFixed(3)}%<br/>
     <b>Status:</b> ${r.atendeNorma ? "OK" : "FALHA"}<br/>
     ${r.observacoes.length > 0 ? `<b>Obs:</b> ${r.observacoes.join("; ")}` : ""}
   </div>`;
@@ -1835,7 +1835,7 @@ export const SewerModule = ({ pontos, trechos, onPontosChange, onTrechosChange }
                             <TableCell>{(r.velocidadeCriticaMs ?? 0).toFixed(3)}</TableCell>
                             <TableCell>{(r.laminaDagua ?? 0).toFixed(3)}</TableCell>
                             <TableCell>{(r.tensaoTrativa ?? 0).toFixed(2)}</TableCell>
-                            <TableCell>{(r.declividadeUsada * 100).toFixed(3)}</TableCell>
+                            <TableCell>{((r.declividadeUsada * 100) ?? 0).toFixed(3)}</TableCell>
                             <TableCell>
                               {r.atendeNorma
                                 ? <Badge className="bg-green-500"><CheckCircle className="h-3 w-3 mr-1" />OK</Badge>
@@ -2093,7 +2093,7 @@ export const SewerModule = ({ pontos, trechos, onPontosChange, onTrechosChange }
                       <TableRow className="bg-muted/50 font-semibold">
                         <TableCell>TOTAL</TableCell>
                         <TableCell>{diameterSummary.reduce((s, r) => s + r.quantidade, 0)}</TableCell>
-                        <TableCell>{diameterSummary.reduce((s, r) => s + r.extensaoTotal, 0).toFixed(2)}</TableCell>
+                        <TableCell>{(diameterSummary.reduce((s, r) => s + r.extensaoTotal, 0) ?? 0).toFixed(2)}</TableCell>
                         <TableCell>—</TableCell>
                       </TableRow>
                     </TableBody>

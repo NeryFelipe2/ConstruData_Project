@@ -58,7 +58,7 @@ const generateGeoJSON = (pontos: PontoTopografico[], trechos: Trecho[], layers: 
         props.pressao_mca = +(nodePressureMap.get(p.id) ?? 0).toFixed(2);
       }
       if (attrs.quantities) {
-        props.profundidade_m = +(nodeDepthMap.get(p.id) ?? 1.5).toFixed(2);
+        props.profundidade_m = +((nodeDepthMap.get(p.id) ?? 1.5) ?? 0).toFixed(2);
       }
       features.push({ type: "Feature", geometry: { type: "Point", coordinates: [lng, lat, p.cota] }, properties: props });
     });
@@ -77,7 +77,7 @@ const generateGeoJSON = (pontos: PontoTopografico[], trechos: Trecho[], layers: 
         para: t.idFim,
         comprimento_m: +(t.comprimento ?? 0).toFixed(2),
         dn_mm: t.diametroMm,
-        declividade: +(t.declividade * 100).toFixed(3),
+        declividade: +((t.declividade * 100) ?? 0).toFixed(3),
         material: t.material,
         tipo: t.tipoRede,
       };
@@ -99,12 +99,12 @@ const generateGeoJSON = (pontos: PontoTopografico[], trechos: Trecho[], layers: 
         // Derive quantities from real dimensions
         const profMedia = 1.0 + (t.diametroMm / 1000);
         const larguraVala = 0.6;
-        props.escavacao_m3 = +(t.comprimento * larguraVala * profMedia).toFixed(2);
-        props.reaterro_m3 = +(t.comprimento * larguraVala * (profMedia - t.diametroMm / 1000)).toFixed(2);
-        props.pavimentacao_m2 = +(t.comprimento * (larguraVala + 0.6)).toFixed(2);
+        props.escavacao_m3 = +((t.comprimento * larguraVala * profMedia) ?? 0).toFixed(2);
+        props.reaterro_m3 = +((t.comprimento * larguraVala * (profMedia - t.diametroMm / 1000)) ?? 0).toFixed(2);
+        props.pavimentacao_m2 = +((t.comprimento * (larguraVala + 0.6)) ?? 0).toFixed(2);
       }
       if (attrs.budget) {
-        props.custo_total = +(t.comprimento * 250).toFixed(2);
+        props.custo_total = +((t.comprimento * 250) ?? 0).toFixed(2);
       }
       features.push({ type: "Feature", geometry: { type: "LineString", coordinates: [[lng1, lat1], [lng2, lat2]] }, properties: props });
     });
@@ -206,7 +206,7 @@ export const QgisModule = ({ pontos = [], trechos = [] }: QgisModuleProps) => {
   const handleExportCSVTrechos = () => {
     if (localTrechos.length === 0) { toast.error("Sem dados."); return; }
     const header = "de;para;comprimento_m;dn_mm;declividade_pct;material;tipo";
-    const rows = localTrechos.map(t => `${t.idInicio};${t.idFim};${(t.comprimento ?? 0).toFixed(2)};${t.diametroMm};${(t.declividade * 100).toFixed(3)};${t.material};${t.tipoRede}`);
+    const rows = localTrechos.map(t => `${t.idInicio};${t.idFim};${(t.comprimento ?? 0).toFixed(2)};${t.diametroMm};${((t.declividade * 100) ?? 0).toFixed(3)};${t.material};${t.tipoRede}`);
     downloadFile([header, ...rows].join("\n"), "trechos_rede.csv", "text/csv");
     toast.success("CSV de trechos exportado!");
   };
@@ -411,7 +411,7 @@ export const QgisModule = ({ pontos = [], trechos = [] }: QgisModuleProps) => {
                         <TableCell>{t.idFim}</TableCell>
                         <TableCell>{(t.comprimento ?? 0).toFixed(2)}</TableCell>
                         <TableCell>{t.diametroMm}</TableCell>
-                        <TableCell>{(t.declividade * 100).toFixed(3)}</TableCell>
+                        <TableCell>{((t.declividade * 100) ?? 0).toFixed(3)}</TableCell>
                         <TableCell><Badge variant="outline" className="text-xs">{t.material}</Badge></TableCell>
                       </TableRow>
                     ))}

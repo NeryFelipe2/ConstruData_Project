@@ -183,7 +183,7 @@ export default function MapaRedeEsgoto() {
                                     <p>Ext: {(line.trecho.extensao ?? 0).toFixed(1)}m | DN: {line.trecho.dn}mm</p>
                                     <p>Material: {line.trecho.material}</p>
                                     <p>CF Mont: {(line.trecho.cotaFundoMontante ?? 0).toFixed(3)} | CF Jus: {(line.trecho.cotaFundoJusante ?? 0).toFixed(3)}</p>
-                                    <p>Decl: {(line.trecho.declividade * 1000).toFixed(2)} mm/m</p>
+                                    <p>Decl: {((line.trecho.declividade * 1000) ?? 0).toFixed(2)} mm/m</p>
                                   </div>
                                 </Popup>
                               </Polyline>
@@ -210,7 +210,7 @@ export default function MapaRedeEsgoto() {
                                     <p className="font-bold">{pv.nome}</p>
                                     <p>CT: {pv.ct !== 0 ? (pv.ct ?? 0).toFixed(3) : "-"}</p>
                                     <p>CF: {pv.cf !== 0 ? (pv.cf ?? 0).toFixed(3) : "-"}</p>
-                                    <p>Prof: {pv.ct !== 0 && pv.cf !== 0 ? (pv.ct - pv.cf).toFixed(2) : "-"}m</p>
+                                    <p>Prof: {pv.ct !== 0 && pv.cf !== 0 ? ((pv.ct - pv.cf) ?? 0).toFixed(2) : "-"}m</p>
                                   </div>
                                 </Popup>
                               </CircleMarker>

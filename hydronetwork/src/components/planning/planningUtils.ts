@@ -215,12 +215,12 @@ export function calculateTrechos(
       id_fim: p2.id,
       comprimento: parseFloat((comprimento ?? 0).toFixed(2)),
       declividade: parseFloat((declividade ?? 0).toFixed(6)),
-      declividade_percentual: parseFloat((declividade * 100).toFixed(2)),
+      declividade_percentual: parseFloat(((declividade * 100) ?? 0).toFixed(2)),
       tipo_rede,
       diametro_mm: config.diametro,
       material: config.material,
       custo_unitario,
-      custo_total: parseFloat((comprimento * custo_unitario).toFixed(2)),
+      custo_total: parseFloat(((comprimento * custo_unitario) ?? 0).toFixed(2)),
     });
   }
 
@@ -239,17 +239,17 @@ export function calculateSummary(trechos: Trecho[], pontos: TopoPoint[]): Projec
     totalTrechos: trechos.length,
     comprimentoTotal: parseFloat((comprimentoTotal ?? 0).toFixed(2)),
     custoTotal: parseFloat((custoTotal ?? 0).toFixed(2)),
-    custoMedio: comprimentoTotal > 0 ? parseFloat((custoTotal / comprimentoTotal).toFixed(2)) : 0,
+    custoMedio: comprimentoTotal > 0 ? parseFloat(((custoTotal / comprimentoTotal) ?? 0).toFixed(2)) : 0,
     gravityCount: gravity.length,
-    gravityLength: parseFloat(gravity.reduce((s, t) => s + t.comprimento, 0).toFixed(2)),
-    gravityCost: parseFloat(gravity.reduce((s, t) => s + t.custo_total, 0).toFixed(2)),
+    gravityLength: parseFloat((gravity.reduce((s, t) => s + t.comprimento, 0) ?? 0).toFixed(2)),
+    gravityCost: parseFloat((gravity.reduce((s, t) => s + t.custo_total, 0) ?? 0).toFixed(2)),
     pumpCount: pump.length,
-    pumpLength: parseFloat(pump.reduce((s, t) => s + t.comprimento, 0).toFixed(2)),
-    pumpCost: parseFloat(pump.reduce((s, t) => s + t.custo_total, 0).toFixed(2)),
+    pumpLength: parseFloat((pump.reduce((s, t) => s + t.comprimento, 0) ?? 0).toFixed(2)),
+    pumpCost: parseFloat((pump.reduce((s, t) => s + t.custo_total, 0) ?? 0).toFixed(2)),
     declivMin: declividades.length > 0 ? Math.min(...declividades) : 0,
     declivMax: declividades.length > 0 ? Math.max(...declividades) : 0,
-    declivMedia: declividades.length > 0 ? parseFloat((declividades.reduce((a, b) => a + b, 0) / declividades.length).toFixed(2)) : 0,
-    desnivelTotal: pontos.length > 0 ? parseFloat((Math.max(...pontos.map(p => p.cota)) - Math.min(...pontos.map(p => p.cota))).toFixed(2)) : 0,
+    declivMedia: declividades.length > 0 ? parseFloat(((declividades.reduce((a, b) => a + b, 0) / declividades.length) ?? 0).toFixed(2)) : 0,
+    desnivelTotal: pontos.length > 0 ? parseFloat(((Math.max(...pontos.map(p => p.cota)) - Math.min(...pontos.map(p => p.cota))) ?? 0).toFixed(2)) : 0,
   };
 }
 

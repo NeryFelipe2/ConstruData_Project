@@ -326,7 +326,8 @@ export async function runExtendedPeriod(input: EpanetInput): Promise<{
 
       for (let i = 1; i <= nodeCount; i++) {
         const id = model.getNodeId(i);
-        nodeResults.get(id)!.push({
+        const nArr = nodeResults.get(id);
+        if (nArr) nArr.push({
           id,
           pressure: model.getNodeValue(i, NodeProperty.Pressure),
           head: model.getNodeValue(i, NodeProperty.Head),
@@ -336,7 +337,8 @@ export async function runExtendedPeriod(input: EpanetInput): Promise<{
 
       for (let i = 1; i <= linkCount; i++) {
         const id = model.getLinkId(i);
-        linkResults.get(id)!.push({
+        const lArr = linkResults.get(id);
+        if (lArr) lArr.push({
           id,
           flow: model.getLinkValue(i, LinkProperty.Flow),
           velocity: model.getLinkValue(i, LinkProperty.Velocity),

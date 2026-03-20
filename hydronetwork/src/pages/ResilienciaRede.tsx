@@ -47,7 +47,7 @@ export default function ResilienciaRede() {
     setFailures(failureResults);
 
     toast.success(`Análise completa — Índice Todini: ${metrics.todiniIndex}`, {
-      description: `Confiabilidade: ${(metrics.systemReliability * 100).toFixed(0)}% · ${metrics.nodesBelowMinPressure} nós abaixo da pressão mínima`,
+      description: `Confiabilidade: ${((metrics.systemReliability * 100) ?? 0).toFixed(0)}% · ${metrics.nodesBelowMinPressure} nós abaixo da pressão mínima`,
     });
   };
 
@@ -88,8 +88,8 @@ export default function ResilienciaRede() {
           <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
             {[
               { label: 'Índice Todini', value: (resilience.todiniIndex ?? 0).toFixed(3), warn: resilience.todiniIndex < 0.3 },
-              { label: 'Confiabilidade', value: `${(resilience.systemReliability * 100).toFixed(0)}%`, warn: resilience.systemReliability < 0.8 },
-              { label: 'Satisfação Demanda', value: `${(resilience.demandSatisfactionRatio * 100).toFixed(0)}%` },
+              { label: 'Confiabilidade', value: `${((resilience.systemReliability * 100) ?? 0).toFixed(0)}%`, warn: resilience.systemReliability < 0.8 },
+              { label: 'Satisfação Demanda', value: `${((resilience.demandSatisfactionRatio * 100) ?? 0).toFixed(0)}%` },
               { label: 'Pressão Média', value: `${resilience.averageNodePressure} m` },
               { label: 'Redundância', value: `${resilience.redundancyIndex}` },
             ].map(item => (
@@ -129,7 +129,7 @@ export default function ResilienciaRede() {
                         <div className="grid grid-cols-3 gap-3 font-mono text-xs">
                           <div><span className="text-muted-foreground">Nós afetados:</span> <strong>{f.impactedNodes.length}</strong></div>
                           <div><span className="text-muted-foreground">Déficit:</span> <strong>{f.demandDeficit} L/s</strong></div>
-                          <div><span className="text-muted-foreground">Resiliência pós-falha:</span> <strong>{(f.resilienceAfter * 100).toFixed(0)}%</strong></div>
+                          <div><span className="text-muted-foreground">Resiliência pós-falha:</span> <strong>{((f.resilienceAfter * 100) ?? 0).toFixed(0)}%</strong></div>
                         </div>
                         <div className="space-y-1">
                           {f.recommendations.map((r, i) => (
@@ -170,7 +170,7 @@ export default function ResilienciaRede() {
                         <td className="px-3 py-1.5">{d.availablePressure}</td>
                         <td className="px-3 py-1.5">{d.requestedDemand}</td>
                         <td className="px-3 py-1.5">{d.actualDemand}</td>
-                        <td className="px-3 py-1.5 font-bold">{(d.satisfactionRatio * 100).toFixed(0)}%</td>
+                        <td className="px-3 py-1.5 font-bold">{((d.satisfactionRatio * 100) ?? 0).toFixed(0)}%</td>
                         <td className="px-3 py-1.5">
                           <Badge className={`text-[10px] ${statusColors[d.status]}`}>{d.status}</Badge>
                         </td>
@@ -191,8 +191,8 @@ export default function ResilienciaRede() {
                     {[
                       ['Índice Todini (Ir)', (resilience.todiniIndex ?? 0).toFixed(4)],
                       ['Resiliência Modificada', (resilience.networkResilience ?? 0).toFixed(4)],
-                      ['Confiabilidade Hidráulica', `${(resilience.systemReliability * 100).toFixed(1)}%`],
-                      ['Razão Satisfação Demanda', `${(resilience.demandSatisfactionRatio * 100).toFixed(1)}%`],
+                      ['Confiabilidade Hidráulica', `${((resilience.systemReliability * 100) ?? 0).toFixed(1)}%`],
+                      ['Razão Satisfação Demanda', `${((resilience.demandSatisfactionRatio * 100) ?? 0).toFixed(1)}%`],
                       ['Índice de Redundância', (resilience.redundancyIndex ?? 0).toFixed(2)],
                       ['Densidade da Rede', `${resilience.networkDensity} tubos/nó`],
                     ].map(([k, v]) => (

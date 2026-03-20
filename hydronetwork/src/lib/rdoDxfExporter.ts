@@ -123,9 +123,9 @@ TEXT
 8
 PONTOS
 10
-${(p.x + 1).toFixed(4)}
+${((p.x + 1) ?? 0).toFixed(4)}
 20
-${(p.y + 1).toFixed(4)}
+${((p.y + 1) ?? 0).toFixed(4)}
 30
 ${(p.cota ?? 0).toFixed(4)}
 40
@@ -168,7 +168,7 @@ ANOTACOES
 10
 ${(midX ?? 0).toFixed(4)}
 20
-${(midY + 2).toFixed(4)}
+${((midY + 2) ?? 0).toFixed(4)}
 30
 ${(midZ ?? 0).toFixed(4)}
 40

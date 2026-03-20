@@ -44,7 +44,7 @@ const NBR_CHECKS: NBRCheck[] = [
     id: 'dn_min', label: 'DN Mínimo', norma: 'NBR 9649 §5.1.3',
     icon: Ruler,
     check: (t) => (t.dn > 2 ? t.dn : t.dn * 1000) >= 100,
-    getMessage: (t) => `DN ${(t.dn > 2 ? t.dn : t.dn * 1000).toFixed(0)}mm ${(t.dn > 2 ? t.dn : t.dn * 1000) >= 100 ? '≥' : '<'} 100mm`,
+    getMessage: (t) => `DN ${((t.dn > 2 ? t.dn : t.dn * 1000) ?? 0).toFixed(0)}mm ${(t.dn > 2 ? t.dn : t.dn * 1000) >= 100 ? '≥' : '<'} 100mm`,
   },
   {
     id: 'tensao', label: 'Tensão Trativa', norma: 'NBR 9649 §5.1.4',
@@ -56,7 +56,7 @@ const NBR_CHECKS: NBRCheck[] = [
     id: 'yd', label: 'Relação Y/D', norma: 'NBR 9649 §5.1.5',
     icon: ArrowDownToLine,
     check: (_, hr) => hr.atendeYDMax,
-    getMessage: (_, hr) => `Y/D = ${(hr.relacaoYD * 100).toFixed(1)}% ${hr.atendeYDMax ? '≤' : '>'} 75%`,
+    getMessage: (_, hr) => `Y/D = ${((hr.relacaoYD * 100) ?? 0).toFixed(1)}% ${hr.atendeYDMax ? '≤' : '>'} 75%`,
   },
   {
     id: 'veloc', label: 'Velocidade', norma: 'NBR 9649 §5.1.6',

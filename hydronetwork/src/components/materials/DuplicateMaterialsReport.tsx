@@ -525,7 +525,7 @@ export const DuplicateMaterialsReport = () => {
                               </TableCell>
                               <TableCell>{group.primaryMaterial.unit}</TableCell>
                               <TableCell>
-                                R$ {((group.primaryMaterial.material_price || 0) + (group.primaryMaterial.labor_price || 0)).toFixed(2)}
+                                R$ {(((group.primaryMaterial.material_price || 0) + (group.primaryMaterial.labor_price || 0)) ?? 0).toFixed(2)}
                               </TableCell>
                               <TableCell>-</TableCell>
                               <TableCell>
@@ -537,7 +537,7 @@ export const DuplicateMaterialsReport = () => {
                                 <TableCell className="font-medium">{dup.name}</TableCell>
                                 <TableCell>{dup.unit}</TableCell>
                                 <TableCell>
-                                  R$ {((dup.material_price || 0) + (dup.labor_price || 0)).toFixed(2)}
+                                  R$ {(((dup.material_price || 0) + (dup.labor_price || 0)) ?? 0).toFixed(2)}
                                 </TableCell>
                                 <TableCell>
                                   <Badge 
@@ -599,7 +599,7 @@ export const DuplicateMaterialsReport = () => {
                       <p className="font-medium">{mergingGroup.primaryMaterial.name}</p>
                       <div className="flex gap-4 text-sm text-muted-foreground mt-1">
                         <span>Unidade: {mergingGroup.primaryMaterial.unit}</span>
-                        <span>Preço: R$ {((mergingGroup.primaryMaterial.material_price || 0) + (mergingGroup.primaryMaterial.labor_price || 0)).toFixed(2)}</span>
+                        <span>Preço: R$ {(((mergingGroup.primaryMaterial.material_price || 0) + (mergingGroup.primaryMaterial.labor_price || 0)) ?? 0).toFixed(2)}</span>
                         {mergingGroup.primaryMaterial.category && (
                           <span>Categoria: {mergingGroup.primaryMaterial.category}</span>
                         )}
@@ -628,7 +628,7 @@ export const DuplicateMaterialsReport = () => {
                         <p className="font-medium">{dup.name}</p>
                         <div className="flex gap-4 text-sm text-muted-foreground mt-1">
                           <span>Unidade: {dup.unit}</span>
-                          <span>Preço: R$ {((dup.material_price || 0) + (dup.labor_price || 0)).toFixed(2)}</span>
+                          <span>Preço: R$ {(((dup.material_price || 0) + (dup.labor_price || 0)) ?? 0).toFixed(2)}</span>
                           {dup.category && <span>Categoria: {dup.category}</span>}
                         </div>
                       </div>
@@ -718,16 +718,16 @@ export const DuplicateMaterialsReport = () => {
                     <div>
                       <span className="text-muted-foreground">Preço Total:</span>
                       <p className="font-medium text-green-600">
-                        R$ {((mergePreview.material_price || 0) + (mergePreview.labor_price || 0)).toFixed(2)}
+                        R$ {(((mergePreview.material_price || 0) + (mergePreview.labor_price || 0)) ?? 0).toFixed(2)}
                       </p>
                     </div>
                     <div>
                       <span className="text-muted-foreground">Preço Material:</span>
-                      <p className="font-medium">R$ {(mergePreview.material_price || 0).toFixed(2)}</p>
+                      <p className="font-medium">R$ {((mergePreview.material_price || 0) ?? 0).toFixed(2)}</p>
                     </div>
                     <div>
                       <span className="text-muted-foreground">Preço Mão de Obra:</span>
-                      <p className="font-medium">R$ {(mergePreview.labor_price || 0).toFixed(2)}</p>
+                      <p className="font-medium">R$ {((mergePreview.labor_price || 0) ?? 0).toFixed(2)}</p>
                     </div>
                     {mergePreview.category && (
                       <div>

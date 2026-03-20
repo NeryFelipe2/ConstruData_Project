@@ -157,7 +157,7 @@ export const CreateBudgetDialog = ({ open, onOpenChange, budget }: CreateBudgetD
       ]) || [],
       foot: [[
         '', '', '', '', '', '', 'TOTAL:',
-        `R$ ${budget.total_amount?.toFixed(2) || '0.00'}`
+        `R$ ${(budget.total_amount ?? 0).toFixed(2) || '0.00'}`
       ]],
       theme: 'grid',
       headStyles: { fillColor: [41, 128, 185] },
@@ -261,19 +261,19 @@ export const CreateBudgetDialog = ({ open, onOpenChange, budget }: CreateBudgetD
               <div className="border-t pt-4 space-y-2">
                 <div className="flex justify-between text-sm">
                   <span>Total Material:</span>
-                  <span className="font-medium">R$ {budget.total_material?.toFixed(2) || '0.00'}</span>
+                  <span className="font-medium">R$ {(budget.total_material ?? 0).toFixed(2) || '0.00'}</span>
                 </div>
                 <div className="flex justify-between text-sm">
                   <span>Total Mão de Obra:</span>
-                  <span className="font-medium">R$ {budget.total_labor?.toFixed(2) || '0.00'}</span>
+                  <span className="font-medium">R$ {(budget.total_labor ?? 0).toFixed(2) || '0.00'}</span>
                 </div>
                 <div className="flex justify-between text-sm">
                   <span>Total BDI:</span>
-                  <span className="font-medium">R$ {budget.total_bdi?.toFixed(2) || '0.00'}</span>
+                  <span className="font-medium">R$ {(budget.total_bdi ?? 0).toFixed(2) || '0.00'}</span>
                 </div>
                 <div className="flex justify-between text-lg font-bold border-t pt-2">
                   <span>TOTAL GERAL:</span>
-                  <span>R$ {budget.total_amount?.toFixed(2) || '0.00'}</span>
+                  <span>R$ {(budget.total_amount ?? 0).toFixed(2) || '0.00'}</span>
                 </div>
               </div>
             </>

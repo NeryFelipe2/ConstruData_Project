@@ -83,7 +83,7 @@ export function parseDxfXdata(textoCompleto: string): ParseResult {
 
     const prof = reals[2] ?? 0;
     const ct = reals[3] ?? 0;
-    const cf = ct !== 0 || prof !== 0 ? +(ct - prof).toFixed(4) : 0;
+    const cf = ct !== 0 || prof !== 0 ? +((ct - prof) ?? 0).toFixed(4) : 0;
 
     // PH_DATIDN: check for grouped {1040, 1000} pairs OR flat format
     const idn = e.xd['PH_DATIDN'] || [];
@@ -121,7 +121,7 @@ export function parseDxfXdata(textoCompleto: string): ParseResult {
     // Use IDN cotas if available, otherwise use DATCNX
     const finalCT = ctFromIdn || ct;
     const finalProf = profFromIdn || prof;
-    const finalCF = cfFromIdn || (finalCT !== 0 || finalProf !== 0 ? +(finalCT - finalProf).toFixed(4) : 0);
+    const finalCF = cfFromIdn || (finalCT !== 0 || finalProf !== 0 ? +((finalCT - finalProf) ?? 0).toFixed(4) : 0);
 
     const nome = (tipoTxt || 'PI').toUpperCase().includes('V')
       ? `PV ${String(num).padStart(2, '0')}`

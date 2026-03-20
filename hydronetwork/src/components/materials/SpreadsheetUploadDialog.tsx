@@ -170,7 +170,7 @@ export const SpreadsheetUploadDialog = ({ open, onOpenChange }: SpreadsheetUploa
                       <div><span className="text-muted-foreground">Nome:</span><p className="font-medium">{material.name}</p></div>
                       {material.brand && <div><span className="text-muted-foreground">Marca:</span><p>{material.brand}</p></div>}
                       {material.color && <div><span className="text-muted-foreground">Cor:</span><p>{material.color}</p></div>}
-                      <div><span className="text-muted-foreground">Preço:</span><p>R$ {material.price?.toFixed(2)}</p></div>
+                      <div><span className="text-muted-foreground">Preço:</span><p>R$ {(material.price ?? 0).toFixed(2)}</p></div>
                     </div>
                   )}
                 </div>

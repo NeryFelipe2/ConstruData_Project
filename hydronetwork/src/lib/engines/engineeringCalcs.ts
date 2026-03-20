@@ -36,8 +36,8 @@ export function validarTrecho(t: TrechoRede, cfg: SystemConfig, log?: LogFn): st
 
   if (t.profundidade < p.valid.profMin) alertas.push(`${id}: Prof ${t.profundidade}m < min ${p.valid.profMin}m`);
   if (t.profundidade > p.valid.profMax) alertas.push(`${id}: Prof ${t.profundidade}m > max ${p.valid.profMax}m`);
-  if (t.declividade > 0 && t.declividade < p.valid.declMin) alertas.push(`${id}: Decliv ${(t.declividade * 100).toFixed(2)}% < min`);
-  if (t.declividade > p.valid.declMax) alertas.push(`${id}: Decliv ${(t.declividade * 100).toFixed(2)}% > max`);
+  if (t.declividade > 0 && t.declividade < p.valid.declMin) alertas.push(`${id}: Decliv ${((t.declividade * 100) ?? 0).toFixed(2)}% < min`);
+  if (t.declividade > p.valid.declMax) alertas.push(`${id}: Decliv ${((t.declividade * 100) ?? 0).toFixed(2)}% > max`);
   if (t.dn < p.valid.dnMin) alertas.push(`${id}: DN ${t.dn * 1000}mm < min ${p.valid.dnMin * 1000}mm`);
   if (t.extensao <= 0) alertas.push(`${id}: Extensao invalida`);
 

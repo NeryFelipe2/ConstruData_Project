@@ -170,7 +170,7 @@ export const InventoryMovementDialog = ({ open, onOpenChange, item, onSuccess }:
               />
               {movementType === 'ajuste' && quantity && (
                 <p className="text-sm text-muted-foreground">
-                  Diferença: {(parseFloat(quantity) - (item?.quantity_available || 0)).toFixed(2)} {item?.unit || ''}
+                  Diferença: {((parseFloat(quantity) - (item?.quantity_available || 0)) ?? 0).toFixed(2)} {item?.unit || ''}
                 </p>
               )}
             </div>

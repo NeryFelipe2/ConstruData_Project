@@ -287,10 +287,10 @@ export default function HubNoticias() {
 
   const formatCurrency = (value: number) => {
     if (value >= 1_000_000) {
-      return `R$ ${(value / 1_000_000).toFixed(1)}M`;
+      return `R$ ${((value / 1_000_000) ?? 0).toFixed(1)}M`;
     }
     if (value >= 1_000) {
-      return `R$ ${(value / 1_000).toFixed(0)}K`;
+      return `R$ ${((value / 1_000) ?? 0).toFixed(0)}K`;
     }
     return new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(value);
   };

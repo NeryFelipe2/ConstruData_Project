@@ -114,11 +114,11 @@ export function LongitudinalProfile({ trechos }: Props) {
   const yScale = (elev: number) => MARGIN.top + plotH - ((elev - (minElev - elevPadding)) / (elevRange + 2 * elevPadding)) * plotH;
 
   // Terrain path
-  const terrainPath = nodes.map((n, i) => `${i === 0 ? 'M' : 'L'}${xScale(n.distAcum).toFixed(1)},${yScale(n.cotaTerreno).toFixed(1)}`).join(' ');
-  const terrainFill = terrainPath + ` L${xScale(nodes[nodes.length - 1].distAcum).toFixed(1)},${yScale(minElev - elevPadding).toFixed(1)} L${xScale(0).toFixed(1)},${yScale(minElev - elevPadding).toFixed(1)} Z`;
+  const terrainPath = nodes.map((n, i) => `${i === 0 ? 'M' : 'L'}${(xScale(n.distAcum) ?? 0).toFixed(1)},${(yScale(n.cotaTerreno) ?? 0).toFixed(1)}`).join(' ');
+  const terrainFill = terrainPath + ` L${(xScale(nodes[nodes.length - 1].distAcum) ?? 0).toFixed(1)},${(yScale(minElev - elevPadding) ?? 0).toFixed(1)} L${(xScale(0) ?? 0).toFixed(1)},${(yScale(minElev - elevPadding) ?? 0).toFixed(1)} Z`;
 
   // Pipe invert path
-  const pipePath = nodes.map((n, i) => `${i === 0 ? 'M' : 'L'}${xScale(n.distAcum).toFixed(1)},${yScale(n.cotaFundo).toFixed(1)}`).join(' ');
+  const pipePath = nodes.map((n, i) => `${i === 0 ? 'M' : 'L'}${(xScale(n.distAcum) ?? 0).toFixed(1)},${(yScale(n.cotaFundo) ?? 0).toFixed(1)}`).join(' ');
 
   // Grid lines
   const gridElevStep = elevRange > 20 ? 5 : elevRange > 5 ? 1 : 0.5;
@@ -338,7 +338,7 @@ export function LongitudinalProfile({ trechos }: Props) {
                     y={(yScale(nodes[i - 1].cotaFundo) + yScale(n.cotaFundo)) / 2 + 4}
                     textAnchor="middle" fontSize={7} fill="hsl(var(--muted-foreground))"
                   >
-                    i={(n.declividade * 100).toFixed(2)}%
+                    i={((n.declividade * 100) ?? 0).toFixed(2)}%
                   </text>
                 )}
               </g>
@@ -431,7 +431,7 @@ export function LongitudinalProfile({ trechos }: Props) {
           </div>
           <div className="p-2 bg-muted/20 rounded">
             <span className="text-muted-foreground">Desnível</span>
-            <div className="font-bold">{(nodes[0].cotaTerreno - nodes[nodes.length - 1].cotaTerreno).toFixed(2)} m</div>
+            <div className="font-bold">{((nodes[0].cotaTerreno - nodes[nodes.length - 1].cotaTerreno) ?? 0).toFixed(2)} m</div>
           </div>
           <div className="p-2 bg-muted/20 rounded">
             <span className="text-muted-foreground">Prof. Máxima</span>

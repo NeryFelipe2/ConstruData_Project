@@ -404,7 +404,7 @@ export const RDOHydroModule = ({ pontos, trechos, rdos, setRdos, onPontosChange,
         ["Progresso Geral", `${fmt(progressPercent)}%`],
         ["Metros Executados", `${(totalExecuted ?? 0).toFixed(2)} m`],
         ["Total Planejado", `${(totalPlanned ?? 0).toFixed(2)} m`],
-        ["Restante", `${(totalPlanned - totalExecuted).toFixed(2)} m`],
+        ["Restante", `${((totalPlanned - totalExecuted) ?? 0).toFixed(2)} m`],
       ],
       theme: "grid",
       headStyles: { fillColor: [59, 130, 246] },
@@ -565,7 +565,7 @@ export const RDOHydroModule = ({ pontos, trechos, rdos, setRdos, onPontosChange,
           (doc as any).autoTable({
             startY: y,
             head: [["Trecho", "Sistema", "Planejado (m)", "Exec. Anterior (m)", "Exec. Hoje (m)", "Total (m)"]],
-            body: rdo.segments.map(s => [s.segmentName, s.system, (s.plannedTotal ?? 0).toFixed(2), (s.executedBefore ?? 0).toFixed(2), (s.executedToday ?? 0).toFixed(2), (s.executedBefore + s.executedToday).toFixed(2)]),
+            body: rdo.segments.map(s => [s.segmentName, s.system, (s.plannedTotal ?? 0).toFixed(2), (s.executedBefore ?? 0).toFixed(2), (s.executedToday ?? 0).toFixed(2), ((s.executedBefore + s.executedToday) ?? 0).toFixed(2)]),
             theme: "grid",
             styles: { fontSize: 8 },
           });
@@ -805,7 +805,7 @@ export const RDOHydroModule = ({ pontos, trechos, rdos, setRdos, onPontosChange,
                       </div>
                       {s.planned > 0 && (
                         <div className="text-xs text-muted-foreground">
-                          Planejado: {(s.planned ?? 0).toLocaleString("pt-BR")} {s.unit} ({((s.qty / s.planned) * 100).toFixed(0)}%)
+                          Planejado: {(s.planned ?? 0).toLocaleString("pt-BR")} {s.unit} ({(((s.qty / s.planned) * 100) ?? 0).toFixed(0)}%)
                         </div>
                       )}
                     </div>

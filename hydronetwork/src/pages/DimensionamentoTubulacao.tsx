@@ -335,8 +335,8 @@ export default function DimensionamentoTubulacao() {
                         <div className="grid grid-cols-2 gap-2 font-mono text-xs">
                           {[
                             ['DN Backend', `${serverResult.resultados[0].diametro_mm} mm`],
-                            ['V Backend', `${serverResult.resultados[0].velocidade_ms?.toFixed(3)} m/s`],
-                            ['hf Backend', `${serverResult.resultados[0].perda_carga_m?.toFixed(3)} m`],
+                            ['V Backend', `${(serverResult.resultados[0].velocidade_ms ?? 0).toFixed(3)} m/s`],
+                            ['hf Backend', `${(serverResult.resultados[0].perda_carga_m ?? 0).toFixed(3)} m`],
                             ['Atende', serverResult.resultados[0].atende_norma ? 'Sim' : 'Nao'],
                           ].map(([k, v]) => (
                             <div key={k} className="flex justify-between py-1 border-b border-border/30">
@@ -596,7 +596,7 @@ export default function DimensionamentoTubulacao() {
                                 <td className="px-2 py-1 font-bold">{n.nodeId}</td>
                                 <td className={`px-2 py-1 font-bold ${pColor}`}>{(n.pressure ?? 0).toFixed(2)}</td>
                                 <td className="px-2 py-1">{(n.head ?? 0).toFixed(2)}</td>
-                                <td className="px-2 py-1">{(n.demand * 1000).toFixed(2)}</td>
+                                <td className="px-2 py-1">{((n.demand * 1000) ?? 0).toFixed(2)}</td>
                               </tr>
                             );
                           })}
@@ -622,7 +622,7 @@ export default function DimensionamentoTubulacao() {
                           {epanetLinks.map(l => (
                             <tr key={l.linkId} className="border-t border-border">
                               <td className="px-2 py-1 font-bold">{l.linkId}</td>
-                              <td className="px-2 py-1">{(l.flow * 1000).toFixed(2)}</td>
+                              <td className="px-2 py-1">{((l.flow * 1000) ?? 0).toFixed(2)}</td>
                               <td className="px-2 py-1">{(l.velocity ?? 0).toFixed(3)}</td>
                               <td className="px-2 py-1">{(l.headloss ?? 0).toFixed(3)}</td>
                             </tr>

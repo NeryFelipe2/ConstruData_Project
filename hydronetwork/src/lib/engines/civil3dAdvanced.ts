@@ -31,7 +31,7 @@ export function gerarLISPInsertPVs(trechos: TrechoRede[]): string {
 
   pvs.forEach((pv, nome) => {
     lisp += `  (command "._INSERT" "PV_BLOCK" (list ${(pv.x ?? 0).toFixed(4)} ${(pv.y ?? 0).toFixed(4)} ${(pv.ct ?? 0).toFixed(4)}) 1 1 0)\n`;
-    lisp += `  (command "._-MTEXT" (list ${(pv.x + 1).toFixed(4)} ${(pv.y + 1).toFixed(4)}) "h" "0.5" "" "${nome}" "")\n`;
+    lisp += `  (command "._-MTEXT" (list ${((pv.x + 1) ?? 0).toFixed(4)} ${((pv.y + 1) ?? 0).toFixed(4)}) "h" "0.5" "" "${nome}" "")\n`;
   });
 
   lisp += `  (setvar "CMDECHO" 1)\n  (command "._UNDO" "_End")\n  (princ (strcat "\\n" (itoa ${pvs.size}) " PVs inseridos."))\n  (princ)\n)\n`;
@@ -60,7 +60,7 @@ export function gerarXMLProSaneamento(trechos: TrechoRede[]): string {
     xml += `      <Montante>${t.montante}</Montante>\n`;
     xml += `      <Jusante>${t.jusante}</Jusante>\n`;
     xml += `      <Extensao>${(t.extensao ?? 0).toFixed(2)}</Extensao>\n`;
-    xml += `      <DN>${(t.dn * 1000).toFixed(0)}</DN>\n`;
+    xml += `      <DN>${((t.dn * 1000) ?? 0).toFixed(0)}</DN>\n`;
     xml += `      <Material>${t.material}</Material>\n`;
     xml += `      <CotaTerMont>${(t.cotaTerrenoMontante ?? 0).toFixed(3)}</CotaTerMont>\n`;
     xml += `      <CotaTerJus>${(t.cotaTerrenoJusante ?? 0).toFixed(3)}</CotaTerJus>\n`;

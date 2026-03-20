@@ -308,10 +308,10 @@ export const PriceManagementTable = () => {
                     <TableCell>{material.measurement || "-"}</TableCell>
                     <TableCell>{material.unit}</TableCell>
                     <TableCell>
-                      R$ {material.material_price?.toFixed(2) || "0.00"}
+                      R$ {(material.material_price ?? 0).toFixed(2) || "0.00"}
                     </TableCell>
                     <TableCell>
-                      R$ {material.labor_price?.toFixed(2) || "0.00"}
+                      R$ {(material.labor_price ?? 0).toFixed(2) || "0.00"}
                     </TableCell>
                     <TableCell className="font-medium">
                       {editingId === material.id ? (
@@ -324,7 +324,7 @@ export const PriceManagementTable = () => {
                           autoFocus
                         />
                       ) : (
-                        `R$ ${material.current_price?.toFixed(2) || "0.00"}`
+                        `R$ ${(material.current_price ?? 0).toFixed(2) || "0.00"}`
                       )}
                     </TableCell>
                     <TableCell>

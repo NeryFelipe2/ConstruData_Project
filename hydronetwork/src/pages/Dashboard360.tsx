@@ -149,7 +149,7 @@ const Dashboard360 = () => {
                   </div>
                   <div className="text-right">
                     <p className="font-medium">
-                      R$ {(budget.total_amount || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
+                      R$ {((budget.total_amount || 0) ?? 0).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
                     </p>
                     <span className={`px-3 py-1 text-xs font-medium ${
                       budget.status === 'approved' ? 'bg-green-100 text-green-800' : 

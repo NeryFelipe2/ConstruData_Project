@@ -245,7 +245,7 @@ export function CostEngine() {
                       <RechartsPie>
                         <Pie data={costChartData} cx="50%" cy="50%" innerRadius={40} outerRadius={90}
                           dataKey="value" nameKey="name"
-                          label={({ name, percent }) => `${name} ${(percent * 100).toFixed(0)}%`}
+                          label={({ name, percent }) => `${name} ${((percent * 100) ?? 0).toFixed(0)}%`}
                           labelLine={false} style={{ fontSize: 9, fontFamily: 'monospace' }}>
                           {costChartData.map((_, i) => <Cell key={i} fill={COLORS[i % COLORS.length]} />)}
                         </Pie>
@@ -267,7 +267,7 @@ export function CostEngine() {
                       <BarChart data={costChartData} margin={{ left: 0, right: 10 }}>
                         <CartesianGrid strokeDasharray="3 3" className="stroke-border" />
                         <XAxis dataKey="name" tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 9 }} angle={-25} textAnchor="end" height={60} />
-                        <YAxis tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 9 }} tickFormatter={v => `${(v / 1000).toFixed(0)}k`} />
+                        <YAxis tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 9 }} tickFormatter={v => `${((v / 1000) ?? 0).toFixed(0)}k`} />
                         <Tooltip formatter={(v: number) => fmt(v)}
                           contentStyle={{ background: 'hsl(var(--card))', border: '1px solid hsl(var(--border))', borderRadius: 8, fontSize: 11, fontFamily: 'monospace' }} />
                         <Bar dataKey="value" fill="hsl(var(--primary))" radius={[4, 4, 0, 0]} name="Custo" />
@@ -292,7 +292,7 @@ export function CostEngine() {
                       <tr key={i} className="border-t border-border hover:bg-muted/30">
                         <td className="px-2 py-1 text-left font-bold text-primary">{t.montante}→{t.jusante}</td>
                         <td className="px-2 py-1 text-right">{(t.extensao ?? 0).toFixed(0)}m</td>
-                        <td className="px-2 py-1 text-right">{(t.dn * 1000).toFixed(0)}</td>
+                        <td className="px-2 py-1 text-right">{((t.dn * 1000) ?? 0).toFixed(0)}</td>
                         <td className="px-2 py-1 text-right tabular-nums">{fmt(t.custoEscavacao)}</td>
                         <td className="px-2 py-1 text-right tabular-nums">{fmt(t.custoLastro)}</td>
                         <td className="px-2 py-1 text-right tabular-nums">{fmt(t.custoReaterro)}</td>
@@ -341,7 +341,7 @@ export function CostEngine() {
                 <div>
                   <Label className="font-mono text-[9px] text-muted-foreground uppercase">BDI Calculado</Label>
                   <div className="h-8 flex items-center font-mono text-lg font-bold text-primary">
-                    {(bdiCalc * 100).toFixed(2)}%
+                    {((bdiCalc * 100) ?? 0).toFixed(2)}%
                   </div>
                 </div>
               </div>
@@ -354,7 +354,7 @@ export function CostEngine() {
                   {Object.entries(BDI_REFERENCES).map(([name, params]) => (
                     <Button key={name} variant="outline" size="sm" className="text-[10px] font-mono h-7"
                       onClick={() => setBdiParams(params)}>
-                      {name} ({(calcularBDI(params) * 100).toFixed(1)}%)
+                      {name} ({((calcularBDI(params) * 100) ?? 0).toFixed(1)}%)
                     </Button>
                   ))}
                 </div>

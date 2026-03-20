@@ -19,7 +19,7 @@ export default function ProducaoPage() {
 
   const totalPlan = trechos.reduce((s, t) => s + t.extensao, 0);
   const totalExec = trechos.reduce((s, t) => s + (t.metrosExec || 0), 0);
-  const ppcGeral = totalPlan > 0 ? (totalExec / totalPlan * 100).toFixed(1) : '0';
+  const ppcGeral = totalPlan > 0 ? ((totalExec / totalPlan * 100) ?? 0).toFixed(1) : '0';
 
   const concluidos = trechos.filter(t => t.status === 'concluido').length;
   const emAndamento = trechos.filter(t => t.status === 'em_andamento').length;
@@ -106,8 +106,8 @@ export default function ProducaoPage() {
                               <TableCell className="font-mono text-[10px] px-2">{t.montante}&rarr;{t.jusante}</TableCell>
                               <TableCell className="font-mono text-[10px] px-2 truncate max-w-[100px]">{t.nomeRua}</TableCell>
                               <TableCell className="font-mono text-[10px] px-2">{(t.extensao ?? 0).toFixed(1)}m</TableCell>
-                              <TableCell className="font-mono text-[10px] px-2">{(t.metrosExec || 0).toFixed(1)}m</TableCell>
-                              <TableCell className="font-mono text-[10px] px-2">{(t.pctConcluido || 0).toFixed(0)}%</TableCell>
+                              <TableCell className="font-mono text-[10px] px-2">{((t.metrosExec || 0) ?? 0).toFixed(1)}m</TableCell>
+                              <TableCell className="font-mono text-[10px] px-2">{((t.pctConcluido || 0) ?? 0).toFixed(0)}%</TableCell>
                               <TableCell className="font-mono text-[10px] px-2">
                                 <Badge variant="outline" className={`text-[10px] ${
                                   t.status === 'concluido' ? 'bg-green-100 text-green-800' :

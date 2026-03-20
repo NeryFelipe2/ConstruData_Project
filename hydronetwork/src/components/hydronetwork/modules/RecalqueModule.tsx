@@ -437,7 +437,7 @@ export const RecalqueModule = () => {
                         <TableRow><TableCell>Altura Geométrica</TableCell><TableCell>{result.alturaGeometrica}</TableCell><TableCell>m</TableCell></TableRow>
                         <TableRow><TableCell>Perda Sucção</TableCell><TableCell>{result.perdaCargaSuccao}</TableCell><TableCell>m</TableCell></TableRow>
                         <TableRow><TableCell>Perda Recalque</TableCell><TableCell>{result.perdaCargaRecalque}</TableCell><TableCell>m</TableCell></TableRow>
-                        <TableRow><TableCell>Perdas Localizadas</TableCell><TableCell>{((result.perdasLocalizadasSuccao ?? 0) + (result.perdasLocalizadasRecalque ?? 0)).toFixed(3)}</TableCell><TableCell>m</TableCell></TableRow>
+                        <TableRow><TableCell>Perdas Localizadas</TableCell><TableCell>{(((result.perdasLocalizadasSuccao ?? 0) + (result.perdasLocalizadasRecalque ?? 0)) ?? 0).toFixed(3)}</TableCell><TableCell>m</TableCell></TableRow>
                         <TableRow className="font-bold"><TableCell>AMT Total</TableCell><TableCell>{result.alturaManometricaTotal}</TableCell><TableCell>m</TableCell></TableRow>
                         <TableRow><TableCell>Potência KW</TableCell><TableCell>{result.potenciaKW}</TableCell><TableCell>kW</TableCell></TableRow>
                         <TableRow><TableCell>Potência Motor Comercial</TableCell><TableCell>{result.potenciaComercial}</TableCell><TableCell>CV</TableCell></TableRow>

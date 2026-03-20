@@ -321,7 +321,7 @@ const SanitationEngine = () => {
                                     ) : (
                                       <ArrowUp className="h-3 w-3 text-orange-600" />
                                     )}
-                                    {(t.declividade * 100).toFixed(2)}%
+                                    {((t.declividade * 100) ?? 0).toFixed(2)}%
                                   </span>
                                 </TableCell>
                                 <TableCell>

@@ -74,7 +74,7 @@ export function calcLPS(trechos: Trecho[], gantt: GanttItem[]): LPSItem[] {
       semana: s,
       planejado: +(planejado ?? 0).toFixed(1),
       executado: +(executado ?? 0).toFixed(1),
-      ppc: planejado > 0 ? +((executado / planejado) * 100).toFixed(1) : 0,
+      ppc: planejado > 0 ? +(((executado / planejado) * 100) ?? 0).toFixed(1) : 0,
     });
   }
 

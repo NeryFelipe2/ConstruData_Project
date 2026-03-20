@@ -64,7 +64,7 @@ export default function MedicaoPage() {
                     { label: 'Contrato', val: fmt(totalContrato) },
                     { label: 'Acumulado', val: fmt(totalAcum) },
                     { label: 'Saldo', val: fmt(totalSaldo) },
-                    { label: '% Executado', val: `${totalContrato > 0 ? (totalAcum / totalContrato * 100).toFixed(1) : 0}%` },
+                    { label: '% Executado', val: `${totalContrato > 0 ? ((totalAcum / totalContrato * 100) ?? 0).toFixed(1) : 0}%` },
                   ].map(k => (
                     <Card key={k.label}>
                       <CardContent className="pt-4 text-center">

@@ -105,7 +105,7 @@ function parseIFCText(text: string, log: LogFn): RawTrecho[] {
 
 /** Main IFC parser — reads ArrayBuffer, returns RawTrecho[] */
 export async function parseIFCData(buffer: ArrayBuffer, fileName: string, log: LogFn): Promise<RawTrecho[]> {
-  log(`[IFC] Lendo: ${fileName} (${(buffer.byteLength / 1024).toFixed(0)} KB)`);
+  log(`[IFC] Lendo: ${fileName} (${((buffer.byteLength / 1024) ?? 0).toFixed(0)} KB)`);
 
   // Parse as STEP text (no WASM dependency)
   const text = new TextDecoder('utf-8').decode(buffer);

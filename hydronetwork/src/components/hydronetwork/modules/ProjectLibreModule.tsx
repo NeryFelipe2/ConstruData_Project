@@ -107,7 +107,7 @@ export const ProjectLibreModule = ({ pontos = [], trechos = [] }: ProjectLibreMo
     for (let i = 0; i <= totalDays; i++) {
       if (ganttView === "day") columns.push(`${colDate.getDate()}/${colDate.getMonth() + 1}`);
       else if (ganttView === "week") { if (i % 7 === 0) columns.push(`S${Math.floor(i / 7) + 1}`); }
-      else { if (i === 0 || colDate.getDate() === 1) columns.push(colDate.toLocaleString("pt-BR", { month: "short" })); }
+      else { if (i === 0 || colDate.getDate() === 1) columns.push((colDate ?? 0).toLocaleString("pt-BR", { month: "short" })); }
       colDate.setDate(colDate.getDate() + 1);
     }
     return {

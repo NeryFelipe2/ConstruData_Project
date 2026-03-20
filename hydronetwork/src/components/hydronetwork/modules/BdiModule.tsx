@@ -804,7 +804,7 @@ export const BdiModule = () => {
                             <ComposedChart data={scenarioChartData}>
                               <CartesianGrid strokeDasharray="3 3" />
                               <XAxis dataKey="nome" tick={{ fontSize: 10 }} />
-                              <YAxis yAxisId="left" tickFormatter={v => `${(v / 1e6).toFixed(0)}M`} />
+                              <YAxis yAxisId="left" tickFormatter={v => `${((v / 1e6) ?? 0).toFixed(0)}M`} />
                               <YAxis yAxisId="right" orientation="right" tickFormatter={v => `${v}%`} />
                               <RechartsTooltip formatter={(v: number, name: string) => name === 'margemPercent' ? `${(v ?? 0).toFixed(1)}%` : fmtBRL(v)} />
                               <Bar yAxisId="left" dataKey="precoVenda" fill="#3b82f6" name="Preço Venda" />
@@ -821,7 +821,7 @@ export const BdiModule = () => {
                           {pieData.length > 0 ? (
                             <ResponsiveContainer width="100%" height={300}>
                               <PieChart>
-                                <Pie data={pieData} cx="50%" cy="50%" innerRadius={60} outerRadius={100} dataKey="value" label={({ name, percent }) => `${name} ${(percent * 100).toFixed(0)}%`}>
+                                <Pie data={pieData} cx="50%" cy="50%" innerRadius={60} outerRadius={100} dataKey="value" label={({ name, percent }) => `${name} ${((percent * 100) ?? 0).toFixed(0)}%`}>
                                   {pieData.map((_, i) => <Cell key={i} fill={CHART_COLORS[i % CHART_COLORS.length]} />)}
                                 </Pie>
                                 <RechartsTooltip formatter={(v: number) => fmtBRL(v)} />

@@ -179,8 +179,8 @@ const MapaInterativo = () => {
                 <b>Material:</b> ${t.material}<br/>
                 <b>CT Mont:</b> ${t.cotaTerrenoMontante || '—'}m | <b>CT Jus:</b> ${t.cotaTerrenoJusante || '—'}m<br/>
                 <b>CF Mont:</b> ${t.cotaFundoMontante || '—'}m | <b>CF Jus:</b> ${t.cotaFundoJusante || '—'}m<br/>
-                <b>Decliv:</b> ${(t.declividade * 100).toFixed(3)}%<br/>
-                <b>Prof:</b> ${t.profundidade?.toFixed(2) || '—'}m<br/>
+                <b>Decliv:</b> ${((t.declividade * 100) ?? 0).toFixed(3)}%<br/>
+                <b>Prof:</b> ${(t.profundidade ?? 0).toFixed(2) || '—'}m<br/>
                 ${t.nomeRua ? `<b>Rua:</b> ${t.nomeRua}<br/>` : ''}
                 ${t.vinculado ? '✅ Vinculado via XDATA' : '⚠️ Sem vínculo PV'}
                 ${'custoTotalBDI' in t ? `<br/><b>Custo BDI:</b> R$ ${((t as any).custoTotalBDI ?? 0).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}` : ''}
@@ -218,7 +218,7 @@ const MapaInterativo = () => {
                 ${tData ? `
                   <b>CT:</b> ${tData.cotaTerrenoMontante || '—'}m<br/>
                   <b>CF:</b> ${tData.cotaFundoMontante || '—'}m<br/>
-                  <b>Prof:</b> ${tData.profundidade?.toFixed(2) || '—'}m<br/>
+                  <b>Prof:</b> ${(tData.profundidade ?? 0).toFixed(2) || '—'}m<br/>
                   <b>Tipo:</b> ${tData.tipoAcessorio}<br/>
                   ${tData.nomeRua ? `<b>Rua:</b> ${tData.nomeRua}<br/>` : ''}
                 ` : ''}

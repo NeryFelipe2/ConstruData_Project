@@ -46,7 +46,7 @@ function doExport(XLSX: any, trechos: TrechoCalculado[], resumo: ResumoGeral, co
     'Ext (m)': t.extensao, 'DN (mm)': t.dn * 1000, 'Material': t.material,
     'CT Mont': t.cotaTerrenoMontante, 'CT Jus': t.cotaTerrenoJusante,
     'CF Mont': t.cotaFundoMontante, 'CF Jus': t.cotaFundoJusante,
-    'Prof (m)': t.profundidade, 'Decliv (%)': +(t.declividade * 100).toFixed(3),
+    'Prof (m)': t.profundidade, 'Decliv (%)': +((t.declividade * 100) ?? 0).toFixed(3),
     'Status': t.status,
   }));
   XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(dados), 'Dados');
@@ -71,7 +71,7 @@ function doExport(XLSX: any, trechos: TrechoCalculado[], resumo: ResumoGeral, co
     'Lastro (R$)': +(t.custoLastro ?? 0).toFixed(2),
     'Reat (R$)': +(t.custoReaterro ?? 0).toFixed(2),
     'Assent (R$)': +(t.custoAssentamento ?? 0).toFixed(2),
-    'Pav (R$)': +(t.custoPavimentacaoAsfalto + t.custoPavimentacaoPasseio).toFixed(2),
+    'Pav (R$)': +((t.custoPavimentacaoAsfalto + t.custoPavimentacaoPasseio) ?? 0).toFixed(2),
     'Total (R$)': +(t.custoTotal ?? 0).toFixed(2),
     'Total BDI (R$)': +(t.custoTotalBDI ?? 0).toFixed(2),
   }));

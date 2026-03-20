@@ -313,10 +313,10 @@ export const IntelligentSpreadsheetDialog = ({ open, onOpenChange }: Intelligent
                       <TableCell>{material.measurement || '-'}</TableCell>
                       <TableCell>{material.unit}</TableCell>
                       <TableCell>{material.quantity}</TableCell>
-                      <TableCell>R$ {material.material_price?.toFixed(2) || '0.00'}</TableCell>
-                      <TableCell>R$ {material.labor_price?.toFixed(2) || '0.00'}</TableCell>
-                      <TableCell>R$ {material.price?.toFixed(2) || '0.00'}</TableCell>
-                      <TableCell className="font-medium">R$ {material.total?.toFixed(2) || '0.00'}</TableCell>
+                      <TableCell>R$ {(material.material_price ?? 0).toFixed(2) || '0.00'}</TableCell>
+                      <TableCell>R$ {(material.labor_price ?? 0).toFixed(2) || '0.00'}</TableCell>
+                      <TableCell>R$ {(material.price ?? 0).toFixed(2) || '0.00'}</TableCell>
+                      <TableCell className="font-medium">R$ {(material.total ?? 0).toFixed(2) || '0.00'}</TableCell>
                       <TableCell>
                         <span className={material.confidence >= 80 ? 'text-green-600' : 'text-yellow-600'}>
                           {Math.round(material.confidence)}%

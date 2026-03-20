@@ -220,7 +220,7 @@ export const CRMReports = () => {
   const lostDeals = deals.filter(d => d.status === "lost");
   const totalWonValue = wonDeals.reduce((sum, d) => sum + Number(d.estimated_value || 0), 0);
   const overallConversion = deals.filter(d => d.status !== "open").length > 0
-    ? ((wonDeals.length / deals.filter(d => d.status !== "open").length) * 100).toFixed(1)
+    ? (((wonDeals.length / deals.filter(d => d.status !== "open").length) * 100) ?? 0).toFixed(1)
     : "0.0";
 
   return (

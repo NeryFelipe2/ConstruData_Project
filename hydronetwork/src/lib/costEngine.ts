@@ -82,7 +82,7 @@ export function calcCurvaABC(trechos: Trecho[], precos: SINAPIPrecos = DEFAULT_S
   let acum = 0;
   for (const item of items) {
     acum += item.custoTotal;
-    item.pctAcum = total > 0 ? +(acum / total * 100).toFixed(1) : 0;
+    item.pctAcum = total > 0 ? +((acum / total * 100) ?? 0).toFixed(1) : 0;
     item.classe = item.pctAcum <= 80 ? 'A' : item.pctAcum <= 95 ? 'B' : 'C';
   }
   return items;

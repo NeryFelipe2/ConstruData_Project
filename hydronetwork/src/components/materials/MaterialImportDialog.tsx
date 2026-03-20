@@ -1624,19 +1624,19 @@ export const MaterialImportDialog = ({ open, onOpenChange }: MaterialImportDialo
                       <div className="flex justify-between">
                         <span className="text-sm">Material:</span>
                         <span className="font-semibold text-blue-600">
-                          R$ {(currentPending.existingMaterial?.material_price || 0).toFixed(2)}
+                          R$ {((currentPending.existingMaterial?.material_price || 0) ?? 0).toFixed(2)}
                         </span>
                       </div>
                       <div className="flex justify-between">
                         <span className="text-sm">Mão de Obra:</span>
                         <span className="font-semibold text-orange-600">
-                          R$ {(currentPending.existingMaterial?.labor_price || 0).toFixed(2)}
+                          R$ {((currentPending.existingMaterial?.labor_price || 0) ?? 0).toFixed(2)}
                         </span>
                       </div>
                       <div className="flex justify-between pt-2 border-t">
                         <span className="text-sm font-medium">Total:</span>
                         <span className="font-bold">
-                          R$ {((currentPending.existingMaterial?.material_price || 0) + (currentPending.existingMaterial?.labor_price || 0)).toFixed(2)}
+                          R$ {(((currentPending.existingMaterial?.material_price || 0) + (currentPending.existingMaterial?.labor_price || 0)) ?? 0).toFixed(2)}
                         </span>
                       </div>
                     </div>
@@ -1648,19 +1648,19 @@ export const MaterialImportDialog = ({ open, onOpenChange }: MaterialImportDialo
                       <div className="flex justify-between">
                         <span className="text-sm">Material:</span>
                         <span className="font-semibold text-blue-600">
-                          R$ {(currentPending.newMaterialPrice || 0).toFixed(2)}
+                          R$ {((currentPending.newMaterialPrice || 0) ?? 0).toFixed(2)}
                         </span>
                       </div>
                       <div className="flex justify-between">
                         <span className="text-sm">Mão de Obra:</span>
                         <span className="font-semibold text-orange-600">
-                          R$ {(currentPending.newLaborPrice || 0).toFixed(2)}
+                          R$ {((currentPending.newLaborPrice || 0) ?? 0).toFixed(2)}
                         </span>
                       </div>
                       <div className="flex justify-between pt-2 border-t">
                         <span className="text-sm font-medium">Total:</span>
                         <span className="font-bold text-primary">
-                          R$ {((currentPending.newMaterialPrice || 0) + (currentPending.newLaborPrice || 0)).toFixed(2)}
+                          R$ {(((currentPending.newMaterialPrice || 0) + (currentPending.newLaborPrice || 0)) ?? 0).toFixed(2)}
                         </span>
                       </div>
                     </div>
@@ -1715,7 +1715,7 @@ export const MaterialImportDialog = ({ open, onOpenChange }: MaterialImportDialo
                         {currentPending.matchType || 'Similar'}
                       </Badge>
                       <Badge variant="outline">
-                        {currentPending.similarity?.toFixed(0)}% confiança
+                        {(currentPending.similarity ?? 0).toFixed(0)}% confiança
                       </Badge>
                     </div>
                   </div>
@@ -1762,13 +1762,13 @@ export const MaterialImportDialog = ({ open, onOpenChange }: MaterialImportDialo
                       <div>
                         <p className="text-xs text-muted-foreground">Material</p>
                         <p className="text-blue-600 font-semibold">
-                          R$ {(currentPending.existingMaterial.material_price || 0).toFixed(2)}
+                          R$ {((currentPending.existingMaterial.material_price || 0) ?? 0).toFixed(2)}
                         </p>
                       </div>
                       <div>
                         <p className="text-xs text-muted-foreground">Mão de Obra</p>
                         <p className="text-orange-600 font-semibold">
-                          R$ {(currentPending.existingMaterial.labor_price || 0).toFixed(2)}
+                          R$ {((currentPending.existingMaterial.labor_price || 0) ?? 0).toFixed(2)}
                         </p>
                       </div>
                     </div>
@@ -1983,7 +1983,7 @@ export const MaterialImportDialog = ({ open, onOpenChange }: MaterialImportDialo
                             className="h-8 w-24"
                           />
                         ) : (
-                          `R$ ${(material.material_price || 0).toFixed(2)}`
+                          `R$ ${((material.material_price || 0) ?? 0).toFixed(2)}`
                         )}
                       </TableCell>
                       <TableCell>
@@ -2012,21 +2012,21 @@ export const MaterialImportDialog = ({ open, onOpenChange }: MaterialImportDialo
                             className="h-8 w-24"
                           />
                         ) : (
-                          `R$ ${(material.labor_price || 0).toFixed(2)}`
+                          `R$ ${((material.labor_price || 0) ?? 0).toFixed(2)}`
                         )}
                       </TableCell>
                        <TableCell>
                          {material.isNew ? (
                            <span className="font-medium text-primary">
-                             R$ {(material.current_price || 0).toFixed(2)}
+                             R$ {((material.current_price || 0) ?? 0).toFixed(2)}
                            </span>
                          ) : material.hasPriceChange && material.approved ? (
                            <div className="space-y-1">
                              <span className="text-muted-foreground line-through text-xs">
-                               R$ {(material.current_price || 0).toFixed(2)}
+                               R$ {((material.current_price || 0) ?? 0).toFixed(2)}
                              </span>
                              <span className="font-medium text-green-600 block">
-                               R$ {((material.newMaterialPrice || 0) + (material.newLaborPrice || 0)).toFixed(2)}
+                               R$ {(((material.newMaterialPrice || 0) + (material.newLaborPrice || 0)) ?? 0).toFixed(2)}
                              </span>
                            </div>
                          ) : material.current_price ? (

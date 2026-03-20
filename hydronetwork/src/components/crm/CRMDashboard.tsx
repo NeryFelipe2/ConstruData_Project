@@ -79,7 +79,7 @@ export const CRMDashboard = () => {
   });
 
   const conversionRate = closedThisMonth.length > 0 
-    ? ((wonThisMonth.length / closedThisMonth.length) * 100).toFixed(1)
+    ? (((wonThisMonth.length / closedThisMonth.length) * 100) ?? 0).toFixed(1)
     : "0.0";
 
   return (

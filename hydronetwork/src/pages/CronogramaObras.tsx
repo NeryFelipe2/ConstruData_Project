@@ -266,7 +266,7 @@ export default function CronogramaObras() {
     if (!dragState || !ganttContainerRef.current) return;
     const containerRect = ganttContainerRef.current.getBoundingClientRect();
     const containerWidth = containerRect.width - 288; // subtract label width (w-72)
-    const daysPx = containerWidth / totalDays;
+    const daysPx = totalDays > 0 ? containerWidth / totalDays : 1;
     const dx = e.clientX - dragState.startX;
     const daysDelta = Math.round(dx / daysPx);
 
@@ -442,7 +442,7 @@ export default function CronogramaObras() {
             className="font-mono text-sm h-8 max-w-sm" />
           {trechos.length > 0 && (
             <Badge variant="outline" className="font-mono text-[10px]">
-              {trechos.length} trechos · {trechos.reduce((s, t) => s + t.extensao, 0).toFixed(0)}m
+              {trechos.length} trechos · {(trechos.reduce((s, t) => s + t.extensao, 0) ?? 0).toFixed(0)}m
             </Badge>
           )}
           {tasks.some(t => (t as LinkedTask).trechoIndices?.length) && (

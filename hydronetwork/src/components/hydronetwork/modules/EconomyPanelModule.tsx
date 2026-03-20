@@ -320,8 +320,8 @@ export const EconomyPanelModule = ({
       { "Indicador": "Retrabalho evitado/projeto", "Valor": fmtBRL(economy.reworkAvoided) },
       { "Indicador": "Retrabalho evitado/ano", "Valor": fmtBRL(economy.reworkAvoidedPerYear) },
       { "Indicador": "", "Valor": "" },
-      { "Indicador": `Margem de erro manual`, "Valor": `${(economy.manualErrorPct * 100).toFixed(0)}%` },
-      { "Indicador": `Margem de erro plataforma`, "Valor": `${(economy.platformErrorPct * 100).toFixed(0)}%` },
+      { "Indicador": `Margem de erro manual`, "Valor": `${((economy.manualErrorPct * 100) ?? 0).toFixed(0)}%` },
+      { "Indicador": `Margem de erro plataforma`, "Valor": `${((economy.platformErrorPct * 100) ?? 0).toFixed(0)}%` },
       { "Indicador": "Sobre-custo evitado/projeto", "Valor": fmtBRL(economy.accuracySaving) },
       { "Indicador": "Sobre-custo evitado/ano", "Valor": fmtBRL(economy.accuracySavingPerYear) },
       { "Indicador": "", "Valor": "" },
@@ -338,8 +338,8 @@ export const EconomyPanelModule = ({
       "Etapa": c.etapa,
       "Manual (horas)": c.manual,
       "Plataforma (horas)": (c.plataforma ?? 0).toFixed(2),
-      "Economia (horas)": (c.manual - c.plataforma).toFixed(2),
-      "Reducao (%)": `${(((c.manual - c.plataforma) / c.manual) * 100).toFixed(0)}%`,
+      "Economia (horas)": ((c.manual - c.plataforma) ?? 0).toFixed(2),
+      "Reducao (%)": `${((((c.manual - c.plataforma) / c.manual) * 100) ?? 0).toFixed(0)}%`,
     }));
     XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(timeData), "Comparativo de Tempo");
 
@@ -565,7 +565,7 @@ export const EconomyPanelModule = ({
                 <p className="text-xs text-muted-foreground mb-1">Economia por Projeto</p>
                 <p className="text-2xl font-bold text-emerald-600">{fmtBRL(economy.directSaving)}</p>
                 <p className="text-xs text-emerald-700 font-medium">
-                  {economy.estimatedBudget > 0 ? `${((economy.directSaving / custoManualEstimado) * 100).toFixed(1)}% de reducao` : ""}
+                  {economy.estimatedBudget > 0 ? `${(((economy.directSaving / custoManualEstimado) * 100) ?? 0).toFixed(1)}% de reducao` : ""}
                 </p>
               </div>
             </div>
@@ -711,7 +711,7 @@ export const EconomyPanelModule = ({
                       <div className="flex items-center gap-2"><Target className="h-4 w-4 text-green-600" /> Precisao orcamentaria</div>
                     </TableCell>
                     <TableCell className="text-xs text-muted-foreground">
-                      Orcamento {fmtBRL(economy.estimatedBudget)} x ({(economy.manualErrorPct * 100).toFixed(0)}% - {(economy.platformErrorPct * 100).toFixed(0)}%) erro
+                      Orcamento {fmtBRL(economy.estimatedBudget)} x ({((economy.manualErrorPct * 100) ?? 0).toFixed(0)}% - {((economy.platformErrorPct * 100) ?? 0).toFixed(0)}%) erro
                     </TableCell>
                     <TableCell className="font-semibold">{fmtBRL(economy.accuracySaving)}</TableCell>
                     <TableCell className="font-bold text-green-600">{fmtBRL(economy.accuracySavingPerYear)}</TableCell>
@@ -775,7 +775,7 @@ export const EconomyPanelModule = ({
                   <BarChart data={scenarios}>
                     <CartesianGrid strokeDasharray="3 3" />
                     <XAxis dataKey="label" fontSize={9} angle={-10} textAnchor="end" height={60} />
-                    <YAxis fontSize={10} tickFormatter={v => `R$${(v / 1000).toFixed(0)}k`} />
+                    <YAxis fontSize={10} tickFormatter={v => `R$${((v / 1000) ?? 0).toFixed(0)}k`} />
                     <RechartsTooltip formatter={(v: number) => fmtBRL(v)} />
                     <Legend />
                     <Bar dataKey="timeSaving" stackId="a" fill="#2563eb" name="Tempo" />
@@ -1049,7 +1049,7 @@ export const EconomyPanelModule = ({
                           <div className="bg-emerald-50 rounded-lg p-3 text-center border border-emerald-200">
                             <p className="text-[10px] text-muted-foreground">Economia como % do orcamento</p>
                             <p className="text-xl font-bold text-emerald-700">
-                              {totalComBDI > 0 ? ((economiaTotalProjeto / totalComBDI) * 100).toFixed(1) : 0}%
+                              {totalComBDI > 0 ? (((economiaTotalProjeto / totalComBDI) * 100) ?? 0).toFixed(1) : 0}%
                             </p>
                           </div>
                           <div className="bg-blue-50 rounded-lg p-3 text-center border border-blue-200">
@@ -1173,7 +1173,7 @@ export const EconomyPanelModule = ({
                   <BarChart data={summaryChartData}>
                     <CartesianGrid strokeDasharray="3 3" />
                     <XAxis dataKey="name" fontSize={10} />
-                    <YAxis fontSize={10} tickFormatter={v => `R$${(v / 1000).toFixed(0)}k`} />
+                    <YAxis fontSize={10} tickFormatter={v => `R$${((v / 1000) ?? 0).toFixed(0)}k`} />
                     <RechartsTooltip formatter={(v: number) => fmtBRL(v)} />
                     <Bar dataKey="valor" name="Economia (R$)">
                       {summaryChartData.map((_, i) => (
@@ -1200,7 +1200,7 @@ export const EconomyPanelModule = ({
                       outerRadius={100}
                       dataKey="valor"
                       nameKey="name"
-                      label={({ name, percent }) => `${name}: ${(percent * 100).toFixed(0)}%`}
+                      label={({ name, percent }) => `${name}: ${((percent * 100) ?? 0).toFixed(0)}%`}
                     >
                       {pieData.map((entry, i) => (
                         <Cell key={i} fill={entry.fill} />
@@ -1261,7 +1261,7 @@ export const EconomyPanelModule = ({
                     <TableCell className="font-semibold">{fmtBRL(economy.accuracySavingPerYear)}</TableCell>
                     <TableCell>
                       <Badge variant="outline" className="text-xs">
-                        {(economy.manualErrorPct * 100).toFixed(0)}% manual vs {(economy.platformErrorPct * 100).toFixed(0)}% plataforma
+                        {((economy.manualErrorPct * 100) ?? 0).toFixed(0)}% manual vs {((economy.platformErrorPct * 100) ?? 0).toFixed(0)}% plataforma
                       </Badge>
                     </TableCell>
                   </TableRow>
@@ -1478,9 +1478,9 @@ export const EconomyPanelModule = ({
                     return (
                       <TableRow key={c.etapa}>
                         <TableCell className="font-medium">{c.etapa}</TableCell>
-                        <TableCell className="text-red-600">{c.manual}h ({(c.manual / 8).toFixed(1)} dias)</TableCell>
-                        <TableCell className="text-green-600">{c.plataforma < 1 ? `${(c.plataforma * 60).toFixed(0)} min` : `${(c.plataforma ?? 0).toFixed(1)}h`}</TableCell>
-                        <TableCell className="font-semibold">{(c.manual - c.plataforma).toFixed(1)}h</TableCell>
+                        <TableCell className="text-red-600">{c.manual}h ({((c.manual / 8) ?? 0).toFixed(1)} dias)</TableCell>
+                        <TableCell className="text-green-600">{c.plataforma < 1 ? `${((c.plataforma * 60) ?? 0).toFixed(0)} min` : `${(c.plataforma ?? 0).toFixed(1)}h`}</TableCell>
+                        <TableCell className="font-semibold">{((c.manual - c.plataforma) ?? 0).toFixed(1)}h</TableCell>
                         <TableCell>
                           <div className="flex items-center gap-2">
                             <Progress value={pct} className="w-20 h-2" />
@@ -1497,7 +1497,7 @@ export const EconomyPanelModule = ({
                     <TableCell>{(economy.hoursSavedPerProject ?? 0).toFixed(1)}h</TableCell>
                     <TableCell>
                       <Badge className="bg-green-600">
-                        {((economy.hoursSavedPerProject / economy.manualHoursPerProject) * 100).toFixed(0)}%
+                        {(((economy.hoursSavedPerProject / economy.manualHoursPerProject) * 100) ?? 0).toFixed(0)}%
                       </Badge>
                     </TableCell>
                   </TableRow>
@@ -1556,14 +1556,14 @@ export const EconomyPanelModule = ({
                   <div>
                     <div className="flex justify-between text-sm mb-1">
                       <span>Manual (estimativa)</span>
-                      <span className="text-red-600 font-medium">{(economy.manualErrorPct * 100).toFixed(0)}% de erro</span>
+                      <span className="text-red-600 font-medium">{((economy.manualErrorPct * 100) ?? 0).toFixed(0)}% de erro</span>
                     </div>
                     <Progress value={economy.manualErrorPct * 100} className="h-3 [&>div]:bg-red-500" />
                   </div>
                   <div>
                     <div className="flex justify-between text-sm mb-1">
                       <span>HydroNetwork + SINAPI</span>
-                      <span className="text-green-600 font-medium">{(economy.platformErrorPct * 100).toFixed(0)}% de erro</span>
+                      <span className="text-green-600 font-medium">{((economy.platformErrorPct * 100) ?? 0).toFixed(0)}% de erro</span>
                     </div>
                     <Progress value={economy.platformErrorPct * 100} className="h-3 [&>div]:bg-green-500" />
                   </div>

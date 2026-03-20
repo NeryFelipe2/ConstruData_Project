@@ -232,7 +232,7 @@ export const EditableMaterialsTable = ({
                       className="text-right"
                     />
                   ) : (
-                    `R$ ${material.current_price?.toFixed(2) || "0.00"}`
+                    `R$ ${(material.current_price ?? 0).toFixed(2) || "0.00"}`
                   )}
                 </TableCell>
                 <TableCell className="text-right">
@@ -263,7 +263,7 @@ export const EditableMaterialsTable = ({
                   {material.current_stock || 0}
                 </TableCell>
                 <TableCell className="text-right">
-                  R$ {calculateBDI(material).toFixed(2)}
+                  R$ {(calculateBDI(material) ?? 0).toFixed(2)}
                 </TableCell>
                 <TableCell>
                   {isOutOfStock ? (

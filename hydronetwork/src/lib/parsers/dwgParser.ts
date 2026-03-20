@@ -90,7 +90,7 @@ function extractCoords(buffer: ArrayBuffer): CoordPair[] {
 // ── Main parser ─────────────────────────────────────────────────────────────
 
 export function parseDWGData(buffer: ArrayBuffer, fileName: string, log: LogFn): RawTrecho[] {
-  log(`[DWG] Processando: ${fileName} (${(buffer.byteLength / 1024).toFixed(0)} KB)`);
+  log(`[DWG] Processando: ${fileName} (${((buffer.byteLength / 1024) ?? 0).toFixed(0)} KB)`);
 
   if (buffer.byteLength < 32) {
     log('[ERRO] Arquivo muito pequeno');

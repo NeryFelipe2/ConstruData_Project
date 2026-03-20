@@ -205,7 +205,7 @@ export const BudgetsTable = ({ budgets, isLoading, onEdit }: BudgetsTableProps) 
               <TableCell>{budget.budget_number}</TableCell>
               <TableCell className="font-medium">{budget.name}</TableCell>
               <TableCell>{budget.client_name || "-"}</TableCell>
-              <TableCell className="text-right">R$ {budget.total_amount?.toFixed(2) || "0.00"}</TableCell>
+              <TableCell className="text-right">R$ {(budget.total_amount ?? 0).toFixed(2) || "0.00"}</TableCell>
               <TableCell><Badge>{budget.status}</Badge></TableCell>
               <TableCell className="text-right">
                 <div className="flex justify-end gap-1">

@@ -54,7 +54,7 @@ function CrossSectionSVG({ result, dn }: { result: HydraulicResult; dn: number }
     ? `M ${cx - R} ${cy} A ${R} ${R} 0 1 0 ${cx + R} ${cy} A ${R} ${R} 0 1 0 ${cx - R} ${cy} Z`
     : '';
 
-  const ydPercent = (YD * 100).toFixed(1);
+  const ydPercent = ((YD * 100) ?? 0).toFixed(1);
   const statusColor = !result.atendeYDMax ? 'hsl(var(--destructive))' : YD > 0.5 ? 'hsl(45, 90%, 50%)' : 'hsl(var(--primary))';
 
   return (

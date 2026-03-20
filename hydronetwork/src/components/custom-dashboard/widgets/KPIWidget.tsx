@@ -91,7 +91,7 @@ export function KPIWidget({
             )}
             {targetValue && typeof value === 'number' && (
               <p className="text-xs text-muted-foreground mt-1">
-                Meta: {formatValue(targetValue)} ({((value / targetValue) * 100).toFixed(0)}%)
+                Meta: {formatValue(targetValue)} ({(((value / targetValue) * 100) ?? 0).toFixed(0)}%)
               </p>
             )}
           </div>

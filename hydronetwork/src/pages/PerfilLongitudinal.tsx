@@ -90,9 +90,9 @@ export default function PerfilLongitudinal() {
                             <div className="bg-white border rounded p-2 shadow font-mono text-xs">
                               <p className="font-bold">{d.nome}</p>
                               <p>Dist: {d.dist}m</p>
-                              <p>CT: {d.CT?.toFixed(3)}m</p>
-                              <p>CF: {d.CF?.toFixed(3)}m</p>
-                              <p>Prof: {(d.CT - d.CF).toFixed(2)}m</p>
+                              <p>CT: {(d.CT ?? 0).toFixed(3)}m</p>
+                              <p>CF: {(d.CF ?? 0).toFixed(3)}m</p>
+                              <p>Prof: {((d.CT - d.CF) ?? 0).toFixed(2)}m</p>
                             </div>
                           );
                         }} />

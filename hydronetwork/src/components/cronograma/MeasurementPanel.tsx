@@ -161,7 +161,7 @@ export function MeasurementPanel({ tasks, onUpdateTaskProgress }: Props) {
                 <td className="px-2 py-1.5" colSpan={4}>TOTAL</td>
                 <td className="px-2 py-1.5">R$ {(totalPlanned ?? 0).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</td>
                 <td className="px-2 py-1.5">
-                  {totalPlanned > 0 ? `${((totalExecuted / totalPlanned) * 100).toFixed(1)}%` : '0%'}
+                  {totalPlanned > 0 ? `${(((totalExecuted / totalPlanned) * 100) ?? 0).toFixed(1)}%` : '0%'}
                 </td>
                 <td className="px-2 py-1.5">R$ {(totalExecuted ?? 0).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</td>
                 <td />

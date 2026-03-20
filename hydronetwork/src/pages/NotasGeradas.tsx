@@ -93,7 +93,7 @@ export default function NotasGeradas() {
                       {rua}
                       <Badge variant="outline" className="text-[10px] ml-2">{nsList.length} NS</Badge>
                       <Badge variant="outline" className="text-[10px]">
-                        {nsList.reduce((s, ns) => s + ns.extensao, 0).toFixed(0)}m
+                        {(nsList.reduce((s, ns) => s + ns.extensao, 0) ?? 0).toFixed(0)}m
                       </Badge>
                     </CardTitle>
                   </CardHeader>

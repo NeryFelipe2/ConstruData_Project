@@ -65,7 +65,7 @@ export function ChartsView({ trechos, resumo }: Props) {
           <BarChart data={custoData}>
             <CartesianGrid strokeDasharray="3 3" stroke="hsl(220 15% 88%)" />
             <XAxis dataKey="name" tick={{ fontSize: 10 }} />
-            <YAxis tick={{ fontSize: 10 }} tickFormatter={(v) => `${(v/1000).toFixed(0)}k`} />
+            <YAxis tick={{ fontSize: 10 }} tickFormatter={(v) => `${((v/1000) ?? 0).toFixed(0)}k`} />
             <Tooltip formatter={(v: number) => fmtR$(v)} />
             <Bar dataKey="Custo BDI" fill="#8b5cf6" radius={[4, 4, 0, 0]} />
           </BarChart>
@@ -76,7 +76,7 @@ export function ChartsView({ trechos, resumo }: Props) {
         <h3 className="text-sm font-semibold mb-3 text-muted-foreground">🥧 Distribuição de Volumes</h3>
         <ResponsiveContainer width="100%" height={300}>
           <PieChart>
-            <Pie data={pieData} cx="50%" cy="50%" outerRadius={100} dataKey="value" label={({ name, percent }) => `${name} ${(percent * 100).toFixed(0)}%`}>
+            <Pie data={pieData} cx="50%" cy="50%" outerRadius={100} dataKey="value" label={({ name, percent }) => `${name} ${((percent * 100) ?? 0).toFixed(0)}%`}>
               {pieData.map((_, i) => <Cell key={i} fill={COLORS[i % COLORS.length]} />)}
             </Pie>
             <Tooltip />

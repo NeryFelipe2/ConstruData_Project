@@ -392,7 +392,7 @@ ${placemarks}
     layer.features.forEach(f => Object.keys(f.properties).forEach(k => fields.add(k)));
     const headers = ['id', 'geometry_type', 'x', 'y', ...fields];
     const rows = layer.features.map(f => {
-      const centroid = f.coordinates.reduce((acc, c) => [acc[0] + c[0], acc[1] + c[1]], [0, 0]).map(v => v / f.coordinates.length);
+      const centroid = f.coordinates.reduce((acc, c) => [acc[0] + c[0], acc[1] + c[1]], [0, 0]).map(v => v / (f.coordinates.length || 1));
       return [f.id, f.type, (centroid[0] ?? 0).toFixed(2), (centroid[1] ?? 0).toFixed(2), ...[...fields].map(k => String(f.properties[k] ?? ''))].join(';');
     });
     const csv = [headers.join(';'), ...rows].join('\n');
@@ -1043,7 +1043,7 @@ function WorkspaceCanvas({ layers, selectedLayerId, tool }: { layers: ManagedLay
                 const isHovered = hoveredFeature?.feature.id === f.id;
 
                 if (f.type === 'polygon') {
-                  const path = f.coordinates.map((c, i) => `${i === 0 ? 'M' : 'L'}${xScale(c[0]).toFixed(1)},${yScale(c[1]).toFixed(1)}`).join(' ') + ' Z';
+                  const path = f.coordinates.map((c, i) => `${i === 0 ? 'M' : 'L'}${(xScale(c[0]) ?? 0).toFixed(1)},${(yScale(c[1]) ?? 0).toFixed(1)}`).join(' ') + ' Z';
                   return (
                     <path
                       key={f.id} d={path}
@@ -1057,7 +1057,7 @@ function WorkspaceCanvas({ layers, selectedLayerId, tool }: { layers: ManagedLay
                 }
 
                 if (f.type === 'line') {
-                  const path = f.coordinates.map((c, i) => `${i === 0 ? 'M' : 'L'}${xScale(c[0]).toFixed(1)},${yScale(c[1]).toFixed(1)}`).join(' ');
+                  const path = f.coordinates.map((c, i) => `${i === 0 ? 'M' : 'L'}${(xScale(c[0]) ?? 0).toFixed(1)},${(yScale(c[1]) ?? 0).toFixed(1)}`).join(' ');
                   return (
                     <path
                       key={f.id} d={path} fill="none"

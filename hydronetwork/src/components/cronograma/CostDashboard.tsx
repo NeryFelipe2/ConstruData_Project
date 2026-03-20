@@ -110,7 +110,7 @@ export function CostDashboard({ tasks }: Props) {
                 <CartesianGrid strokeDasharray="3 3" className="stroke-border" />
                 <XAxis dataKey="name" className="text-[10px] font-mono" tick={{ fill: 'hsl(var(--muted-foreground))' }} />
                 <YAxis className="text-[10px] font-mono" tick={{ fill: 'hsl(var(--muted-foreground))' }}
-                  tickFormatter={v => `${(v / 1000).toFixed(0)}k`} />
+                  tickFormatter={v => `${((v / 1000) ?? 0).toFixed(0)}k`} />
                 <Tooltip formatter={(v: number) => fmt(v)} labelClassName="font-mono text-xs"
                   contentStyle={{ background: 'hsl(var(--card))', border: '1px solid hsl(var(--border))', borderRadius: 8, fontSize: 11, fontFamily: 'monospace' }} />
                 <Area type="monotone" dataKey="planejado" stroke="hsl(var(--primary))" fill="hsl(var(--primary))" fillOpacity={0.15} strokeWidth={2} name="Planejado" />
@@ -136,7 +136,7 @@ export function CostDashboard({ tasks }: Props) {
                 <XAxis dataKey="name" className="text-[9px] font-mono" angle={-35} textAnchor="end"
                   tick={{ fill: 'hsl(var(--muted-foreground))' }} interval={0} height={60} />
                 <YAxis className="text-[10px] font-mono" tick={{ fill: 'hsl(var(--muted-foreground))' }}
-                  tickFormatter={v => `${(v / 1000).toFixed(0)}k`} />
+                  tickFormatter={v => `${((v / 1000) ?? 0).toFixed(0)}k`} />
                 <Tooltip formatter={(v: number) => fmt(v)}
                   contentStyle={{ background: 'hsl(var(--card))', border: '1px solid hsl(var(--border))', borderRadius: 8, fontSize: 11, fontFamily: 'monospace' }} />
                 <Bar dataKey="custo" fill="hsl(var(--primary))" fillOpacity={0.7} radius={[4, 4, 0, 0]} name="Planejado" />
@@ -159,7 +159,7 @@ export function CostDashboard({ tasks }: Props) {
             <ResponsiveContainer width="100%" height={280}>
               <RechartsPie>
                 <Pie data={pieData} cx="50%" cy="50%" innerRadius={50} outerRadius={100}
-                  dataKey="value" nameKey="name" label={({ name, percent }) => `${name} ${(percent * 100).toFixed(0)}%`}
+                  dataKey="value" nameKey="name" label={({ name, percent }) => `${name} ${((percent * 100) ?? 0).toFixed(0)}%`}
                   labelLine={false} style={{ fontSize: 9, fontFamily: 'monospace' }}>
                   {pieData.map((_, i) => (
                     <Cell key={i} fill={COLORS[i % COLORS.length]} />

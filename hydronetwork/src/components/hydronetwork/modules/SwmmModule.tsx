@@ -85,16 +85,16 @@ export const SwmmModule = ({ pontos, trechos }: SwmmModuleProps) => {
         const yD = Math.min(qAccum / (qFull || 1), 0.95);
         const v = vFull * (yD > 0 ? Math.pow(yD, 0.3) : 0);
         return { id: `G${i + 1}`, de: t.idInicio, para: t.idFim, comp: Math.round(t.comprimento * 10) / 10,
-          dn: t.diametroMm, slope: parseFloat((S * 100).toFixed(2)),
-          qMax: parseFloat((qAccum * 1000).toFixed(1)), vMax: parseFloat((v ?? 0).toFixed(3)),
+          dn: t.diametroMm, slope: parseFloat(((S * 100) ?? 0).toFixed(2)),
+          qMax: parseFloat(((qAccum * 1000) ?? 0).toFixed(1)), vMax: parseFloat((v ?? 0).toFixed(3)),
           yD: parseFloat((yD ?? 0).toFixed(3)), status: yD > 0.85 || v > 5.0 || v < 0.75 ? "WARN" : "OK" };
       });
     }
     return subBacias.map((b, i) => {
       const q = b.coefC * (intensity / 3600) * (b.area * 10000);
       return { id: `G${i + 1}`, de: `BL${i + 1}`, para: i < subBacias.length - 1 ? `BL${i + 2}` : exutorios[0]?.id || "OUT",
-        comp: 50, dn: 400, slope: b.slope / 1000, qMax: parseFloat((q * 1000).toFixed(1)),
-        vMax: parseFloat((q / (Math.PI * 0.16 / 4) * 1.2).toFixed(3)), yD: 0.65, status: "OK" };
+        comp: 50, dn: 400, slope: b.slope / 1000, qMax: parseFloat(((q * 1000) ?? 0).toFixed(1)),
+        vMax: parseFloat(((q / (Math.PI * 0.16 / 4) * 1.2) ?? 0).toFixed(3)), yD: 0.65, status: "OK" };
     });
   }, [simulated, trechos, subBacias, exutorios, intensity]);
 
@@ -111,7 +111,7 @@ export const SwmmModule = ({ pontos, trechos }: SwmmModuleProps) => {
     for (let t = 0; t <= duration; t += 5) {
       const ratio = t / duration; const qPeak = summary?.vazaoMax || 0;
       const q = qPeak * Math.sin(ratio * Math.PI) * (ratio < 0.4 ? ratio / 0.4 : 1);
-      data.push({ time: t, vazao: parseFloat((q ?? 0).toFixed(1)), chuva: parseFloat((intensity * (1 - ratio) * 0.8).toFixed(1)) });
+      data.push({ time: t, vazao: parseFloat((q ?? 0).toFixed(1)), chuva: parseFloat(((intensity * (1 - ratio) * 0.8) ?? 0).toFixed(1)) });
     }
     return data;
   }, [simulated, duration, summary, intensity]);

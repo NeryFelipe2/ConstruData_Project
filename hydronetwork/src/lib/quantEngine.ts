@@ -20,26 +20,26 @@ export function calcQuantitativos(t: Trecho): Quantitativos {
   const ext = t.extensao;
 
   // Escavação (m³) = largura × profundidade × extensão
-  const escavacao = +(largVala * prof * ext).toFixed(2);
+  const escavacao = +((largVala * prof * ext) ?? 0).toFixed(2);
 
   // Lastro de brita (0.05m)
-  const lastro = +(largVala * 0.05 * ext).toFixed(2);
+  const lastro = +((largVala * 0.05 * ext) ?? 0).toFixed(2);
 
   // Envoltório (areia) — até 0.30m acima do tubo
-  const envoltorio = +(largVala * (die + 0.30) * ext - Math.PI * (die / 2) ** 2 * ext).toFixed(2);
+  const envoltorio = +((largVala * (die + 0.30) * ext - Math.PI * (die / 2) ** 2 * ext) ?? 0).toFixed(2);
 
   // Brita (para cama + envoltório inferior)
-  const brita = +(largVala * 0.10 * ext).toFixed(2);
+  const brita = +((largVala * 0.10 * ext) ?? 0).toFixed(2);
 
   // Reaterro (m³) = escavação - (lastro + envoltório + volume tubo)
   const volTubo = Math.PI * (die / 2) ** 2 * ext;
-  const reaterro = +(escavacao - lastro - envoltorio - brita - volTubo).toFixed(2);
+  const reaterro = +((escavacao - lastro - envoltorio - brita - volTubo) ?? 0).toFixed(2);
 
   // Pavimentação (m²) — largura da vala × extensão
-  const pavimentacao = +(largVala * ext).toFixed(2);
+  const pavimentacao = +((largVala * ext) ?? 0).toFixed(2);
 
   // Escoramento (m²) — 2 faces × profundidade × extensão (se prof > 1.25m)
-  const escoramento = prof > 1.25 ? +(2 * prof * ext).toFixed(2) : 0;
+  const escoramento = prof > 1.25 ? +((2 * prof * ext) ?? 0).toFixed(2) : 0;
 
   // Tubo em barras de 6m
   const tuboBarras = Math.ceil(ext / 6);

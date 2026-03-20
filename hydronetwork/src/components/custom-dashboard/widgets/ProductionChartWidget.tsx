@@ -97,7 +97,7 @@ export function ProductionChartWidget({
     const dataPoint = payload[0]?.payload;
     if (!dataPoint) return null;
     
-    const completionRate = dataPoint.planned > 0 ? ((dataPoint.actual / dataPoint.planned) * 100).toFixed(1) : 0;
+    const completionRate = dataPoint.planned > 0 ? (((dataPoint.actual / dataPoint.planned) * 100) ?? 0).toFixed(1) : 0;
     
     return (
       <div className="bg-popover border p-3 shadow-lg max-w-xs">

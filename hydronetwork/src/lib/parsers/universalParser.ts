@@ -449,14 +449,14 @@ function converterParaTrechos(dados: Record<string, any>[], log: LogFn): RawTrec
 
       // Derive profundidade from cotas if missing
       if (profIni === 0 && cotaTerM > 0 && cotaColM > 0) {
-        profIni = +(cotaTerM - cotaColM).toFixed(3);
+        profIni = +((cotaTerM - cotaColM) ?? 0).toFixed(3);
       }
       if (profFim === 0 && cotaTerJ > 0 && cotaColJ > 0) {
-        profFim = +(cotaTerJ - cotaColJ).toFixed(3);
+        profFim = +((cotaTerJ - cotaColJ) ?? 0).toFixed(3);
       }
       // Derive declividade from cotas if missing
       if (declividade === 0 && extensao > 0 && cotaColM > 0 && cotaColJ > 0) {
-        declividade = +((Math.abs(cotaColM - cotaColJ) / extensao)).toFixed(6);
+        declividade = +(((Math.abs(cotaColM - cotaColJ) / extensao)) ?? 0).toFixed(6);
       }
 
       // DN: if > 2, assume mm; otherwise assume m and convert

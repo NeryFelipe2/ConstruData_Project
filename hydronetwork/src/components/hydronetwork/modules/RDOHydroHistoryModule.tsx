@@ -156,7 +156,7 @@ export const RDOHydroHistoryModule = ({ rdos }: { rdos: RDO[] }) => {
         Status: statusLabel[rdo.status],
         Servicos: rdo.services.length,
         Trechos: rdo.segments.length,
-        "Metros Executados": Number(totalMeters(rdo).toFixed(2)),
+        "Metros Executados": Number((totalMeters(rdo) ?? 0).toFixed(2)),
         Observacoes: rdo.notes || "",
         Ocorrencias: rdo.occurrences || "",
         "Criado em": rdo.createdAt || "",
@@ -201,7 +201,7 @@ export const RDOHydroHistoryModule = ({ rdos }: { rdos: RDO[] }) => {
                   (
                     ((seg.executedBefore + seg.executedToday) / seg.plannedTotal) *
                     100
-                  ).toFixed(1),
+(                  ) ?? 0).toFixed(1),
                 )
               : 0,
         })),

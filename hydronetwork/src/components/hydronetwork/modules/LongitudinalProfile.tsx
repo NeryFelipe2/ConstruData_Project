@@ -370,7 +370,7 @@ export function LongitudinalProfile({
                     <td className="px-2 py-1 text-right">{(p.cotaColetor ?? 0).toFixed(2)}</td>
                     <td className="px-2 py-1 text-right">{(p.profundidade ?? 0).toFixed(2)}</td>
                     <td className="px-2 py-1 text-right">{p.diametro || "—"}</td>
-                    <td className="px-2 py-1 text-right">{p.declividade ? (p.declividade * 100).toFixed(3) + "%" : "—"}</td>
+                    <td className="px-2 py-1 text-right">{p.declividade ? ((p.declividade * 100) ?? 0).toFixed(3) + "%" : "—"}</td>
                   </tr>
                 ))}
               </tbody>

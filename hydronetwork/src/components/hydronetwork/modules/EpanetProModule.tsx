@@ -337,19 +337,19 @@ function runHWSimulation(junctions: Junction[], reservoirs: Reservoir[], tanks: 
     }
     const pressure = refHead - j.elevation - cumulativeHf;
     const status = pressure < 10 ? "ERROR" : pressure > 50 ? "ERROR" : "OK";
-    nodeResults.push({ id: j.id, type: "junction", elevation: j.elevation, demand: j.demand, pressure: +(pressure ?? 0).toFixed(2), head: +(refHead - cumulativeHf).toFixed(2), status });
+    nodeResults.push({ id: j.id, type: "junction", elevation: j.elevation, demand: j.demand, pressure: +(pressure ?? 0).toFixed(2), head: +((refHead - cumulativeHf) ?? 0).toFixed(2), status });
   });
 
   // Links
   pipes.forEach((p, i) => {
-    const fromJ = junctions.find(j => j.id === p.node1) || junctions[0];
-    const q = Math.max(fromJ?.demand || 1, 0.001) / 1000;
+    const fromJ = junctions.find(j => j.id === p.node1) ?? junctions[0] ?? { id: '', elevation: 0, demand: 1 };
+    const q = Math.max(fromJ.demand || 1, 0.001) / 1000;
     const D = p.diameter / 1000;
     const A = Math.PI * D * D / 4;
     const v = A > 0 ? Math.abs(q / A) : 0;
     const hf = (10.643 * Math.pow(Math.abs(q), 1.852) * p.length) / (Math.pow(p.roughness, 1.852) * Math.pow(D, 4.87));
     const status = v < 0.5 ? "WARN" : v > 3.5 ? "ERROR" : "OK";
-    linkResults.push({ id: p.id, type: "pipe", node1: p.node1, node2: p.node2, length: p.length, diameter: p.diameter, flow: +(fromJ?.demand || 1).toFixed(2), velocity: +(v ?? 0).toFixed(3), headloss: +(hf ?? 0).toFixed(4), status });
+    linkResults.push({ id: p.id, type: "pipe", node1: p.node1, node2: p.node2, length: p.length, diameter: p.diameter, flow: +((fromJ?.demand || 1) ?? 0).toFixed(2), velocity: +(v ?? 0).toFixed(3), headloss: +(hf ?? 0).toFixed(4), status });
   });
 
   // Pumps as links

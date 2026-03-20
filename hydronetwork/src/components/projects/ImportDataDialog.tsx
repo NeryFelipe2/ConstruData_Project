@@ -174,7 +174,7 @@ export const ImportDataDialog = ({ open, onOpenChange, onSuccess }: ImportDataDi
                         )}
                         <span>{file.name}</span>
                         <span className="text-muted-foreground ml-auto">
-                          {(file.size / 1024).toFixed(2)} KB
+                          {((file.size / 1024) ?? 0).toFixed(2)} KB
                         </span>
                       </div>
                     ))}

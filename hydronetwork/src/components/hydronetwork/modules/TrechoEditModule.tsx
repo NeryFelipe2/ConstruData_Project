@@ -2763,7 +2763,7 @@ export function TrechoEditModule({ trechos, pontos, quantityRows, quantityParams
                         <BarChart data={ganttData}>
                           <CartesianGrid strokeDasharray="3 3" />
                           <XAxis dataKey="trecho" fontSize={9} angle={-45} textAnchor="end" height={60} />
-                          <YAxis fontSize={10} tickFormatter={v => `R$${(v / 1000).toFixed(0)}k`} />
+                          <YAxis fontSize={10} tickFormatter={v => `R$${((v / 1000) ?? 0).toFixed(0)}k`} />
                           <RechartsTooltip formatter={(v: number) => fmtC(v)} />
                           <Legend />
                           <Bar dataKey="custo" fill="#ea580c" name="Custo c/ BDI (R$)" />
@@ -2787,7 +2787,7 @@ export function TrechoEditModule({ trechos, pontos, quantityRows, quantityParams
                         <ComposedChart data={histData}>
                           <CartesianGrid strokeDasharray="3 3" />
                           <XAxis dataKey="trecho" fontSize={10} />
-                          <YAxis fontSize={10} tickFormatter={v => `R$${(v / 1000).toFixed(0)}k`} />
+                          <YAxis fontSize={10} tickFormatter={v => `R$${((v / 1000) ?? 0).toFixed(0)}k`} />
                           <RechartsTooltip formatter={(v: number) => fmtC(v)} />
                           <Legend />
                           <Bar dataKey="maoDeObra" stackId="a" fill="#2563eb" name="Mão de Obra" />

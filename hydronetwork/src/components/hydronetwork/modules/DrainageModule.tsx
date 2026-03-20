@@ -337,7 +337,7 @@ export const DrainageModule = ({ pontos }: DrainageModuleProps) => {
                           <TableCell>{(n.cota ?? 0).toFixed(2)}</TableCell>
                           <TableCell>{(n.areaContrib ?? 0).toFixed(2)}</TableCell>
                           <TableCell className="text-xs">{n.tipoSuperficie}</TableCell>
-                          <TableCell>{(RUNOFF_COEFFICIENTS[n.tipoSuperficie] ?? 0.70).toFixed(2)}</TableCell>
+                          <TableCell>{((RUNOFF_COEFFICIENTS[n.tipoSuperficie] ?? 0.70) ?? 0).toFixed(2)}</TableCell>
                           <TableCell><Button size="icon" variant="ghost" onClick={() => setNodes(nodes.filter(nd => nd.id !== n.id))}><Trash2 className="h-4 w-4 text-destructive" /></Button></TableCell>
                         </TableRow>
                       ))}

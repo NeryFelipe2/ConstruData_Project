@@ -111,7 +111,7 @@ export default function DeteccaoVazamentos() {
                         </td>
                         <td className="px-3 py-1.5">{s.coefficient}</td>
                         <td className="px-3 py-1.5 font-bold">{res?.leakFlow ?? '—'}</td>
-                        <td className="px-3 py-1.5">{res?.annualVolume?.toLocaleString('pt-BR') ?? '—'}</td>
+                        <td className="px-3 py-1.5">{(res?.annualVolume ?? 0).toLocaleString('pt-BR') ?? '—'}</td>
                         <td className="px-3 py-1.5 font-bold">{res ? `R$ ${(res.annualCost ?? 0).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}` : '—'}</td>
                         <td className="px-3 py-1.5">
                           {res && <Badge className={`text-[10px] ${severityColors[res.severity]}`}>{res.severity}</Badge>}
@@ -126,9 +126,9 @@ export default function DeteccaoVazamentos() {
             {leakResults.length > 0 && (
               <div className="grid grid-cols-3 gap-3">
                 {[
-                  { label: 'Vazão Total', value: `${leakResults.reduce((s, r) => s + r.leakFlow, 0).toFixed(3)} L/s` },
-                  { label: 'Volume Anual', value: `${leakResults.reduce((s, r) => s + r.annualVolume, 0).toLocaleString('pt-BR')} m³` },
-                  { label: 'Custo Anual', value: `R$ ${leakResults.reduce((s, r) => s + r.annualCost, 0).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}` },
+                  { label: 'Vazão Total', value: `${(leakResults.reduce((s, r) => s + (r.leakFlow ?? 0), 0) ?? 0).toFixed(3)} L/s` },
+                  { label: 'Volume Anual', value: `${(leakResults.reduce((s, r) => s + (r.annualVolume ?? 0), 0) ?? 0).toLocaleString('pt-BR')} m³` },
+                  { label: 'Custo Anual', value: `R$ ${(leakResults.reduce((s, r) => s + (r.annualCost ?? 0), 0) ?? 0).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}` },
                 ].map(item => (
                   <Card key={item.label}>
                     <CardContent className="pt-3 pb-3 text-center">

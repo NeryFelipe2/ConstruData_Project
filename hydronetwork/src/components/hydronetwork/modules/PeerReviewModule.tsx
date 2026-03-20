@@ -64,8 +64,8 @@ export const PeerReviewModule = ({ pontos = [], trechos = [], onReviewComplete }
     newRules.push({
       id: "R01", rule: "Declividade mínima para esgoto ≥ 0.5%", category: "Hidráulica",
       status: lowSlopeTrechos.length === 0 ? "pass" : "fail",
-      detail: lowSlopeTrechos.length === 0 ? "Todos os trechos atendem à declividade mínima." : `${lowSlopeTrechos.length} trecho(s) com declividade inferior a 0.5%: ${lowSlopeTrechos.map(t => `${t.idInicio}-${t.idFim} (${(t.declividade * 100).toFixed(3)}%)`).join(", ")}`,
-      value: lowSlopeTrechos.length > 0 ? `${(Math.min(...lowSlopeTrechos.map(t => t.declividade)) * 100).toFixed(3)}%` : "OK",
+      detail: lowSlopeTrechos.length === 0 ? "Todos os trechos atendem à declividade mínima." : `${lowSlopeTrechos.length} trecho(s) com declividade inferior a 0.5%: ${lowSlopeTrechos.map(t => `${t.idInicio}-${t.idFim} (${((t.declividade * 100) ?? 0).toFixed(3)}%)`).join(", ")}`,
+      value: lowSlopeTrechos.length > 0 ? `${((Math.min(...lowSlopeTrechos.map(t => t.declividade)) * 100) ?? 0).toFixed(3)}%` : "OK",
       limit: "≥ 0.5%",
     });
 

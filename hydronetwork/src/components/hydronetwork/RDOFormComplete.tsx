@@ -405,7 +405,7 @@ export const RDOFormComplete = ({ rdos, setRdos, trechos = [], onComplete }: RDO
                   setForm(p => ({ ...p, segments: s }));
                 }} />
               <div className="text-sm text-center font-semibold">
-                {(seg.executedBefore + seg.executedToday).toFixed(1)}m
+                {((seg.executedBefore + seg.executedToday) ?? 0).toFixed(1)}m
               </div>
               <Button size="icon" variant="ghost" onClick={() => setForm(p => ({ ...p, segments: p.segments.filter((_, i) => i !== idx) }))}>
                 <Trash2 className="h-4 w-4" />

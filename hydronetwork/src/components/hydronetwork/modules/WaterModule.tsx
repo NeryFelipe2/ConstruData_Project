@@ -56,7 +56,7 @@ interface WaterModuleProps {
 
 // ── Map formatters ──
 const formatWaterTooltip = (segId: string, r: WaterSegmentResult) =>
-  `${segId} | DN${r.diametroMm} | V=${(r.velocidadeMs ?? 0).toFixed(2)} m/s | P=${r.pressaoJusante?.toFixed(1) ?? "-"} mca`;
+  `${segId} | DN${r.diametroMm} | V=${(r.velocidadeMs ?? 0).toFixed(2)} m/s | P=${(r.pressaoJusante ?? 0).toFixed(1) ?? "-"} mca`;
 
 const formatWaterPopup = (segId: string, r: WaterSegmentResult) => `
   <div style="font-size:12px;line-height:1.6">
@@ -65,7 +65,7 @@ const formatWaterPopup = (segId: string, r: WaterSegmentResult) => `
     <b>V:</b> ${(r.velocidadeMs ?? 0).toFixed(3)} m/s<br/>
     <b>hf:</b> ${(r.perdaCargaM ?? 0).toFixed(3)} m<br/>
     <b>J:</b> ${(r.perdaCargaUnitaria ?? 0).toFixed(5)} m/m<br/>
-    <b>P jus:</b> ${r.pressaoJusante?.toFixed(1) ?? "-"} mca<br/>
+    <b>P jus:</b> ${(r.pressaoJusante ?? 0).toFixed(1) ?? "-"} mca<br/>
     <b>Status:</b> ${r.atendeNorma ? "OK" : "FALHA"}<br/>
     ${r.observacoes.length > 0 ? `<b>Obs:</b> ${r.observacoes.join("; ")}` : ""}
   </div>`;
@@ -361,8 +361,8 @@ export const WaterModule = ({ pontos, trechos, onPontosChange, onTrechosChange }
       ? waterNodeAttrs.map(n => ({ id: n.id, cota: n.cota, demanda: n.demanda }))
       : activePontos.map(p => ({ id: p.id, cota: p.cota, demanda: vazaoAgua }));
 
-    if (nodeInputs.length >= 2) {
-      const sourceElev = nodeInputs[0].cota;
+    if (nodeInputs.length >= 2 && nodeInputs[0]) {
+      const sourceElev = nodeInputs[0].cota ?? 100;
       const pData = propagateNetworkPressure(nodeInputs, resultados, sourceElev);
       setPressureData(pData);
     }
@@ -646,7 +646,7 @@ export const WaterModule = ({ pontos, trechos, onPontosChange, onTrechosChange }
       });
   }, [waterResults, activeTrechos]);
 
-  const fmt = (n: number, d = 1) => (n ?? 0).toLocaleString("pt-BR", { minimumFractionDigits: d, maximumFractionDigits: d });
+  const fmt = (n: number, d = 1) => (Number.isFinite(n) ? n : 0).toLocaleString("pt-BR", { minimumFractionDigits: d, maximumFractionDigits: d });
 
   return (
     <div className="space-y-4">
@@ -896,7 +896,7 @@ export const WaterModule = ({ pontos, trechos, onPontosChange, onTrechosChange }
                     const nodeMap = new Map<string, number>();
                     for (const n of (waterNodeAttrs.length > 0 ? waterNodeAttrs : [])) {
                       const sn = project.nodes.get(n.id);
-                      if (sn?.z) nodeMap.set(n.id, sn.z);
+                      if (sn?.z != null) nodeMap.set(n.id, sn.z);
                     }
                     for (const p of activePontos) {
                       if (!nodeMap.has(p.id)) {
@@ -1119,7 +1119,7 @@ export const WaterModule = ({ pontos, trechos, onPontosChange, onTrechosChange }
                           <TableCell>{(r.velocidadeMs ?? 0).toFixed(3)}</TableCell>
                           <TableCell>{(r.perdaCargaM ?? 0).toFixed(3)}</TableCell>
                           <TableCell>{(r.perdaCargaUnitaria ?? 0).toFixed(5)}</TableCell>
-                          <TableCell>{r.pressaoJusante?.toFixed(1) ?? "-"}</TableCell>
+                          <TableCell>{(r.pressaoJusante ?? 0).toFixed(1) ?? "-"}</TableCell>
                           <TableCell>
                             {r.atendeNorma
                               ? <Badge className="bg-green-500"><CheckCircle className="h-3 w-3 mr-1" />OK</Badge>

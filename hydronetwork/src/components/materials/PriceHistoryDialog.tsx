@@ -78,10 +78,10 @@ export const PriceHistoryDialog = ({ open, onOpenChange }: PriceHistoryDialogPro
                       </TableCell>
                       <TableCell>{history.materials?.unit || '-'}</TableCell>
                       <TableCell className="text-right">
-                        R$ {history.old_price?.toFixed(2) || '0.00'}
+                        R$ {(history.old_price ?? 0).toFixed(2) || '0.00'}
                       </TableCell>
                       <TableCell className="text-right">
-                        R$ {history.new_price?.toFixed(2) || '0.00'}
+                        R$ {(history.new_price ?? 0).toFixed(2) || '0.00'}
                       </TableCell>
                       <TableCell className="text-right">
                         <Badge variant={change.isIncrease ? "destructive" : "default"}>

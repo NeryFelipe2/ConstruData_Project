@@ -251,8 +251,8 @@ function buildPVMap(rawPVs: RawPVData[]): Map<string, PVInfo> {
       name, number: pvNumber,
       x: raw.x, y: raw.y,
       cotaTerreno: ct,
-      cotaFundo: cf || (ct && prof ? +(ct - prof).toFixed(4) : 0),
-      profundidade: prof || (ct && cf ? +(ct - cf).toFixed(4) : 0),
+      cotaFundo: cf || (ct && prof ? +((ct - prof) ?? 0).toFixed(4) : 0),
+      profundidade: prof || (ct && cf ? +((ct - cf) ?? 0).toFixed(4) : 0),
       type: pvType, handle: raw.handle, nomeRua: raw.nomeRua,
     });
   }

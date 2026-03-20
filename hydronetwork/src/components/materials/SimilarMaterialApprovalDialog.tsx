@@ -230,13 +230,13 @@ export function SimilarMaterialApprovalDialog({
                   <div>
                     <p className="text-xs text-muted-foreground">Material</p>
                     <p className="text-blue-600 font-semibold">
-                      R$ {(material.material_price || 0).toFixed(2)}
+                      R$ {((material.material_price || 0) ?? 0).toFixed(2)}
                     </p>
                   </div>
                   <div>
                     <p className="text-xs text-muted-foreground">Mão de Obra</p>
                     <p className="text-orange-600 font-semibold">
-                      R$ {(material.labor_price || 0).toFixed(2)}
+                      R$ {((material.labor_price || 0) ?? 0).toFixed(2)}
                     </p>
                   </div>
                   <div className="ml-auto">

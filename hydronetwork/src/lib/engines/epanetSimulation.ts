@@ -15,18 +15,51 @@ export type EPANETNode = EpanetNode;
 export type EPANETPipe = EpanetLink;
 export interface EPANETNetwork { nodes: EpanetNode[]; pipes: EpanetLink[]; name: string; }
 export type EPANETResults = { nodeId: string; pressure: number; head: number }[];
-export function simularRede(network: EPANETNetwork): { nodes: EpanetResult[]; links: LinkResult[]; warnings: string[] } {
-  return { nodes: network.nodes.map(n => ({ nodeId: n.id, pressure: 20, head: n.elevation + 20, demand: n.demand })), links: network.pipes.map(l => ({ linkId: l.id, flow: 0.01, velocity: 0.5, headloss: 0.1 })), warnings: ['Simulacao simplificada (sem epanet-js WASM)'] };
+export type HydraulicFormula = 'hazen-williams' | 'darcy-weisbach' | 'manning';
+export interface SimulationResult {
+  nodes: EpanetResult[];
+  links: LinkResult[];
+  warnings: string[];
+  converged: boolean;
+  iterations: number;
+  summary: { minPressure: number; maxPressure: number; totalDemand: number; avgVelocity: number };
+}
+export function simularRede(network: EPANETNetwork): SimulationResult {
+  const nodes = (network.nodes ?? []).map(n => ({ nodeId: n.id, pressure: (n.elevation ?? 0) + 20, head: (n.elevation ?? 0) + 20, demand: n.demand ?? 0 }));
+  const links = (network.pipes ?? []).map(l => ({ linkId: l.id, flow: 0.01, velocity: 0.5, headloss: 0.1 }));
+  const pressures = nodes.map(n => n.pressure);
+  const velocities = links.map(l => l.velocity);
+  return {
+    nodes, links,
+    warnings: ['Simulação simplificada (sem epanet-js WASM — use EPANET Pro para simulação real)'],
+    converged: true,
+    iterations: 1,
+    summary: {
+      minPressure: pressures.length > 0 ? Math.min(...pressures) : 0,
+      maxPressure: pressures.length > 0 ? Math.max(...pressures) : 0,
+      totalDemand: nodes.reduce((s, n) => s + (n.demand ?? 0), 0),
+      avgVelocity: velocities.length > 0 ? velocities.reduce((s, v) => s + v, 0) / velocities.length : 0,
+    },
+  };
 }
 export function exportarINP(network: EPANETNetwork): string { return gerarINP(network.pipes.map(p => ({ montante: p.node1, jusante: p.node2, extensao: p.length, dn: p.diameter / 1000, material: 'PVC', cotaTerrenoMontante: 100, cotaTerrenoJusante: 98, cotaFundoMontante: 95, cotaFundoJusante: 93, profundidade: 5, declividade: 0.01, tipoAcessorio: 'PV', nomeRua: '', coordX: 0, coordY: 0, vazaoM3s: 0, diametroCalculado: 0 })), network.name); }
 export function calcularPerdaCarga(Q: number, D: number, L: number, C: number = 150): number { return 10.643 * Math.pow(Q, 1.852) / (Math.pow(C, 1.852) * Math.pow(D, 4.87)) * L; }
 
 /** Default example network for demo */
-export const DEFAULT_NETWORK: EpanetNode[] = [
-  { id: 'J1', elevation: 100, demand: 0, x: 0, y: 0 },
-  { id: 'J2', elevation: 98, demand: 0.01, x: 100, y: 0 },
-  { id: 'J3', elevation: 95, demand: 0.02, x: 200, y: 0 },
-];
+export const DEFAULT_NETWORK: EPANETNetwork = {
+  name: 'Rede Demo',
+  nodes: [
+    { id: 'R1', elevation: 120, demand: 0, x: 0, y: 100 },
+    { id: 'J1', elevation: 100, demand: 0.01, x: 100, y: 100 },
+    { id: 'J2', elevation: 98, demand: 0.02, x: 200, y: 100 },
+    { id: 'J3', elevation: 95, demand: 0.015, x: 200, y: 0 },
+  ],
+  pipes: [
+    { id: 'P1', node1: 'R1', node2: 'J1', length: 100, diameter: 200, roughness: 130 },
+    { id: 'P2', node1: 'J1', node2: 'J2', length: 100, diameter: 150, roughness: 130 },
+    { id: 'P3', node1: 'J2', node2: 'J3', length: 100, diameter: 100, roughness: 130 },
+  ],
+};
 
 /** Gera conteúdo .INP a partir de trechos */
 export function gerarINP(trechos: TrechoRede[], titulo: string = 'ConstruData Network'): string {

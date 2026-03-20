@@ -207,7 +207,7 @@ export function ElementTypeAssigner({
                         <TableCell className="font-mono text-xs">{t.idInicio}</TableCell>
                         <TableCell className="font-mono text-xs">{t.idFim}</TableCell>
                         <TableCell className="text-xs">{(t.comprimento ?? 0).toFixed(1)}</TableCell>
-                        <TableCell className="text-xs">{(t.declividade * 100).toFixed(3)}%</TableCell>
+                        <TableCell className="text-xs">{((t.declividade * 100) ?? 0).toFixed(3)}%</TableCell>
                         <TableCell>
                           <Select
                             value={assignments.edgeTypes.get(key) || ""}

@@ -356,8 +356,8 @@ export function RDOExecutionForm({ rdoId, date, onSave }: RDOExecutionFormProps)
             <h4 className="font-medium text-sm mb-3 flex items-center gap-2"><Calculator className="w-4 h-4" /> Resumo da Execução</h4>
             <div className="space-y-2">
               <div className="flex justify-between text-xs"><span className="text-muted-foreground">Trechos selecionados:</span><span className="font-mono font-bold">{selectedTrechos.length}</span></div>
-              <div className="flex justify-between text-xs"><span className="text-muted-foreground">Extensão total:</span><span className="font-mono font-bold">{selectedTrechos.reduce((s, i) => s + (trechos[i]?.extensao || 0), 0).toFixed(1)} m</span></div>
-              <div className="flex justify-between text-xs"><span className="text-muted-foreground">Executado hoje:</span><span className="font-mono font-bold">{currentRecord.quantityExecuted?.toFixed(1) || 0} m</span></div>
+              <div className="flex justify-between text-xs"><span className="text-muted-foreground">Extensão total:</span><span className="font-mono font-bold">{(selectedTrechos.reduce((s, i) => s + (trechos[i]?.extensao || 0), 0) ?? 0).toFixed(1)} m</span></div>
+              <div className="flex justify-between text-xs"><span className="text-muted-foreground">Executado hoje:</span><span className="font-mono font-bold">{(currentRecord.quantityExecuted ?? 0).toFixed(1) || 0} m</span></div>
               <Separator className="my-2" />
               <div className="flex justify-between text-xs"><span className="text-muted-foreground">Mão de obra:</span><span className="font-mono">{fmtCurrency(costSummary.laborCost)}</span></div>
               <div className="flex justify-between text-xs"><span className="text-muted-foreground">Equipamentos:</span><span className="font-mono">{fmtCurrency(costSummary.equipCost)}</span></div>

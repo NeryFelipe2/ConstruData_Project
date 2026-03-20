@@ -208,7 +208,7 @@ export default function EdicaoTrechos() {
               <div className="text-[10px] text-muted-foreground">Escavação</div>
             </Card>
             <Card className="p-3">
-              <div className="text-lg font-bold tabular-nums">R$ {((resumo.totalCustoBDI ?? 0) / 1000).toFixed(0)}k</div>
+              <div className="text-lg font-bold tabular-nums">R$ {(((resumo.totalCustoBDI ?? 0) / 1000) ?? 0).toFixed(0)}k</div>
               <div className="text-[10px] text-muted-foreground">Custo BDI</div>
             </Card>
             <Card className="p-3">

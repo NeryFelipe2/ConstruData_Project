@@ -399,7 +399,7 @@ export const CoordinateTransformDialog: React.FC<CoordinateTransformDialogProps>
             {(wrongX !== 0 || wrongY !== 0) && (correctX !== 0 || correctY !== 0) && (
               <Alert className="py-2">
                 <AlertDescription className="text-xs">
-                  Deslocamento calculado: dX={((correctX - wrongX)).toFixed(2)}m, dY={((correctY - wrongY)).toFixed(2)}m
+                  Deslocamento calculado: dX={(((correctX - wrongX)) ?? 0).toFixed(2)}m, dY={(((correctY - wrongY)) ?? 0).toFixed(2)}m
                 </AlertDescription>
               </Alert>
             )}

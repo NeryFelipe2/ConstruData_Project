@@ -96,9 +96,9 @@ export async function generateFacilityReport(
 
     const consumptionData = [
       ["Recurso", "Consumo"],
-      ["Água", `${calculateConsumption("water").toFixed(2)} m³`],
-      ["Energia", `${calculateConsumption("energy").toFixed(2)} kWh`],
-      ["Gás", `${calculateConsumption("gas").toFixed(2)} m³`],
+      ["Água", `${(calculateConsumption("water") ?? 0).toFixed(2)} m³`],
+      ["Energia", `${(calculateConsumption("energy") ?? 0).toFixed(2)} kWh`],
+      ["Gás", `${(calculateConsumption("gas") ?? 0).toFixed(2)} m³`],
     ];
 
     (doc as any).autoTable({

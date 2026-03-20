@@ -90,7 +90,7 @@ export const MaterialsTable = ({ materials, isLoading, onEdit, onDelete, selecte
                 <TableCell>{material.measurement || "-"}</TableCell>
                 <TableCell>{material.unit}</TableCell>
                 <TableCell className="text-right">
-                  R$ {material.current_price?.toFixed(2) || "0.00"}
+                  R$ {(material.current_price ?? 0).toFixed(2) || "0.00"}
                 </TableCell>
                 <TableCell className="text-right">
                   {material.minimum_stock || 0}

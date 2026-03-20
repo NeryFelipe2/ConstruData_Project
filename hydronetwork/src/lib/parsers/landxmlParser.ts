@@ -74,7 +74,7 @@ export function parseLandXMLData(xmlText: string, log: LogFn): RawTrecho[] {
     const cfJ = invEnd || 0;
 
     let prof = 0;
-    if (ctM > 0 && cfM > 0) prof = +(ctM - cfM).toFixed(3);
+    if (ctM > 0 && cfM > 0) prof = +((ctM - cfM) ?? 0).toFixed(3);
 
     trechos.push({
       pvInicio: refStart || `PV-${trechos.length + 1}`,

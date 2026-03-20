@@ -629,7 +629,7 @@ export function AttributeTableEditor({
                               onChange={ev => updateSewerEdge(e.key, "diametro", parseFloat(ev.target.value) || 150)}
                             />
                           </TableCell>
-                          <TableCell className="text-xs">{(e.declividade * 100).toFixed(3)}%</TableCell>
+                          <TableCell className="text-xs">{((e.declividade * 100) ?? 0).toFixed(3)}%</TableCell>
                           <TableCell>
                             <Select value={e.material} onValueChange={v => updateSewerEdge(e.key, "material", v)}>
                               <SelectTrigger className="h-7 text-xs w-20">

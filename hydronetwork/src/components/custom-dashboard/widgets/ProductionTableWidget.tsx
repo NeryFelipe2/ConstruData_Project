@@ -208,7 +208,7 @@ export function ProductionTableWidget({
                             <span>{(rowTotal.actual ?? 0).toLocaleString('pt-BR')}</span>
                             {rowTotal.planned > 0 && (
                               <Badge variant="outline" className="text-xs mt-1">
-                                {((rowTotal.actual / rowTotal.planned) * 100).toFixed(0)}%
+                                {(((rowTotal.actual / rowTotal.planned) * 100) ?? 0).toFixed(0)}%
                               </Badge>
                             )}
                           </div>
@@ -252,7 +252,7 @@ export function ProductionTableWidget({
                         <span className="text-lg">{(grandTotal.actual ?? 0).toLocaleString('pt-BR')}</span>
                         {grandTotal.planned > 0 && (
                           <Badge className="mt-1">
-                            {((grandTotal.actual / grandTotal.planned) * 100).toFixed(0)}% da meta
+                            {(((grandTotal.actual / grandTotal.planned) * 100) ?? 0).toFixed(0)}% da meta
                           </Badge>
                         )}
                       </div>

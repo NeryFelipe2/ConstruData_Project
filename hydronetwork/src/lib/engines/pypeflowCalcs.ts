@@ -230,7 +230,7 @@ export function calcularPerdaLocalizada(
     totalK += k;
     return { type: `${f.type} (x${f.quantity})`, k, loss };
   });
-  return { headLoss: +perdaLocalizada(totalK, V).toFixed(4), totalK: +(totalK ?? 0).toFixed(2), details };
+  return { headLoss: +(perdaLocalizada(totalK, V) ?? 0).toFixed(4), totalK: +(totalK ?? 0).toFixed(2), details };
 }
 
 // ── Compat aliases ──

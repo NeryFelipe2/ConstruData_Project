@@ -723,7 +723,7 @@ export const UnifiedImportPanel: React.FC<UnifiedImportPanelProps> = ({ onImport
         const buffer = await item.file.arrayBuffer();
         result = await parseSHPContentAsync(buffer, item.file.name);
       } else if (format === 'TIF') {
-        toast.info(`Processando DEM: ${item.file.name} (${(item.file.size / 1024 / 1024).toFixed(1)} MB)...`);
+        toast.info(`Processando DEM: ${item.file.name} (${((item.file.size / 1024 / 1024) ?? 0).toFixed(1)} MB)...`);
         const buffer = await item.file.arrayBuffer();
         result = await parseTIFContentAsync(buffer, item.file.name);
         const rasterInfo = result.fields.filter(f => f.startsWith('EPSG:')).join(', ');

@@ -566,7 +566,7 @@ export const RDOHistoryView = ({ projectId }: RDOHistoryViewProps) => {
           </CardHeader>
           <CardContent>
             <div className="text-3xl font-bold">
-              {serviceData.reduce((sum, s) => sum + s.quantity, 0).toFixed(2)}
+              {(serviceData.reduce((sum, s) => sum + s.quantity, 0) ?? 0).toFixed(2)}
             </div>
           </CardContent>
         </Card>

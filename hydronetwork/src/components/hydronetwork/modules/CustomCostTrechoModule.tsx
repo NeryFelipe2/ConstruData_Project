@@ -1318,7 +1318,7 @@ export function CustomCostTrechoModule({ trechos }: CustomCostTrechoModuleProps)
                       <BarChart data={scheduleItems.map(i => ({ trecho: i.nomeTrecho, custo: i.custoTotal, progresso: i.progressoPct }))}>
                         <CartesianGrid strokeDasharray="3 3" />
                         <XAxis dataKey="trecho" fontSize={9} angle={-45} textAnchor="end" height={60} />
-                        <YAxis fontSize={10} tickFormatter={v => `R$${(v / 1000).toFixed(0)}k`} />
+                        <YAxis fontSize={10} tickFormatter={v => `R$${((v / 1000) ?? 0).toFixed(0)}k`} />
                         <RechartsTooltip formatter={(v: number) => fmtC(v)} />
                         <Legend />
                         <Bar dataKey="custo" fill="#ea580c" name="Custo (R$)" />

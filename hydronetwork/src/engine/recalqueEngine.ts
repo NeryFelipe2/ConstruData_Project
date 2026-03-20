@@ -560,7 +560,7 @@ export function generateRecalqueReport(result: RecalqueResult): string {
 ║ AMT:                   ${(result.alturaManometricaTotal + " m").padEnd(28)} ║
 ║ Perda Sucção:          ${(result.perdaCargaSuccao + " m").padEnd(28)} ║
 ║ Perda Recalque:        ${(result.perdaCargaRecalque + " m").padEnd(28)} ║
-║ Perdas Localizadas:    ${((result.perdasLocalizadasSuccao + result.perdasLocalizadasRecalque).toFixed(3) + " m").padEnd(28)} ║
+║ Perdas Localizadas:    ${(((result.perdasLocalizadasSuccao + result.perdasLocalizadasRecalque) ?? 0).toFixed(3) + " m").padEnd(28)} ║
 ╠══════════════════════════════════════════════════════╣
 ║ BOMBEAMENTO                                          ║
 ║ Potência Bomba:        ${(result.potenciaKW + " kW").padEnd(28)} ║

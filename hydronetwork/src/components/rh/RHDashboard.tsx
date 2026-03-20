@@ -162,10 +162,10 @@ export const RHDashboard = () => {
           </h3>
           <div className="space-y-3">
             {[
-              { label: "Média horas/func.", value: `${totalFuncionarios > 0 ? (totalHorasTrabalhadas / totalFuncionarios).toFixed(1) : 0}h` },
-              { label: "% Horas extras", value: `${totalHorasTrabalhadas > 0 ? ((totalHorasExtras / totalHorasTrabalhadas) * 100).toFixed(1) : 0}%` },
+              { label: "Média horas/func.", value: `${totalFuncionarios > 0 ? ((totalHorasTrabalhadas / totalFuncionarios) ?? 0).toFixed(1) : 0}h` },
+              { label: "% Horas extras", value: `${totalHorasTrabalhadas > 0 ? (((totalHorasExtras / totalHorasTrabalhadas) * 100) ?? 0).toFixed(1) : 0}%` },
               { label: "Custo médio/func.", value: formatarMoeda(totalFuncionarios > 0 ? custoTotalMes / totalFuncionarios : 0) },
-              { label: "Absenteísmo", value: `${escalas.length > 0 ? ((totalFaltas / escalas.length) * 100).toFixed(1) : 0}%` },
+              { label: "Absenteísmo", value: `${escalas.length > 0 ? (((totalFaltas / escalas.length) * 100) ?? 0).toFixed(1) : 0}%` },
             ].map((item, i) => (
               <div key={i} className="flex justify-between items-center text-sm">
                 <span className="text-muted-foreground">{item.label}</span>

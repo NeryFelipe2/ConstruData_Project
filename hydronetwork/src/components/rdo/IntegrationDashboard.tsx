@@ -232,7 +232,7 @@ export function IntegrationDashboard({ rdos, tasks, plannedBudget = 1000000 }: I
                       </defs>
                       <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
                       <XAxis dataKey="date" tick={{ fontSize: 10 }} stroke="hsl(var(--muted-foreground))" />
-                      <YAxis tick={{ fontSize: 10 }} stroke="hsl(var(--muted-foreground))" tickFormatter={v => `${(v/1000).toFixed(0)}k`} />
+                      <YAxis tick={{ fontSize: 10 }} stroke="hsl(var(--muted-foreground))" tickFormatter={v => `${((v/1000) ?? 0).toFixed(0)}k`} />
                       <RTooltip contentStyle={{ background: 'hsl(var(--card))', border: '1px solid hsl(var(--border))', fontSize: 11 }} formatter={(v: number) => fmtCurrency(v)} />
                       <Legend wrapperStyle={{ fontSize: 11 }} />
                       <Area type="monotone" dataKey="plannedCumulative" name="Previsto" stroke="hsl(var(--primary))" fill="url(#colorPlanned)" strokeWidth={2} />
