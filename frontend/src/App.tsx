@@ -4,6 +4,7 @@ import { RawImport } from "@/types/core";
 import { hydro, getManningN, calcDiametroMinimo, declividadeMinima } from "@/lib/engines/hydroEngine";
 import { gerarCSVTrechos, gerarCSVNucleos, gerarRelatorioMD } from "@/lib/exporters";
 import { CONFIG_PADRAO } from "@/types/core";
+import { HeroSection } from "@/components/blocks/hero-section-dark";
 
 // ── Estilos inline ─────────────────────────────────────────────────────────
 
@@ -1015,6 +1016,7 @@ function PagePremissas() {
 // ── App Principal ───────────────────────────────────────────────────────────
 
 const TABS = [
+  { id: "inicio", label: "🏠 Início" },
   { id: "upload", label: "Upload" },
   { id: "dashboard", label: "Dashboard" },
   { id: "trechos", label: "Trechos" },
@@ -1034,51 +1036,76 @@ const TABS = [
 ];
 
 export default function App() {
-  const [tab, setTab] = useState("upload");
+  const [tab, setTab] = useState("inicio");
   const resumo = useProjectStore((s) => s.resumo);
 
   return (
-    <div style={css.app}>
+    <div className="flex flex-col min-h-screen bg-[#0f0f13] text-slate-200" style={{ fontFamily: "'Segoe UI', system-ui, sans-serif" }}>
       <style>{`@keyframes spin { to { transform: rotate(360deg) } } * { box-sizing: border-box }`}</style>
 
-      <header style={css.header}>
-        <span style={css.logo}>ConstruData</span>
-        <span style={css.badge}>v16</span>
-        <span style={{ fontSize: 12, color: "#4b5563" }}>Engenharia Sanitaria - SABESP</span>
-        <div style={{ marginLeft: "auto", display: "flex", alignItems: "center", gap: 6 }}>
-          <div style={{ width: 8, height: 8, borderRadius: "50%", background: resumo ? "#22c55e" : "#6b7280" }} />
-          <span style={{ fontSize: 12, color: "#6b7280" }}>
-            {resumo ? `${resumo.totalTrechos} trechos | R$ ${resumo.custoTotal.toLocaleString("pt-BR", { maximumFractionDigits: 0 })}` : "Sem dados"}
+      {/* Header */}
+      <header className="flex items-center gap-4 px-6 py-3 bg-[#1a1a2e] border-b border-[#2d2d4e]">
+        <span className="text-xl font-bold text-indigo-400 tracking-tight">ConstruData</span>
+        <span className="text-[11px] font-semibold bg-indigo-900 text-indigo-300 px-2 py-0.5 rounded-full">v16</span>
+        <span className="text-xs text-gray-600">Engenharia Sanitária · SABESP Santos · Contrato 11481051</span>
+        <div className="ml-auto flex items-center gap-2">
+          <div className={`w-2 h-2 rounded-full ${resumo ? "bg-green-500" : "bg-gray-600"}`} />
+          <span className="text-xs text-gray-500">
+            {resumo
+              ? `${resumo.totalTrechos} trechos · R$ ${resumo.custoTotal.toLocaleString("pt-BR", { maximumFractionDigits: 0 })}`
+              : "Sem dados"}
           </span>
         </div>
       </header>
 
-      <nav style={css.nav}>
+      {/* Nav */}
+      <nav className="flex gap-0.5 px-4 bg-[#16162a] border-b border-[#2d2d4e] overflow-x-auto">
         {TABS.map((t) => (
-          <button key={t.id} style={css.navBtn(tab === t.id)} onClick={() => setTab(t.id)}>
+          <button
+            key={t.id}
+            onClick={() => setTab(t.id)}
+            className={`px-4 py-2.5 text-[13px] font-medium cursor-pointer border-none bg-transparent whitespace-nowrap transition-colors
+              ${tab === t.id
+                ? "text-indigo-400 border-b-2 border-indigo-400"
+                : "text-gray-500 border-b-2 border-transparent hover:text-gray-300"
+              }`}
+          >
             {t.label}
           </button>
         ))}
       </nav>
 
-      <main style={css.main}>
-        {tab === "upload" && <PageUpload />}
-        {tab === "dashboard" && <PageDashboard />}
-        {tab === "trechos" && <PageTrechos />}
-        {tab === "hidro" && <PageHidraulica />}
-        {tab === "quant" && <PageQuant />}
-        {tab === "orcamento" && <PageOrcamento />}
-        {tab === "cronograma" && <PageCronograma />}
-        {tab === "materiais" && <PageMateriais />}
-        {tab === "medicao" && <PageMedicao />}
-        {tab === "lps" && <PageLPS />}
-        {tab === "nucleos" && <PageNucleos />}
-        {tab === "os" && <PageOS />}
-        {tab === "bdi" && <PageBDI />}
-        {tab === "validar" && <PageValidar />}
-        {tab === "exportar" && <PageExportar />}
-        {tab === "premissas" && <PagePremissas />}
-      </main>
+      {/* Content */}
+      {tab === "inicio" ? (
+        <HeroSection
+          title="ConstruData BIM SABESP · v16"
+          subtitle={{ regular: "Notas de Serviço automáticas ", gradient: "DXF → NS → IFC LOD 500" }}
+          description="Lê projetos ProSaneamento, gera PDFs A4/A3, planilhas Excel, IFC, GeoPackage e relatório hidráulico. Contrato 11481051 — SABESP Santos."
+          ctaText="Ir para Upload"
+          ctaHref="#"
+          onCtaClick={() => setTab("upload")}
+          gridOptions={{ angle: 65, opacity: 0.35, cellSize: 50, lightLineColor: "#3730a3", darkLineColor: "#3730a3" }}
+        />
+      ) : (
+        <main style={css.main}>
+          {tab === "upload" && <PageUpload />}
+          {tab === "dashboard" && <PageDashboard />}
+          {tab === "trechos" && <PageTrechos />}
+          {tab === "hidro" && <PageHidraulica />}
+          {tab === "quant" && <PageQuant />}
+          {tab === "orcamento" && <PageOrcamento />}
+          {tab === "cronograma" && <PageCronograma />}
+          {tab === "materiais" && <PageMateriais />}
+          {tab === "medicao" && <PageMedicao />}
+          {tab === "lps" && <PageLPS />}
+          {tab === "nucleos" && <PageNucleos />}
+          {tab === "os" && <PageOS />}
+          {tab === "bdi" && <PageBDI />}
+          {tab === "validar" && <PageValidar />}
+          {tab === "exportar" && <PageExportar />}
+          {tab === "premissas" && <PagePremissas />}
+        </main>
+      )}
     </div>
   );
 }
