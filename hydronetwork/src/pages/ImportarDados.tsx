@@ -17,12 +17,13 @@ import {
   parseCSV, parseGeoJSON, detectarFormato,
   getCSVPreview, CANONICAL_COLUMNS, type LogFn,
 } from "@/lib/parsers/universalParser";
-import { parseDXFData } from "@/lib/parsers/dxfParser";
-import { parseDWGData } from "@/lib/parsers/dwgParser";
-import { parseSHPData } from "@/lib/parsers/shpParser";
-import { parseGPKGData } from "@/lib/parsers/gpkgParser";
-import { parseIFCData } from "@/lib/parsers/ifcParser";
-import { parseLandXMLData } from "@/lib/parsers/landxmlParser";
+// Parsers loaded dynamically to avoid TDZ crashes if any module has issues
+const lazyParseDXF = () => import("@/lib/parsers/dxfParser").then(m => m.parseDXFData);
+const lazyParseDWG = () => import("@/lib/parsers/dwgParser").then(m => m.parseDWGData);
+const lazyParseSHP = () => import("@/lib/parsers/shpParser").then(m => m.parseSHPData);
+const lazyParseGPKG = () => import("@/lib/parsers/gpkgParser").then(m => m.parseGPKGData);
+const lazyParseIFC = () => import("@/lib/parsers/ifcParser").then(m => m.parseIFCData);
+const lazyParseLandXML = () => import("@/lib/parsers/landxmlParser").then(m => m.parseLandXMLData);
 import { setTrechos, getTrechos, loadDemoData, type Trecho } from "@/lib/store";
 import { setDadosBrutos, getProjectState } from "@/store/useProjectStore";
 import type { TrechoRede } from "@/lib/engines/engineeringTypes";
@@ -257,10 +258,10 @@ export default function ImportarDados() {
     if (ext === 'dwg') {
       addLog('INFO', 'Sistema', 'Processando DWG...');
       const reader = new FileReader();
-      reader.onload = (ev) => {
+      reader.onload = async (ev) => {
         try {
           const buffer = ev.target?.result as ArrayBuffer;
-          const trechos = parseDWGData(buffer, file.name, logFn);
+          const trechos = (await lazyParseDWG())(buffer, file.name, logFn);
           if (trechos.length > 0) {
             showPreview(rawToStore(trechos), 'DWG', file.name);
           } else {
@@ -269,7 +270,7 @@ export default function ImportarDados() {
               const text = new TextDecoder('latin1').decode(buffer);
               if (text.includes('ENTITIES')) {
                 addLog('INFO', 'Sistema', 'Tentando como DXF embutido...');
-                const result = parseDXFData(text, logFn);
+                const result = (await lazyParseDXF())(text, logFn);
                 if (result.trechos.length > 0) {
                   showPreview(rawToStore(result.trechos), 'DWG→DXF', file.name);
                   return;
@@ -327,7 +328,7 @@ export default function ImportarDados() {
       reader.onload = async (ev) => {
         try {
           const buffer = ev.target?.result as ArrayBuffer;
-          const trechos = await parseSHPData(buffer, file.name, logFn);
+          const trechos = await (await lazyParseSHP())(buffer, file.name, logFn);
           if (trechos.length > 0) {
             showPreview(rawToStore(trechos), 'SHP', file.name);
           } else {
@@ -350,7 +351,7 @@ export default function ImportarDados() {
       reader.onload = async (ev) => {
         try {
           const buffer = ev.target?.result as ArrayBuffer;
-          const trechos = await parseGPKGData(buffer, file.name, logFn);
+          const trechos = await (await lazyParseGPKG())(buffer, file.name, logFn);
           if (trechos.length > 0) {
             showPreview(rawToStore(trechos), 'GPKG', file.name);
           } else {
@@ -373,7 +374,7 @@ export default function ImportarDados() {
       reader.onload = async (ev) => {
         try {
           const buffer = ev.target?.result as ArrayBuffer;
-          const trechos = await parseIFCData(buffer, file.name, logFn);
+          const trechos = await (await lazyParseIFC())(buffer, file.name, logFn);
           if (trechos.length > 0) {
             showPreview(rawToStore(trechos), 'IFC', file.name);
           } else {
@@ -391,7 +392,7 @@ export default function ImportarDados() {
 
     // Text-based: CSV, DXF, GeoJSON, XML
     const reader = new FileReader();
-    reader.onload = (ev) => {
+    reader.onload = async (ev) => {
       try {
         const text = ev.target?.result as string;
 
@@ -399,7 +400,7 @@ export default function ImportarDados() {
           // Offload DXF parsing to Web Worker (main perf bottleneck)
           if (!parseInWorker('DXF', text, file.name)) {
             // Fallback: main thread
-            const result = parseDXFData(text, logFn);
+            const result = (await lazyParseDXF())(text, logFn);
             if (result.trechos.length > 0) {
               addLog('INFO', 'Sistema', `Layers: ${result.layers.slice(0, 10).join(', ')}`);
               showPreview(rawToStore(result.trechos), 'DXF', file.name);
@@ -410,7 +411,7 @@ export default function ImportarDados() {
           }
         } else if (ext === 'xml') {
           // LandXML uses DOMParser — must stay on main thread
-          const trechos = parseLandXMLData(text, logFn);
+          const trechos = (await lazyParseLandXML())(text, logFn);
           if (trechos.length > 0) {
             showPreview(rawToStore(trechos), 'LandXML', file.name);
           } else {
