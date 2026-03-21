@@ -15,7 +15,7 @@ import {
 } from 'lucide-react';
 import {
   calcularCPM, gerarCronogramaPadrao, buildGanttData, buildInteractiveGanttData,
-  exportarMSProjectXML,
+  exportarMSProjectXML, convertToRealDates, buildCurvaS,
   type Task, type ScheduleResult, type InteractiveGanttBar,
 } from '@/lib/engines/projectSchedule';
 import { toast } from 'sonner';
@@ -25,6 +25,7 @@ const CostDashboard = lazy(() => import('@/components/cronograma/CostDashboard')
 const MeasurementPanel = lazy(() => import('@/components/cronograma/MeasurementPanel').then(m => ({ default: m.MeasurementPanel })));
 const ImportConfigPanel = lazy(() => import('@/components/cronograma/ImportConfigPanel').then(m => ({ default: m.ImportConfigPanel })));
 import { useNavigate } from 'react-router-dom';
+import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip, ResponsiveContainer } from 'recharts';
 
 // Extended task type with trecho linking
 interface LinkedTask extends Task {
@@ -71,7 +72,9 @@ export default function CronogramaObras() {
     );
   });
   const [result, setResult] = useState<ScheduleResult | null>(null);
+  const [curvaS, setCurvaS] = useState<Array<{ day: number; percent: number; cost: number }>>([]);
   const [projetoNome, setProjetoNome] = useState('Obra de Esgoto — SABESP');
+  const [projectStartDate, setProjectStartDate] = useState(() => new Date().toISOString().slice(0, 10));
   const [ganttZoom, setGanttZoom] = useState(12);
   const [showBaseline, setShowBaseline] = useState(true);
   const [baseline, setBaseline] = useState<Map<string, { start: number; end: number }>>(new Map());
@@ -81,22 +84,34 @@ export default function CronogramaObras() {
   const [depDrag, setDepDrag] = useState<DepDragState | null>(null);
   const ganttContainerRef = useRef<HTMLDivElement>(null);
 
-  // Listen for trecho events
+  // Listen for trecho events — recalculate CPM after duration changes
   useEffect(() => {
     const unsub1 = eventBus.on(EVENTS.TRECHO_UPDATED, (_idx: number, changes: any) => {
       if (changes.extensao) {
-        setTasks(prev => prev.map(t => {
-          if (t.trechoIndices?.includes(_idx)) {
-            const totalExt = t.trechoIndices.reduce((s, i) => s + (trechos[i]?.extensao ?? 0), 0);
-            return { ...t, duration: Math.max(1, Math.ceil(totalExt / 50)) };
-          }
-          return t;
-        }));
-        toast.info('Duracao recalculada a partir da extensao do trecho');
+        setTasks(prev => {
+          const updated = prev.map(t => {
+            if (t.trechoIndices?.includes(_idx)) {
+              const totalExt = t.trechoIndices.reduce((s, i) => s + (trechos[i]?.extensao ?? 0), 0);
+              return { ...t, duration: Math.max(1, Math.ceil(totalExt / 50)) };
+            }
+            return t;
+          });
+          // Recalculate CPM with updated tasks
+          const res = calcularCPM(updated);
+          setResult(res);
+          return updated;
+        });
+        toast.info('Duracao recalculada e CPM atualizado');
       }
     });
     const unsub2 = eventBus.on(EVENTS.TRECHOS_RECALCULATED, () => {
-      toast.info('Trechos recalculados — verifique duracoes');
+      // Full recalc with current tasks
+      setTasks(prev => {
+        const res = calcularCPM(prev);
+        setResult(res);
+        return prev;
+      });
+      toast.info('Trechos recalculados — CPM atualizado');
     });
     return () => { unsub1(); unsub2(); };
   }, [trechos]);
@@ -107,8 +122,12 @@ export default function CronogramaObras() {
   }, [result]);
 
   const calcular = () => {
-    const res = calcularCPM(tasks);
+    const cpmRes = calcularCPM(tasks);
+    // Convert to real calendar dates (skipping weekends + feriados)
+    const res = convertToRealDates(cpmRes, new Date(projectStartDate + 'T12:00:00'));
     setResult(res);
+    // Build Curva S
+    setCurvaS(buildCurvaS(res));
     // Save baseline on first calculation
     if (baseline.size === 0) {
       const bl = new Map<string, { start: number; end: number }>();
@@ -118,8 +137,10 @@ export default function CronogramaObras() {
     if (res.warnings.length > 0) {
       toast.warning('CPM calculado com avisos', { description: res.warnings[0] });
     } else {
+      const startTask = res.tasks.find(t => (t.inicio ?? 0) === 0);
+      const endTask = res.tasks.reduce((max, t) => (t.fim ?? 0) > (max.fim ?? 0) ? t : max, res.tasks[0]);
       toast.success(`Cronograma calculado — ${res.duracao} dias uteis`, {
-        description: `Caminho critico: ${res.caminoCritico.length} tarefas · Custo: R$ ${(res.custoTotal ?? 0).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`,
+        description: `${startTask?.realStartDate ?? ''} a ${endTask?.realEndDate ?? ''} · Caminho critico: ${res.caminoCritico.length} tarefas · Custo: R$ ${(res.custoTotal ?? 0).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`,
       });
     }
   };
@@ -192,16 +213,21 @@ export default function CronogramaObras() {
     let prevId = 'T0';
     Object.entries(byStreet).forEach(([rua, indices]) => {
       const totalExt = indices.reduce((s, i) => s + trechosCalculados[i].extensao, 0);
-      const totalCusto = indices.reduce((s, i) => s + trechosCalculados[i].custoTotalBDI, 0);
-      const diasExc = Math.max(2, Math.ceil(totalExt / 50));
-      const diasTub = Math.max(1, Math.ceil(totalExt / 60));
-      const diasReat = Math.max(1, Math.ceil(totalExt / 80));
+      const totalCusto = indices.reduce((s, i) => s + (trechosCalculados[i].custoTotalBDI ?? 0), 0);
+      // Use trecho productivity if available (from ConfigProjeto), fallback to defaults
+      const avgProd = indices.reduce((s, i) => s + ((trechosCalculados[i] as any).produtividade ?? 0), 0) / indices.length;
+      const prodExc = avgProd > 0 ? avgProd : 50;
+      const prodTub = avgProd > 0 ? avgProd * 1.2 : 60;
+      const prodReat = avgProd > 0 ? avgProd * 1.6 : 80;
+      const diasExc = Math.max(2, Math.ceil(totalExt / prodExc));
+      const diasTub = Math.max(1, Math.ceil(totalExt / prodTub));
+      const diasReat = Math.max(1, Math.ceil(totalExt / prodReat));
 
       const excId = `T${taskIdx}`;
       newTasks.push({
         id: excId, wbs: `${taskIdx + 1}`, name: `Escavacao — ${rua} (${(totalExt ?? 0).toFixed(0)}m)`,
         duration: diasExc, predecessors: [prevId], resourceName: 'Escavacao',
-        unitCost: Math.round(totalCusto * 0.3 / diasExc), percentComplete: 0,
+        unitCost: diasExc > 0 ? Math.round(totalCusto * 0.3 / diasExc) : 0, percentComplete: 0,
         trechoIndices: indices, frenteServico: rua,
       });
       taskIdx++;
@@ -210,7 +236,7 @@ export default function CronogramaObras() {
       newTasks.push({
         id: tubId, wbs: `${taskIdx + 1}`, name: `Assentamento — ${rua}`,
         duration: diasTub, predecessors: [excId], resourceName: 'Tubulacao',
-        unitCost: Math.round(totalCusto * 0.4 / diasTub), percentComplete: 0,
+        unitCost: diasTub > 0 ? Math.round(totalCusto * 0.4 / diasTub) : 0, percentComplete: 0,
         trechoIndices: indices, frenteServico: rua,
       });
       taskIdx++;
@@ -219,7 +245,7 @@ export default function CronogramaObras() {
       newTasks.push({
         id: reatId, wbs: `${taskIdx + 1}`, name: `Reaterro e Pavimentacao — ${rua}`,
         duration: diasReat, predecessors: [tubId], resourceName: 'Reaterro',
-        unitCost: Math.round(totalCusto * 0.3 / diasReat), percentComplete: 0,
+        unitCost: diasReat > 0 ? Math.round(totalCusto * 0.3 / diasReat) : 0, percentComplete: 0,
         trechoIndices: indices, frenteServico: rua,
       });
       taskIdx++;
@@ -440,6 +466,9 @@ export default function CronogramaObras() {
           <Label className="font-mono text-xs text-muted-foreground whitespace-nowrap">Projeto:</Label>
           <Input value={projetoNome} onChange={e => setProjetoNome(e.target.value)}
             className="font-mono text-sm h-8 max-w-sm" />
+          <Label className="font-mono text-xs text-muted-foreground whitespace-nowrap">Inicio:</Label>
+          <Input type="date" value={projectStartDate} onChange={e => setProjectStartDate(e.target.value)}
+            className="font-mono text-sm h-8 w-40" />
           {trechos.length > 0 && (
             <Badge variant="outline" className="font-mono text-[10px]">
               {trechos.length} trechos · {(trechos.reduce((s, t) => s + t.extensao, 0) ?? 0).toFixed(0)}m
@@ -456,7 +485,7 @@ export default function CronogramaObras() {
         {result && (
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
             {[
-              { label: 'Duracao Total', value: `${result.duracao} dias`, icon: Clock },
+              { label: 'Duracao Total', value: `${result.duracao} dias uteis`, icon: Clock },
               { label: 'Caminho Critico', value: `${result.caminoCritico.length} tarefas`, icon: Flag },
               { label: 'Custo Total', value: `R$ ${(result.custoTotal ?? 0).toLocaleString('pt-BR', { maximumFractionDigits: 0 })}`, icon: DollarSign },
               { label: 'Total Tarefas', value: `${result.tasks.length} tarefas`, icon: BarChart3 },
@@ -607,16 +636,24 @@ export default function CronogramaObras() {
                   onMouseLeave={handleMouseUp}
                 >
                   <div ref={ganttContainerRef} style={{ minWidth: `${ganttWidth + 300}px` }} className="select-none">
-                    {/* Day header */}
+                    {/* Day header — show real dates if available */}
                     <div className="flex mb-1">
                       <div className="w-72 shrink-0" />
                       <div className="flex-1 relative h-6">
-                        {Array.from({ length: Math.ceil(totalDays / 5) + 1 }, (_, i) => i * 5).map(day => (
-                          <div key={day} className="absolute top-0 font-mono text-[9px] text-muted-foreground"
-                            style={{ left: `${(day / totalDays) * 100}%` }}>
-                            D{day}
-                          </div>
-                        ))}
+                        {Array.from({ length: Math.ceil(totalDays / 5) + 1 }, (_, i) => i * 5).map(day => {
+                          // Find a task whose inicio matches this day to get real date
+                          const matchTask = result?.tasks.find(t => t.inicio === day);
+                          const dateLabel = matchTask?.realStartDate
+                            ? matchTask.realStartDate.slice(5) // MM-DD
+                            : null;
+                          return (
+                            <div key={day} className="absolute top-0 font-mono text-[9px] text-muted-foreground"
+                              style={{ left: `${(day / totalDays) * 100}%` }}>
+                              <div>D{day}</div>
+                              {dateLabel && <div className="text-[7px] text-primary/60">{dateLabel}</div>}
+                            </div>
+                          );
+                        })}
                       </div>
                     </div>
 
@@ -742,6 +779,73 @@ export default function CronogramaObras() {
                       Arraste barras para mover · Borda direita para redimensionar · Circulo direito para criar dependencia · Hover para detalhes
                     </div>
                   </div>
+
+                  {/* Curva S (S-Curve) */}
+                  {curvaS.length > 0 && (
+                    <div className="mt-4 pt-4 border-t border-border">
+                      <h3 className="font-mono text-xs font-semibold text-muted-foreground mb-2">Curva S — Progresso Planejado</h3>
+                      <ResponsiveContainer width="100%" height={200}>
+                        <AreaChart data={curvaS} margin={{ top: 5, right: 20, bottom: 5, left: 10 }}>
+                          <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
+                          <XAxis
+                            dataKey="day"
+                            tick={{ fontSize: 9, fontFamily: 'monospace' }}
+                            label={{ value: 'Dia', position: 'insideBottomRight', offset: -5, fontSize: 9 }}
+                          />
+                          <YAxis
+                            yAxisId="pct"
+                            domain={[0, 100]}
+                            tick={{ fontSize: 9, fontFamily: 'monospace' }}
+                            label={{ value: '%', angle: -90, position: 'insideLeft', fontSize: 9 }}
+                          />
+                          <YAxis
+                            yAxisId="cost"
+                            orientation="right"
+                            tick={{ fontSize: 9, fontFamily: 'monospace' }}
+                            tickFormatter={(v: number) => `${(v / 1000).toFixed(0)}k`}
+                          />
+                          <RechartsTooltip
+                            contentStyle={{ fontSize: 10, fontFamily: 'monospace' }}
+                            formatter={(value: number, name: string) =>
+                              name === 'percent'
+                                ? [`${value.toFixed(1)}%`, 'Progresso']
+                                : [`R$ ${value.toLocaleString('pt-BR', { maximumFractionDigits: 0 })}`, 'Custo Acum.']
+                            }
+                            labelFormatter={(l: number) => `Dia ${l}`}
+                          />
+                          <Area
+                            yAxisId="pct"
+                            type="monotone"
+                            dataKey="percent"
+                            stroke="hsl(var(--primary))"
+                            fill="hsl(var(--primary))"
+                            fillOpacity={0.15}
+                            strokeWidth={2}
+                            name="percent"
+                          />
+                          <Area
+                            yAxisId="cost"
+                            type="monotone"
+                            dataKey="cost"
+                            stroke="hsl(142, 70%, 45%)"
+                            fill="hsl(142, 70%, 45%)"
+                            fillOpacity={0.1}
+                            strokeWidth={1.5}
+                            strokeDasharray="4 2"
+                            name="cost"
+                          />
+                        </AreaChart>
+                      </ResponsiveContainer>
+                      <div className="flex items-center gap-4 mt-1 font-mono text-[9px] text-muted-foreground">
+                        <div className="flex items-center gap-1">
+                          <div className="w-3 h-0.5 bg-primary" /> Progresso Planejado (%)
+                        </div>
+                        <div className="flex items-center gap-1">
+                          <div className="w-3 h-0.5 bg-green-600" style={{ borderTop: '1px dashed' }} /> Custo Acumulado (R$)
+                        </div>
+                      </div>
+                    </div>
+                  )}
                 </CardContent>
               </Card>
             </TabsContent>
@@ -754,7 +858,7 @@ export default function CronogramaObras() {
                 <table className="w-full text-xs font-mono">
                   <thead className="bg-muted/50">
                     <tr>
-                      {['ID', 'Tarefa', 'Dur.', 'ES', 'EF', 'LS', 'LF', 'Folga', 'Critica', 'Trechos'].map(h => (
+                      {['ID', 'Tarefa', 'Dur.', 'ES', 'EF', 'Inicio Real', 'Fim Real', 'Folga', 'Critica', 'Trechos'].map(h => (
                         <th key={h} className="px-3 py-2 text-left font-medium text-muted-foreground uppercase tracking-wider text-[10px]">{h}</th>
                       ))}
                     </tr>
@@ -769,8 +873,8 @@ export default function CronogramaObras() {
                           <td className="px-3 py-1.5">{t.duration}d</td>
                           <td className="px-3 py-1.5">{t.inicio}</td>
                           <td className="px-3 py-1.5">{t.fim}</td>
-                          <td className="px-3 py-1.5">{t.inicioMaisTarde}</td>
-                          <td className="px-3 py-1.5">{t.fimMaisTarde}</td>
+                          <td className="px-3 py-1.5 text-primary">{t.realStartDate ?? '—'}</td>
+                          <td className="px-3 py-1.5 text-primary">{t.realEndDate ?? '—'}</td>
                           <td className="px-3 py-1.5">
                             <span className={`font-bold ${(t.folga ?? 1) === 0 ? 'text-destructive' : 'text-green-700'}`}>
                               {t.folga}d

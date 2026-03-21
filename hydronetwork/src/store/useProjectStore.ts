@@ -76,11 +76,34 @@ function loadState(): ProjectState {
 
 let state = loadState();
 
+/** Debounced save — avoid blocking the main thread with JSON.stringify on every update */
+let _saveTimer: ReturnType<typeof setTimeout> | null = null;
+
 function saveState() {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-  } catch {}
+  // Dispatch event immediately so UI updates
   window.dispatchEvent(new CustomEvent('project-state-changed'));
+
+  // Debounce the expensive localStorage write
+  if (_saveTimer !== null) {
+    clearTimeout(_saveTimer);
+  }
+  const doSave = () => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch {}
+  };
+  // Use requestIdleCallback if available, otherwise setTimeout(0)
+  if (typeof requestIdleCallback === 'function') {
+    _saveTimer = setTimeout(() => {
+      requestIdleCallback(doSave);
+      _saveTimer = null;
+    }, 0);
+  } else {
+    _saveTimer = setTimeout(() => {
+      doSave();
+      _saveTimer = null;
+    }, 0);
+  }
 }
 
 export function getProjectState(): ProjectState {

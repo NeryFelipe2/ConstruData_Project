@@ -1,13 +1,19 @@
-import { useEffect, useRef, useMemo, useState } from 'react';
+import { useEffect, useRef, useMemo, useState, useCallback } from 'react';
 import { SidebarLayout } from '@/components/layouts/SidebarLayout';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
 import { useProjectStore, loadDemoProject } from '@/store/useProjectStore';
 import { exportShapefile, exportGeoJSON, exportCSVGIS } from '@/lib/engines/shapefileExport';
 import { isUTM, utmToLatLng, detectUTMZone } from '@/lib/parsers/utmConverter';
-import { Download, Map, FileSpreadsheet, Layers, Globe, AlertTriangle, Navigation } from 'lucide-react';
+import {
+  Download, Map, FileSpreadsheet, Layers, Globe, AlertTriangle, Navigation,
+  Activity, MousePointer2, CheckCircle2, X,
+} from 'lucide-react';
 import { toast } from 'sonner';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { PerfilLongitudinalPanel } from '@/components/map/PerfilLongitudinalPanel';
+import type { RawTrecho, TrechoCalculado } from '@/types/core';
 
 const MapaInterativo = () => {
   const mapRef = useRef<HTMLDivElement>(null);
@@ -17,6 +23,11 @@ const MapaInterativo = () => {
   const [exporting, setExporting] = useState(false);
   const [utmZone, setUtmZone] = useState<number>(23);
   const [dataVersion, setDataVersion] = useState(0);
+  
+  // Seleção de trechos para perfil longitudinal
+  const [trechosSelecionados, setTrechosSelecionados] = useState<(RawTrecho | TrechoCalculado)[]>([]);
+  const [selectionMode, setSelectionMode] = useState(false);
+  const [selectedLayerIds, setSelectedLayerIds] = useState<Set<string>>(new Set());
 
   // Detect if coords are UTM
   const coordInfo = useMemo(() => {
@@ -68,10 +79,10 @@ const MapaInterativo = () => {
           lines.push({ trecho: t, coords: lineCoords });
         }
       } else {
-      // Fallback: straight line ONLY if trecho is vinculado (real PV link)
+        // Fallback: straight line ONLY if trecho is vinculado (real PV link)
         if (t.vinculado) {
           const start = convert(t.coordX, t.coordY);
-          const end = t.coordXJusante && t.coordYJusante 
+          const end = t.coordXJusante && t.coordYJusante
             ? convert(t.coordXJusante, t.coordYJusante)
             : pvs[t.jusante] || null;
           if (start && end) {
@@ -88,6 +99,39 @@ const MapaInterativo = () => {
   useEffect(() => {
     setDataVersion(v => v + 1);
   }, [trechos]);
+
+  // Toggle trecho selection
+  const toggleTrechoSelection = useCallback((trecho: RawTrecho | TrechoCalculado, layerId: string) => {
+    if (!selectionMode) return;
+    
+    setTrechosSelecionados(prev => {
+      const exists = prev.some(t => 
+        t.montante === trecho.montante && t.jusante === trecho.jusante
+      );
+      
+      setSelectedLayerIds(ids => {
+        const newIds = new Set(ids);
+        if (exists) {
+          newIds.delete(layerId);
+          return newIds;
+        }
+        newIds.add(layerId);
+        return newIds;
+      });
+      
+      if (exists) {
+        return prev.filter(t => 
+          !(t.montante === trecho.montante && t.jusante === trecho.jusante)
+        );
+      }
+      return [...prev, trecho];
+    });
+  }, [selectionMode]);
+
+  const clearSelection = useCallback(() => {
+    setTrechosSelecionados([]);
+    setSelectedLayerIds(new Set());
+  }, []);
 
   // Destroy and rebuild map when data changes
   useEffect(() => {
@@ -168,8 +212,14 @@ const MapaInterativo = () => {
           const color = getColor(t);
           const dnMm = t.dn > 2 ? t.dn : t.dn * 1000;
           const weight = Math.max(2, Math.min(6, dnMm / 100));
+          const layerId = `${t.montante}-${t.jusante}`;
+          const isSelected = selectedLayerIds.has(layerId);
 
-          L.polyline(coords, { color, weight, opacity: 0.8 })
+          const polyline = L.polyline(coords, { 
+            color: isSelected ? '#fbbf24' : color, 
+            weight: isSelected ? 8 : weight, 
+            opacity: isSelected ? 1 : 0.8,
+          })
             .addTo(tuboLayer)
             .bindPopup(`
               <div style="font-family:monospace;font-size:11px;min-width:200px">
@@ -185,8 +235,12 @@ const MapaInterativo = () => {
                 ${t.vinculado ? '✅ Vinculado via XDATA' : '⚠️ Sem vínculo PV'}
                 ${'custoTotalBDI' in t ? `<br/><b>Custo BDI:</b> R$ ${((t as any).custoTotalBDI ?? 0).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}` : ''}
                 ${t.statusExec ? `<br/><hr style="margin:4px 0;border-color:#e5e7eb"/><b>Execução:</b> <span style="color:${execColors[t.statusExec]}">${t.statusExec.replace('_', ' ')}</span>${t.responsavel ? ` — ${t.responsavel}` : ''}` : ''}
+                ${selectionMode ? `<br/><hr style="margin:4px 0;border-color:#e5e7eb"/><button onclick="window.toggleTrecho('${layerId}')" style="margin-top:6px;width:100%;padding:4px;background:${isSelected ? '#ef4444' : '#22c55e'};color:white;border:none;border-radius:3px;cursor:pointer">${isSelected ? 'Remover seleção' : 'Selecionar para perfil'}</button>` : ''}
               </div>
             `);
+          
+          // Store reference for selection
+          (polyline as any).trechoId = layerId;
         }
 
         // Draw PV markers
@@ -244,6 +298,7 @@ const MapaInterativo = () => {
             ${s('#3b82f6')} Em andamento<br/>
             ${s('#16a34a')} Concluído<br/>
             ${s('#ef4444')} Paralisado<br/>
+            ${s('#fbbf24')} Selecionado (perfil)<br/>
             <div style="width:10px;height:10px;border-radius:50%;background:#0066cc;border:2px solid white;display:inline-block;margin-right:4px;vertical-align:middle"></div> PV
             ${coordInfo.isUtm ? `<br/><span style="color:#888">UTM Zona ${utmZone}S → WGS84</span>` : ''}
           ` : `
@@ -252,6 +307,7 @@ const MapaInterativo = () => {
             ${s('#0ea5e9')} DN ≤ 400mm<br/>
             ${s('#8b5cf6')} DN ≤ 600mm<br/>
             ${s('#f43f5e')} DN > 600mm<br/>
+            ${s('#fbbf24')} Selecionado (perfil)<br/>
             <div style="width:10px;height:10px;border-radius:50%;background:#0066cc;border:2px solid white;display:inline-block;margin-right:4px;vertical-align:middle"></div> PV
             ${coordInfo.isUtm ? `<br/><span style="color:#888">UTM Zona ${utmZone}S → WGS84</span>` : ''}
           `;
@@ -277,7 +333,7 @@ const MapaInterativo = () => {
         mapInstanceRef.current = null;
       }
     };
-  }, [dataVersion, pvCoords, trechoLines, coordInfo, utmZone]);
+  }, [dataVersion, pvCoords, trechoLines, coordInfo, utmZone, selectedLayerIds, selectionMode]);
 
   const handleExportSHP = async () => {
     setExporting(true);
@@ -306,6 +362,28 @@ const MapaInterativo = () => {
       title="Mapa Interativo"
       actions={
         <div className="flex items-center gap-2">
+          <Button
+            variant={selectionMode ? 'default' : 'outline'}
+            size="sm"
+            className="font-mono text-xs gap-1.5"
+            onClick={() => setSelectionMode(!selectionMode)}
+          >
+            <MousePointer2 className="w-3.5 h-3.5" />
+            {selectionMode ? 'Selecionando...' : 'Selecionar Trechos'}
+          </Button>
+          
+          {trechosSelecionados.length > 0 && (
+            <Button
+              variant="outline"
+              size="sm"
+              className="font-mono text-xs gap-1.5"
+              onClick={clearSelection}
+            >
+              <X className="w-3.5 h-3.5" />
+              Limpar ({trechosSelecionados.length})
+            </Button>
+          )}
+          
           {coordInfo.isUtm && (
             <div className="flex items-center gap-1.5">
               <span className="font-mono text-[10px] text-muted-foreground">UTM Zona:</span>
@@ -339,7 +417,7 @@ const MapaInterativo = () => {
             <div className="flex items-start gap-3">
               <AlertTriangle className="w-5 h-5 text-amber-500 shrink-0 mt-0.5" />
               <p className="font-mono text-xs text-amber-700">
-                Dados sem coordenadas geográficas. Upload um arquivo Coordenadas.csv (X;Y;NOME_PV) na aba "Importar Dados", 
+                Dados sem coordenadas geográficas. Upload um arquivo Coordenadas.csv (X;Y;NOME_PV) na aba "Importar Dados",
                 ou use DXF com layers organizados. O mapa mostrará a localização padrão (São Paulo).
               </p>
             </div>
@@ -351,7 +429,7 @@ const MapaInterativo = () => {
             <div className="flex items-center gap-3">
               <Navigation className="w-4 h-4 text-sky-500 shrink-0" />
               <p className="font-mono text-xs text-sky-700">
-                Coordenadas UTM detectadas → convertidas para WGS84 (Zona {utmZone}S). 
+                Coordenadas UTM detectadas → convertidas para WGS84 (Zona {utmZone}S).
                 Se a localização estiver errada, ajuste a zona UTM no seletor acima.
               </p>
             </div>
@@ -371,24 +449,42 @@ const MapaInterativo = () => {
           </Card>
         )}
 
+        {/* Perfil Longitudinal Panel */}
+        {trechosSelecionados.length > 0 && (
+          <PerfilLongitudinalPanel
+            trechosSelecionados={trechosSelecionados}
+            onClose={clearSelection}
+            className="mx-4"
+          />
+        )}
+
         <div
           ref={mapRef}
           className="w-full border border-border rounded-lg"
-          style={{ height: 'calc(100vh - 220px)', minHeight: '500px' }}
+          style={{ height: trechosSelecionados.length > 0 ? 'calc(100vh - 520px)' : 'calc(100vh - 220px)', minHeight: '500px' }}
         />
 
         {trechos.length > 0 && (
           <Card className="p-4">
             <div className="font-mono text-xs text-muted-foreground space-y-1">
               <div>
-                <strong>{trechos.length}</strong> trechos | 
+                <strong>{trechos.length}</strong> trechos |
                 <strong> {coordInfo.count}</strong> com coordenadas |
                 <strong> {new Set(trechos.map(t => t.material)).size}</strong> materiais
                 {coordInfo.isUtm && <> | <strong>UTM {utmZone}S</strong> → WGS84</>}
+                {trechosSelecionados.length > 0 && (
+                  <> | <Badge variant="default" className="ml-2">{trechosSelecionados.length} selecionados</Badge></>
+                )}
               </div>
               <div>
                 <strong>Exportação:</strong> SHP → QGIS/ArcGIS | GeoJSON → qualquer GIS | CSV → planilhas
               </div>
+              {selectionMode && (
+                <div className="text-amber-600">
+                  <MousePointer2 className="w-3 h-3 inline mr-1" />
+                  Modo de seleção ativo: clique nos trechos para adicionar ao perfil longitudinal
+                </div>
+              )}
             </div>
           </Card>
         )}

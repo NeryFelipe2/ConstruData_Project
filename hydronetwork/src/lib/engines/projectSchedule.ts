@@ -5,6 +5,9 @@
 // ============================================================================
 
 import { Trecho, ConfigProjeto, CONFIG_PADRAO, r2 } from '../../types/core';
+import {
+  feriadosNacionais, buildFeriadosSet, isDiaUtil, avancarDiasUteis,
+} from '../../engine/planejamento/calendar';
 
 // ============================================================================
 // SECTION 1 — Core CPM Types & Interfaces
@@ -21,6 +24,8 @@ export interface Task {
   percentComplete?: number;
   inicio?: number;
   fim?: number;
+  realStartDate?: string;   // YYYY-MM-DD (from convertToRealDates)
+  realEndDate?: string;     // YYYY-MM-DD (from convertToRealDates)
   inicioMaisTarde?: number;
   fimMaisTarde?: number;
   folga?: number;
@@ -254,6 +259,88 @@ export function calcularCPM(tasks: Task[]): ScheduleResult {
     custoTotal: work.reduce((s, t) => s + (t.duration * (t.unitCost ?? 0)), 0),
     warnings,
   };
+}
+
+// ============================================================================
+// SECTION 5B — Real Date Conversion & Curva S
+// ============================================================================
+
+/**
+ * Converts CPM relative days (0,1,2...) into real calendar dates,
+ * skipping non-work days and Brazilian national holidays.
+ * Reuses calendar.ts (feriadosNacionais, isDiaUtil, avancarDiasUteis).
+ */
+export function convertToRealDates(
+  result: ScheduleResult,
+  startDate: Date,
+  workDays: number[] = [1, 2, 3, 4, 5], // Mon-Fri
+): ScheduleResult {
+  const startYear = startDate.getFullYear();
+  // Build feriados for a 3-year span (covers long projects)
+  const feriados = [
+    ...feriadosNacionais(startYear),
+    ...feriadosNacionais(startYear + 1),
+    ...feriadosNacionais(startYear + 2),
+  ];
+  const feriadosSet = buildFeriadosSet(feriados);
+
+  const toISO = (d: Date): string => {
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const dd = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${dd}`;
+  };
+
+  // Cache: relative day -> real Date
+  const dayCache = new Map<number, Date>();
+
+  const resolveDay = (relDay: number): Date => {
+    if (dayCache.has(relDay)) return dayCache.get(relDay)!;
+    const real = avancarDiasUteis(startDate, relDay, workDays, feriadosSet);
+    dayCache.set(relDay, real);
+    return real;
+  };
+
+  const newTasks = result.tasks.map(t => ({
+    ...t,
+    realStartDate: toISO(resolveDay(t.inicio ?? 0)),
+    realEndDate: toISO(resolveDay(t.fim ?? t.duration)),
+  }));
+
+  return { ...result, tasks: newTasks };
+}
+
+/**
+ * Build Curva S (S-Curve) from CPM result.
+ * Returns cumulative progress and cost for each relative day.
+ */
+export function buildCurvaS(
+  result: ScheduleResult,
+): Array<{ day: number; percent: number; cost: number }> {
+  if (result.duracao <= 0 || result.tasks.length === 0) return [];
+
+  const totalCost = result.custoTotal > 0 ? result.custoTotal : 1;
+  const totalDuration = result.duracao;
+  const points: Array<{ day: number; percent: number; cost: number }> = [];
+
+  let cumCost = 0;
+
+  for (let day = 0; day <= totalDuration; day++) {
+    // Accumulate cost from tasks active on this day
+    let dayCost = 0;
+    for (const t of result.tasks) {
+      const tStart = t.inicio ?? 0;
+      const tEnd = t.fim ?? t.duration;
+      if (day >= tStart && day < tEnd) {
+        dayCost += (t.unitCost ?? 0);
+      }
+    }
+    cumCost += dayCost;
+    const percent = Math.min(100, (cumCost / totalCost) * 100);
+    points.push({ day, percent: Math.round(percent * 100) / 100, cost: Math.round(cumCost * 100) / 100 });
+  }
+
+  return points;
 }
 
 // ============================================================================

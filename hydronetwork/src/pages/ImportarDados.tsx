@@ -1,4 +1,4 @@
-import { useState, useCallback } from "react";
+import { useState, useCallback, useRef, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   Upload, FileSpreadsheet, Map, FileText, Box, Layers, FileCode, Merge,
@@ -8,9 +8,11 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Progress } from "@/components/ui/progress";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { toast } from "sonner";
 import { SidebarLayout } from "@/components/layouts/SidebarLayout";
+import { DXFImportDialog } from "@/components/import/DXFImportDialog";
 import {
   parseCSV, parseGeoJSON, detectarFormato,
   getCSVPreview, CANONICAL_COLUMNS, type LogFn,
@@ -25,6 +27,7 @@ import { setTrechos, getTrechos, loadDemoData, type Trecho } from "@/lib/store";
 import { setDadosBrutos, getProjectState } from "@/store/useProjectStore";
 import type { TrechoRede } from "@/lib/engines/engineeringTypes";
 import type { RawTrecho } from "@/types/core";
+import type { WorkerResponse } from "@/engine/importWorker";
 
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000";
 const MAX_FILE_SIZE = 50 * 1024 * 1024;
@@ -88,6 +91,24 @@ export default function ImportarDados() {
   const [previewTrechos, setPreviewTrechos] = useState<Trecho[]>([]);
   const [previewInfo, setPreviewInfo] = useState<{ format: string; fileName: string } | null>(null);
   const [downloadLinks, setDownloadLinks] = useState<{ csv?: string; xlsx?: string }>({});
+  
+  // DXF Stream Import Dialog
+  const [dxfDialogOpen, setDxfDialogOpen] = useState(false);
+
+  // Worker + progress state
+  const [importProgress, setImportProgress] = useState(0);
+  const [importStatus, setImportStatus] = useState('');
+  const workerRef = useRef<Worker | null>(null);
+
+  // Create worker on mount, terminate on unmount
+  useEffect(() => {
+    const w = new Worker(
+      new URL('../engine/importWorker.ts', import.meta.url),
+      { type: 'module' }
+    );
+    workerRef.current = w;
+    return () => { w.terminate(); workerRef.current = null; };
+  }, []);
 
   // Manual column mapping state
   const [showMapping, setShowMapping] = useState(false);
@@ -106,14 +127,22 @@ export default function ImportarDados() {
     addLog(level, 'Parser', msg);
   }, [addLog]);
 
+  // ── Handler DXF Stream Import ────────────────────────────────────────────
+  const handleDXFImportComplete = useCallback((result: any) => {
+    if (result.ok && result.trechos && result.trechos.length > 0) {
+      const trechos = rawToStore(result.trechos);
+      showPreview(trechos, 'DXF (Stream)', 'arquivo.dxf');
+      setDxfDialogOpen(false);
+    }
+  }, [showPreview]);
+
   // ── Finalizar importação ─────────────────────────────────────────────────
   const finalizarImport = useCallback((trechos: Trecho[]) => {
-    // Duplicate detection: warn if montante+jusante already exists in store
+    // Duplicate detection: O(1) lookup via Set instead of O(n²) nested loop
     const existing = getProjectState().dadosBrutos;
     if (existing.length > 0) {
-      const dups = trechos.filter(n =>
-        existing.some(e => e.montante === (n as any).montante && e.jusante === (n as any).jusante)
-      );
+      const existingSet = new Set(existing.map(e => `${e.montante}|${e.jusante}`));
+      const dups = trechos.filter(n => existingSet.has(`${(n as any).montante}|${(n as any).jusante}`));
       if (dups.length > 0) {
         const labels = dups.slice(0, 3).map((d: any) => `${d.montante}→${d.jusante}`).join(', ');
         toast.warning(`${dups.length} trecho(s) já cadastrado(s)`, {
@@ -136,6 +165,78 @@ export default function ImportarDados() {
     setPreviewTrechos(trechos);
     setPreviewInfo({ format, fileName });
   }, []);
+
+  // ── Parse via Web Worker (DXF, CSV, GeoJSON) ────────────────────────────
+  const parseInWorker = useCallback((
+    format: string,
+    content: string,
+    fileName: string,
+  ) => {
+    const worker = workerRef.current;
+    if (!worker) {
+      addLog('ERROR', 'Sistema', 'Worker nao disponivel, processando na thread principal...');
+      return false; // fallback to main thread
+    }
+
+    setImportProgress(0);
+    setImportStatus(`Analisando arquivo ${format}...`);
+
+    const id = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+
+    worker.onmessage = (ev: MessageEvent<WorkerResponse>) => {
+      const msg = ev.data;
+      if (msg.id !== id) return;
+
+      if (msg.type === 'progress') {
+        setImportProgress(msg.progress ?? 0);
+        if (msg.status) setImportStatus(msg.status);
+        return;
+      }
+
+      if (msg.type === 'error') {
+        setImportProgress(0);
+        setImportStatus('');
+        addLog('ERROR', 'Sistema', `Erro: ${msg.error}`);
+        toast.error(msg.error || 'Erro ao processar arquivo');
+        return;
+      }
+
+      // type === 'result'
+      setImportProgress(100);
+      setImportStatus('Concluido!');
+
+      const raw = msg.rawResult;
+      if (!raw) {
+        setImportProgress(0);
+        setImportStatus('');
+        addLog('ERROR', 'Sistema', 'Worker retornou resultado vazio');
+        return;
+      }
+
+      // Replay worker logs into UI
+      for (const log of raw.logs) {
+        const level = log.includes('[ERRO]') ? 'ERROR' : log.includes('[AVISO]') ? 'WARNING' : log.includes('[OK]') ? 'SUCCESS' : 'INFO';
+        addLog(level, 'Parser', log);
+      }
+
+      if (raw.layers && raw.layers.length > 0) {
+        addLog('INFO', 'Sistema', `Layers: ${raw.layers.slice(0, 10).join(', ')}`);
+      }
+
+      if (raw.trechos.length > 0) {
+        showPreview(rawToStore(raw.trechos), format, fileName);
+      } else {
+        addLog('WARNING', 'Sistema', 'Nenhum trecho encontrado.');
+        toast.warning('Nenhum trecho encontrado');
+      }
+
+      // Clear progress after brief delay
+      setTimeout(() => { setImportProgress(0); setImportStatus(''); }, 1500);
+    };
+
+    worker.postMessage({ id, format, content, fileName, mode: 'raw' });
+    return true; // worker accepted
+  }, [addLog, showPreview]);
 
   // ── Handler de arquivo ───────────────────────────────────────────────────
   const handleFileUpload = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
@@ -295,15 +396,20 @@ export default function ImportarDados() {
         const text = ev.target?.result as string;
 
         if (ext === 'dxf') {
-          const result = parseDXFData(text, logFn);
-          if (result.trechos.length > 0) {
-            addLog('INFO', 'Sistema', `Layers: ${result.layers.slice(0, 10).join(', ')}`);
-            showPreview(rawToStore(result.trechos), 'DXF', file.name);
-          } else {
-            addLog('WARNING', 'Sistema', 'Nenhum trecho encontrado. Tente via Backend (ACIS).');
-            toast.warning('Sem trechos. Tente Backend (ACIS).');
+          // Offload DXF parsing to Web Worker (main perf bottleneck)
+          if (!parseInWorker('DXF', text, file.name)) {
+            // Fallback: main thread
+            const result = parseDXFData(text, logFn);
+            if (result.trechos.length > 0) {
+              addLog('INFO', 'Sistema', `Layers: ${result.layers.slice(0, 10).join(', ')}`);
+              showPreview(rawToStore(result.trechos), 'DXF', file.name);
+            } else {
+              addLog('WARNING', 'Sistema', 'Nenhum trecho encontrado. Tente via Backend (ACIS).');
+              toast.warning('Sem trechos. Tente Backend (ACIS).');
+            }
           }
         } else if (ext === 'xml') {
+          // LandXML uses DOMParser — must stay on main thread
           const trechos = parseLandXMLData(text, logFn);
           if (trechos.length > 0) {
             showPreview(rawToStore(trechos), 'LandXML', file.name);
@@ -312,29 +418,34 @@ export default function ImportarDados() {
             toast.error('Nenhum trecho encontrado');
           }
         } else if (ext === 'geojson' || ext === 'json') {
-          const json = JSON.parse(text);
-          const result = parseGeoJSON(json, file.name, logFn);
-          if (result.trechos.length > 0) {
-            showPreview(rawToStore(result.trechos), 'GeoJSON', file.name);
-          } else {
-            addLog('ERROR', 'Sistema', 'Nenhum trecho no GeoJSON');
-            toast.error('Nenhum trecho encontrado');
+          // Offload GeoJSON to worker
+          if (!parseInWorker('GeoJSON', text, file.name)) {
+            const json = JSON.parse(text);
+            const result = parseGeoJSON(json, file.name, logFn);
+            if (result.trechos.length > 0) {
+              showPreview(rawToStore(result.trechos), 'GeoJSON', file.name);
+            } else {
+              addLog('ERROR', 'Sistema', 'Nenhum trecho no GeoJSON');
+              toast.error('Nenhum trecho encontrado');
+            }
           }
         } else {
-          // CSV
-          const result = parseCSV(text, file.name, logFn);
-          if (result.trechos.length > 0) {
-            showPreview(rawToStore(result.trechos), 'CSV', file.name);
-          } else {
-            // Fallback: mapeamento manual
-            addLog('WARNING', 'Sistema', 'Nenhum trecho detectado. Abrindo mapeamento manual...');
-            const preview = getCSVPreview(text);
-            setCsvText(text);
-            setCsvHeaders(preview.headers);
-            setCsvSample(preview.sampleRows);
-            setColumnMapping({});
-            setShowMapping(true);
-            toast.info('Mapeie as colunas manualmente.');
+          // CSV — offload to worker
+          if (!parseInWorker('CSV', text, file.name)) {
+            const result = parseCSV(text, file.name, logFn);
+            if (result.trechos.length > 0) {
+              showPreview(rawToStore(result.trechos), 'CSV', file.name);
+            } else {
+              // Fallback: mapeamento manual
+              addLog('WARNING', 'Sistema', 'Nenhum trecho detectado. Abrindo mapeamento manual...');
+              const preview = getCSVPreview(text);
+              setCsvText(text);
+              setCsvHeaders(preview.headers);
+              setCsvSample(preview.sampleRows);
+              setColumnMapping({});
+              setShowMapping(true);
+              toast.info('Mapeie as colunas manualmente.');
+            }
           }
         }
       } catch (err: any) {
@@ -343,7 +454,7 @@ export default function ImportarDados() {
       }
     };
     reader.readAsText(file, 'latin1');
-  }, [addLog, clearLogs, logFn, showPreview]);
+  }, [addLog, clearLogs, logFn, showPreview, parseInWorker]);
 
   // ── Backend (ACIS) ───────────────────────────────────────────────────────
   const processInBackend = useCallback(async (file: File) => {
@@ -566,6 +677,17 @@ export default function ImportarDados() {
           </p>
         </div>
 
+        {/* Progress bar during import */}
+        {importProgress > 0 && (
+          <Card className="p-4 border-2 border-blue-200 bg-blue-50/30 space-y-2">
+            <div className="flex items-center justify-between">
+              <span className="font-mono text-xs font-medium">{importStatus || 'Processando...'}</span>
+              <span className="font-mono text-xs text-muted-foreground">{importProgress}%</span>
+            </div>
+            <Progress value={importProgress} className="h-2" />
+          </Card>
+        )}
+
         {/* Grid de cards por formato */}
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
           <FormatCard
@@ -589,6 +711,16 @@ export default function ImportarDados() {
             accept=".dxf"
             onUpload={handleFileUpload}
           />
+          <Card 
+            className="p-5 hover:shadow-lg transition-all hover:border-primary/50 text-center space-y-3 group h-full cursor-pointer border-blue-500/50 bg-blue-500/5"
+            onClick={() => setDxfDialogOpen(true)}
+          >
+            <FileCode className="w-9 h-9 mx-auto text-blue-500 group-hover:text-blue-600 transition-colors" />
+            <div className="font-mono font-semibold text-xs uppercase">DXF Stream</div>
+            <p className="text-[10px] text-muted-foreground font-mono whitespace-pre-line">
+              Arquivos Grandes (27km+)\nProgresso em Tempo Real
+            </p>
+          </Card>
           <FormatCard
             icon={Box}
             label="DWG"
@@ -786,6 +918,13 @@ export default function ImportarDados() {
         {/* Logs */}
         {logs.length > 0 && <LogCard logs={logs} />}
       </div>
+
+      {/* DXF Stream Import Dialog */}
+      <DXFImportDialog
+        open={dxfDialogOpen}
+        onOpenChange={setDxfDialogOpen}
+        onImportComplete={handleDXFImportComplete}
+      />
     </SidebarLayout>
   );
 }
