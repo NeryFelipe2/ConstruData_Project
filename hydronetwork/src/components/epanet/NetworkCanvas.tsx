@@ -118,12 +118,24 @@ const NetworkCanvas: React.FC<NetworkCanvasProps> = ({
   const [dragNode, setDragNode] = useState<string | null>(null);
   const [mouseWorld, setMouseWorld] = useState({ x: 0, y: 0 });
 
+  // ── Defensive: ensure arrays are never undefined ────────────
+  const safeCoords = coords ?? [];
+  const safeNodeResults = nodeResults ?? [];
+  const safeLinkResults = linkResults ?? [];
+  const safeJunctions = junctions ?? [];
+  const safeReservoirs = reservoirs ?? [];
+  const safeTanks = tanks ?? [];
+  const safePipes = pipes ?? [];
+  const safePumps = pumps ?? [];
+  const safeValves = valves ?? [];
+  const safeVertices = vertices ?? [];
+
   // ── Coord lookup ───────────────────────────────────────────
   const coordMap = useMemo(() => {
     const m = new Map<string, { x: number; y: number }>();
-    coords.forEach((c) => m.set(c.id, { x: c.x, y: c.y }));
+    safeCoords.forEach((c) => m.set(c.id, { x: c.x, y: c.y }));
     return m;
-  }, [coords]);
+  }, [safeCoords]);
 
   const getCoord = useCallback(
     (id: string) => coordMap.get(id) ?? { x: 0, y: 0 },
@@ -133,9 +145,9 @@ const NetworkCanvas: React.FC<NetworkCanvasProps> = ({
   // ── Result lookup ──────────────────────────────────────────
   const nodeResMap = useMemo(() => {
     const m = new Map<string, NodeResult>();
-    nodeResults.forEach((nr) => m.set(nr.id, nr));
+    safeNodeResults.forEach((nr) => m.set(nr.id, nr));
     return m;
-  }, [nodeResults]);
+  }, [safeNodeResults]);
 
   const linkResMap = useMemo(() => {
     const m = new Map<string, LinkResult>();

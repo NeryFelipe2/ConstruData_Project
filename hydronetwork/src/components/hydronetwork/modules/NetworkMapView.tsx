@@ -8,7 +8,7 @@
 
 import { useRef, useEffect, useMemo, useCallback } from "react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Map } from "lucide-react";
+import { Map as MapIcon } from "lucide-react";
 import { PontoTopografico } from "@/engine/reader";
 import { Trecho } from "@/engine/domain";
 import { detectBatchCRS, getMapCoordinatesWithCRS } from "@/engine/hydraulics";
@@ -126,7 +126,7 @@ export function NetworkMapView<TResult extends SegmentResultBase>({
     <Card>
       <CardHeader className="pb-2">
         <CardTitle className="text-sm flex items-center gap-2">
-          <Map className={`h-4 w-4 ${iconColorClass}`} /> {title}
+          <MapIcon className={`h-4 w-4 ${iconColorClass}`} /> {title}
         </CardTitle>
         <CardDescription className="text-xs">{description}</CardDescription>
       </CardHeader>

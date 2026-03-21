@@ -228,7 +228,8 @@ const MapaInterativo = () => {
         shadowUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png',
       });
 
-      const map = L.map(mapRef.current!, { zoomControl: true, preferCanvas: true }).setView([-23.55, -46.63], 13);
+      if (!mapRef.current) return;
+      const map = L.map(mapRef.current, { zoomControl: true, preferCanvas: true }).setView([-23.55, -46.63], 13);
 
       const osm = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         attribution: '© OpenStreetMap',

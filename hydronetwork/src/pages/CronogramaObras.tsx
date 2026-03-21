@@ -10,7 +10,7 @@ import { Separator } from '@/components/ui/separator';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import {
   Calendar, Download, Plus, Trash2, Flag, Clock, DollarSign, BarChart3,
-  AlertTriangle, ClipboardList, Upload, Link2, Map, Edit3, GripHorizontal,
+  AlertTriangle, ClipboardList, Upload, Link2, Map as MapIcon, Edit3, GripHorizontal,
   Diamond, Minus,
 } from 'lucide-react';
 import {
@@ -445,7 +445,7 @@ export default function CronogramaObras() {
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Button variant="outline" size="sm" className="font-mono text-xs gap-1" onClick={() => navigate('/mapa')}>
-                    <Map className="w-3 h-3" /> Mapa
+                    <MapIcon className="w-3 h-3" /> Mapa
                   </Button>
                 </TooltipTrigger>
                 <TooltipContent>Ver no Mapa Interativo</TooltipContent>

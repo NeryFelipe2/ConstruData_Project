@@ -2,7 +2,7 @@ import { SidebarLayout } from '@/components/layouts/SidebarLayout';
 import { CostEngine } from '@/components/custos/CostEngine';
 import { Button } from '@/components/ui/button';
 import { useNavigate } from 'react-router-dom';
-import { DollarSign, Calendar, Edit3, Map } from 'lucide-react';
+import { DollarSign, Calendar, Edit3,MapIcon } from 'lucide-react';
 
 /**
  * Motor de Custos page — SINAPI/SABESP database + custom imports + BDI calculator.
@@ -22,7 +22,7 @@ export default function MotorCustos() {
             <Calendar className="w-3 h-3" /> Cronograma
           </Button>
           <Button variant="outline" size="sm" className="font-mono text-xs gap-1" onClick={() => navigate('/mapa')}>
-            <Map className="w-3 h-3" /> Mapa
+            <MapIcon className="w-3 h-3" /> Mapa
           </Button>
         </div>
       }

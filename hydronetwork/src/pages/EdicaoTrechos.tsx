@@ -7,7 +7,7 @@ import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useNavigate } from 'react-router-dom';
-import { Edit3, Calendar, Map, DollarSign, FileSpreadsheet, Play, Download, Settings2 } from 'lucide-react';
+import { Edit3, Calendar, Map as MapIcon, DollarSign, FileSpreadsheet, Play, Download, Settings2 } from 'lucide-react';
 import { useProjectStore, processarCalculos, loadDemoProject } from '@/store/useProjectStore';
 import { exportarPlanejamentoXLSX, DEFAULT_PREMISSAS, type PremissasPlanejamento } from '@/lib/engines/planejamentoExport';
 import { toast } from 'sonner';
@@ -152,7 +152,7 @@ export default function EdicaoTrechos() {
               <DollarSign className="w-3 h-3" /> Custos
             </Button>
             <Button variant="outline" size="sm" className="font-mono text-xs gap-1" onClick={() => navigate('/hydronetwork/mapa')}>
-              <Map className="w-3 h-3" /> Mapa
+              <MapIcon className="w-3 h-3" /> Mapa
             </Button>
           </div>
         </div>

@@ -7,7 +7,7 @@ import { useProcessingLog } from '@/hooks/useProcessingLog';
 import { exportarExcel, exportarHTML } from '@/lib/engines/excelExport';
 import { exportShapefile, exportGeoJSON, exportCSVGIS } from '@/lib/engines/shapefileExport';
 import { toast } from 'sonner';
-import { FileSpreadsheet, FileText, Globe, Download, AlertCircle, Layers, Map } from 'lucide-react';
+import { FileSpreadsheet, FileText, Globe, Download, AlertCircle, Layers,MapIcon } from 'lucide-react';
 
 const ExportPage = () => {
   const { trechosCalculados, dadosBrutos, resumo, config } = useProjectStore();
@@ -134,7 +134,7 @@ const ExportPage = () => {
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2 font-mono text-sm">
-                <Map className="w-5 h-5" /> CSV GIS
+                <MapIcon className="w-5 h-5" /> CSV GIS
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
