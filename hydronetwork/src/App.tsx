@@ -10,6 +10,7 @@ import { AuthProvider } from "@/contexts/AuthContext";
 import { ProtectedRoute } from "@/components/ProtectedRoute";
 import MaintenanceOverlay from "@/components/MaintenanceOverlay";
 import { FeedbackWidget } from "@/components/feedback/FeedbackWidget";
+import { OfflineIndicator } from "@/components/OfflineIndicator";
 
 // Eagerly loaded (landing & auth — critical path)
 import Index from "./pages/Index";
@@ -265,6 +266,7 @@ const AppContent = () => {
       </Suspense>
       </ErrorBoundary>
       <FeedbackWidget />
+      <OfflineIndicator />
     </BrowserRouter>
   );
 };

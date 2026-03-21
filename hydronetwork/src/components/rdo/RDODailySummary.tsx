@@ -12,6 +12,7 @@ import {
   TrendingUp, Users, CheckCircle2, Ruler, ExternalLink, Activity,
 } from 'lucide-react';
 import { getProducaoHoje, getAllMedicoes, type MedicaoTrecho } from '@/store/useProjectStore';
+import { RDOExportButtons } from '@/components/rdo/RDOExportButtons';
 
 export function RDODailySummary() {
   const navigate = useNavigate();
@@ -129,6 +130,13 @@ export function RDODailySummary() {
             </div>
           </div>
         </div>
+
+        {/* Export + Sync buttons */}
+        {allMedicoes.length > 0 && (
+          <div className="mt-2 pt-2 border-t border-border/30">
+            <RDOExportButtons />
+          </div>
+        )}
 
         {/* Today's measurements detail */}
         {producao.medicoesHoje.length > 0 && (

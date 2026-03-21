@@ -26,6 +26,7 @@ import 'leaflet/dist/leaflet.css';
 import { useVirtualizer } from '@tanstack/react-virtual';
 import type { TrechoRede } from '@/lib/engines/engineeringTypes';
 import { RDODailySummary } from '@/components/rdo/RDODailySummary';
+import { RDOExportButtons } from '@/components/rdo/RDOExportButtons';
 
 // ── Status config ──
 type StatusExec = TrechoRede['statusExec'];
@@ -565,6 +566,9 @@ export default function ControleCampo() {
 
         {/* Daily production summary widget */}
         <RDODailySummary />
+
+        {/* RDO Export + Sync buttons */}
+        <RDOExportButtons />
 
         {/* Duplicate warning */}
         {duplicates.length > 0 && (

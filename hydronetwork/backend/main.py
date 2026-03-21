@@ -9,6 +9,7 @@ import logging
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from routers import qesg, qwater, dxf_extract, planejamento
+from routers.rdo_reports import router as rdo_router
 
 logging.basicConfig(
     level=logging.INFO,
@@ -35,6 +36,7 @@ app.include_router(qesg.router)
 app.include_router(qwater.router)
 app.include_router(dxf_extract.router)
 app.include_router(planejamento.router)
+app.include_router(rdo_router)
 
 
 @app.get("/")
@@ -50,5 +52,8 @@ async def root():
             "qesg_verify": "POST /api/qesg/verify",
             "qwater_dimension": "POST /api/qwater/dimension",
             "qwater_verify": "POST /api/qwater/verify",
+            "rdo_pdf": "POST /api/rdo/relatorio/pdf",
+            "rdo_xlsx": "POST /api/rdo/relatorio/xlsx",
+            "rdo_csv": "POST /api/rdo/relatorio/csv",
         },
     }
