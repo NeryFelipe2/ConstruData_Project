@@ -27,7 +27,7 @@
 ╚══════════════════════════════════════════════════════════════════════════════╝
 """
 
-import os, sys, json, csv, math, logging, traceback, threading, datetime, re, io
+import os, sys, json, csv, math, logging, traceback, threading, datetime, re, io, uuid
 from pathlib import Path
 from copy import copy
 from typing import List, Dict, Any, Optional
@@ -51,6 +51,23 @@ LOGS_DIR    = BASE_DIR / "logs"
 
 for d in [UPLOAD_DIR, OUTPUT_DIR, LOGS_DIR]:
     d.mkdir(parents=True, exist_ok=True)
+
+# ─── Importar NOVA NS v5 como módulo ─────────────────────────────────────────
+_V5_DIR = Path(r"C:\Users\felip\Downloads\NOVA NS Versao 5")
+if str(_V5_DIR) not in sys.path:
+    sys.path.insert(0, str(_V5_DIR))
+try:
+    import construdata_sabesp_v5_FINAL as v5
+    _V5_OK = True
+    print("[OK] NOVA NS v5 importado com sucesso")
+except ImportError as e:
+    _V5_OK = False
+    print(f"[WARN] NOVA NS v5 nao encontrado: {e}")
+
+# ─── Jobs (processamento async) ──────────────────────────────────────────────
+JOBS: Dict[str, Dict] = {}
+_job_lock = threading.Lock()
+_process_lock = threading.Lock()  # matplotlib nao e thread-safe
 
 # ─── Logger global ─────────────────────────────────────────────────────────────
 _mensagens: List[Dict] = []
@@ -1435,6 +1452,253 @@ def api_config():
         CFG_OBRA.update(novo)
         log("Config da obra salva")
         return jsonify({"ok": True})
+
+# ══════════════════════════════════════════════════════════════════════════════
+# NOVA NS v5 — ENDPOINTS DE INTEGRACAO
+# ══════════════════════════════════════════════════════════════════════════════
+
+def _mapear_trecho_v5_para_frontend(t):
+    """Converte nomes de campos do v5 para o frontend React."""
+    return {
+        "id": f"{t.get('pv_ini','?')}__{t.get('pv_fim','?')}",
+        "pvInicio": t.get("pv_ini", ""),
+        "pvFim": t.get("pv_fim", ""),
+        "comprimento_m": t.get("ext_m", 0),
+        "dn_mm": t.get("dn_mm"),
+        "material": t.get("material", "PVC"),
+        "decliv_m_m": t.get("decl_mm"),
+        "decliv_pct": t.get("decl_pct"),
+        "rua": t.get("rua", ""),
+        "ct_ini": t.get("ct_ini"),
+        "ct_fim": t.get("ct_fim"),
+        "cf_ini": t.get("cf_ini"),
+        "cf_fim": t.get("cf_fim"),
+        "prof_ini": t.get("prof_ini"),
+        "prof_fim": t.get("prof_fim"),
+        "vel_ms": t.get("vel_ms"),
+        "vazao_ls": t.get("vazao_ls"),
+        "tau_pa": t.get("tau_pa"),
+        "status_hid": t.get("status_hid", ""),
+        "custo_total": t.get("custo_total"),
+        "layer": t.get("layer", ""),
+        "is_agua": t.get("is_agua", False),
+    }
+
+def _mapear_pv_v5_para_frontend(nome, pv):
+    """Converte PV do v5 para o frontend."""
+    return {
+        "id": nome,
+        "x": pv.get("x"),
+        "y": pv.get("y"),
+        "ct": pv.get("ct"),
+        "cf": pv.get("cf"),
+        "prof": pv.get("prof"),
+        "tipo": pv.get("tipo", "PV"),
+        "sintetico": pv.get("sintetico", False),
+    }
+
+
+@app.route("/api/v5/upload_dxf", methods=["POST"])
+def api_v5_upload_dxf():
+    """Upload DXF e processa com NOVA NS v5 (ezdxf + XDATA + snap adaptativo)."""
+    if not _V5_OK:
+        return jsonify({"ok": False, "erro": "NOVA NS v5 nao disponivel"}), 503
+    if "file" not in request.files:
+        return jsonify({"ok": False, "erro": "Sem arquivo"}), 400
+
+    f = request.files["file"]
+    dest = UPLOAD_DIR / f.filename
+    f.save(str(dest))
+    log(f"v5 Upload: {f.filename} ({dest.stat().st_size // 1024}KB)")
+
+    try:
+        pvs, trechos, ruas, meta = v5.ler_dxf(str(dest))
+        trechos = v5.enriquecer_trechos(trechos, pvs)
+
+        # Mapear para formato frontend
+        trechos_fe = [_mapear_trecho_v5_para_frontend(t) for t in trechos]
+        pvs_fe = [_mapear_pv_v5_para_frontend(n, p) for n, p in pvs.items()]
+
+        # Guardar para processamento posterior
+        upload_id = uuid.uuid4().hex[:12]
+        JOBS[f"upload_{upload_id}"] = {
+            "dxf_path": str(dest),
+            "pvs": pvs,
+            "trechos": trechos,
+            "meta": meta,
+        }
+
+        return jsonify({
+            "ok": True,
+            "upload_id": upload_id,
+            "fonte": "DXF_V5",
+            "pvs": pvs_fe,
+            "trechos": trechos_fe,
+            "meta": {
+                "n_pvs": len(pvs),
+                "n_pvs_reais": sum(1 for p in pvs.values() if not p.get("sintetico")),
+                "n_trechos": len(trechos),
+                "tipo": "agua" if any(t.get("is_agua") for t in trechos) else "esgoto",
+                "layers_tubo": meta.get("layers_tubo", []),
+            },
+            "ruas": len(ruas),
+        })
+    except Exception as e:
+        log(f"v5 upload_dxf: {e}", "ERROR")
+        traceback.print_exc()
+        return jsonify({"ok": False, "erro": str(e)}), 500
+
+
+@app.route("/api/v5/processar", methods=["POST"])
+def api_v5_processar():
+    """Inicia geracao completa de NS (PDF, Excel, HTML, IFC) em background."""
+    if not _V5_OK:
+        return jsonify({"ok": False, "erro": "NOVA NS v5 nao disponivel"}), 503
+
+    data = request.get_json() or {}
+    upload_id = data.get("upload_id")
+    nucleo = data.get("nucleo", "Nucleo")
+    max_ns = data.get("max_ns")
+
+    upload_key = f"upload_{upload_id}"
+    if upload_key not in JOBS:
+        return jsonify({"ok": False, "erro": "upload_id nao encontrado"}), 404
+
+    dxf_path = JOBS[upload_key]["dxf_path"]
+    job_id = uuid.uuid4().hex[:12]
+    pasta_saida = OUTPUT_DIR / f"job_{job_id}"
+    pasta_saida.mkdir(parents=True, exist_ok=True)
+
+    def _run():
+        with _process_lock:  # matplotlib nao e thread-safe
+            try:
+                with _job_lock:
+                    JOBS[job_id]["status"] = "processing"
+                v5.processar(
+                    dxf_path=dxf_path,
+                    json_path=None,
+                    pasta_saida=str(pasta_saida),
+                    nucleo=nucleo,
+                    gpkg_path=None,
+                    cfg_extra={},
+                    max_ns=max_ns,
+                )
+                with _job_lock:
+                    JOBS[job_id]["status"] = "done"
+                    JOBS[job_id]["pasta"] = str(pasta_saida)
+                log(f"Job {job_id} concluido: {pasta_saida}")
+            except Exception as e:
+                with _job_lock:
+                    JOBS[job_id]["status"] = "error"
+                    JOBS[job_id]["erro"] = str(e)
+                log(f"Job {job_id} erro: {e}", "ERROR")
+
+    with _job_lock:
+        JOBS[job_id] = {"status": "queued", "nucleo": nucleo, "pasta": str(pasta_saida)}
+
+    t = threading.Thread(target=_run, daemon=True)
+    t.start()
+
+    return jsonify({"ok": True, "job_id": job_id, "status": "queued"})
+
+
+@app.route("/api/v5/job/<job_id>")
+def api_v5_job_status(job_id):
+    """Consulta status de um job de processamento."""
+    with _job_lock:
+        job = JOBS.get(job_id)
+    if not job:
+        return jsonify({"ok": False, "erro": "Job nao encontrado"}), 404
+
+    result = {"ok": True, "status": job["status"], "nucleo": job.get("nucleo", "")}
+    if job["status"] == "done":
+        pasta = Path(job["pasta"])
+        # Listar arquivos gerados
+        arquivos = []
+        for f in pasta.rglob("*"):
+            if f.is_file():
+                rel = f.relative_to(pasta)
+                arquivos.append({
+                    "nome": f.name,
+                    "caminho": str(rel),
+                    "tipo": f.suffix.lower(),
+                    "tamanho_kb": f.stat().st_size // 1024,
+                })
+        result["arquivos"] = arquivos
+        result["total_arquivos"] = len(arquivos)
+    elif job["status"] == "error":
+        result["erro"] = job.get("erro", "Erro desconhecido")
+
+    return jsonify(result)
+
+
+@app.route("/api/v5/download/<job_id>/<path:filepath>")
+def api_v5_download(job_id, filepath):
+    """Download de arquivo gerado por um job."""
+    with _job_lock:
+        job = JOBS.get(job_id)
+    if not job or job["status"] != "done":
+        return jsonify({"ok": False, "erro": "Job nao encontrado ou nao concluido"}), 404
+
+    full_path = Path(job["pasta"]) / filepath
+    if not full_path.exists():
+        return jsonify({"ok": False, "erro": f"Arquivo nao encontrado: {filepath}"}), 404
+
+    return send_file(str(full_path), as_attachment=True, download_name=full_path.name)
+
+
+@app.route("/api/v5/batch", methods=["POST"])
+def api_v5_batch():
+    """Processa todos os nucleos em batch."""
+    if not _V5_OK:
+        return jsonify({"ok": False, "erro": "NOVA NS v5 nao disponivel"}), 503
+
+    data = request.get_json() or {}
+    max_ns = data.get("max_ns", 3)
+
+    job_id = uuid.uuid4().hex[:12]
+    pasta_saida = OUTPUT_DIR / f"batch_{job_id}"
+    pasta_saida.mkdir(parents=True, exist_ok=True)
+
+    def _run():
+        with _process_lock:
+            try:
+                with _job_lock:
+                    JOBS[job_id]["status"] = "processing"
+                v5.processar_batch_com_validacao(str(pasta_saida), max_ns)
+                with _job_lock:
+                    JOBS[job_id]["status"] = "done"
+                    JOBS[job_id]["pasta"] = str(pasta_saida)
+                log(f"Batch {job_id} concluido")
+            except Exception as e:
+                with _job_lock:
+                    JOBS[job_id]["status"] = "error"
+                    JOBS[job_id]["erro"] = str(e)
+                log(f"Batch {job_id} erro: {e}", "ERROR")
+
+    with _job_lock:
+        JOBS[job_id] = {"status": "queued", "nucleo": "BATCH", "pasta": str(pasta_saida)}
+
+    t = threading.Thread(target=_run, daemon=True)
+    t.start()
+
+    return jsonify({"ok": True, "job_id": job_id, "status": "queued"})
+
+
+@app.route("/api/v5/nucleos")
+def api_v5_nucleos():
+    """Lista nucleos configurados no batch."""
+    if not _V5_OK:
+        return jsonify({"ok": False, "erro": "NOVA NS v5 nao disponivel"}), 503
+    nucleos = []
+    for n in v5.NUCLEOS_BATCH:
+        nucleos.append({
+            "nucleo": n["nucleo"],
+            "dxf": n["dxf"],
+            "dxf_existe": Path(n["dxf"]).exists(),
+        })
+    return jsonify({"ok": True, "nucleos": nucleos})
+
 
 # ══════════════════════════════════════════════════════════════════════════════
 # MAIN
