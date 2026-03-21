@@ -1,10 +1,16 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useRef, useCallback } from 'react';
 import { SidebarLayout } from '@/components/layouts/SidebarLayout';
-import { useProjectStore, loadDemoProject, updateTrechoStatus, getProjectState } from '@/store/useProjectStore';
+import {
+  useProjectStore, loadDemoProject, updateTrechoStatus, getProjectState,
+  addMedicao, getMedicoesTrecho, getProgressoTrecho, removeMedicao,
+  type ServicoTipo, type MedicaoTrecho as MedicaoTrechoType,
+} from '@/store/useProjectStore';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Progress } from '@/components/ui/progress';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { toast } from 'sonner';
@@ -12,11 +18,14 @@ import { useNavigate } from 'react-router-dom';
 import {
   MapPin, List, AlertTriangle, Play, Upload,
   CheckCircle2, Clock, Shovel, PauseCircle, Eye,
-  Search, Filter, History, User, Save
+  Search, Filter, History, User, Save, Plus, Trash2,
+  Ruler, Layers, TrendingUp,
 } from 'lucide-react';
-import { MapContainer, TileLayer, Polyline, Popup } from 'react-leaflet';
+import { MapContainer, TileLayer, Polyline, Popup, useMap, useMapEvents } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
+import { useVirtualizer } from '@tanstack/react-virtual';
 import type { TrechoRede } from '@/lib/engines/engineeringTypes';
+import { RDODailySummary } from '@/components/rdo/RDODailySummary';
 
 // ── Status config ──
 type StatusExec = TrechoRede['statusExec'];
@@ -27,6 +36,15 @@ const STATUS_CONFIG: Record<NonNullable<StatusExec>, { label: string; color: str
   em_andamento: { label: 'Em Andamento',  color: 'bg-blue-100 text-blue-800',      mapColor: '#3b82f6', icon: Shovel },
   concluido:    { label: 'Concluído',     color: 'bg-green-100 text-green-800',    mapColor: '#16a34a', icon: CheckCircle2 },
   paralisado:   { label: 'Paralisado',    color: 'bg-red-100 text-red-800',        mapColor: '#ef4444', icon: PauseCircle },
+};
+
+
+const SERVICO_CONFIG: Record<ServicoTipo, { label: string; color: string }> = {
+  escavacao:     { label: 'Escavação',     color: 'bg-amber-500' },
+  assentamento:  { label: 'Assentamento',  color: 'bg-blue-500' },
+  reaterro:      { label: 'Reaterro',      color: 'bg-orange-500' },
+  pavimentacao:  { label: 'Pavimentação',  color: 'bg-slate-500' },
+  teste:         { label: 'Teste',         color: 'bg-green-500' },
 };
 
 function getMapColor(t: TrechoRede): string {
@@ -136,6 +154,316 @@ function EditStatusRow({ index, trecho, onSave }: { index: number; trecho: Trech
   );
 }
 
+// ── Virtual scrolling list for trechos ──
+function VirtualTrechoList({
+  parentRef,
+  filtered,
+  duplicates,
+  expandedIndex,
+  setExpandedIndex,
+  forceRefresh,
+}: {
+  parentRef: React.RefObject<HTMLDivElement>;
+  filtered: Array<{ t: TrechoRede; i: number }>;
+  duplicates: number[];
+  expandedIndex: number | null;
+  setExpandedIndex: (i: number | null) => void;
+  forceRefresh: () => void;
+}) {
+  const rowVirtualizer = useVirtualizer({
+    count: filtered.length,
+    getScrollElement: () => parentRef.current,
+    estimateSize: (index) => {
+      const { i } = filtered[index];
+      return expandedIndex === i ? 120 : 36;
+    },
+    overscan: 10,
+  });
+
+  return (
+    <div style={{ height: `${rowVirtualizer.getTotalSize()}px`, width: '100%', position: 'relative' }}>
+      {rowVirtualizer.getVirtualItems().map((virtualRow) => {
+        const { t, i } = filtered[virtualRow.index];
+        const isExpanded = expandedIndex === i;
+        const isDup = duplicates.includes(i);
+        return (
+          <div
+            key={virtualRow.key}
+            style={{
+              position: 'absolute',
+              top: 0,
+              left: 0,
+              width: '100%',
+              height: `${virtualRow.size}px`,
+              transform: `translateY(${virtualRow.start}px)`,
+            }}
+          >
+            <table className="w-full text-xs font-mono">
+              <tbody>
+                <tr
+                  className={`border-t border-border/50 hover:bg-muted/30 cursor-pointer ${isDup ? 'bg-amber-50' : ''}`}
+                  onClick={() => setExpandedIndex(isExpanded ? null : i)}
+                >
+                  <td className="px-3 py-2 font-bold whitespace-nowrap">
+                    {isDup && <AlertTriangle className="w-3 h-3 text-amber-500 inline mr-1" />}
+                    {t.montante} → {t.jusante}
+                  </td>
+                  <td className="px-3 py-2 text-muted-foreground">{(t.extensao ?? 0).toFixed(1)}m</td>
+                  <td className="px-3 py-2 text-muted-foreground max-w-[120px] truncate">{t.nomeRua || '—'}</td>
+                  <td className="px-3 py-2"><StatusBadge status={t.statusExec} /></td>
+                  <td className="px-3 py-2">
+                    {t.responsavel ? (
+                      <span className="flex items-center gap-1"><User className="w-3 h-3" />{t.responsavel}</span>
+                    ) : (
+                      <span className="text-muted-foreground">—</span>
+                    )}
+                  </td>
+                  <td className="px-3 py-2 text-muted-foreground whitespace-nowrap">{t.dataStatusExec || '—'}</td>
+                  <td className="px-3 py-2">
+                    <span className="text-muted-foreground text-[10px]">{isExpanded ? '▲' : '▼'}</span>
+                  </td>
+                </tr>
+                {isExpanded && (
+                  <tr>
+                    <td colSpan={7} className="px-3 bg-muted/20">
+                      <EditStatusRow index={i} trecho={t} onSave={forceRefresh} />
+
+                              {/* Measurement panel */}
+                              <MedicaoPanel index={i} trecho={t} onUpdate={forceRefresh} />
+                      {(t.historico || []).length > 0 && (
+                        <div className="pb-2 space-y-1">
+                          <div className="text-[10px] uppercase tracking-wide text-muted-foreground mt-2">Histórico:</div>
+                          {(t.historico || []).slice(-3).reverse().map((h, hi) => (
+                            <div key={hi} className="text-[10px] text-muted-foreground flex gap-2">
+                              <span className="text-muted-foreground/60">{h.data}</span>
+                              <StatusBadge status={h.status as StatusExec} />
+                              {h.responsavel && <span>· {h.responsavel}</span>}
+                              {h.obs && <span className="italic">· {h.obs}</span>}
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+
+// -- MedicaoPanel: progress bars + form + history per trecho --
+function MedicaoPanel({ index, trecho, onUpdate }: { index: number; trecho: TrechoRede; onUpdate: () => void }) {
+  const [showForm, setShowForm] = useState(false);
+  const [servico, setServico] = useState<ServicoTipo>('assentamento');
+  const [metros, setMetros] = useState('');
+  const [equipe, setEquipe] = useState(trecho.responsavel || '');
+  const [observacao, setObservacao] = useState('');
+
+  const progresso = getProgressoTrecho(index);
+  const medicoes = getMedicoesTrecho(index);
+  const extensao = trecho.extensao || 0;
+
+  const handleSubmit = () => {
+    const m = parseFloat(metros);
+    if (!m || m <= 0) { toast.error('Metros deve ser > 0'); return; }
+    addMedicao({
+      trechoIdx: index,
+      data: new Date().toISOString().slice(0, 10),
+      servico,
+      metrosExecutados: m,
+      equipe,
+      observacao: observacao || undefined,
+    });
+    setMetros('');
+    setObservacao('');
+    setShowForm(false);
+    onUpdate();
+    toast.success(`+${m}m ${servico} registrado`);
+  };
+
+  const handleDelete = (id: string) => {
+    removeMedicao(id);
+    onUpdate();
+    toast.success('Medi\u00e7\u00e3o removida');
+  };
+
+  return (
+    <div className="py-3 space-y-3">
+      {/* Progress bars per service */}
+      <div className="space-y-1.5">
+        <div className="text-[10px] uppercase tracking-wide text-muted-foreground flex items-center gap-1">
+          <Layers className="w-3 h-3" /> Progresso por Servi&#231;o
+        </div>
+        {(Object.entries(SERVICO_CONFIG) as [ServicoTipo, typeof SERVICO_CONFIG[ServicoTipo]][]).map(([key, cfg]) => {
+          const metrosServico = progresso.porServico[key] || 0;
+          const pct = extensao > 0 ? Math.min(100, (metrosServico / extensao) * 100) : 0;
+          return (
+            <div key={key} className="flex items-center gap-2">
+              <span className="text-[10px] font-mono w-24 text-muted-foreground">{cfg.label}</span>
+              <div className="flex-1 h-2 bg-muted rounded-full overflow-hidden">
+                <div className={`h-full ${cfg.color} transition-all duration-300`} style={{ width: `${pct}%` }} />
+              </div>
+              <span className="text-[10px] font-mono w-20 text-right text-muted-foreground">
+                {(metrosServico ?? 0).toFixed(1)}m ({(pct ?? 0).toFixed(0)}%)
+              </span>
+            </div>
+          );
+        })}
+        <div className="flex items-center gap-2 pt-1 border-t border-border/30">
+          <span className="text-[10px] font-mono w-24 font-bold">Global</span>
+          <div className="flex-1">
+            <Progress value={progresso.percentual} className="h-2.5" />
+          </div>
+          <span className="text-[10px] font-mono w-20 text-right font-bold">
+            {(progresso.percentual ?? 0).toFixed(1)}%
+          </span>
+        </div>
+      </div>
+
+      {/* Add measurement button / form */}
+      {!showForm ? (
+        <Button size="sm" variant="outline" className="h-7 text-xs gap-1" onClick={() => setShowForm(true)}>
+          <Plus className="w-3 h-3" /> Registrar Medi&#231;&#227;o
+        </Button>
+      ) : (
+        <div className="bg-background border border-border rounded-lg p-3 space-y-2">
+          <div className="text-[10px] uppercase tracking-wide font-bold text-muted-foreground">Nova Medi&#231;&#227;o</div>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
+            <div>
+              <Label className="text-[10px] font-mono">Servi&#231;o</Label>
+              <Select value={servico} onValueChange={v => setServico(v as ServicoTipo)}>
+                <SelectTrigger className="h-7 text-xs font-mono">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {(Object.entries(SERVICO_CONFIG) as [ServicoTipo, typeof SERVICO_CONFIG[ServicoTipo]][]).map(([k, v]) => (
+                    <SelectItem key={k} value={k} className="text-xs font-mono">{v.label}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+            <div>
+              <Label className="text-[10px] font-mono">Metros</Label>
+              <Input type="number" step="0.1" value={metros} onChange={e => setMetros(e.target.value)}
+                placeholder={`max ${extensao.toFixed(1)}`} className="h-7 text-xs font-mono" />
+            </div>
+            <div>
+              <Label className="text-[10px] font-mono">Equipe</Label>
+              <Input value={equipe} onChange={e => setEquipe(e.target.value)}
+                placeholder="Equipe A" className="h-7 text-xs font-mono" />
+            </div>
+            <div>
+              <Label className="text-[10px] font-mono">Obs</Label>
+              <Input value={observacao} onChange={e => setObservacao(e.target.value)}
+                placeholder="Opcional" className="h-7 text-xs font-mono" />
+            </div>
+          </div>
+          <div className="flex gap-2">
+            <Button size="sm" className="h-7 text-xs gap-1" onClick={handleSubmit}>
+              <Save className="w-3 h-3" /> Salvar
+            </Button>
+            <Button size="sm" variant="ghost" className="h-7 text-xs" onClick={() => setShowForm(false)}>
+              Cancelar
+            </Button>
+          </div>
+        </div>
+      )}
+
+      {/* Measurement history */}
+      {medicoes.length > 0 && (
+        <div className="space-y-1">
+          <div className="text-[10px] uppercase tracking-wide text-muted-foreground flex items-center gap-1">
+            <History className="w-3 h-3" /> Medi&#231;&#245;es ({medicoes.length})
+          </div>
+          {medicoes.slice(0, 5).map(m => (
+            <div key={m.id} className="flex items-center gap-2 text-[10px] font-mono text-muted-foreground group">
+              <span className="text-muted-foreground/60 w-20">{m.data}</span>
+              <Badge variant="outline" className="text-[9px] px-1.5 py-0">
+                {SERVICO_CONFIG[m.servico]?.label || m.servico}
+              </Badge>
+              <span className="font-bold">{(m.metrosExecutados ?? 0).toFixed(1)}m</span>
+              {m.equipe && <span>&#183; {m.equipe}</span>}
+              {m.observacao && <span className="italic truncate max-w-[120px]">&#183; {m.observacao}</span>}
+              <button onClick={() => handleDelete(m.id)}
+                className="ml-auto opacity-0 group-hover:opacity-100 transition-opacity text-destructive hover:text-destructive/80">
+                <Trash2 className="w-3 h-3" />
+              </button>
+            </div>
+          ))}
+          {medicoes.length > 5 && (
+            <div className="text-[9px] text-muted-foreground/50 font-mono">
+              +{medicoes.length - 5} mais...
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ── Viewport-aware polyline renderer ──
+function ViewportPolylines({ lines, onVisibleCount }: {
+  lines: Array<{ t: TrechoRede; i: number; from: [number,number]; to: [number,number]; color: string }>;
+  onVisibleCount?: (n: number) => void;
+}) {
+  const map = useMap();
+  const [bounds, setBounds] = useState(() => map.getBounds());
+
+  useMapEvents({
+    moveend: () => setBounds(map.getBounds()),
+    zoomend: () => setBounds(map.getBounds()),
+  });
+
+  const visibleLines = useMemo(() => {
+    const visible = lines.filter(l =>
+      bounds.contains(l.from as any) || bounds.contains(l.to as any)
+    );
+    onVisibleCount?.(visible.length);
+    return visible;
+  }, [lines, bounds, onVisibleCount]);
+
+  return (
+    <>
+      {visibleLines.map(({ t, i, from, to, color }) => (
+        <Polyline key={`${t.montante}-${t.jusante}`} positions={[from, to]} color={color} weight={5} opacity={0.85}>
+          <Popup>
+            <div className="font-mono text-xs space-y-2 min-w-[200px]">
+              <div className="font-bold text-sm">{t.montante} → {t.jusante}</div>
+              <div className="text-muted-foreground">{t.nomeRua} · {(t.extensao ?? 0).toFixed(1)}m</div>
+              <div className="flex items-center gap-2">
+                <StatusBadge status={t.statusExec} />
+              </div>
+              {t.responsavel && (
+                <div className="flex items-center gap-1 text-muted-foreground">
+                  <User className="w-3 h-3" /> {t.responsavel}
+                </div>
+              )}
+              <div className="border-t pt-2 space-y-1.5">
+                <div className="text-[10px] uppercase tracking-wide text-muted-foreground">Atualizar status:</div>
+                <div className="flex flex-wrap gap-1">
+                  {Object.entries(STATUS_CONFIG).map(([s, cfg]) => (
+                    <button key={s}
+                      className={`text-[9px] px-1.5 py-0.5 rounded font-semibold border transition-colors ${(t.statusExec || 'planejado') === s ? 'border-current' : 'border-border'} ${cfg.color}`}
+                      onClick={() => { updateTrechoStatus(i, s as StatusExec); toast.success(`${t.montante}→${t.jusante}: ${cfg.label}`); }}
+                    >
+                      {cfg.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </Popup>
+        </Polyline>
+      ))}
+    </>
+  );
+}
+
 // ── Main ──
 export default function ControleCampo() {
   const navigate = useNavigate();
@@ -146,8 +474,11 @@ export default function ControleCampo() {
   const [utmZone, setUtmZone] = useState<number>(23);
   const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
   const [, setRefresh] = useState(0);
+  const [mapVisibleCount, setMapVisibleCount] = useState(0);
+  const listParentRef = useRef<HTMLDivElement>(null);
 
   const forceRefresh = () => setRefresh(n => n + 1);
+  const handleVisibleCount = useCallback((n: number) => setMapVisibleCount(n), []);
 
   // Duplicate detection
   const duplicates = useMemo(() => {
@@ -232,6 +563,9 @@ export default function ControleCampo() {
     <SidebarLayout title="Controle de Campo">
       <div className="p-4 md:p-6 space-y-4 max-w-7xl mx-auto">
 
+        {/* Daily production summary widget */}
+        <RDODailySummary />
+
         {/* Duplicate warning */}
         {duplicates.length > 0 && (
           <div className="flex items-center gap-2 bg-amber-50 border border-amber-200 text-amber-800 text-xs font-mono px-4 py-2 rounded-xl">
@@ -308,43 +642,25 @@ export default function ControleCampo() {
             </div>
             <Card className="overflow-hidden rounded-xl border border-border">
               <div className="relative" style={{ height: '60vh', minHeight: 400 }}>
-                <MapContainer key={`${mapCenter[0]}-${mapCenter[1]}-${utmZone}`} center={mapCenter} zoom={15} style={{ height: '100%', width: '100%' }}>
+                <MapContainer key={`${mapCenter[0]}-${mapCenter[1]}-${utmZone}`} center={mapCenter} zoom={15} preferCanvas={true} style={{ height: '100%', width: '100%' }}>
                   <TileLayer
                     url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
                     attribution='&copy; <a href="https://openstreetmap.org">OSM</a>'
                   />
-                  {lines.map(({ t, i, from, to, color }) => (
-                    <Polyline key={`${t.montante}-${t.jusante}`} positions={[from, to]} color={color} weight={5} opacity={0.85}>
-                      <Popup>
-                        <div className="font-mono text-xs space-y-2 min-w-[200px]">
-                          <div className="font-bold text-sm">{t.montante} → {t.jusante}</div>
-                          <div className="text-muted-foreground">{t.nomeRua} · {(t.extensao ?? 0).toFixed(1)}m</div>
-                          <div className="flex items-center gap-2">
-                            <StatusBadge status={t.statusExec} />
-                          </div>
-                          {t.responsavel && (
-                            <div className="flex items-center gap-1 text-muted-foreground">
-                              <User className="w-3 h-3" /> {t.responsavel}
-                            </div>
-                          )}
-                          <div className="border-t pt-2 space-y-1.5">
-                            <div className="text-[10px] uppercase tracking-wide text-muted-foreground">Atualizar status:</div>
-                            <div className="flex flex-wrap gap-1">
-                              {Object.entries(STATUS_CONFIG).map(([s, cfg]) => (
-                                <button key={s}
-                                  className={`text-[9px] px-1.5 py-0.5 rounded font-semibold border transition-colors ${(t.statusExec || 'planejado') === s ? 'border-current' : 'border-border'} ${cfg.color}`}
-                                  onClick={() => { updateTrechoStatus(i, s as StatusExec); forceRefresh(); toast.success(`${t.montante}→${t.jusante}: ${cfg.label}`); }}
-                                >
-                                  {cfg.label}
-                                </button>
-                              ))}
-                            </div>
-                          </div>
-                        </div>
-                      </Popup>
-                    </Polyline>
-                  ))}
+                  <ViewportPolylines lines={lines} onVisibleCount={handleVisibleCount} />
                 </MapContainer>
+
+                {/* Visible count badge */}
+                <div className="absolute top-4 left-4 z-[1000]">
+                  <div className="bg-white/90 backdrop-blur-sm rounded-lg px-3 py-1.5 shadow border border-border">
+                    <span className="text-[10px] font-mono text-muted-foreground">
+                      {lines.length} trechos (renderizando <strong>{mapVisibleCount}</strong> visíveis)
+                    </span>
+                    {lines.length > 1000 && (
+                      <span className="text-[9px] font-mono text-amber-600 ml-2">⚡ Canvas ativo</span>
+                    )}
+                  </div>
+                </div>
 
                 {/* Legend */}
                 <div className="absolute bottom-4 right-4 bg-white/90 backdrop-blur-sm rounded-xl p-3 shadow-lg border border-border z-[1000] space-y-1.5">
@@ -390,75 +706,34 @@ export default function ControleCampo() {
               </div>
             </div>
 
-            {/* Table */}
+            {/* Table with virtual scrolling for large datasets */}
             <Card className="overflow-hidden rounded-xl">
-              <div className="overflow-auto">
-                <table className="w-full text-xs font-mono">
-                  <thead className="bg-muted/50 sticky top-0">
-                    <tr>
-                      {['Trecho', 'Extensão', 'Rua', 'Status', 'Responsável', 'Atualizado', ''].map(h => (
-                        <th key={h} className="px-3 py-2 text-left text-[10px] uppercase tracking-wider text-muted-foreground whitespace-nowrap">{h}</th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {filtered.map(({ t, i }) => {
-                      const isExpanded = expandedIndex === i;
-                      const isDup = duplicates.includes(i);
-                      return [
-                        <tr key={`${i}-row`}
-                          className={`border-t border-border/50 hover:bg-muted/30 cursor-pointer ${isDup ? 'bg-amber-50' : ''}`}
-                          onClick={() => setExpandedIndex(isExpanded ? null : i)}
-                        >
-                          <td className="px-3 py-2 font-bold whitespace-nowrap">
-                            {isDup && <AlertTriangle className="w-3 h-3 text-amber-500 inline mr-1" />}
-                            {t.montante} → {t.jusante}
-                          </td>
-                          <td className="px-3 py-2 text-muted-foreground">{(t.extensao ?? 0).toFixed(1)}m</td>
-                          <td className="px-3 py-2 text-muted-foreground max-w-[120px] truncate">{t.nomeRua || '—'}</td>
-                          <td className="px-3 py-2"><StatusBadge status={t.statusExec} /></td>
-                          <td className="px-3 py-2">
-                            {t.responsavel ? (
-                              <span className="flex items-center gap-1"><User className="w-3 h-3" />{t.responsavel}</span>
-                            ) : (
-                              <span className="text-muted-foreground">—</span>
-                            )}
-                          </td>
-                          <td className="px-3 py-2 text-muted-foreground whitespace-nowrap">{t.dataStatusExec || '—'}</td>
-                          <td className="px-3 py-2">
-                            <span className="text-muted-foreground text-[10px]">{isExpanded ? '▲' : '▼'}</span>
-                          </td>
-                        </tr>,
-                        isExpanded && (
-                          <tr key={`${i}-edit`}>
-                            <td colSpan={7} className="px-3 bg-muted/20">
-                              <EditStatusRow index={i} trecho={t} onSave={forceRefresh} />
-                              {(t.historico || []).length > 0 && (
-                                <div className="pb-2 space-y-1">
-                                  <div className="text-[10px] uppercase tracking-wide text-muted-foreground mt-2">Histórico:</div>
-                                  {(t.historico || []).slice(-3).reverse().map((h, hi) => (
-                                    <div key={hi} className="text-[10px] text-muted-foreground flex gap-2">
-                                      <span className="text-muted-foreground/60">{h.data}</span>
-                                      <StatusBadge status={h.status as StatusExec} />
-                                      {h.responsavel && <span>· {h.responsavel}</span>}
-                                      {h.obs && <span className="italic">· {h.obs}</span>}
-                                    </div>
-                                  ))}
-                                </div>
-                              )}
-                            </td>
-                          </tr>
-                        ),
-                      ].filter(Boolean);
-                    })}
-                  </tbody>
-                </table>
-                {filtered.length === 0 && (
-                  <div className="py-12 text-center text-sm text-muted-foreground font-mono">
-                    Nenhum trecho encontrado com os filtros aplicados
-                  </div>
-                )}
+              {/* Table header (always visible) */}
+              <table className="w-full text-xs font-mono">
+                <thead className="bg-muted/50">
+                  <tr>
+                    {['Trecho', 'Extensão', 'Rua', 'Status', 'Responsável', 'Atualizado', ''].map(h => (
+                      <th key={h} className="px-3 py-2 text-left text-[10px] uppercase tracking-wider text-muted-foreground whitespace-nowrap">{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+              </table>
+              {/* Virtualized list body */}
+              <div ref={listParentRef} className="overflow-auto" style={{ maxHeight: '60vh' }}>
+                <VirtualTrechoList
+                  parentRef={listParentRef}
+                  filtered={filtered}
+                  duplicates={duplicates}
+                  expandedIndex={expandedIndex}
+                  setExpandedIndex={setExpandedIndex}
+                  forceRefresh={forceRefresh}
+                />
               </div>
+              {filtered.length === 0 && (
+                <div className="py-12 text-center text-sm text-muted-foreground font-mono">
+                  Nenhum trecho encontrado com os filtros aplicados
+                </div>
+              )}
             </Card>
           </TabsContent>
         </Tabs>

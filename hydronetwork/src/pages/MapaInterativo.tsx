@@ -8,12 +8,49 @@ import { exportShapefile, exportGeoJSON, exportCSVGIS } from '@/lib/engines/shap
 import { isUTM, utmToLatLng, detectUTMZone } from '@/lib/parsers/utmConverter';
 import {
   Download, Map, FileSpreadsheet, Layers, Globe, AlertTriangle, Navigation,
-  Activity, MousePointer2, CheckCircle2, X,
+  Activity, MousePointer2, CheckCircle2, X, Filter, Ruler, ClipboardList,
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { PerfilLongitudinalPanel } from '@/components/map/PerfilLongitudinalPanel';
+import { QGISToolbar, type GISTool } from '@/components/map/QGISToolbar';
+import { GISFiltersPanel, type GISFilters } from '@/components/map/GISFiltersPanel';
+import { MapClusterLayer } from '@/components/map/MapClusterLayer';
+import { RDOMeasurementPanel, type RDOMeasurement } from '@/components/map/RDOMeasurementPanel';
 import type { RawTrecho, TrechoCalculado } from '@/types/core';
+
+// ── Douglas-Peucker simplification for LOD ──
+function perpendicularDistance(point: [number, number], lineStart: [number, number], lineEnd: [number, number]): number {
+  const dx = lineEnd[0] - lineStart[0];
+  const dy = lineEnd[1] - lineStart[1];
+  const mag = Math.sqrt(dx * dx + dy * dy);
+  if (mag === 0) return Math.sqrt((point[0] - lineStart[0]) ** 2 + (point[1] - lineStart[1]) ** 2);
+  const u = ((point[0] - lineStart[0]) * dx + (point[1] - lineStart[1]) * dy) / (mag * mag);
+  const ix = lineStart[0] + u * dx;
+  const iy = lineStart[1] + u * dy;
+  return Math.sqrt((point[0] - ix) ** 2 + (point[1] - iy) ** 2);
+}
+
+function douglasPeucker(coords: [number, number][], tolerance: number): [number, number][] {
+  if (coords.length <= 2) return coords;
+  let maxDist = 0, maxIndex = 0;
+  for (let i = 1; i < coords.length - 1; i++) {
+    const d = perpendicularDistance(coords[i], coords[0], coords[coords.length - 1]);
+    if (d > maxDist) { maxDist = d; maxIndex = i; }
+  }
+  if (maxDist > tolerance) {
+    const left = douglasPeucker(coords.slice(0, maxIndex + 1), tolerance);
+    const right = douglasPeucker(coords.slice(maxIndex), tolerance);
+    return [...left.slice(0, -1), ...right];
+  }
+  return [coords[0], coords[coords.length - 1]];
+}
+
+function simplifyForZoom(coords: [number, number][], zoom: number): [number, number][] {
+  if (zoom > 15 || coords.length <= 2) return coords;
+  const tolerance = zoom < 10 ? 0.001 : zoom < 13 ? 0.0003 : 0.0001;
+  return douglasPeucker(coords, tolerance);
+}
 
 const MapaInterativo = () => {
   const mapRef = useRef<HTMLDivElement>(null);
@@ -23,11 +60,42 @@ const MapaInterativo = () => {
   const [exporting, setExporting] = useState(false);
   const [utmZone, setUtmZone] = useState<number>(23);
   const [dataVersion, setDataVersion] = useState(0);
-  
+  const [visibleCount, setVisibleCount] = useState(0);
+
   // Seleção de trechos para perfil longitudinal
   const [trechosSelecionados, setTrechosSelecionados] = useState<(RawTrecho | TrechoCalculado)[]>([]);
   const [selectionMode, setSelectionMode] = useState(false);
   const [selectedLayerIds, setSelectedLayerIds] = useState<Set<string>>(new Set());
+
+  // Ferramentas GIS
+  const [activeGISTool, setActiveGISTool] = useState<GISTool | null>(null);
+  const [showFilters, setShowFilters] = useState(false);
+  const [gisFilters, setGisFilters] = useState<GISFilters>({
+    dns: [],
+    materiais: [],
+    statusExec: [],
+  });
+  const [visibleLayers, setVisibleLayers] = useState<string[]>([]);
+  const [measurementResult, setMeasurementResult] = useState<{ type: string; value: string } | null>(null);
+
+  // RDO Measurement
+  const [showRDOPanel, setShowRDOPanel] = useState(false);
+  const [rdMeasurements, setRdMeasurements] = useState<RDOMeasurement[]>([]);
+  const [mapZoom, setMapZoom] = useState(13);
+
+  // Extrair camadas únicas dos trechos
+  const availableLayers = useMemo(() => {
+    const layers = new Set<string>();
+    trechos.forEach((t) => {
+      const material = (t as any).material || 'PVC';
+      const dn = (t as any).dn || (t as any).dn_mm || 200;
+      const status = (t as any).statusExec || (t as any).status || 'todos';
+      layers.add(`DN${dn}`);
+      layers.add(material);
+      if (status !== 'todos') layers.add(status);
+    });
+    return Array.from(layers).sort();
+  }, [trechos]);
 
   // Detect if coords are UTM
   const coordInfo = useMemo(() => {
@@ -160,7 +228,7 @@ const MapaInterativo = () => {
         shadowUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png',
       });
 
-      const map = L.map(mapRef.current!, { zoomControl: true }).setView([-23.55, -46.63], 13);
+      const map = L.map(mapRef.current!, { zoomControl: true, preferCanvas: true }).setView([-23.55, -46.63], 13);
 
       const osm = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         attribution: '© OpenStreetMap',
@@ -207,8 +275,66 @@ const MapaInterativo = () => {
           return '#f43f5e';
         };
 
-        // Draw pipe lines using real geometry
-        for (const { trecho: t, coords } of trechoLines) {
+        // Viewport-based rendering: only render visible trechos + LOD simplification
+        let renderedCount = 0;
+        const renderTrechos = () => {
+          const mapBounds = map.getBounds();
+          const currentZoom = map.getZoom();
+          tuboLayer.clearLayers();
+          let count = 0;
+          for (const { trecho: t, coords } of trechoLines) {
+            // Check if any point of the trecho is within the viewport (with padding)
+            const inView = coords.some(c => mapBounds.contains(c as any));
+            if (!inView) continue;
+            count++;
+            const simplifiedCoords = simplifyForZoom(coords, currentZoom);
+            const color = getColor(t);
+            const dnMm = t.dn > 2 ? t.dn : t.dn * 1000;
+            const weight = Math.max(2, Math.min(6, dnMm / 100));
+            const layerId = `${t.montante}-${t.jusante}`;
+            const isSelected = selectedLayerIds.has(layerId);
+
+            L.polyline(simplifiedCoords, {
+              color: isSelected ? '#fbbf24' : color,
+              weight: isSelected ? 8 : weight,
+              opacity: isSelected ? 1 : 0.8,
+            })
+              .addTo(tuboLayer)
+              .bindPopup(`
+                <div style="font-family:monospace;font-size:11px;min-width:200px">
+                  <b style="font-size:13px">${t.montante} → ${t.jusante}</b><br/>
+                  <hr style="margin:4px 0;border-color:#e5e7eb"/>
+                  <b>DN:</b> ${dnMm}mm | <b>Ext:</b> ${t.extensao}m<br/>
+                  <b>Material:</b> ${t.material}<br/>
+                  <b>CT Mont:</b> ${t.cotaTerrenoMontante || '—'}m | <b>CT Jus:</b> ${t.cotaTerrenoJusante || '—'}m<br/>
+                  <b>CF Mont:</b> ${t.cotaFundoMontante || '—'}m | <b>CF Jus:</b> ${t.cotaFundoJusante || '—'}m<br/>
+                  <b>Decliv:</b> ${((t.declividade * 100) ?? 0).toFixed(3)}%<br/>
+                  <b>Prof:</b> ${(t.profundidade ?? 0).toFixed(2) || '—'}m<br/>
+                  ${t.nomeRua ? `<b>Rua:</b> ${t.nomeRua}<br/>` : ''}
+                  ${t.vinculado ? '✅ Vinculado via XDATA' : '⚠️ Sem vínculo PV'}
+                  ${'custoTotalBDI' in t ? `<br/><b>Custo BDI:</b> R$ ${((t as any).custoTotalBDI ?? 0).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}` : ''}
+                  ${t.statusExec ? `<br/><hr style="margin:4px 0;border-color:#e5e7eb"/><b>Execução:</b> <span style="color:${execColors[t.statusExec]}">${t.statusExec.replace('_', ' ')}</span>${t.responsavel ? ` — ${t.responsavel}` : ''}` : ''}
+                  ${selectionMode ? `<br/><hr style="margin:4px 0;border-color:#e5e7eb"/><button onclick="window.toggleTrecho('${layerId}')" style="margin-top:6px;width:100%;padding:4px;background:${isSelected ? '#ef4444' : '#22c55e'};color:white;border:none;border-radius:3px;cursor:pointer">${isSelected ? 'Remover seleção' : 'Selecionar para perfil'}</button>` : ''}
+                </div>
+              `);
+          }
+          renderedCount = count;
+          setVisibleCount(count);
+        };
+
+        // Initial render
+        renderTrechos();
+
+        // Re-render on moveend/zoomend for viewport culling + LOD
+        map.on('moveend', renderTrechos);
+        map.on('zoomend', () => {
+          renderTrechos();
+          setMapZoom(map.getZoom());
+        });
+
+        // LEGACY: Draw pipe lines using real geometry (replaced by viewport renderer above)
+        const _skipLegacyLoop = true;
+        for (const { trecho: t, coords } of (_skipLegacyLoop ? [] : trechoLines)) {
           const color = getColor(t);
           const dnMm = t.dn > 2 ? t.dn : t.dn * 1000;
           const weight = Math.max(2, Math.min(6, dnMm / 100));
@@ -363,6 +489,26 @@ const MapaInterativo = () => {
       actions={
         <div className="flex items-center gap-2">
           <Button
+            variant={showRDOPanel ? 'default' : 'outline'}
+            size="sm"
+            className="font-mono text-xs gap-1.5"
+            onClick={() => setShowRDOPanel(!showRDOPanel)}
+          >
+            <ClipboardList className="w-3.5 h-3.5" />
+            RDO
+          </Button>
+
+          <Button
+            variant={showFilters ? 'default' : 'outline'}
+            size="sm"
+            className="font-mono text-xs gap-1.5"
+            onClick={() => setShowFilters(!showFilters)}
+          >
+            <Filter className="w-3.5 h-3.5" />
+            Filtros
+          </Button>
+
+          <Button
             variant={selectionMode ? 'default' : 'outline'}
             size="sm"
             className="font-mono text-xs gap-1.5"
@@ -458,22 +604,123 @@ const MapaInterativo = () => {
           />
         )}
 
-        <div
-          ref={mapRef}
-          className="w-full border border-border rounded-lg"
-          style={{ height: trechosSelecionados.length > 0 ? 'calc(100vh - 520px)' : 'calc(100vh - 220px)', minHeight: '500px' }}
-        />
+        {/* Toolbar GIS + Filtros */}
+        <div className="relative">
+          <div
+            ref={mapRef}
+            className="w-full border border-border rounded-lg"
+            style={{ height: trechosSelecionados.length > 0 || showRDOPanel ? 'calc(100vh - 520px)' : 'calc(100vh - 220px)', minHeight: '500px' }}
+          />
+
+          {/* Map Cluster Layer (otimização) */}
+          {mapInstanceRef.current && trechos.length > 0 && (
+            <MapClusterLayer
+              trechos={trechos}
+              map={mapInstanceRef.current}
+              zoom={mapZoom}
+              visibleLayers={visibleLayers}
+              highlightTrechos={Array.from(selectedLayerIds)}
+              onTrechoClick={(t) => {
+                toast.info(`Trecho: ${t.montante} → ${t.jusante}`);
+              }}
+            />
+          )}
+
+          {/* QGIS Toolbar */}
+          {activeGISTool && (
+            <QGISToolbar
+              activeTool={activeGISTool}
+              onToolChange={setActiveGISTool}
+              onMeasureComplete={(m) => {
+                const value = m.value >= 1000 && m.unit === 'm' ? (m.value / 1000).toFixed(2) : m.value.toFixed(1);
+                const unit = m.value >= 1000 && m.unit === 'm' ? 'km' : m.unit;
+                setMeasurementResult({ type: m.type, value: `${value} ${unit}` });
+                toast.success(`Medição: ${value} ${unit}`);
+              }}
+              onSelectionComplete={(coords) => {
+                toast.info(`Seleção por polígono: ${coords.length} vértices`);
+                // TODO: Implementar seleção de trechos dentro do polígono
+              }}
+              visibleLayers={visibleLayers}
+              onLayerToggle={(layer) => {
+                setVisibleLayers(prev =>
+                  prev.includes(layer) ? prev.filter(l => l !== layer) : [...prev, layer]
+                );
+              }}
+              layers={availableLayers}
+            />
+          )}
+
+          {/* GIS Filters Panel */}
+          {showFilters && (
+            <div className="absolute top-4 right-4 z-[1000]">
+              <GISFiltersPanel
+                trechos={trechos}
+                filters={gisFilters}
+                onFiltersChange={setGisFilters}
+                onClose={() => setShowFilters(false)}
+              />
+            </div>
+          )}
+
+          {/* RDO Measurement Panel */}
+          {showRDOPanel && (
+            <div className="absolute top-4 right-4 z-[1000]">
+              <RDOMeasurementPanel
+                trechosSelecionados={trechosSelecionados}
+                measurements={rdMeasurements}
+                onAddMeasurement={(m) => setRdMeasurements(prev => [...prev, m])}
+                onUpdateMeasurement={(m) => setRdMeasurements(prev => prev.map(x => x.trechoId === m.trechoId ? m : x))}
+                onRemoveMeasurement={(id) => setRdMeasurements(prev => prev.filter(x => x.trechoId !== id))}
+                onClose={() => setShowRDOPanel(false)}
+              />
+            </div>
+          )}
+
+          {/* Measurement Result Toast */}
+          {measurementResult && (
+            <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-[1000]">
+              <Card className="px-4 py-2 shadow-lg">
+                <div className="flex items-center gap-2">
+                  <Ruler className="h-4 w-4 text-blue-500" />
+                  <span className="font-mono text-sm font-bold">
+                    {measurementResult.type === 'distance' ? 'Distância: ' : 'Área: '}
+                    {measurementResult.value}
+                  </span>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    className="h-5 w-5 p-0"
+                    onClick={() => setMeasurementResult(null)}
+                  >
+                    <X className="h-3 w-3" />
+                  </Button>
+                </div>
+              </Card>
+            </div>
+          )}
+        </div>
 
         {trechos.length > 0 && (
           <Card className="p-4">
             <div className="font-mono text-xs text-muted-foreground space-y-1">
-              <div>
+              <div className="flex items-center gap-2 flex-wrap">
                 <strong>{trechos.length}</strong> trechos |
                 <strong> {coordInfo.count}</strong> com coordenadas |
                 <strong> {new Set(trechos.map(t => t.material)).size}</strong> materiais
                 {coordInfo.isUtm && <> | <strong>UTM {utmZone}S</strong> → WGS84</>}
+                {visibleCount > 0 && (
+                  <Badge variant="outline" className="ml-1 text-[10px]">
+                    renderizando {visibleCount} visíveis
+                  </Badge>
+                )}
+                {trechos.length > 1000 && (
+                  <Badge variant="destructive" className="ml-1 text-[10px] gap-1">
+                    <AlertTriangle className="w-3 h-3" /> Rede grande — Canvas ativo
+                  </Badge>
+                )}
                 {trechosSelecionados.length > 0 && (
-                  <> | <Badge variant="default" className="ml-2">{trechosSelecionados.length} selecionados</Badge></>
+                  <Badge variant="default" className="ml-2">{trechosSelecionados.length} selecionados</Badge>
                 )}
               </div>
               <div>

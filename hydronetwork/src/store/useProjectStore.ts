@@ -5,6 +5,130 @@ import { DEFAULT_CONFIG } from '@/lib/engines/engineeringConfig';
 import { calcularTrecho, calcularResumo } from '@/lib/engines/engineeringCalcs';
 import { setTrechos as setLegacyTrechos } from '@/lib/store';
 
+// ── Medição por Trecho (RDO bridge) ──
+export type ServicoTipo = 'escavacao' | 'assentamento' | 'reaterro' | 'pavimentacao' | 'teste';
+
+export interface MedicaoTrecho {
+  id: string;
+  trechoIdx: number;
+  data: string;           // ISO date YYYY-MM-DD
+  servico: ServicoTipo;
+  metrosExecutados: number;
+  equipe: string;
+  observacao?: string;
+}
+
+export interface ProgressoTrecho {
+  percentual: number;
+  metrosExecutados: number;
+  ultimaMedicao?: string;
+  porServico: Record<ServicoTipo, number>;
+}
+
+const MEDICOES_KEY = 'sabesp-medicoes-trecho';
+
+function loadMedicoes(): MedicaoTrecho[] {
+  try {
+    const raw = localStorage.getItem(MEDICOES_KEY);
+    return raw ? JSON.parse(raw) : [];
+  } catch { return []; }
+}
+
+function saveMedicoes(medicoes: MedicaoTrecho[]) {
+  localStorage.setItem(MEDICOES_KEY, JSON.stringify(medicoes));
+  window.dispatchEvent(new CustomEvent('project-state-changed'));
+}
+
+export function addMedicao(medicao: Omit<MedicaoTrecho, 'id'>): MedicaoTrecho {
+  const all = loadMedicoes();
+  const entry: MedicaoTrecho = { ...medicao, id: crypto.randomUUID() };
+  all.push(entry);
+  saveMedicoes(all);
+
+  // Auto-update trecho status based on progress
+  const { dadosBrutos } = getProjectState();
+  if (medicao.trechoIdx >= 0 && medicao.trechoIdx < dadosBrutos.length) {
+    const trecho = dadosBrutos[medicao.trechoIdx];
+    const prog = getProgressoTrecho(medicao.trechoIdx);
+    if (prog.percentual >= 100 && trecho.statusExec !== 'concluido') {
+      updateTrechoStatus(medicao.trechoIdx, 'concluido', medicao.equipe, 'Concluído via medição');
+    } else if (prog.percentual > 0 && (!trecho.statusExec || trecho.statusExec === 'planejado' || trecho.statusExec === 'levantado')) {
+      updateTrechoStatus(medicao.trechoIdx, 'em_andamento', medicao.equipe, `Medição: ${medicao.metrosExecutados}m ${medicao.servico}`);
+    }
+  }
+
+  return entry;
+}
+
+export function removeMedicao(id: string): void {
+  const all = loadMedicoes().filter(m => m.id !== id);
+  saveMedicoes(all);
+}
+
+export function getMedicoesTrecho(idx: number): MedicaoTrecho[] {
+  return loadMedicoes().filter(m => m.trechoIdx === idx).sort((a, b) => b.data.localeCompare(a.data));
+}
+
+export function getAllMedicoes(): MedicaoTrecho[] {
+  return loadMedicoes();
+}
+
+export function getProgressoTrecho(idx: number): ProgressoTrecho {
+  const { dadosBrutos } = getProjectState();
+  const extensao = idx >= 0 && idx < dadosBrutos.length ? dadosBrutos[idx].extensao : 0;
+  const medicoes = getMedicoesTrecho(idx);
+
+  const porServico: Record<ServicoTipo, number> = {
+    escavacao: 0, assentamento: 0, reaterro: 0, pavimentacao: 0, teste: 0,
+  };
+
+  let ultimaMedicao: string | undefined;
+  for (const m of medicoes) {
+    porServico[m.servico] += m.metrosExecutados;
+    if (!ultimaMedicao || m.data > ultimaMedicao) ultimaMedicao = m.data;
+  }
+
+  // Overall progress = average of all service types weighted by extensao
+  // Main metric: assentamento determines pipe-laying progress
+  const metrosAssentamento = Math.min(porServico.assentamento, extensao);
+  const percentual = extensao > 0 ? Math.min(100, (metrosAssentamento / extensao) * 100) : 0;
+
+  return {
+    percentual: Math.round(percentual * 10) / 10,
+    metrosExecutados: metrosAssentamento,
+    ultimaMedicao,
+    porServico,
+  };
+}
+
+/** Get today's production summary across all trechos */
+export function getProducaoHoje(): {
+  metrosHoje: number;
+  trechosConcluidos: number;
+  equipesAtivas: string[];
+  medicoesHoje: MedicaoTrecho[];
+} {
+  const hoje = new Date().toISOString().slice(0, 10);
+  const todas = loadMedicoes();
+  const medicoesHoje = todas.filter(m => m.data === hoje);
+  const metrosHoje = medicoesHoje.reduce((s, m) => s + m.metrosExecutados, 0);
+
+  // Find trechos that reached 100% today
+  const { dadosBrutos } = getProjectState();
+  const idxsHoje = [...new Set(medicoesHoje.map(m => m.trechoIdx))];
+  let trechosConcluidos = 0;
+  for (const idx of idxsHoje) {
+    if (idx >= 0 && idx < dadosBrutos.length) {
+      const prog = getProgressoTrecho(idx);
+      if (prog.percentual >= 100) trechosConcluidos++;
+    }
+  }
+
+  const equipesAtivas = [...new Set(medicoesHoje.map(m => m.equipe).filter(Boolean))];
+
+  return { metrosHoje, trechosConcluidos, equipesAtivas, medicoesHoje };
+}
+
 // Simple global store using localStorage + events
 const STORAGE_KEY = 'sabesp-project-data';
 
