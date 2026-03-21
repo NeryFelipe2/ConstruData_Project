@@ -175,6 +175,12 @@ export default function ImportarDados() {
     addLog(level, 'Parser', msg);
   }, [addLog]);
 
+  // ── Preview (antes de confirmar) ─────────────────────────────────────────
+  const showPreview = useCallback((trechos: Trecho[], format: string, fileName: string) => {
+    setPreviewTrechos(trechos);
+    setPreviewInfo({ format, fileName });
+  }, []);
+
   // ── Handler DXF Stream Import ────────────────────────────────────────────
   const handleDXFImportComplete = useCallback((result: any) => {
     if (result.ok && result.trechos && result.trechos.length > 0) {
@@ -207,12 +213,6 @@ export default function ImportarDados() {
     toast.success(`${trechos.length} trechos importados!`);
     navigate('/importar/rede-esgoto');
   }, [navigate]);
-
-  // ── Preview (antes de confirmar) ─────────────────────────────────────────
-  const showPreview = useCallback((trechos: Trecho[], format: string, fileName: string) => {
-    setPreviewTrechos(trechos);
-    setPreviewInfo({ format, fileName });
-  }, []);
 
   // ── Parse via Web Worker (DXF, CSV, GeoJSON) ────────────────────────────
   const parseInWorker = useCallback((
