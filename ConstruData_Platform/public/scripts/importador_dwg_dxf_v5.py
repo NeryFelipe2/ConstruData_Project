@@ -101,7 +101,7 @@ MAPA_COLUNAS = {
     'Extensão'          : 'Extensao_m',
     'Extensao'          : 'Extensao_m',
     'Extensao_m'        : 'Extensao_m',
-    'ExtensÃ£o'         : 'Extensao_m',
+    'Extensão'          : 'Extensao_m',
     'Diâmetro'          : 'DN_mm',
     'Diametro'          : 'DN_mm',
     'DiÃ¢metro'         : 'DN_mm',

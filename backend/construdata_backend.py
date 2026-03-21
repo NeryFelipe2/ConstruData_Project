@@ -1,30 +1,29 @@
 ﻿#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-â•”â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•—
-â•‘  ConstruData v16 â€” Backend Python                                           â•‘
-â•‘  IntegraÃ§Ã£o: nery/sistema_sabesp_v5.py + service-note-creator/engine.ts    â•‘
-â•‘              + main.py (Maestro HydroNetwork) + ConstruData_v14.html       â•‘
-â•‘                                                                              â•‘
-â•‘  MÃ³dulos:                                                                    â•‘
-â•‘    /api/calcular_os     â€” OSE SANEPAR (port do engine.ts)                  â•‘
-â•‘    /api/processar_dxf   â€” Parser DXF PH_DATTUB/PH_DATIDN (v14 parser)     â•‘
-â•‘    /api/gerar_excel     â€” Excel 10 abas (sistema_sabesp_v5.py)             â•‘
-â•‘    /api/hidraulica      â€” Manning + tensÃ£o trativa (NBR 9649)              â•‘
-â•‘    /api/quantitativos   â€” Volumes vala/berÃ§o/PV por trecho                 â•‘
-â•‘    /api/orcamento       â€” BDI + SINAPI/SABESP preÃ§os                       â•‘
-â•‘    /api/cronograma      â€” Sequencial dias Ãºteis + equipes                  â•‘
-â•‘    /api/validar         â€” ValidaÃ§Ãµes ABNT + engenharia                     â•‘
-â•‘    /api/trechos         â€” CRUD trechos (sync com localStorage do v14)      â•‘
-â•‘    /api/upload          â€” Upload DXF/CSV/XLSX                              â•‘
-â•‘    /api/logs            â€” Stream de logs em tempo real                     â•‘
-â•‘    /api/sinapi          â€” Tabela SINAPI SP 2025                            â•‘
-â•‘    /api/bdi             â€” CÃ¡lculo BDI TCU AcÃ³rdÃ£o 2622/2013               â•‘
-â•‘    /api/exportar_lisp   â€” Scripts AutoLISP v5 corrigidos                   â•‘
-â•‘    /api/exportar_gms    â€” Scripts Global Mapper                            â•‘
-â•‘                                                                              â•‘
-â•‘  Autor: NeryFelipe Â· 2026                                                   â•‘
-â•šâ•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+ConstruData v16 - Backend Python
+
+Integracao: nery/sistema_sabesp_v5.py + service-note-creator/engine.ts
+            + main.py (Maestro HydroNetwork) + ConstruData_v14.html
+
+Modulos:
+  /api/calcular_os     - OSE SANEPAR (port do engine.ts)
+  /api/processar_dxf   - Parser DXF PH_DATTUB/PH_DATIDN (v14 parser)
+  /api/gerar_excel     - Excel 10 abas (sistema_sabesp_v5.py)
+  /api/hidraulica      - Manning + tensao trativa (NBR 9649)
+  /api/quantitativos   - Volumes vala/berco/PV por trecho
+  /api/orcamento       - BDI + SINAPI/SABESP precos
+  /api/cronograma      - Sequencial dias uteis + equipes
+  /api/validar         - Validacoes ABNT + engenharia
+  /api/trechos         - CRUD trechos (sync com localStorage do v14)
+  /api/upload          - Upload DXF/CSV/XLSX
+  /api/logs            - Stream de logs em tempo real
+  /api/sinapi          - Tabela SINAPI SP 2025
+  /api/bdi             - Calculo BDI TCU Acordao 2622/2013
+  /api/exportar_lisp   - Scripts AutoLISP v5 corrigidos
+  /api/exportar_gms    - Scripts Global Mapper
+
+Autor: NeryFelipe - 2026
 """
 
 import csv
@@ -63,7 +62,7 @@ try:
 except Exception:
     from cronograma_cpm import compute_cpm
 
-# â”€â”€â”€ ConfiguraÃ§Ã£o Flask â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+# â”€â”€â”€ Configuracao Flask â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 50 * 1024 * 1024  # 50MB
 
@@ -105,7 +104,7 @@ def add_cors(response):
     return response
 
 
-# â”€â”€â”€ simples endpoint de saÃºde â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+# â”€â”€â”€ simples endpoint de saude â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 @app.route("/api/hello", methods=["GET", "POST"])
 def hello():
     # responde para que o frontend detecte o backend online
@@ -181,18 +180,18 @@ DIE_TABLE = {
 }
 MANNING_N = {"PVC": 0.013, "PEAD": 0.011, "CONCRETO": 0.015, "CERAMICA": 0.014}
 
-# SINAPI SP Jan/2025 â€” extraÃ­do do v14
+# SINAPI SP Jan/2025 â€” extraido do v14
 SINAPI_BASE = [
     {
         "codigo": "74125/003",
-        "descricao": "Tubo PVC rÃ­gido esgoto DN 200mm",
+        "descricao": "Tubo PVC rigido esgoto DN 200mm",
         "unidade": "m",
         "preco_ref": 64.89,
         "faixa": "0-1m",
     },
     {
         "codigo": "74100/001",
-        "descricao": "EscavaÃ§Ã£o vala prof 0-1,5m mec",
+        "descricao": "Escavacao vala prof 0-1,5m mec",
         "unidade": "mÂ³",
         "preco_ref": 8.12,
         "faixa": "0-1m",
@@ -213,28 +212,28 @@ SINAPI_BASE = [
     },
     {
         "codigo": "73965/002",
-        "descricao": "PoÃ§o de visita PV-1200 moldado",
+        "descricao": "Poco de visita PV-1200 moldado",
         "unidade": "un",
         "preco_ref": 2840.00,
         "faixa": "â€”",
     },
     {
         "codigo": "74125/001",
-        "descricao": "Tubo PVC rÃ­gido esgoto DN 150mm",
+        "descricao": "Tubo PVC rigido esgoto DN 150mm",
         "unidade": "m",
         "preco_ref": 43.20,
         "faixa": "0-1m",
     },
     {
         "codigo": "74125/005",
-        "descricao": "Tubo PVC rÃ­gido esgoto DN 300mm",
+        "descricao": "Tubo PVC rigido esgoto DN 300mm",
         "unidade": "m",
         "preco_ref": 128.50,
         "faixa": "â€”",
     },
     {
         "codigo": "74101/003",
-        "descricao": "EscavaÃ§Ã£o vala prof 1,5-3m mec",
+        "descricao": "Escavacao vala prof 1,5-3m mec",
         "unidade": "mÂ³",
         "preco_ref": 12.86,
         "faixa": "1-2m",
@@ -248,7 +247,7 @@ SINAPI_BASE = [
     },
     {
         "codigo": "94494",
-        "descricao": "CalÃ§ada conc simples e=6cm",
+        "descricao": "Calcada conc simples e=6cm",
         "unidade": "mÂ²",
         "preco_ref": 42.18,
         "faixa": "â€”",
@@ -348,9 +347,9 @@ def normalizar_trecho(t: dict) -> dict:
         return default
 
     ext = fv(
-        ["extensao", "Extensao", "extensÃ£o", "ExtensÃ£o", "length", "comprimento"], 0
+        ["extensao", "Extensao", "extensao", "Extensao", "length", "comprimento"], 0
     )
-    dn = fv(["dn", "DN", "diametro", "Diametro", "DiÃ¢metro", "diameter"], 200)
+    dn = fv(["dn", "DN", "diametro", "Diametro", "Diametro", "diameter"], 200)
     mat = sv(["material", "Material", "mat", "Mat"], "PVC")
 
     # Cotas terreno
@@ -458,7 +457,7 @@ def normalizar_trecho(t: dict) -> dict:
 
 
 def hydro(dn_m: float, decl_mm: float, n: float, q_ls: float) -> dict:
-    """Manning + lÃ¢mina parcial + tensÃ£o trativa â€” ABNT NBR 9649:1986"""
+    """Manning + lamina parcial + tensao trativa â€” ABNT NBR 9649:1986"""
     I = decl_mm / 1000.0
     Q = q_ls / 1000.0
     D = dn_m
@@ -508,7 +507,7 @@ def hydro(dn_m: float, decl_mm: float, n: float, q_ls: float) -> dict:
 
 
 # â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-# MÃ“DULO 3 â€” VOLUMES (port do engine.ts vols() â€” fÃ³rmula SANEPAR)
+# MÃ“DULO 3 â€” VOLUMES (port do engine.ts vols() â€” formula SANEPAR)
 # â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
 
 
@@ -665,7 +664,7 @@ def _normalize_ose_payload(data: Any) -> dict:
 def calc_ose(data: dict) -> dict:
     """
     Calcula OS completa â€” mesmo algoritmo do engine.ts calcOSE()
-    Input JSON idÃªntico ao que o v14 envia.
+    Input JSON identico ao que o v14 envia.
     """
     data = _normalize_ose_payload(data)
     mont = data["mont"]
@@ -691,7 +690,7 @@ def calc_ose(data: dict) -> dict:
     decl_mm = (dGI / extensao) * 1000 if extensao > 0 else 0
     q_proj = max(1.5, (pop * taxa * coef * k1 * k2) / 86400)
 
-    # EstaÃ§Ãµes
+    # Estacoes
     sts = [{"nome": mont["nome"], "isPV": True, "dist": 0.0}]
     esp = espacamento if espacamento > 0 else 20
     d = esp
@@ -1011,7 +1010,7 @@ def parse_dxf_prosaneamento(content: str) -> dict:
 
     # â”€â”€ Montar trechos no formato v14 â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     trechos = []
-    ref_z = 0.0  # offset cota â€” usuÃ¡rio pode ajustar em /api/config
+    ref_z = 0.0  # offset cota â€” usuario pode ajustar em /api/config
 
     for idx, t in enumerate(tubos):
         hm = t["pv_handles"][0] if t["pv_handles"] else ""
@@ -1319,7 +1318,7 @@ def calc_quant_trecho(
     larg = max(c["largura_minima_m"], dn_m + 2 * c["folga_lateral_m"])
     esc = larg * prof_med * ext
 
-    # BerÃ§o
+    # Berco
     lastro = larg * c["lastro_areia_m"] * ext
     envoltorio = larg * c["envoltorio_areia_m"] * ext
     brita = larg * c["dreno_brita_m"] * ext if c["dreno_ativo"] else 0
@@ -1330,7 +1329,7 @@ def calc_quant_trecho(
         0, (esc - vol_tubo - lastro - envoltorio - brita) * c["fator_empolamento"]
     )
 
-    # PavimentaÃ§Ã£o
+    # Pavimentacao
     asf = ext * larg * c["perc_asfalto"]
     pas = ext * larg * c["perc_passeio"]
     bgs = asf * c["bgs_espessura_m"]
@@ -1373,7 +1372,7 @@ def calc_quant_trecho(
     n_man = get_manning(mat)
     hidro = hydro(dn_m, decl * 1000, n_man, 0)
 
-    # ValidaÃ§Ãµes
+    # Validacoes
     alertas = []
     if prof_med < c["prof_min_m"]:
         alertas.append(f"Prof. {prof_med:.2f}m < {c['prof_min_m']}m")
@@ -1890,7 +1889,7 @@ def gerar_excel(
     ws = wb.create_sheet("RESUMO")
     ws.sheet_view.showGridLines = False
     ws.merge_cells("A1:L1")
-    ws["A1"] = f"ConstruData v16 â€” NeryFelipe â€” Rede de Esgoto SanitÃ¡rio"
+    ws["A1"] = f"ConstruData v16 â€” NeryFelipe â€” Rede de Esgoto Sanitario"
     ws["A1"].font = _font(bold=True, size=14, color=BRANCO)
     ws["A1"].fill = _fill(AZUL)
     ws["A1"].alignment = _align("center", "center")
@@ -1931,7 +1930,7 @@ def gerar_excel(
         "Rua",
         "DN(mm)",
         "Ext.(m)",
-        "Prof.MÃ©d(m)",
+        "Prof.Med(m)",
         "Larg.Vala",
         "Esc.(mÂ³)",
         "Lastro",
@@ -2180,7 +2179,7 @@ def gerar_excel(
     ws5["A1"].fill = _fill(AZUL)
     ws5["A1"].alignment = _align("center", "center")
     for col, h in enumerate(
-        ["CÃ³digo", "DescriÃ§Ã£o", "Unidade", "PreÃ§o Ref. (R$)", "Faixa"], 1
+        ["Codigo", "Descricao", "Unidade", "Preco Ref. (R$)", "Faixa"], 1
     ):
         cell = ws5.cell(row=2, column=col, value=h)
         cell.font = _font(bold=True, size=9, color=BRANCO)
@@ -2204,26 +2203,26 @@ def gerar_excel(
     ws6 = wb.create_sheet("BDI_TCU")
     ws6.sheet_view.showGridLines = False
     ws6.merge_cells("A1:D1")
-    ws6["A1"] = "BDI â€” AcÃ³rdÃ£o TCU 2622/2013"
+    ws6["A1"] = "BDI â€” Acordao TCU 2622/2013"
     ws6["A1"].font = _font(bold=True, size=12, color=BRANCO)
     ws6["A1"].fill = _fill(AZUL)
     ws6["A1"].alignment = _align("center", "center")
     bdi_items = [
-        ("AdministraÃ§Ã£o Central", "AC", 8.0),
+        ("Administracao Central", "AC", 8.0),
         ("Seguro e Garantias", "SG", 0.7),
         ("Risco e Imprevistos", "RI", 2.0),
         ("Despesas Financeiras", "DF", 1.5),
         ("Lucro", "L", 10.0),
         ("Tributos (ISS+PIS+COFINS)", "T", 3.5),
     ]
-    for col, h in enumerate(["Componente", "Sigla", "% (editÃ¡vel)", "Obs."], 1):
+    for col, h in enumerate(["Componente", "Sigla", "% (editavel)", "Obs."], 1):
         cell = ws6.cell(row=2, column=col, value=h)
         cell.font = _font(bold=True, size=9, color=BRANCO)
         cell.fill = _fill(AZUL_MED)
     for i, (nome, sig, val) in enumerate(bdi_items):
         dr = 3 + i
         for col, v in enumerate(
-            [nome, sig, val, "EditÃ¡vel â€” altere e rode o Python"], 1
+            [nome, sig, val, "Editavel â€” altere e rode o Python"], 1
         ):
             cell = ws6.cell(row=dr, column=col, value=v)
             cell.font = _font(size=9)
@@ -2255,7 +2254,7 @@ def gerar_excel(
 
     cron = calc_cronograma(trechos_raw, c)
     for col, h in enumerate(
-        ["NÂ°", "Montante", "Jusante", "Ext.(m)", "Dur.(dias)", "InÃ­cio", "Fim"], 1
+        ["NÂ°", "Montante", "Jusante", "Ext.(m)", "Dur.(dias)", "Inicio", "Fim"], 1
     ):
         cell = ws7.cell(row=2, column=col, value=h)
         cell.font = _font(bold=True, size=9, color=BRANCO)
@@ -2285,7 +2284,7 @@ def gerar_excel(
     ws7.cell(
         row=status_row,
         column=1,
-        value=f"{'âš  ATRASADO' if cron['atraso'] else 'âœ“ NO PRAZO'} | TÃ©rmino: {cron['dataFimCalc']} | {cron['prazoCalc']} DU calc. / {cron['prazoContratual']} DU contratual",
+        value=f"{'âš  ATRASADO' if cron['atraso'] else 'âœ“ NO PRAZO'} | Termino: {cron['dataFimCalc']} | {cron['prazoCalc']} DU calc. / {cron['prazoContratual']} DU contratual",
     )
     ws7.cell(row=status_row, column=1).fill = _fill(
         LARANJA if cron["atraso"] else VERDE
@@ -2315,7 +2314,7 @@ def gerar_excel(
             85.0,
         ),
         (
-            "Areia fina lavada (envoltÃ³rio)",
+            "Areia fina lavada (envoltorio)",
             "mÂ³",
             round(sum(r["envoltorio"] for r in rows), 2),
             85.0,
@@ -2334,7 +2333,7 @@ def gerar_excel(
             round(sum(r["bgs"] for r in rows) * 0.15, 2),
             95.0,
         ),
-        ("Anel PV prÃ©-moldado", "un", len(rows) * 4, 350.0),
+        ("Anel PV pre-moldado", "un", len(rows) * 4, 350.0),
         ("Tampa ferro fundido", "un", len(rows), 420.0),
     ]
     for col, h in enumerate(
@@ -2376,7 +2375,7 @@ def gerar_excel(
             "Rua",
             "DN",
             "Ext.",
-            "Prof.MÃ©d",
+            "Prof.Med",
             "Vol.Esc.",
             "Custo BDI",
             "Status",
@@ -2474,7 +2473,7 @@ LISP_EXTRAIR = r""";;; extrair_prosaneamento_v5.lsp â€” ConstruData v16
 )
 (defun c:EXTRAI_REDE ( / ss ent i arq caminho pts)
   (vl-load-com)
-  (setq caminho (getstring T "\nCSV de saÃ­da (ex: C:/TEMP/rede.csv): "))
+  (setq caminho (getstring T "\nCSV de saida (ex: C:/TEMP/rede.csv): "))
   (if (= caminho "") (setq caminho "C:/PROJETOS/rede_extraida.csv"))
   (setq arq (open caminho "w"))
   (if (null arq) (progn (alert "Erro ao criar arquivo!") (exit)))
@@ -2503,7 +2502,7 @@ LISP_EXTRAIR = r""";;; extrair_prosaneamento_v5.lsp â€” ConstruData v16
     )
   )
   (close arq)
-  (alert (strcat "ExportaÃ§Ã£o OK!\nArquivo: " caminho))
+  (alert (strcat "Exportacao OK!\nArquivo: " caminho))
   (princ)
 )
 (princ "\n[ConstruData v16] EXTRAI_REDE carregado.")
@@ -3046,7 +3045,7 @@ def api_gerar_excel():
 
 @app.route("/api/hidraulica", methods=["POST"])
 def api_hidraulica():
-    """Manning + lÃ¢mina parcial + tensÃ£o trativa â€” ABNT NBR 9649"""
+    """Manning + lamina parcial + tensao trativa â€” ABNT NBR 9649"""
     try:
         d = request.get_json()
         dn_m = float(d.get("dn", 200)) / 1000
@@ -3063,7 +3062,7 @@ def api_hidraulica():
 
 @app.route("/api/quantitativos", methods=["POST"])
 def api_quantitativos():
-    """Quantitativos completos de um ou mÃºltiplos trechos"""
+    """Quantitativos completos de um ou multiplos trechos"""
     try:
         d = request.get_json()
         trechos = d.get("trechos") or [d]
@@ -3126,7 +3125,7 @@ def api_cronograma_trechos():
 
 @app.route("/api/validar", methods=["POST"])
 def api_validar():
-    """ValidaÃ§Ãµes ABNT NBR 9649 + engenharia por trecho"""
+    """Validacoes ABNT NBR 9649 + engenharia por trecho"""
     try:
         d = request.get_json()
         trechos = d.get("trechos") or [d]
@@ -3139,13 +3138,13 @@ def api_validar():
             dn = float(t.get("dn", 200))
             decl = float(t.get("declividade", 0))
             if ext <= 0:
-                erros.append("ExtensÃ£o invÃ¡lida")
+                erros.append("Extensao invalida")
             if ext > 0 and ext < 5:
-                avisos.append(f"ExtensÃ£o {ext}m muito curta (< 5m)")
+                avisos.append(f"Extensao {ext}m muito curta (< 5m)")
             if ext > 200:
-                avisos.append(f"ExtensÃ£o {ext}m muito longa (> 200m)")
+                avisos.append(f"Extensao {ext}m muito longa (> 200m)")
             if prof < 0.6:
-                avisos.append(f"Prof. {prof}m abaixo do mÃ­nimo (0.60m NBR 9649)")
+                avisos.append(f"Prof. {prof}m abaixo do minimo (0.60m NBR 9649)")
             if prof > 6.0:
                 avisos.append(
                     f"Prof. {prof}m muito alta â€” escoramento especial (> 6m)"
@@ -3153,9 +3152,9 @@ def api_validar():
             if 0 < decl < 0.005:
                 avisos.append(f"Declividade {decl:.4f} < 0.005 m/m (ABNT)")
             if decl > 0.10:
-                avisos.append(f"Declividade {decl:.4f} > 0.10 m/m â€” erosÃ£o")
+                avisos.append(f"Declividade {decl:.4f} > 0.10 m/m â€” erosao")
             if dn not in [75, 100, 150, 200, 250, 300, 400, 500, 600]:
-                avisos.append(f"DN {dn}mm nÃ£o Ã© nominal padrÃ£o")
+                avisos.append(f"DN {dn}mm nao e nominal padrao")
             resultados.append(
                 {
                     "montante": t.get("montante", ""),
@@ -3194,7 +3193,7 @@ def api_trechos():
     if request.method == "DELETE":
         arq.write_text("[]", "utf-8")
         return jsonify({"ok": True})
-    return jsonify({"ok": False, "erro": "MÃ©todo nÃ£o suportado"}), 405
+    return jsonify({"ok": False, "erro": "Metodo nao suportado"}), 405
 
 
 @app.route("/api/rdos", methods=["GET", "POST", "PUT", "DELETE"])
@@ -3218,7 +3217,7 @@ def api_rdos():
         arq.write_text("[]", "utf-8")
         log("RDOs canônicos limpos")
         return jsonify({"ok": True})
-    return jsonify({"ok": False, "erro": "MÃ©todo nÃ£o suportado"}), 405
+    return jsonify({"ok": False, "erro": "Metodo nao suportado"}), 405
 
 
 @app.route("/api/exportar_rdo", methods=["POST"])
@@ -3366,10 +3365,10 @@ def api_upload():
                             "tubos": len(trechos),
                         }
                     )
-            return jsonify({"ok": False, "erro": "Header nÃ£o encontrado no XLSX"}), 400
+            return jsonify({"ok": False, "erro": "Header nao encontrado no XLSX"}), 400
         else:
             return jsonify(
-                {"ok": False, "erro": f"ExtensÃ£o {ext} nÃ£o suportada"}
+                {"ok": False, "erro": f"Extensao {ext} nao suportada"}
             ), 400
 
     except Exception as e:
@@ -3396,10 +3395,10 @@ def api_sinapi():
 
 @app.route("/api/bdi", methods=["POST"])
 def api_bdi():
-    """CÃ¡lculo BDI fÃ³rmula TCU AcÃ³rdÃ£o 2622/2013"""
+    """Calculo BDI formula TCU Acordao 2622/2013"""
     try:
         d = request.get_json()
-        ac = float(d.get("ac", 8.0))  # administraÃ§Ã£o central
+        ac = float(d.get("ac", 8.0))  # administracao central
         sg = float(d.get("sg", 0.7))  # seguro/garantias
         ri = float(d.get("ri", 2.0))  # risco
         df_ = float(d.get("df", 1.5))  # despesas financeiras
@@ -3633,13 +3632,13 @@ if __name__ == "__main__":
     print("""
 â•”â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•—
 â•‘   ConstruData v16 â€” Backend Python                                  â•‘
-â•‘   NeryFelipe Â· Engenharia SanitÃ¡ria                                 â•‘
+â•‘   NeryFelipe - Engenharia Sanitaria                                 â•‘
 â•‘                                                                      â•‘
 â•‘   Integra:                                                           â•‘
-â•‘     Â· nery/sistema_sabesp_v5.py  (Excel 10 abas, cronograma)       â•‘
-â•‘     Â· service-note-creator/engine.ts  (OSE SANEPAR, hidrÃ¡ulica)    â•‘
-â•‘     Â· main.py (Maestro HydroNetwork, DXF parser)                   â•‘
-â•‘     Â· ConstruData_v14.html  (frontend)                             â•‘
+â•‘     - nery/sistema_sabesp_v5.py  (Excel 10 abas, cronograma)       â•‘
+â•‘     - service-note-creator/engine.ts  (OSE SANEPAR, hidraulica)    â•‘
+â•‘     - main.py (Maestro HydroNetwork, DXF parser)                   â•‘
+â•‘     - ConstruData_v14.html  (frontend)                             â•‘
 â•‘                                                                      â•‘
 â•‘   http://localhost:5001/api/                                        â•‘
 â•šâ•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
