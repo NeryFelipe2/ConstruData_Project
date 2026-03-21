@@ -1179,13 +1179,14 @@ SHOW_MESSAGE MSG="ConstruData v16 — dados importados!"
 # ROTAS DA API
 # ══════════════════════════════════════════════════════════════════════════════
 
-@app.route("/")
-def root():
+@app.route("/api/hello")
+def api_hello():
     return jsonify({"status":"ok","versao":"ConstruData v16","endpoints":[
         "/api/calcular_os","/api/processar_dxf","/api/gerar_excel","/api/hidraulica",
         "/api/quantitativos","/api/cronograma","/api/validar","/api/trechos",
         "/api/upload","/api/logs","/api/sinapi","/api/bdi",
-        "/api/exportar_lisp","/api/exportar_gms"
+        "/api/exportar_lisp","/api/exportar_gms",
+        "/api/v5/upload_dxf","/api/v5/processar","/api/v5/nucleos"
     ]})
 
 @app.route("/api/calcular_os", methods=["POST"])
