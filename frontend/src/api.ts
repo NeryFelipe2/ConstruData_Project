@@ -382,3 +382,121 @@ export async function apiImportarCSVOS(file: File): Promise<{
   }
   return result;
 }
+
+// ══════════════════════════════════════════════════════════════════════════════
+// NOVA NS v5 — API de integração
+// ══════════════════════════════════════════════════════════════════════════════
+
+export interface V5PV {
+  id: string;
+  x: number | null;
+  y: number | null;
+  ct: number | null;
+  cf: number | null;
+  prof: number | null;
+  tipo: string;
+  sintetico: boolean;
+}
+
+export interface V5Trecho {
+  id: string;
+  pvInicio: string;
+  pvFim: string;
+  comprimento_m: number;
+  dn_mm: number | null;
+  material: string;
+  decliv_m_m: number | null;
+  decliv_pct: number | null;
+  rua: string;
+  ct_ini: number | null;
+  ct_fim: number | null;
+  cf_ini: number | null;
+  cf_fim: number | null;
+  prof_ini: number | null;
+  prof_fim: number | null;
+  vel_ms: number | null;
+  vazao_ls: number | null;
+  tau_pa: number | null;
+  status_hid: string;
+  custo_total: number | null;
+  layer: string;
+  is_agua: boolean;
+}
+
+export interface V5UploadResult {
+  ok: boolean;
+  upload_id: string;
+  fonte: string;
+  pvs: V5PV[];
+  trechos: V5Trecho[];
+  meta: {
+    n_pvs: number;
+    n_pvs_reais: number;
+    n_trechos: number;
+    tipo: string;
+    layers_tubo: string[];
+  };
+  ruas: number;
+  erro?: string;
+}
+
+export interface V5JobResult {
+  ok: boolean;
+  status: "queued" | "processing" | "done" | "error";
+  nucleo: string;
+  arquivos?: Array<{
+    nome: string;
+    caminho: string;
+    tipo: string;
+    tamanho_kb: number;
+  }>;
+  total_arquivos?: number;
+  erro?: string;
+}
+
+export interface V5Nucleo {
+  nucleo: string;
+  dxf: string;
+  dxf_existe: boolean;
+}
+
+/** Upload DXF com parser NOVA NS v5 (ezdxf + XDATA + snap adaptativo) */
+export async function apiV5UploadDXF(file: File): Promise<V5UploadResult> {
+  const fd = new FormData();
+  fd.append("file", file);
+  const res = await fetch(`${BASE}/v5/upload_dxf`, { method: "POST", body: fd });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ erro: res.statusText }));
+    throw new Error(err.erro || res.statusText);
+  }
+  return res.json();
+}
+
+/** Iniciar geração completa de NS (PDF/Excel/HTML/IFC) em background */
+export async function apiV5Processar(uploadId: string, nucleo: string, maxNs?: number) {
+  return post<{ ok: boolean; job_id: string; status: string }>("/v5/processar", {
+    upload_id: uploadId,
+    nucleo,
+    max_ns: maxNs,
+  });
+}
+
+/** Consultar status de um job de processamento */
+export const apiV5JobStatus = (jobId: string) =>
+  get<V5JobResult>(`/v5/job/${jobId}`);
+
+/** Download de arquivo gerado */
+export function apiV5Download(jobId: string, filepath: string) {
+  window.open(`${BASE}/v5/download/${jobId}/${filepath}`, "_blank");
+}
+
+/** Processar todos os núcleos em batch */
+export async function apiV5Batch(maxNs?: number) {
+  return post<{ ok: boolean; job_id: string; status: string }>("/v5/batch", {
+    max_ns: maxNs,
+  });
+}
+
+/** Listar núcleos configurados */
+export const apiV5Nucleos = () =>
+  get<{ ok: boolean; nucleos: V5Nucleo[] }>("/v5/nucleos");
