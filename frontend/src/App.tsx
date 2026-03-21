@@ -128,13 +128,14 @@ function PageGerarNS({ uploadId, meta }: { uploadId: string; meta: any }) {
   const [status, setStatus] = useState<string>("");
   const [arquivos, setArquivos] = useState<any[]>([]);
   const [nucleo, setNucleo] = useState("Nucleo");
+  const [maxNs, setMaxNs] = useState<number | undefined>(undefined);
   const [loading, setLoading] = useState(false);
 
   const iniciar = async () => {
     setLoading(true);
     try {
       const { apiV5Processar } = await import("@/api");
-      const r = await apiV5Processar(uploadId, nucleo, 5);
+      const r = await apiV5Processar(uploadId, nucleo, maxNs);
       setJobId(r.job_id);
       setStatus("queued");
     } catch (e: any) {
@@ -190,6 +191,11 @@ function PageGerarNS({ uploadId, meta }: { uploadId: string; meta: any }) {
         <label style={css.label}>
           Nome do Nucleo
           <input style={css.input} value={nucleo} onChange={(e) => setNucleo(e.target.value)} />
+        </label>
+        <label style={css.label}>
+          Max NS (vazio = todas)
+          <input style={{ ...css.input, width: 80 }} type="number" placeholder="Todas"
+            value={maxNs ?? ""} onChange={(e) => setMaxNs(e.target.value ? Number(e.target.value) : undefined)} />
         </label>
         <button style={css.btn("primary")} onClick={iniciar} disabled={loading || status === "processing"}>
           {loading ? "Enviando..." : status === "processing" ? "Processando..." : "Gerar NS Completa"}
