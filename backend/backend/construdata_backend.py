@@ -68,6 +68,7 @@ except ImportError as e:
 JOBS: Dict[str, Dict] = {}
 _job_lock = threading.Lock()
 _process_lock = threading.Lock()  # matplotlib nao e thread-safe
+_MAX_JOBS = 50  # limpar jobs antigos quando ultrapassar
 
 # ─── Logger global ─────────────────────────────────────────────────────────────
 _mensagens: List[Dict] = []
@@ -1507,9 +1508,11 @@ def api_v5_upload_dxf():
         return jsonify({"ok": False, "erro": "Sem arquivo"}), 400
 
     f = request.files["file"]
-    dest = UPLOAD_DIR / f.filename
+    # UUID no nome para evitar colisão
+    safe_name = f"{uuid.uuid4().hex[:8]}_{f.filename}"
+    dest = UPLOAD_DIR / safe_name
     f.save(str(dest))
-    log(f"v5 Upload: {f.filename} ({dest.stat().st_size // 1024}KB)")
+    log(f"v5 Upload: {f.filename} -> {safe_name} ({dest.stat().st_size // 1024}KB)")
 
     try:
         pvs, trechos, ruas, meta = v5.ler_dxf(str(dest))
@@ -1595,6 +1598,12 @@ def api_v5_processar():
 
     with _job_lock:
         JOBS[job_id] = {"status": "queued", "nucleo": nucleo, "pasta": str(pasta_saida)}
+        # Cleanup jobs antigos
+        if len(JOBS) > _MAX_JOBS:
+            old_keys = [k for k, v in JOBS.items()
+                        if v.get("status") in ("done", "error")][:len(JOBS) - _MAX_JOBS]
+            for k in old_keys:
+                del JOBS[k]
 
     t = threading.Thread(target=_run, daemon=True)
     t.start()

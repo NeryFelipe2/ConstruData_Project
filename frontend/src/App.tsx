@@ -143,14 +143,20 @@ function PageGerarNS({ uploadId, meta }: { uploadId: string; meta: any }) {
     setLoading(false);
   };
 
-  // Polling do job
+  // Polling do job (max 5min = 150 tentativas de 2s)
+  const [pollCount, setPollCount] = useState(0);
   useEffect(() => {
-    if (!jobId || status === "done" || status === "error") return;
+    if (!jobId || status === "done" || status.startsWith("Erro")) return;
+    if (pollCount > 150) {
+      setStatus("Erro: Timeout — processamento demorou mais de 5 minutos");
+      return;
+    }
     const timer = setInterval(async () => {
       try {
         const { apiV5JobStatus } = await import("@/api");
         const r = await apiV5JobStatus(jobId);
         setStatus(r.status);
+        setPollCount((c) => c + 1);
         if (r.status === "done" && r.arquivos) {
           setArquivos(r.arquivos);
           clearInterval(timer);
@@ -159,10 +165,13 @@ function PageGerarNS({ uploadId, meta }: { uploadId: string; meta: any }) {
           setStatus(`Erro: ${r.erro}`);
           clearInterval(timer);
         }
-      } catch { /* retry */ }
+      } catch (e: any) {
+        setPollCount((c) => c + 1);
+        console.warn("Polling falhou:", e.message);
+      }
     }, 2000);
     return () => clearInterval(timer);
-  }, [jobId, status]);
+  }, [jobId, status, pollCount]);
 
   const iconeTipo: Record<string, string> = {
     ".pdf": "PDF", ".xlsx": "Excel", ".html": "HTML",
@@ -265,28 +274,17 @@ function PageUpload() {
         const { apiV5UploadDXF } = await import("@/api");
         const r = await apiV5UploadDXF(file);
         setV5Result(r);
-        // Converter trechos v5 para formato do store
-        const trechosRaw = r.trechos.map((t: any) => ({
-          montante: t.pvInicio,
-          jusante: t.pvFim,
-          extensao: t.comprimento_m,
-          dn: t.dn_mm || 200,
-          declividade: t.decliv_m_m || 0,
-          profundidade: t.prof_ini || 1.5,
-          material: t.material || "PVC",
-          rua: t.rua || "",
-          ct_montante: t.ct_ini,
-          ct_jusante: t.ct_fim,
-          cf_montante: t.cf_ini,
-          cf_jusante: t.cf_fim,
-        }));
-        // Importar como CSV (formato que o store entende)
-        const csvHeader = "montante,jusante,extensao,dn,declividade,profundidade,material,rua";
-        const csvRows = trechosRaw.map((t: any) =>
-          `${t.montante},${t.jusante},${t.extensao},${t.dn},${t.declividade},${t.profundidade},${t.material},${t.rua}`
+        // Converter v5 -> CSV com TODOS os campos (incluindo hidraulica/custos)
+        const header = "montante,jusante,extensao,dn,declividade,profundidade,material,rua,ct_montante,ct_jusante,cf_montante,cf_jusante,prof_montante,prof_jusante,velocidade,vazao,tensao_trativa,status_hidraulico,custo_total";
+        const rows = r.trechos.map((t: any) =>
+          [t.pvInicio, t.pvFim, t.comprimento_m, t.dn_mm || 200,
+           t.decliv_m_m || 0, t.prof_ini || 1.5, t.material || "PVC", t.rua || "",
+           t.ct_ini ?? "", t.ct_fim ?? "", t.cf_ini ?? "", t.cf_fim ?? "",
+           t.prof_ini ?? "", t.prof_fim ?? "",
+           t.vel_ms ?? "", t.vazao_ls ?? "", t.tau_pa ?? "",
+           t.status_hid ?? "", t.custo_total ?? ""].join(",")
         );
-        const csvText = [csvHeader, ...csvRows].join("\n");
-        importarArquivo(csvText, file.name.replace(".dxf", ".csv"));
+        importarArquivo([header, ...rows].join("\n"), file.name.replace(".dxf", ".csv"));
         setResult(`DXF processado via NOVA NS v5: ${r.meta.n_pvs_reais} PVs reais, ${r.meta.n_trechos} trechos (${r.meta.tipo})`);
         return;
       }
