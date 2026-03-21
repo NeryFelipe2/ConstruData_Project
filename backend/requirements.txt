@@ -1,3 +1,21 @@
+# Core
 Flask
 pandas
 openpyxl
+
+# CAD/GIS Import (opcional)
+ezdxf>=1.0.0        # DXF/DWG parser
+geopandas>=0.12.0   # Shapefile, GeoPackage
+GDAL>=3.6.0         # OGR para formatos GIS
+kml2geojson>=6.0.0  # KML/KMZ
+
+# BIM (opcional)
+# ifcopenshell>=0.7.0  # IFC (BIM)
+
+# Relatórios RDO
+reportlab>=4.0.0    # PDF generation
+python-docx>=1.0.0  # Word (futuro)
+
+# Utilitários
+requests
+lxml

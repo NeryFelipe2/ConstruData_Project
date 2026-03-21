@@ -37,6 +37,7 @@ import os
 import re
 import sys
 import threading
+import time
 import traceback
 from copy import copy
 from pathlib import Path
@@ -2527,14 +2528,17 @@ def root():
     return jsonify(
         {
             "status": "ok",
-            "versao": "ConstruData v16",
+            "versao": "ConstruData v17",
             "endpoints": [
                 "/api/calcular_os",
                 "/api/processar_dxf",
+                "/api/processar_dxf_stream",
                 "/api/gerar_excel",
                 "/api/hidraulica",
                 "/api/quantitativos",
                 "/api/cronograma",
+                "/api/cronograma_cpm",
+                "/api/cronograma_trechos",
                 "/api/validar",
                 "/api/trechos",
                 "/api/rdos",
@@ -2582,6 +2586,189 @@ def api_processar_dxf():
     except Exception as e:
         log(f"processar_dxf: {e}", "ERROR")
         return jsonify({"ok": False, "erro": str(e)}), 400
+
+
+@app.route("/api/processar_dxf_stream", methods=["POST"])
+def api_processar_dxf_stream():
+    """
+    Parser DXF com streaming e progresso em tempo real (SSE).
+    Para arquivos grandes (>10MB, 27km+ de rede).
+
+    Retorna Server-Sent Events com progresso:
+    event: progress
+    data: {"percent": 25.5, "pvs": 150, "tubos": 200, "message": "Processando..."}
+
+    event: complete
+    data: {"ok": true, "trechos": [...], "pvs": {...}, "layers": [...]}
+    """
+    try:
+        from engines.dxf_stream_parser import parse_dxf_stream, ParseProgress
+
+        if "file" not in request.files:
+            return jsonify({"ok": False, "erro": "Arquivo não fornecido"}), 400
+
+        file = request.files["file"]
+        temp_path = UPLOAD_DIR / f"dxf_temp_{int(time.time())}.dxf"
+
+        # Salvar arquivo temporário
+        file.save(str(temp_path))
+
+
+@app.route("/api/importar_cad_gis", methods=["POST"])
+def api_importar_cad_gis():
+    """
+    Importação universal CAD/GIS.
+    
+    Formatos suportados:
+    - DXF (AutoCAD, Civil 3D)
+    - DWG (via ezdxf)
+    - LandXML (Civil 3D, Topografia)
+    - Shapefile, GeoPackage (QGIS, ArcGIS)
+    - KML/KMZ (Google Earth, Global Mapper)
+    
+    Retorna trechos, PVs, layers e metadata.
+    """
+    try:
+        from engines.cad_gis_import import importar_arquivo_cad_gis
+        
+        if "file" not in request.files:
+            return jsonify({"ok": False, "erro": "Arquivo não fornecido"}), 400
+        
+        file = request.files["file"]
+        formato = request.form.get('format', '').lower()
+        
+        # Salvar arquivo temporário
+        temp_path = UPLOAD_DIR / f"cad_gis_{int(time.time())}_{file.filename}"
+        file.save(str(temp_path))
+        
+        # Importar
+        result = importar_arquivo_cad_gis(str(temp_path), formato if formato else None)
+        
+        # Limpar arquivo temporário
+        try:
+            temp_path.unlink()
+        except:
+            pass
+        
+        return jsonify({
+            "ok": True,
+            "trechos": result.trechos,
+            "pvs": result.pvs,
+            "layers": result.layers,
+            "errors": result.errors,
+            "warnings": result.warnings,
+            "metadata": result.metadata,
+        }), 200
+        
+    except Exception as e:
+        log(f"importar_cad_gis: {e}", "ERROR")
+        return jsonify({"ok": False, "erro": str(e)}), 500
+        file_size = temp_path.stat().st_size
+
+        log(f"processar_dxf_stream: arquivo {file_size / 1024 / 1024:.2f}MB")
+
+        def generate():
+            try:
+                for progress, result in parse_dxf_stream(
+                    file_path=str(temp_path),
+                    use_parallel=True,
+                ):
+                    # Enviar evento de progresso
+                    yield f"event: progress\ndata: {json.dumps({
+                        'percent': progress.percent,
+                        'pvs': progress.pvs_found,
+                        'tubos': progress.tubos_found,
+                        'message': progress.message,
+                        'elapsed': progress.elapsed_seconds,
+                    })}\n\n"
+
+                    if result:
+                        # Construir trechos
+                        pv_nomes = {}
+                        for h, pv in sorted(result.pvs.items(), key=lambda x: x[1].pi):
+                            pv_nomes[h] = f"PV-{int(pv.pi):02d}"
+
+                        trechos = []
+                        ref_z = 0.0
+
+                        for idx, t in enumerate(result.tubos):
+                            hm = t.pv_handles[0] if t.pv_handles else ""
+                            hj = t.pv_handles[1] if len(t.pv_handles) > 1 else ""
+                            pvm = result.pvs.get(hm)
+                            pvj = result.pvs.get(hj)
+
+                            nome_mont = pv_nomes.get(hm, f"PV-M{idx + 1}")
+                            nome_jus = pv_nomes.get(hj, f"PV-J{idx + 1}")
+
+                            ctm = ref_z + pvm.ct_off if pvm else 0.0
+                            ctj = ref_z + pvj.ct_off if pvj else 0.0
+                            cfm = ref_z + pvm.cf_off if pvm else 0.0
+                            cfj = ref_z + pvj.cf_off if pvj else 0.0
+                            pf = pvm.pf if pvm else 0.6
+
+                            try:
+                                dn = int(t.dn) if str(t.dn).isdigit() else 200
+                            except ValueError:
+                                dn = 200
+
+                            decl_calc = abs(cfm - cfj) / t.ext if t.ext > 0 else t.decl_pm / 1000
+
+                            trechos.append({
+                                "montante": nome_mont,
+                                "jusante": nome_jus,
+                                "extensao": t.ext,
+                                "dn": dn,
+                                "material": "PVC",
+                                "cotaTerrenoMontante": round(ctm, 3),
+                                "cotaTerrenoJusante": round(ctj, 3),
+                                "cotaFundoMontante": round(cfm, 3),
+                                "cotaFundoJusante": round(cfj, 3),
+                                "profundidade": round(pf, 2),
+                                "declividade": round(decl_calc, 6),
+                                "nomeRua": t.rua or "",
+                                "coordX": t.vertices[0][0] if t.vertices else 0.0,
+                                "coordY": t.vertices[0][1] if t.vertices else 0.0,
+                                "coordXJusante": t.vertices[-1][0] if t.vertices else 0.0,
+                                "coordYJusante": t.vertices[-1][1] if t.vertices else 0.0,
+                                "vertices": [{"x": v[0], "y": v[1]} for v in t.vertices],
+                                "vinculado": bool(hm and hj and hm in result.pvs and hj in result.pvs),
+                                "tipoAcessorio": "PV",
+                            })
+
+                        # Enviar resultado final
+                        yield f"event: complete\ndata: {json.dumps({
+                            'ok': True,
+                            'trechos': trechos,
+                            'pvs': {h: {'x': pv.x, 'y': pv.y, 'pi': pv.pi} for h, pv in result.pvs.items()},
+                            'layers': list(result.layers),
+                            'pv_count': len(result.pvs),
+                            'tubo_count': len(result.tubos),
+                            'errors': result.errors,
+                        })}\n\n"
+
+                        # Limpar arquivo temporário
+                        try:
+                            temp_path.unlink()
+                        except:
+                            pass
+
+            except Exception as e:
+                yield f"event: error\ndata: {json.dumps({'erro': str(e)})}\n\n"
+                log(f"processar_dxf_stream error: {e}", "ERROR")
+
+        return Response(
+            generate(),
+            mimetype="text/event-stream",
+            headers={
+                "Cache-Control": "no-cache",
+                "Connection": "keep-alive",
+                "X-Accel-Buffering": "no",
+            }
+        )
+
+    except Exception as e:
+        log(f"processar_dxf_stream: {e}", "ERROR")
+        return jsonify({"ok": False, "erro": str(e)}), 500
 
 
 @app.route("/api/construplan")
@@ -2900,6 +3087,43 @@ def api_cronograma_cpm():
         return jsonify({"ok": False, "erro": str(e)}), 400
 
 
+@app.route("/api/cronograma_trechos", methods=["POST"])
+def api_cronograma_trechos():
+    """
+    Calcula cronograma CPM vinculado a trechos reais da obra.
+    
+    Gera automaticamente tarefas de:
+    - Escavação
+    - Assentamento de tubo
+    - Reaterro
+    - Pavimentação
+    
+    Com dependências baseadas em sequência hidráulica.
+    """
+    try:
+        body = request.get_json(silent=True) or {}
+        trechos = body.get("trechos", [])
+        incluir_pvs = body.get("incluir_pvs", True)
+        data_inicio = body.get("data_inicio", None)
+        
+        if not trechos:
+            return jsonify({"ok": False, "erro": "Nenhum trecho fornecido"}), 400
+        
+        from engines.cronograma_trechos import calcular_cronograma_trechos
+        
+        result = calcular_cronograma_trechos(
+            trechos_raw=trechos,
+            incluir_pvs=incluir_pvs,
+            data_inicio=data_inicio,
+        )
+        
+        return jsonify(result), 200
+        
+    except Exception as e:
+        log(f"cronograma_trechos: {e}", "ERROR")
+        return jsonify({"ok": False, "erro": str(e)}), 500
+
+
 @app.route("/api/validar", methods=["POST"])
 def api_validar():
     """ValidaÃ§Ãµes ABNT NBR 9649 + engenharia por trecho"""
@@ -2995,6 +3219,78 @@ def api_rdos():
         log("RDOs canônicos limpos")
         return jsonify({"ok": True})
     return jsonify({"ok": False, "erro": "MÃ©todo nÃ£o suportado"}), 405
+
+
+@app.route("/api/exportar_rdo", methods=["POST"])
+def api_exportar_rdo():
+    """
+    Exporta relatório RDO em PDF, Excel, CSV ou JSON.
+    
+    Request:
+    {
+        "measurements": [...],
+        "obra_nome": "Obra de Esgoto",
+        "obra_local": "São Paulo - SP",
+        "responsavel": "Eng. Responsável",
+        "observacoes_gerais": "...",
+        "formato": "pdf"  // pdf, excel, csv, json
+    }
+    
+    Retorna arquivo para download.
+    """
+    try:
+        from engines.rdo_report_generator import exportar_rdo
+        
+        body = request.get_json(silent=True) or {}
+        measurements = body.get("measurements", [])
+        obra_nome = body.get("obra_nome", "Obra")
+        obra_local = body.get("obra_local", "")
+        responsavel = body.get("responsavel", "")
+        observacoes_gerais = body.get("observacoes_gerais", "")
+        formato = body.get("formato", "pdf").lower()
+        
+        if not measurements:
+            return jsonify({"ok": False, "erro": "Nenhuma medição fornecida"}), 400
+        
+        # Gerar relatório
+        content, filename = exportar_rdo(
+            measurements=measurements,
+            obra_nome=obra_nome,
+            obra_local=obra_local,
+            responsavel=responsavel,
+            observacoes_gerais=observacoes_gerais,
+            formato=formato,
+        )
+        
+        # Determinar MIME type
+        mime_types = {
+            'pdf': 'application/pdf',
+            'excel': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+            'xlsx': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+            'csv': 'text/csv',
+            'json': 'application/json',
+        }
+        mime_type = mime_types.get(formato, 'application/octet-stream')
+        
+        return Response(
+            content,
+            mimetype=mime_type,
+            headers={
+                'Content-Disposition': f'attachment; filename="{filename}"',
+                'Content-Length': str(len(content)),
+            }
+        )
+        
+    except ImportError as e:
+        log(f"exportar_rdo (import error): {e}", "ERROR")
+        return jsonify({
+            "ok": False,
+            "erro": f"Biblioteca não instalada: {str(e)}. Execute: pip install reportlab openpyxl"
+        }), 500
+        
+    except Exception as e:
+        log(f"exportar_rdo: {e}", "ERROR")
+        return jsonify({"ok": False, "erro": str(e)}), 500
 
 
 @app.route("/api/upload", methods=["POST"])

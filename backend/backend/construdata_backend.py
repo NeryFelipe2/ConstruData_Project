@@ -41,7 +41,12 @@ from openpyxl.chart import BarChart, LineChart, PieChart, Reference
 from openpyxl.worksheet.datavalidation import DataValidation
 
 # ─── Configuração Flask ────────────────────────────────────────────────────────
-app = Flask(__name__)
+# Servir frontend estático (React build) quando disponível
+_FRONTEND_DIST = Path(__file__).parent.parent.parent / "frontend" / "dist"
+if _FRONTEND_DIST.exists():
+    app = Flask(__name__, static_folder=str(_FRONTEND_DIST), static_url_path="")
+else:
+    app = Flask(__name__)
 app.config['MAX_CONTENT_LENGTH'] = 300 * 1024 * 1024  # 300MB (Teteu=248MB)
 
 BASE_DIR    = Path(__file__).parent
@@ -1707,6 +1712,26 @@ def api_v5_nucleos():
             "dxf_existe": Path(n["dxf"]).exists(),
         })
     return jsonify({"ok": True, "nucleos": nucleos})
+
+
+# ══════════════════════════════════════════════════════════════════════════════
+# FRONTEND — Servir React build como SPA (catch-all)
+# ══════════════════════════════════════════════════════════════════════════════
+
+@app.route("/")
+def serve_index():
+    if _FRONTEND_DIST.exists():
+        return send_file(str(_FRONTEND_DIST / "index.html"))
+    return "<h1>ConstruData API</h1><p>Frontend nao encontrado. Rode npm run build.</p>"
+
+@app.errorhandler(404)
+def catch_all(e):
+    # SPA: rotas do React que nao sao /api/* devem retornar index.html
+    if not request.path.startswith("/api/"):
+        idx = _FRONTEND_DIST / "index.html"
+        if idx.exists():
+            return send_file(str(idx))
+    return jsonify({"ok": False, "erro": "Endpoint nao encontrado"}), 404
 
 
 # ══════════════════════════════════════════════════════════════════════════════

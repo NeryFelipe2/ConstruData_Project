@@ -9,4 +9,6 @@ services:
     envVars:
       - key: PROSANE_UPLOAD_DIR
         value: /tmp/prosane_uploads
-    autoDeploy: false
+    autoDeploy: true
+    rootDir: hydronetwork/backend
+    healthCheckPath: /
