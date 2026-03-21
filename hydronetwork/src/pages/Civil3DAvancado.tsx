@@ -74,6 +74,7 @@ export default function Civil3DAvancado() {
     }
     const res = calcularVolumesMovimentoTerra(sections);
     setEarthwork(res);
+    if (res.length === 0) { toast.success('Nenhuma seção para calcular'); return; }
     const last = res[res.length - 1];
     toast.success(`Volumes: Corte ${(last.cutVolume ?? 0).toFixed(0)} m³ · Aterro ${(last.fillVolume ?? 0).toFixed(0)} m³`);
   };

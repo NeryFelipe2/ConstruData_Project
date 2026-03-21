@@ -117,6 +117,7 @@ function calcThetaForFlow(qLps: number, n: number, slope: number, diamMm: number
 }
 
 function selectCommercialDiameter(diamCalcMm: number, diamMinMm: number, tubos: [number, number][]): [number, number] {
+  if (tubos.length === 0) return [diamMinMm, 0.013];
   for (const [d, n] of tubos) {
     if (d >= Math.max(diamCalcMm, diamMinMm)) return [d, n];
   }
@@ -531,6 +532,8 @@ export function generateProfileData(
     inDeg.set(e.idFim, (inDeg.get(e.idFim) || 0) + 1);
     if (!inDeg.has(e.idInicio)) inDeg.set(e.idInicio, 0);
   }
+
+  if (edges.length === 0) return [];
 
   // Find head node
   let head = edges[0].idInicio;

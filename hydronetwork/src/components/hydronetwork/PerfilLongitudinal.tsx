@@ -55,6 +55,8 @@ export const PerfilLongitudinal = ({ pontos, trechos }: PerfilLongitudinalProps)
       adj.get(t.idInicio)!.push({ trecho: t, next: t.idFim });
     });
 
+    if (trechos.length === 0) return { pathNodes: [], pathSegments: [] };
+
     // Find start nodes (nodes that aren't a destination of any trecho)
     const destinations = new Set(trechos.map(t => t.idFim));
     const startCandidates = [...new Set(trechos.map(t => t.idInicio))].filter(id => !destinations.has(id));

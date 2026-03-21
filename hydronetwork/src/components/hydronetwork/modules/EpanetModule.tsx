@@ -66,6 +66,7 @@ export const EpanetModule = ({ pontos, trechos }: EpanetModuleProps) => {
 
   const nodeResults = useMemo(() => {
     if (!simulated || nodes.length === 0) return [];
+    const baseCota = nodes[0].cota;
     let cumulativeHf = 0;
     return nodes.map((n, i) => {
       if (i > 0 && links[i - 1]) {
@@ -75,7 +76,7 @@ export const EpanetModule = ({ pontos, trechos }: EpanetModuleProps) => {
         const hf = hazenWilliamsHeadloss(q, D, l.comp, l.c);
         cumulativeHf += hf;
       }
-      const pressao = nodes[0].cota - n.cota - cumulativeHf;
+      const pressao = baseCota - n.cota - cumulativeHf;
       return { ...n, pressao: parseFloat((pressao ?? 0).toFixed(2)), hf: parseFloat((cumulativeHf ?? 0).toFixed(4)) };
     });
   }, [simulated, nodes, links]);

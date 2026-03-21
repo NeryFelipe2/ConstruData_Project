@@ -71,6 +71,7 @@ const MapaInterativo = lazy(() => import("./pages/MapaInterativo"));
 const ExportPage = lazy(() => import("./pages/ExportPage"));
 const MotorCustos = lazy(() => import("./pages/MotorCustos"));
 const CronogramaObras = lazy(() => import("./pages/CronogramaObras"));
+const CronogramaTrechosPage = lazy(() => import("./pages/CronogramaTrechosPage"));
 const CronogramaHydro = lazy(() => import("./pages/CronogramaHydro"));
 const ControleCampo = lazy(() => import("./pages/ControleCampo"));
 const RDOHydro = lazy(() => import("./pages/RDOHydro"));
@@ -239,6 +240,7 @@ const AppContent = () => {
           <Route path="/hydronetwork/caesb-preprojeto" element={<ProtectedRoute><HydroNetwork /></ProtectedRoute>} />
           {/* Aliases — URLs usadas em navigate() de varias paginas */}
           <Route path="/cronograma-obras" element={<ProtectedRoute><CronogramaObras /></ProtectedRoute>} />
+          <Route path="/cronograma-trechos" element={<ProtectedRoute><CronogramaTrechosPage /></ProtectedRoute>} />
           <Route path="/cronograma-hydro" element={<ProtectedRoute><CronogramaHydro /></ProtectedRoute>} />
           <Route path="/hydronetwork/cronograma" element={<ProtectedRoute><CronogramaHydro /></ProtectedRoute>} />
           <Route path="/mapa" element={<ProtectedRoute><MapaInterativo /></ProtectedRoute>} />

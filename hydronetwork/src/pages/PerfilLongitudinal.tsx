@@ -58,8 +58,8 @@ export default function PerfilLongitudinal() {
                 <div className="grid grid-cols-4 gap-3">
                   {[
                     { label: 'Extensao Total', val: `${(totalExt ?? 0).toFixed(0)}m` },
-                    { label: 'CT Max', val: `${Math.max(...trechos.map(t => Math.max(t.cotaTerrenoMontante, t.cotaTerrenoJusante))).toFixed(2)}m` },
-                    { label: 'CF Min', val: `${Math.min(...trechos.filter(t => t.cotaFundoJusante !== 0).map(t => Math.min(t.cotaFundoMontante, t.cotaFundoJusante))).toFixed(2)}m` },
+                    { label: 'CT Max', val: `${(trechos.length > 0 ? Math.max(...trechos.map(t => Math.max(t.cotaTerrenoMontante, t.cotaTerrenoJusante))) : 0).toFixed(2)}m` },
+                    { label: 'CF Min', val: `${((() => { const vals = trechos.filter(t => t.cotaFundoJusante !== 0).map(t => Math.min(t.cotaFundoMontante, t.cotaFundoJusante)); return vals.length > 0 ? Math.min(...vals) : 0; })()).toFixed(2)}m` },
                     { label: 'Ruas', val: String(ruas.size) },
                   ].map(k => (
                     <Card key={k.label}>

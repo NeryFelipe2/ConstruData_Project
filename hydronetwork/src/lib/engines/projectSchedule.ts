@@ -735,8 +735,8 @@ export function getScheduleSummary(items: TrechoScheduleItem[]): ScheduleSummary
     };
   }
 
-  const dataInicio = items.reduce((min, i) => i.dataInicio < min ? i.dataInicio : min, items[0].dataInicio);
-  const dataFim = items.reduce((max, i) => i.dataFim > max ? i.dataFim : max, items[0].dataFim);
+  const dataInicio = items.reduce((min, i) => i.dataInicio < min ? i.dataInicio : min, items[0]?.dataInicio ?? '');
+  const dataFim = items.reduce((max, i) => i.dataFim > max ? i.dataFim : max, items[0]?.dataFim ?? '');
   const duracaoTotal = Math.round(
     (new Date(dataFim + "T12:00:00").getTime() - new Date(dataInicio + "T12:00:00").getTime()) / (1000 * 60 * 60 * 24)
   );

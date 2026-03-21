@@ -96,6 +96,7 @@ function buildProfileData(
   if (headNodes.length === 0 && edges.length > 0) {
     headNodes.push(edges[0].idInicio);
   }
+  if (edges.length === 0) return [];
 
   // Trace each collector path
   let collectorIdx = 0;
