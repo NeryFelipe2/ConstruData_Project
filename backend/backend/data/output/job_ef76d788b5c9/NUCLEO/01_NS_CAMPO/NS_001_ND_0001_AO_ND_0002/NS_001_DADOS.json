@@ -1,0 +1,53 @@
+{
+  "ns_id": "001",
+  "nucleo": "Nucleo",
+  "contrato": "11481051",
+  "empresa": "CONSÓRCIO SE LIGA NA REDE",
+  "rua": "ESTRADA DE TERRA",
+  "tipo": "esgoto",
+  "pv_ini": {
+    "nome": "ND_0001",
+    "x_utm": 2.073989836964756,
+    "y_utm": -2.765319782309234,
+    "lat": -85.52613407,
+    "lon": -135.23327933,
+    "ct": null,
+    "cf": null,
+    "prof": null
+  },
+  "pv_fim": {
+    "nome": "ND_0002",
+    "x_utm": 2.073989836964756,
+    "y_utm": 0.0,
+    "lat": -85.52613417,
+    "lon": -135.23296277,
+    "ct": null,
+    "cf": null,
+    "prof": null
+  },
+  "dn_mm": null,
+  "material": "PVC",
+  "ext_m": 2.77,
+  "decl_mm": null,
+  "decl_pct": null,
+  "prof_media": 0.5,
+  "hidraulica": {
+    "vel_ms": null,
+    "vazao_ls": null,
+    "tau_pa": null,
+    "status": "SEM_DADOS"
+  },
+  "quantitativos": {
+    "esc_m3": 0.83,
+    "lastro_m3": 0.25,
+    "envolt_m3": 0.49,
+    "brita_m3": 0.25,
+    "reat_m3": 0,
+    "pav_m2": 1.99,
+    "tubo_barras": 1
+  },
+  "materiais_agua": null,
+  "pressao_mca": null,
+  "gerado_em": "2026-03-20T21:43:05.322095",
+  "software": "ConstruData BIM SABESP v5.0"
+}

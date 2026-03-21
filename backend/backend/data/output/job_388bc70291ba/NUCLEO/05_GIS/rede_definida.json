@@ -1,0 +1,4769 @@
+{
+  "type": "FeatureCollection",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "urn:ogc:def:crs:EPSG::31983"
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361313.6886208945,
+            7351694.115918648
+          ],
+          [
+            361337.1499725297,
+            7351691.170722492
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "001",
+        "pv_ini": "PV_033",
+        "pv_fim": "PV_034",
+        "dn_mm": 200,
+        "ext_m": 21.25,
+        "decl_pct": 16.362,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 8.8719,
+        "ct_fim": 12.3488,
+        "cf_ini": 8.2719,
+        "cf_fim": 11.7488,
+        "prof_ini": 0.6,
+        "prof_fim": 0.6,
+        "vel_ms": 4.223,
+        "vazao_ls": 132.67,
+        "tau_pa": 80.26,
+        "status_hid": "OK",
+        "esc_m3": 7.65,
+        "pav_m2": 15.3,
+        "tubo_barras": 4
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361337.1499725297,
+            7351691.170722492
+          ],
+          [
+            361313.6886208945,
+            7351694.115918648
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "002",
+        "pv_ini": "PV_034",
+        "pv_fim": "PV_033",
+        "dn_mm": 200,
+        "ext_m": 2.0,
+        "decl_pct": 173.845,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 12.3488,
+        "ct_fim": 8.8719,
+        "cf_ini": 11.7488,
+        "cf_fim": 8.2719,
+        "prof_ini": 0.6,
+        "prof_fim": 0.6,
+        "vel_ms": null,
+        "vazao_ls": null,
+        "tau_pa": null,
+        "status_hid": "DECL_ABSURDA (1.7384 m/m)",
+        "esc_m3": 0.72,
+        "pav_m2": 1.44,
+        "tubo_barras": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361337.1499725297,
+            7351691.170722492
+          ],
+          [
+            361343.0720443423,
+            7351688.824250127
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "003",
+        "pv_ini": "PV_034",
+        "pv_fim": "PV_041",
+        "dn_mm": 200,
+        "ext_m": 3.97,
+        "decl_pct": 48.093,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 12.3488,
+        "ct_fim": 14.2581,
+        "cf_ini": 11.7488,
+        "cf_fim": 13.6581,
+        "prof_ini": 0.6,
+        "prof_fim": 0.6,
+        "vel_ms": 7.24,
+        "vazao_ls": 227.45,
+        "tau_pa": 235.9,
+        "status_hid": "VERIFICAR: V=7.240>5.0m/s",
+        "esc_m3": 1.43,
+        "pav_m2": 2.86,
+        "tubo_barras": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361343.0720443423,
+            7351688.824250127
+          ],
+          [
+            361337.1499725297,
+            7351691.170722492
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "004",
+        "pv_ini": "PV_041",
+        "pv_fim": "PV_034",
+        "dn_mm": 200,
+        "ext_m": 1.0,
+        "decl_pct": 190.93,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 14.2581,
+        "ct_fim": 12.3488,
+        "cf_ini": 13.6581,
+        "cf_fim": 11.7488,
+        "prof_ini": 0.6,
+        "prof_fim": 0.6,
+        "vel_ms": null,
+        "vazao_ls": null,
+        "tau_pa": null,
+        "status_hid": "DECL_ABSURDA (1.9093 m/m)",
+        "esc_m3": 0.36,
+        "pav_m2": 0.72,
+        "tubo_barras": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361343.0720443423,
+            7351688.824250127
+          ],
+          [
+            361352.7978306802,
+            7351689.375632043
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "005",
+        "pv_ini": "PV_041",
+        "pv_fim": "PV_042",
+        "dn_mm": 200,
+        "ext_m": 8.09,
+        "decl_pct": 37.595,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 14.2581,
+        "ct_fim": 17.2995,
+        "cf_ini": 13.6581,
+        "cf_fim": 16.6995,
+        "prof_ini": 0.6,
+        "prof_fim": 0.6,
+        "vel_ms": 6.401,
+        "vazao_ls": 201.1,
+        "tau_pa": 184.4,
+        "status_hid": "VERIFICAR: V=6.401>5.0m/s",
+        "esc_m3": 2.91,
+        "pav_m2": 5.82,
+        "tubo_barras": 2
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361343.0720443423,
+            7351688.824250127
+          ],
+          [
+            361352.7978306802,
+            7351689.375632043
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "006",
+        "pv_ini": "PV_041",
+        "pv_fim": "PV_042",
+        "dn_mm": 200,
+        "ext_m": 7.34,
+        "decl_pct": 41.436,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 14.2581,
+        "ct_fim": 17.2995,
+        "cf_ini": 13.6581,
+        "cf_fim": 16.6995,
+        "prof_ini": 0.6,
+        "prof_fim": 0.6,
+        "vel_ms": 6.72,
+        "vazao_ls": 211.13,
+        "tau_pa": 203.24,
+        "status_hid": "VERIFICAR: V=6.720>5.0m/s",
+        "esc_m3": 2.64,
+        "pav_m2": 5.28,
+        "tubo_barras": 2
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361352.7978306802,
+            7351689.375632043
+          ],
+          [
+            361343.0720443423,
+            7351688.824250127
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "007",
+        "pv_ini": "PV_042",
+        "pv_fim": "PV_041",
+        "dn_mm": 200,
+        "ext_m": 1.0,
+        "decl_pct": 304.14,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 17.2995,
+        "ct_fim": 14.2581,
+        "cf_ini": 16.6995,
+        "cf_fim": 13.6581,
+        "prof_ini": 0.6,
+        "prof_fim": 0.6,
+        "vel_ms": null,
+        "vazao_ls": null,
+        "tau_pa": null,
+        "status_hid": "DECL_ABSURDA (3.0414 m/m)",
+        "esc_m3": 0.36,
+        "pav_m2": 0.72,
+        "tubo_barras": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361352.7978306802,
+            7351689.375632043
+          ],
+          [
+            361361.5974687613,
+            7351683.693707126
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "008",
+        "pv_ini": "PV_042",
+        "pv_fim": "PV_043",
+        "dn_mm": 200,
+        "ext_m": 8.08,
+        "decl_pct": 33.842,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 17.2995,
+        "ct_fim": 20.0339,
+        "cf_ini": 16.6995,
+        "cf_fim": 19.4339,
+        "prof_ini": 0.6,
+        "prof_fim": 0.6,
+        "vel_ms": 6.073,
+        "vazao_ls": 190.8,
+        "tau_pa": 165.99,
+        "status_hid": "VERIFICAR: V=6.073>5.0m/s",
+        "esc_m3": 2.91,
+        "pav_m2": 5.82,
+        "tubo_barras": 2
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361352.7978306802,
+            7351689.375632043
+          ],
+          [
+            361361.5974687613,
+            7351683.693707126
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "009",
+        "pv_ini": "PV_042",
+        "pv_fim": "PV_043",
+        "dn_mm": 200,
+        "ext_m": 5.7,
+        "decl_pct": 47.972,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 17.2995,
+        "ct_fim": 20.0339,
+        "cf_ini": 16.6995,
+        "cf_fim": 19.4339,
+        "prof_ini": 0.6,
+        "prof_fim": 0.6,
+        "vel_ms": 7.231,
+        "vazao_ls": 227.17,
+        "tau_pa": 235.3,
+        "status_hid": "VERIFICAR: V=7.231>5.0m/s",
+        "esc_m3": 2.05,
+        "pav_m2": 4.1,
+        "tubo_barras": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361361.5974687613,
+            7351683.693707126
+          ],
+          [
+            361352.7978306802,
+            7351689.375632043
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "010",
+        "pv_ini": "PV_043",
+        "pv_fim": "PV_042",
+        "dn_mm": 200,
+        "ext_m": 1.0,
+        "decl_pct": 273.44,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 20.0339,
+        "ct_fim": 17.2995,
+        "cf_ini": 19.4339,
+        "cf_fim": 16.6995,
+        "prof_ini": 0.6,
+        "prof_fim": 0.6,
+        "vel_ms": null,
+        "vazao_ls": null,
+        "tau_pa": null,
+        "status_hid": "DECL_ABSURDA (2.7344 m/m)",
+        "esc_m3": 0.36,
+        "pav_m2": 0.72,
+        "tubo_barras": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361361.5974687613,
+            7351683.693707126
+          ],
+          [
+            361368.2095562471,
+            7351686.130150494
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "011",
+        "pv_ini": "PV_043",
+        "pv_fim": "PV_044",
+        "dn_mm": 200,
+        "ext_m": 5.57,
+        "decl_pct": 38.377,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 20.0339,
+        "ct_fim": 22.1715,
+        "cf_ini": 19.4339,
+        "cf_fim": 21.5715,
+        "prof_ini": 0.6,
+        "prof_fim": 0.6,
+        "vel_ms": 6.468,
+        "vazao_ls": 203.18,
+        "tau_pa": 188.24,
+        "status_hid": "VERIFICAR: V=6.468>5.0m/s",
+        "esc_m3": 2.01,
+        "pav_m2": 4.01,
+        "tubo_barras": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361361.5974687613,
+            7351683.693707126
+          ],
+          [
+            361368.2095562471,
+            7351686.130150494
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "012",
+        "pv_ini": "PV_043",
+        "pv_fim": "PV_044",
+        "dn_mm": 200,
+        "ext_m": 4.65,
+        "decl_pct": 45.97,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 20.0339,
+        "ct_fim": 22.1715,
+        "cf_ini": 19.4339,
+        "cf_fim": 21.5715,
+        "prof_ini": 0.6,
+        "prof_fim": 0.6,
+        "vel_ms": 7.078,
+        "vazao_ls": 222.38,
+        "tau_pa": 225.48,
+        "status_hid": "VERIFICAR: V=7.078>5.0m/s",
+        "esc_m3": 1.67,
+        "pav_m2": 3.35,
+        "tubo_barras": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361368.2095562471,
+            7351686.130150494
+          ],
+          [
+            361361.5974687613,
+            7351683.693707126
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "013",
+        "pv_ini": "PV_044",
+        "pv_fim": "PV_043",
+        "dn_mm": 200,
+        "ext_m": 1.0,
+        "decl_pct": 213.76,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 22.1715,
+        "ct_fim": 20.0339,
+        "cf_ini": 21.5715,
+        "cf_fim": 19.4339,
+        "prof_ini": 0.6,
+        "prof_fim": 0.6,
+        "vel_ms": null,
+        "vazao_ls": null,
+        "tau_pa": null,
+        "status_hid": "DECL_ABSURDA (2.1376 m/m)",
+        "esc_m3": 0.36,
+        "pav_m2": 0.72,
+        "tubo_barras": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361368.2095562471,
+            7351686.130150494
+          ],
+          [
+            361376.2282686521,
+            7351687.618822484
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "014",
+        "pv_ini": "PV_044",
+        "pv_fim": "PV_045",
+        "dn_mm": 200,
+        "ext_m": 5.76,
+        "decl_pct": 37.134,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 22.1715,
+        "ct_fim": 24.3104,
+        "cf_ini": 21.5715,
+        "cf_fim": 23.7104,
+        "prof_ini": 0.6,
+        "prof_fim": 0.6,
+        "vel_ms": 6.362,
+        "vazao_ls": 199.87,
+        "tau_pa": 182.14,
+        "status_hid": "VERIFICAR: V=6.362>5.0m/s",
+        "esc_m3": 2.07,
+        "pav_m2": 4.15,
+        "tubo_barras": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361368.2095562471,
+            7351686.130150494
+          ],
+          [
+            361376.2282686521,
+            7351687.618822484
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "015",
+        "pv_ini": "PV_044",
+        "pv_fim": "PV_045",
+        "dn_mm": 200,
+        "ext_m": 5.49,
+        "decl_pct": 38.96,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 22.1715,
+        "ct_fim": 24.3104,
+        "cf_ini": 21.5715,
+        "cf_fim": 23.7104,
+        "prof_ini": 0.6,
+        "prof_fim": 0.6,
+        "vel_ms": 6.516,
+        "vazao_ls": 204.72,
+        "tau_pa": 191.1,
+        "status_hid": "VERIFICAR: V=6.516>5.0m/s",
+        "esc_m3": 1.98,
+        "pav_m2": 3.95,
+        "tubo_barras": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361376.2282686521,
+            7351687.618822484
+          ],
+          [
+            361368.2095562471,
+            7351686.130150494
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "016",
+        "pv_ini": "PV_045",
+        "pv_fim": "PV_044",
+        "dn_mm": 200,
+        "ext_m": 1.0,
+        "decl_pct": 213.89,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 24.3104,
+        "ct_fim": 22.1715,
+        "cf_ini": 23.7104,
+        "cf_fim": 21.5715,
+        "prof_ini": 0.6,
+        "prof_fim": 0.6,
+        "vel_ms": null,
+        "vazao_ls": null,
+        "tau_pa": null,
+        "status_hid": "DECL_ABSURDA (2.1389 m/m)",
+        "esc_m3": 0.36,
+        "pav_m2": 0.72,
+        "tubo_barras": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361376.2282686521,
+            7351687.618822484
+          ],
+          [
+            361384.5658121486,
+            7351686.75055638
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "017",
+        "pv_ini": "PV_045",
+        "pv_fim": "PV_272",
+        "dn_mm": 200,
+        "ext_m": 5.98,
+        "decl_pct": 50.543,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 24.3104,
+        "ct_fim": 27.3329,
+        "cf_ini": 23.7104,
+        "cf_fim": 26.7329,
+        "prof_ini": 0.6,
+        "prof_fim": 0.6,
+        "vel_ms": 7.422,
+        "vazao_ls": 233.18,
+        "tau_pa": 247.92,
+        "status_hid": "VERIFICAR: V=7.422>5.0m/s",
+        "esc_m3": 2.15,
+        "pav_m2": 4.31,
+        "tubo_barras": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361376.2282686521,
+            7351687.618822484
+          ],
+          [
+            361384.5658121486,
+            7351686.75055638
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "018",
+        "pv_ini": "PV_045",
+        "pv_fim": "PV_272",
+        "dn_mm": 200,
+        "ext_m": 5.39,
+        "decl_pct": 56.076,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 24.3104,
+        "ct_fim": 27.3329,
+        "cf_ini": 23.7104,
+        "cf_fim": 26.7329,
+        "prof_ini": 0.6,
+        "prof_fim": 0.6,
+        "vel_ms": 7.818,
+        "vazao_ls": 245.61,
+        "tau_pa": 275.05,
+        "status_hid": "VERIFICAR: V=7.818>5.0m/s",
+        "esc_m3": 1.94,
+        "pav_m2": 3.88,
+        "tubo_barras": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361384.5658121486,
+            7351686.75055638
+          ],
+          [
+            361376.2282686521,
+            7351687.618822484
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "019",
+        "pv_ini": "PV_272",
+        "pv_fim": "PV_045",
+        "dn_mm": 200,
+        "ext_m": 1.0,
+        "decl_pct": 302.25,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 27.3329,
+        "ct_fim": 24.3104,
+        "cf_ini": 26.7329,
+        "cf_fim": 23.7104,
+        "prof_ini": 0.6,
+        "prof_fim": 0.6,
+        "vel_ms": null,
+        "vazao_ls": null,
+        "tau_pa": null,
+        "status_hid": "DECL_ABSURDA (3.0225 m/m)",
+        "esc_m3": 0.36,
+        "pav_m2": 0.72,
+        "tubo_barras": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361384.5658121486,
+            7351686.75055638
+          ],
+          [
+            361392.6648471466,
+            7351690.711756698
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "020",
+        "pv_ini": "PV_272",
+        "pv_fim": "PV_047",
+        "dn_mm": 200,
+        "ext_m": 6.62,
+        "decl_pct": 45.347,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 27.3329,
+        "ct_fim": 30.3349,
+        "cf_ini": 26.7329,
+        "cf_fim": 29.7349,
+        "prof_ini": 0.6,
+        "prof_fim": 0.6,
+        "vel_ms": 7.03,
+        "vazao_ls": 220.87,
+        "tau_pa": 222.43,
+        "status_hid": "VERIFICAR: V=7.030>5.0m/s",
+        "esc_m3": 2.38,
+        "pav_m2": 4.77,
+        "tubo_barras": 2
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361384.5658121486,
+            7351686.75055638
+          ],
+          [
+            361392.6648471466,
+            7351690.711756698
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "021",
+        "pv_ini": "PV_272",
+        "pv_fim": "PV_047",
+        "dn_mm": 200,
+        "ext_m": 4.91,
+        "decl_pct": 61.141,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 27.3329,
+        "ct_fim": 30.3349,
+        "cf_ini": 26.7329,
+        "cf_fim": 29.7349,
+        "prof_ini": 0.6,
+        "prof_fim": 0.6,
+        "vel_ms": 8.163,
+        "vazao_ls": 256.46,
+        "tau_pa": 299.89,
+        "status_hid": "VERIFICAR: V=8.163>5.0m/s",
+        "esc_m3": 1.77,
+        "pav_m2": 3.54,
+        "tubo_barras": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361392.6648471466,
+            7351690.711756698
+          ],
+          [
+            361384.5658121486,
+            7351686.75055638
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "022",
+        "pv_ini": "PV_047",
+        "pv_fim": "PV_272",
+        "dn_mm": 200,
+        "ext_m": 1.0,
+        "decl_pct": 300.2,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 30.3349,
+        "ct_fim": 27.3329,
+        "cf_ini": 29.7349,
+        "cf_fim": 26.7329,
+        "prof_ini": 0.6,
+        "prof_fim": 0.6,
+        "vel_ms": null,
+        "vazao_ls": null,
+        "tau_pa": null,
+        "status_hid": "DECL_ABSURDA (3.0020 m/m)",
+        "esc_m3": 0.36,
+        "pav_m2": 0.72,
+        "tubo_barras": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361392.6648471466,
+            7351690.711756698
+          ],
+          [
+            361398.2547493989,
+            7351686.812867956
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "023",
+        "pv_ini": "PV_047",
+        "pv_fim": "PV_048",
+        "dn_mm": 200,
+        "ext_m": 4.42,
+        "decl_pct": 40.093,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 30.3349,
+        "ct_fim": 32.107,
+        "cf_ini": 29.7349,
+        "cf_fim": 31.507,
+        "prof_ini": 0.6,
+        "prof_fim": 0.6,
+        "vel_ms": 6.611,
+        "vazao_ls": 207.68,
+        "tau_pa": 196.65,
+        "status_hid": "VERIFICAR: V=6.611>5.0m/s",
+        "esc_m3": 1.59,
+        "pav_m2": 3.18,
+        "tubo_barras": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361398.2547493989,
+            7351686.812867956
+          ],
+          [
+            361392.6648471466,
+            7351690.711756698
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "024",
+        "pv_ini": "PV_048",
+        "pv_fim": "PV_047",
+        "dn_mm": 200,
+        "ext_m": 1.0,
+        "decl_pct": 177.21,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 32.107,
+        "ct_fim": 30.3349,
+        "cf_ini": 31.507,
+        "cf_fim": 29.7349,
+        "prof_ini": 0.6,
+        "prof_fim": 0.6,
+        "vel_ms": null,
+        "vazao_ls": null,
+        "tau_pa": null,
+        "status_hid": "DECL_ABSURDA (1.7721 m/m)",
+        "esc_m3": 0.36,
+        "pav_m2": 0.72,
+        "tubo_barras": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361398.2547493989,
+            7351686.812867956
+          ],
+          [
+            361402.1129849161,
+            7351691.229498771
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "025",
+        "pv_ini": "PV_048",
+        "pv_fim": "PV_049",
+        "dn_mm": 200,
+        "ext_m": 3.47,
+        "decl_pct": 71.758,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 32.107,
+        "ct_fim": 35.497,
+        "cf_ini": 31.507,
+        "cf_fim": 33.997,
+        "prof_ini": 0.6,
+        "prof_fim": 1.5,
+        "vel_ms": 8.844,
+        "vazao_ls": 277.84,
+        "tau_pa": 351.97,
+        "status_hid": "VERIFICAR: V=8.844>5.0m/s",
+        "esc_m3": 2.19,
+        "pav_m2": 2.5,
+        "tubo_barras": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361402.1129849161,
+            7351691.229498771
+          ],
+          [
+            361398.2547493989,
+            7351686.812867956
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "026",
+        "pv_ini": "PV_049",
+        "pv_fim": "PV_048",
+        "dn_mm": 200,
+        "ext_m": 1.0,
+        "decl_pct": 249.0,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 35.497,
+        "ct_fim": 32.107,
+        "cf_ini": 33.997,
+        "cf_fim": 31.507,
+        "prof_ini": 1.5,
+        "prof_fim": 0.6,
+        "vel_ms": null,
+        "vazao_ls": null,
+        "tau_pa": null,
+        "status_hid": "DECL_ABSURDA (2.4900 m/m)",
+        "esc_m3": 0.63,
+        "pav_m2": 0.72,
+        "tubo_barras": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361409.1907517001,
+            7351684.847304495
+          ],
+          [
+            361397.0447835316,
+            7351670.714599826
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "027",
+        "pv_ini": "PV_067",
+        "pv_fim": "PV_068",
+        "dn_mm": 200,
+        "ext_m": 16.24,
+        "decl_pct": 29.542,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 34.8565,
+        "ct_fim": 30.0588,
+        "cf_ini": 34.2565,
+        "cf_fim": 29.4588,
+        "prof_ini": 0.6,
+        "prof_fim": 0.6,
+        "vel_ms": 5.674,
+        "vazao_ls": 178.27,
+        "tau_pa": 144.91,
+        "status_hid": "VERIFICAR: V=5.674>5.0m/s",
+        "esc_m3": 5.85,
+        "pav_m2": 11.69,
+        "tubo_barras": 3
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361409.1907517001,
+            7351684.847304495
+          ],
+          [
+            361397.0447835316,
+            7351670.714599826
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "028",
+        "pv_ini": "PV_067",
+        "pv_fim": "PV_068",
+        "dn_mm": 200,
+        "ext_m": 1.0,
+        "decl_pct": 479.77,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 34.8565,
+        "ct_fim": 30.0588,
+        "cf_ini": 34.2565,
+        "cf_fim": 29.4588,
+        "prof_ini": 0.6,
+        "prof_fim": 0.6,
+        "vel_ms": null,
+        "vazao_ls": null,
+        "tau_pa": null,
+        "status_hid": "DECL_ABSURDA (4.7977 m/m)",
+        "esc_m3": 0.36,
+        "pav_m2": 0.72,
+        "tubo_barras": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361397.0447835316,
+            7351670.714599826
+          ],
+          [
+            361392.0807472533,
+            7351664.623000825
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "029",
+        "pv_ini": "PV_068",
+        "pv_fim": "PV_069",
+        "dn_mm": 200,
+        "ext_m": 5.46,
+        "decl_pct": 42.251,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 30.0588,
+        "ct_fim": 27.7519,
+        "cf_ini": 29.4588,
+        "cf_fim": 27.1519,
+        "prof_ini": 0.6,
+        "prof_fim": 0.6,
+        "vel_ms": 6.786,
+        "vazao_ls": 213.19,
+        "tau_pa": 207.24,
+        "status_hid": "VERIFICAR: V=6.786>5.0m/s",
+        "esc_m3": 1.97,
+        "pav_m2": 3.93,
+        "tubo_barras": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361397.0447835316,
+            7351670.714599826
+          ],
+          [
+            361392.0807472533,
+            7351664.623000825
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "030",
+        "pv_ini": "PV_068",
+        "pv_fim": "PV_069",
+        "dn_mm": 200,
+        "ext_m": 1.0,
+        "decl_pct": 230.69,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 30.0588,
+        "ct_fim": 27.7519,
+        "cf_ini": 29.4588,
+        "cf_fim": 27.1519,
+        "prof_ini": 0.6,
+        "prof_fim": 0.6,
+        "vel_ms": null,
+        "vazao_ls": null,
+        "tau_pa": null,
+        "status_hid": "DECL_ABSURDA (2.3069 m/m)",
+        "esc_m3": 0.36,
+        "pav_m2": 0.72,
+        "tubo_barras": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361392.0807472533,
+            7351664.623000825
+          ],
+          [
+            361392.1663462167,
+            7351657.545348362
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "031",
+        "pv_ini": "PV_069",
+        "pv_fim": "PV_100",
+        "dn_mm": 200,
+        "ext_m": 5.77,
+        "decl_pct": 63.019,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 27.7519,
+        "ct_fim": 24.1048,
+        "cf_ini": 27.1519,
+        "cf_fim": 23.5157,
+        "prof_ini": 0.6,
+        "prof_fim": 0.5891,
+        "vel_ms": 8.288,
+        "vazao_ls": 260.37,
+        "tau_pa": 309.11,
+        "status_hid": "VERIFICAR: V=8.288>5.0m/s",
+        "esc_m3": 2.06,
+        "pav_m2": 4.15,
+        "tubo_barras": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361392.1663462167,
+            7351657.545348362
+          ],
+          [
+            361377.6902065348,
+            7351651.120202184
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "032",
+        "pv_ini": "PV_100",
+        "pv_fim": "PV_071",
+        "dn_mm": 200,
+        "ext_m": 10.94,
+        "decl_pct": 26.546,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 24.1048,
+        "ct_fim": 21.2116,
+        "cf_ini": 23.5157,
+        "cf_fim": 20.6116,
+        "prof_ini": 0.5891,
+        "prof_fim": 0.6,
+        "vel_ms": 5.379,
+        "vazao_ls": 168.99,
+        "tau_pa": 130.21,
+        "status_hid": "VERIFICAR: V=5.379>5.0m/s",
+        "esc_m3": 3.91,
+        "pav_m2": 7.88,
+        "tubo_barras": 2
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361392.1663462167,
+            7351657.545348362
+          ],
+          [
+            361377.6902065348,
+            7351651.120202184
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "033",
+        "pv_ini": "PV_100",
+        "pv_fim": "PV_071",
+        "dn_mm": 200,
+        "ext_m": 9.17,
+        "decl_pct": 31.67,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 24.1048,
+        "ct_fim": 21.2116,
+        "cf_ini": 23.5157,
+        "cf_fim": 20.6116,
+        "prof_ini": 0.5891,
+        "prof_fim": 0.6,
+        "vel_ms": 5.875,
+        "vazao_ls": 184.58,
+        "tau_pa": 155.34,
+        "status_hid": "VERIFICAR: V=5.875>5.0m/s",
+        "esc_m3": 3.27,
+        "pav_m2": 6.6,
+        "tubo_barras": 2
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361377.6902065348,
+            7351651.120202184
+          ],
+          [
+            361356.449945169,
+            7351638.772075516
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "034",
+        "pv_ini": "PV_071",
+        "pv_fim": "PV_072",
+        "dn_mm": 200,
+        "ext_m": 22.17,
+        "decl_pct": 35.749,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 21.2116,
+        "ct_fim": 13.286,
+        "cf_ini": 20.6116,
+        "cf_fim": 12.686,
+        "prof_ini": 0.6,
+        "prof_fim": 0.6,
+        "vel_ms": 6.242,
+        "vazao_ls": 196.1,
+        "tau_pa": 175.35,
+        "status_hid": "VERIFICAR: V=6.242>5.0m/s",
+        "esc_m3": 7.98,
+        "pav_m2": 15.96,
+        "tubo_barras": 4
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361377.6902065348,
+            7351651.120202184
+          ],
+          [
+            361356.449945169,
+            7351638.772075516
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "035",
+        "pv_ini": "PV_071",
+        "pv_fim": "PV_072",
+        "dn_mm": 200,
+        "ext_m": 1.0,
+        "decl_pct": 792.56,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 21.2116,
+        "ct_fim": 13.286,
+        "cf_ini": 20.6116,
+        "cf_fim": 12.686,
+        "prof_ini": 0.6,
+        "prof_fim": 0.6,
+        "vel_ms": null,
+        "vazao_ls": null,
+        "tau_pa": null,
+        "status_hid": "DECL_ABSURDA (7.9256 m/m)",
+        "esc_m3": 0.36,
+        "pav_m2": 0.72,
+        "tubo_barras": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361356.449945169,
+            7351638.772075516
+          ],
+          [
+            361342.6961912961,
+            7351632.695816906
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "036",
+        "pv_ini": "PV_072",
+        "pv_fim": "PV_073",
+        "dn_mm": 200,
+        "ext_m": 12.64,
+        "decl_pct": 24.534,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 13.286,
+        "ct_fim": 10.1849,
+        "cf_ini": 12.686,
+        "cf_fim": 9.5849,
+        "prof_ini": 0.6,
+        "prof_fim": 0.6,
+        "vel_ms": 5.171,
+        "vazao_ls": 162.46,
+        "tau_pa": 120.34,
+        "status_hid": "VERIFICAR: V=5.171>5.0m/s",
+        "esc_m3": 4.55,
+        "pav_m2": 9.1,
+        "tubo_barras": 3
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361342.6961912961,
+            7351632.695816906
+          ],
+          [
+            361356.449945169,
+            7351638.772075516
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "037",
+        "pv_ini": "PV_073",
+        "pv_fim": "PV_072",
+        "dn_mm": 200,
+        "ext_m": 8.91,
+        "decl_pct": 34.805,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 10.1849,
+        "ct_fim": 13.286,
+        "cf_ini": 9.5849,
+        "cf_fim": 12.686,
+        "prof_ini": 0.6,
+        "prof_fim": 0.6,
+        "vel_ms": 6.159,
+        "vazao_ls": 193.5,
+        "tau_pa": 170.72,
+        "status_hid": "VERIFICAR: V=6.159>5.0m/s",
+        "esc_m3": 3.21,
+        "pav_m2": 6.42,
+        "tubo_barras": 2
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361356.449945169,
+            7351638.772075516
+          ],
+          [
+            361342.6961912961,
+            7351632.695816906
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "038",
+        "pv_ini": "PV_072",
+        "pv_fim": "PV_073",
+        "dn_mm": 200,
+        "ext_m": 1.0,
+        "decl_pct": 310.11,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 13.286,
+        "ct_fim": 10.1849,
+        "cf_ini": 12.686,
+        "cf_fim": 9.5849,
+        "prof_ini": 0.6,
+        "prof_fim": 0.6,
+        "vel_ms": null,
+        "vazao_ls": null,
+        "tau_pa": null,
+        "status_hid": "DECL_ABSURDA (3.1011 m/m)",
+        "esc_m3": 0.36,
+        "pav_m2": 0.72,
+        "tubo_barras": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361342.6961912961,
+            7351632.695816906
+          ],
+          [
+            361348.2115231703,
+            7351617.955539329
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "039",
+        "pv_ini": "PV_073",
+        "pv_fim": "PV_074",
+        "dn_mm": 200,
+        "ext_m": 13.34,
+        "decl_pct": 32.106,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 10.1849,
+        "ct_fim": 5.902,
+        "cf_ini": 9.5849,
+        "cf_fim": 5.301999999999998,
+        "prof_ini": 0.6,
+        "prof_fim": 0.6,
+        "vel_ms": 5.916,
+        "vazao_ls": 185.84,
+        "tau_pa": 157.48,
+        "status_hid": "VERIFICAR: V=5.916>5.0m/s",
+        "esc_m3": 4.8,
+        "pav_m2": 9.6,
+        "tubo_barras": 3
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361342.6961912961,
+            7351632.695816906
+          ],
+          [
+            361348.2115231703,
+            7351617.955539329
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "040",
+        "pv_ini": "PV_073",
+        "pv_fim": "PV_074",
+        "dn_mm": 200,
+        "ext_m": 1.0,
+        "decl_pct": 428.29,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 10.1849,
+        "ct_fim": 5.902,
+        "cf_ini": 9.5849,
+        "cf_fim": 5.301999999999998,
+        "prof_ini": 0.6,
+        "prof_fim": 0.6,
+        "vel_ms": null,
+        "vazao_ls": null,
+        "tau_pa": null,
+        "status_hid": "DECL_ABSURDA (4.2829 m/m)",
+        "esc_m3": 0.36,
+        "pav_m2": 0.72,
+        "tubo_barras": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361348.2115231703,
+            7351617.955539329
+          ],
+          [
+            361325.9702513904,
+            7351604.701955843
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "041",
+        "pv_ini": "PV_074",
+        "pv_fim": "PV_075",
+        "dn_mm": 200,
+        "ext_m": 23.49,
+        "decl_pct": 6.13,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 5.902,
+        "ct_fim": 4.4621,
+        "cf_ini": 5.301999999999998,
+        "cf_fim": 3.862099999999998,
+        "prof_ini": 0.6,
+        "prof_fim": 0.6,
+        "vel_ms": 2.585,
+        "vazao_ls": 81.2,
+        "tau_pa": 30.07,
+        "status_hid": "OK",
+        "esc_m3": 8.46,
+        "pav_m2": 16.91,
+        "tubo_barras": 4
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361348.2115231703,
+            7351617.955539329
+          ],
+          [
+            361325.9702513904,
+            7351604.701955843
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "042",
+        "pv_ini": "PV_074",
+        "pv_fim": "PV_075",
+        "dn_mm": 200,
+        "ext_m": 2.0,
+        "decl_pct": 71.995,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 5.902,
+        "ct_fim": 4.4621,
+        "cf_ini": 5.301999999999998,
+        "cf_fim": 3.862099999999998,
+        "prof_ini": 0.6,
+        "prof_fim": 0.6,
+        "vel_ms": 8.858,
+        "vazao_ls": 278.29,
+        "tau_pa": 353.14,
+        "status_hid": "VERIFICAR: V=8.858>5.0m/s",
+        "esc_m3": 0.72,
+        "pav_m2": 1.44,
+        "tubo_barras": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361325.9702513904,
+            7351604.701955843
+          ],
+          [
+            361329.1181300693,
+            7351596.60982975
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "043",
+        "pv_ini": "PV_075",
+        "pv_fim": "PV_076",
+        "dn_mm": 200,
+        "ext_m": 6.28,
+        "decl_pct": 2.783,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 4.4621,
+        "ct_fim": 4.2873,
+        "cf_ini": 3.862099999999998,
+        "cf_fim": 3.6873,
+        "prof_ini": 0.6,
+        "prof_fim": 0.6,
+        "vel_ms": 1.742,
+        "vazao_ls": 54.72,
+        "tau_pa": 13.65,
+        "status_hid": "OK",
+        "esc_m3": 2.26,
+        "pav_m2": 4.52,
+        "tubo_barras": 2
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361325.9702513904,
+            7351604.701955843
+          ],
+          [
+            361329.1181300693,
+            7351596.60982975
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "044",
+        "pv_ini": "PV_075",
+        "pv_fim": "PV_076",
+        "dn_mm": 200,
+        "ext_m": 2.0,
+        "decl_pct": 8.74,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 4.4621,
+        "ct_fim": 4.2873,
+        "cf_ini": 3.862099999999998,
+        "cf_fim": 3.6873,
+        "prof_ini": 0.6,
+        "prof_fim": 0.6,
+        "vel_ms": 3.086,
+        "vazao_ls": 96.96,
+        "tau_pa": 42.87,
+        "status_hid": "OK",
+        "esc_m3": 0.72,
+        "pav_m2": 1.44,
+        "tubo_barras": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361323.0285354229,
+            7351592.972444053
+          ],
+          [
+            361329.1181300693,
+            7351596.60982975
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "045",
+        "pv_ini": "PV_077",
+        "pv_fim": "PV_076",
+        "dn_mm": 200,
+        "ext_m": 5.33,
+        "decl_pct": 5.325,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 4.0035,
+        "ct_fim": 4.2873,
+        "cf_ini": 3.4035,
+        "cf_fim": 3.6873,
+        "prof_ini": 0.6,
+        "prof_fim": 0.6,
+        "vel_ms": 2.409,
+        "vazao_ls": 75.68,
+        "tau_pa": 26.12,
+        "status_hid": "OK",
+        "esc_m3": 1.92,
+        "pav_m2": 3.84,
+        "tubo_barras": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361329.1181300693,
+            7351596.60982975
+          ],
+          [
+            361323.0285354229,
+            7351592.972444053
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "046",
+        "pv_ini": "PV_076",
+        "pv_fim": "PV_077",
+        "dn_mm": 200,
+        "ext_m": 4.69,
+        "decl_pct": 6.051,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 4.2873,
+        "ct_fim": 4.0035,
+        "cf_ini": 3.6873,
+        "cf_fim": 3.4035,
+        "prof_ini": 0.6,
+        "prof_fim": 0.6,
+        "vel_ms": 2.568,
+        "vazao_ls": 80.68,
+        "tau_pa": 29.68,
+        "status_hid": "OK",
+        "esc_m3": 1.69,
+        "pav_m2": 3.38,
+        "tubo_barras": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361329.1181300693,
+            7351596.60982975
+          ],
+          [
+            361323.0285354229,
+            7351592.972444053
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "047",
+        "pv_ini": "PV_076",
+        "pv_fim": "PV_077",
+        "dn_mm": 200,
+        "ext_m": 2.0,
+        "decl_pct": 14.19,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 4.2873,
+        "ct_fim": 4.0035,
+        "cf_ini": 3.6873,
+        "cf_fim": 3.4035,
+        "prof_ini": 0.6,
+        "prof_fim": 0.6,
+        "vel_ms": 3.933,
+        "vazao_ls": 123.55,
+        "tau_pa": 69.6,
+        "status_hid": "OK",
+        "esc_m3": 0.72,
+        "pav_m2": 1.44,
+        "tubo_barras": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361323.0285354229,
+            7351592.972444053
+          ],
+          [
+            361329.1155874236,
+            7351579.20005946
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "048",
+        "pv_ini": "PV_077",
+        "pv_fim": "PV_078",
+        "dn_mm": 200,
+        "ext_m": 12.66,
+        "decl_pct": 0.194,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 4.0035,
+        "ct_fim": 4.0298,
+        "cf_ini": 3.4035,
+        "cf_fim": 3.378999999999999,
+        "prof_ini": 0.6,
+        "prof_fim": 0.6508,
+        "vel_ms": 0.459,
+        "vazao_ls": 14.43,
+        "tau_pa": 0.95,
+        "status_hid": "VERIFICAR: V=0.459<0.6m/s, tau=0.95<1.0Pa",
+        "esc_m3": 4.75,
+        "pav_m2": 9.12,
+        "tubo_barras": 3
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361323.0285354229,
+            7351592.972444053
+          ],
+          [
+            361329.1155874236,
+            7351579.20005946
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "049",
+        "pv_ini": "PV_077",
+        "pv_fim": "PV_078",
+        "dn_mm": 200,
+        "ext_m": 2.0,
+        "decl_pct": 1.225,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 4.0035,
+        "ct_fim": 4.0298,
+        "cf_ini": 3.4035,
+        "cf_fim": 3.378999999999999,
+        "prof_ini": 0.6,
+        "prof_fim": 0.6508,
+        "vel_ms": 1.156,
+        "vazao_ls": 36.3,
+        "tau_pa": 6.01,
+        "status_hid": "OK",
+        "esc_m3": 0.75,
+        "pav_m2": 1.44,
+        "tubo_barras": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361312.3781430886,
+            7351573.286954079
+          ],
+          [
+            361329.1155874236,
+            7351579.20005946
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "050",
+        "pv_ini": "PV_X043",
+        "pv_fim": "PV_078",
+        "dn_mm": 300,
+        "ext_m": 15.35,
+        "decl_pct": 3.316,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 3.47,
+        "ct_fim": 4.0298,
+        "cf_ini": 2.87,
+        "cf_fim": 3.378999999999999,
+        "prof_ini": 0.6,
+        "prof_fim": 0.6508,
+        "vel_ms": 2.491,
+        "vazao_ls": 176.09,
+        "tau_pa": 24.4,
+        "status_hid": "OK",
+        "esc_m3": 5.76,
+        "pav_m2": 11.05,
+        "tubo_barras": 3
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361329.1155874236,
+            7351579.20005946
+          ],
+          [
+            361312.3781430886,
+            7351573.286954079
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "051",
+        "pv_ini": "PV_078",
+        "pv_fim": "PV_X043",
+        "dn_mm": 300,
+        "ext_m": 2.0,
+        "decl_pct": 25.45,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 4.0298,
+        "ct_fim": 3.47,
+        "cf_ini": 3.378999999999999,
+        "cf_fim": 2.87,
+        "prof_ini": 0.6508,
+        "prof_fim": 0.6,
+        "vel_ms": 6.901,
+        "vazao_ls": 487.84,
+        "tau_pa": 187.25,
+        "status_hid": "VERIFICAR: V=6.901>5.0m/s",
+        "esc_m3": 0.75,
+        "pav_m2": 1.44,
+        "tubo_barras": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361402.1129849161,
+            7351691.229498771
+          ],
+          [
+            361409.1907517001,
+            7351684.847304495
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "052",
+        "pv_ini": "PV_049",
+        "pv_fim": "PV_067",
+        "dn_mm": 200,
+        "ext_m": 7.13,
+        "decl_pct": 3.64,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 35.497,
+        "ct_fim": 34.8565,
+        "cf_ini": 33.997,
+        "cf_fim": 34.2565,
+        "prof_ini": 1.5,
+        "prof_fim": 0.6,
+        "vel_ms": 1.992,
+        "vazao_ls": 62.57,
+        "tau_pa": 17.85,
+        "status_hid": "OK",
+        "esc_m3": 4.49,
+        "pav_m2": 5.13,
+        "tubo_barras": 2
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361409.1907517001,
+            7351684.847304495
+          ],
+          [
+            361402.1129849161,
+            7351691.229498771
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "053",
+        "pv_ini": "PV_067",
+        "pv_fim": "PV_049",
+        "dn_mm": 200,
+        "ext_m": 1.0,
+        "decl_pct": 25.95,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 34.8565,
+        "ct_fim": 35.497,
+        "cf_ini": 34.2565,
+        "cf_fim": 33.997,
+        "prof_ini": 0.6,
+        "prof_fim": 1.5,
+        "vel_ms": 5.318,
+        "vazao_ls": 167.08,
+        "tau_pa": 127.28,
+        "status_hid": "VERIFICAR: V=5.318>5.0m/s",
+        "esc_m3": 0.63,
+        "pav_m2": 0.72,
+        "tubo_barras": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361343.0720443423,
+            7351688.824250127
+          ],
+          [
+            361338.5557221118,
+            7351676.547499105
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "054",
+        "pv_ini": "PV_041",
+        "pv_fim": "PV_080",
+        "dn_mm": 200,
+        "ext_m": 10.68,
+        "decl_pct": 24.127,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 14.2581,
+        "ct_fim": 11.6813,
+        "cf_ini": 13.6581,
+        "cf_fim": 11.0813,
+        "prof_ini": 0.6,
+        "prof_fim": 0.6,
+        "vel_ms": 5.128,
+        "vazao_ls": 161.1,
+        "tau_pa": 118.34,
+        "status_hid": "VERIFICAR: V=5.128>5.0m/s",
+        "esc_m3": 3.84,
+        "pav_m2": 7.69,
+        "tubo_barras": 2
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361343.0720443423,
+            7351688.824250127
+          ],
+          [
+            361338.5557221118,
+            7351676.547499105
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "055",
+        "pv_ini": "PV_041",
+        "pv_fim": "PV_080",
+        "dn_mm": 200,
+        "ext_m": 1.0,
+        "decl_pct": 257.68,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 14.2581,
+        "ct_fim": 11.6813,
+        "cf_ini": 13.6581,
+        "cf_fim": 11.0813,
+        "prof_ini": 0.6,
+        "prof_fim": 0.6,
+        "vel_ms": null,
+        "vazao_ls": null,
+        "tau_pa": null,
+        "status_hid": "DECL_ABSURDA (2.5768 m/m)",
+        "esc_m3": 0.36,
+        "pav_m2": 0.72,
+        "tubo_barras": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361338.5557221118,
+            7351676.547499105
+          ],
+          [
+            361331.6102979496,
+            7351672.668622954
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "056",
+        "pv_ini": "PV_080",
+        "pv_fim": "PV_081",
+        "dn_mm": 200,
+        "ext_m": 5.56,
+        "decl_pct": 41.728,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 11.6813,
+        "ct_fim": 9.3612,
+        "cf_ini": 11.0813,
+        "cf_fim": 8.7612,
+        "prof_ini": 0.6,
+        "prof_fim": 0.6,
+        "vel_ms": 6.744,
+        "vazao_ls": 211.87,
+        "tau_pa": 204.68,
+        "status_hid": "VERIFICAR: V=6.744>5.0m/s",
+        "esc_m3": 2.0,
+        "pav_m2": 4.0,
+        "tubo_barras": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361338.5557221118,
+            7351676.547499105
+          ],
+          [
+            361331.6102979496,
+            7351672.668622954
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "057",
+        "pv_ini": "PV_080",
+        "pv_fim": "PV_081",
+        "dn_mm": 200,
+        "ext_m": 2.0,
+        "decl_pct": 116.005,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 11.6813,
+        "ct_fim": 9.3612,
+        "cf_ini": 11.0813,
+        "cf_fim": 8.7612,
+        "prof_ini": 0.6,
+        "prof_fim": 0.6,
+        "vel_ms": null,
+        "vazao_ls": null,
+        "tau_pa": null,
+        "status_hid": "DECL_ABSURDA (1.1601 m/m)",
+        "esc_m3": 0.72,
+        "pav_m2": 1.44,
+        "tubo_barras": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361331.6102979496,
+            7351672.668622954
+          ],
+          [
+            361316.2125777751,
+            7351668.302467474
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "058",
+        "pv_ini": "PV_081",
+        "pv_fim": "PV_082",
+        "dn_mm": 300,
+        "ext_m": 13.61,
+        "decl_pct": 32.976,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 9.3612,
+        "ct_fim": 4.8732,
+        "cf_ini": 8.7612,
+        "cf_fim": 4.2732,
+        "prof_ini": 0.6,
+        "prof_fim": 0.6,
+        "vel_ms": 7.856,
+        "vazao_ls": 555.3,
+        "tau_pa": 242.62,
+        "status_hid": "VERIFICAR: V=7.856>5.0m/s",
+        "esc_m3": 4.9,
+        "pav_m2": 9.8,
+        "tubo_barras": 3
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361331.6102979496,
+            7351672.668622954
+          ],
+          [
+            361316.2125777751,
+            7351668.302467474
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "059",
+        "pv_ini": "PV_081",
+        "pv_fim": "PV_082",
+        "dn_mm": 300,
+        "ext_m": 0.8,
+        "decl_pct": 561.0,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 9.3612,
+        "ct_fim": 4.8732,
+        "cf_ini": 8.7612,
+        "cf_fim": 4.2732,
+        "prof_ini": 0.6,
+        "prof_fim": 0.6,
+        "vel_ms": null,
+        "vazao_ls": null,
+        "tau_pa": null,
+        "status_hid": "DECL_ABSURDA (5.6100 m/m)",
+        "esc_m3": 0.29,
+        "pav_m2": 0.58,
+        "tubo_barras": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361316.2125777751,
+            7351668.302467474
+          ],
+          [
+            361300.4792283752,
+            7351664.555144905
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "060",
+        "pv_ini": "PV_082",
+        "pv_fim": "PV_083",
+        "dn_mm": 200,
+        "ext_m": 13.78,
+        "decl_pct": 4.496,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 4.8732,
+        "ct_fim": 4.2536,
+        "cf_ini": 4.2732,
+        "cf_fim": 3.653599999999998,
+        "prof_ini": 0.6,
+        "prof_fim": 0.6,
+        "vel_ms": 2.214,
+        "vazao_ls": 69.55,
+        "tau_pa": 22.05,
+        "status_hid": "OK",
+        "esc_m3": 4.96,
+        "pav_m2": 9.92,
+        "tubo_barras": 3
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361316.2125777751,
+            7351668.302467474
+          ],
+          [
+            361300.4792283752,
+            7351664.555144905
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "061",
+        "pv_ini": "PV_082",
+        "pv_fim": "PV_083",
+        "dn_mm": 300,
+        "ext_m": 2.0,
+        "decl_pct": 30.98,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 4.8732,
+        "ct_fim": 4.2536,
+        "cf_ini": 4.2732,
+        "cf_fim": 3.653599999999998,
+        "prof_ini": 0.6,
+        "prof_fim": 0.6,
+        "vel_ms": 7.614,
+        "vazao_ls": 538.23,
+        "tau_pa": 227.94,
+        "status_hid": "VERIFICAR: V=7.614>5.0m/s",
+        "esc_m3": 0.72,
+        "pav_m2": 1.44,
+        "tubo_barras": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361348.2115231703,
+            7351617.955539329
+          ],
+          [
+            361362.711230921,
+            7351623.683376399
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "062",
+        "pv_ini": "PV_074",
+        "pv_fim": "PV_085",
+        "dn_mm": 200,
+        "ext_m": 13.19,
+        "decl_pct": 29.077,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 5.902,
+        "ct_fim": 10.1372,
+        "cf_ini": 5.301999999999998,
+        "cf_fim": 9.137199999999998,
+        "prof_ini": 0.6,
+        "prof_fim": 1.0,
+        "vel_ms": 5.63,
+        "vazao_ls": 176.86,
+        "tau_pa": 142.62,
+        "status_hid": "VERIFICAR: V=5.630>5.0m/s",
+        "esc_m3": 6.33,
+        "pav_m2": 9.5,
+        "tubo_barras": 3
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361362.711230921,
+            7351623.683376399
+          ],
+          [
+            361348.2115231703,
+            7351617.955539329
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "063",
+        "pv_ini": "PV_085",
+        "pv_fim": "PV_074",
+        "dn_mm": 200,
+        "ext_m": 1.0,
+        "decl_pct": 383.52,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 10.1372,
+        "ct_fim": 5.902,
+        "cf_ini": 9.137199999999998,
+        "cf_fim": 5.301999999999998,
+        "prof_ini": 1.0,
+        "prof_fim": 0.6,
+        "vel_ms": null,
+        "vazao_ls": null,
+        "tau_pa": null,
+        "status_hid": "DECL_ABSURDA (3.8352 m/m)",
+        "esc_m3": 0.48,
+        "pav_m2": 0.72,
+        "tubo_barras": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361362.711230921,
+            7351623.683376399
+          ],
+          [
+            361367.5248342786,
+            7351619.92507416
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "064",
+        "pv_ini": "PV_085",
+        "pv_fim": "PV_086",
+        "dn_mm": 200,
+        "ext_m": 3.71,
+        "decl_pct": 8.741,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 10.1372,
+        "ct_fim": 9.4129,
+        "cf_ini": 9.137199999999998,
+        "cf_fim": 8.8129,
+        "prof_ini": 1.0,
+        "prof_fim": 0.6,
+        "vel_ms": 3.087,
+        "vazao_ls": 96.97,
+        "tau_pa": 42.88,
+        "status_hid": "OK",
+        "esc_m3": 1.78,
+        "pav_m2": 2.67,
+        "tubo_barras": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361367.5248342786,
+            7351619.92507416
+          ],
+          [
+            361362.711230921,
+            7351623.683376399
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "065",
+        "pv_ini": "PV_086",
+        "pv_fim": "PV_085",
+        "dn_mm": 200,
+        "ext_m": 1.0,
+        "decl_pct": 32.43,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 9.4129,
+        "ct_fim": 10.1372,
+        "cf_ini": 8.8129,
+        "cf_fim": 9.137199999999998,
+        "prof_ini": 0.6,
+        "prof_fim": 1.0,
+        "vel_ms": 5.945,
+        "vazao_ls": 186.78,
+        "tau_pa": 159.07,
+        "status_hid": "VERIFICAR: V=5.945>5.0m/s",
+        "esc_m3": 0.48,
+        "pav_m2": 0.72,
+        "tubo_barras": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361367.5248342786,
+            7351619.92507416
+          ],
+          [
+            361386.3349099621,
+            7351641.264195936
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "066",
+        "pv_ini": "PV_086",
+        "pv_fim": "PV_088",
+        "dn_mm": 200,
+        "ext_m": 17.97,
+        "decl_pct": 38.135,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 9.4129,
+        "ct_fim": 16.2658,
+        "cf_ini": 8.8129,
+        "cf_fim": 15.6658,
+        "prof_ini": 0.6,
+        "prof_fim": 0.6,
+        "vel_ms": 6.447,
+        "vazao_ls": 202.54,
+        "tau_pa": 187.05,
+        "status_hid": "VERIFICAR: V=6.447>5.0m/s",
+        "esc_m3": 6.47,
+        "pav_m2": 12.94,
+        "tubo_barras": 3
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361386.3349099621,
+            7351641.264195936
+          ],
+          [
+            361367.5248342786,
+            7351619.92507416
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "067",
+        "pv_ini": "PV_088",
+        "pv_fim": "PV_086",
+        "dn_mm": 200,
+        "ext_m": 7.87,
+        "decl_pct": 87.076,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 16.2658,
+        "ct_fim": 9.4129,
+        "cf_ini": 15.6658,
+        "cf_fim": 8.8129,
+        "prof_ini": 0.6,
+        "prof_fim": 0.6,
+        "vel_ms": 9.742,
+        "vazao_ls": 306.06,
+        "tau_pa": 427.11,
+        "status_hid": "VERIFICAR: V=9.742>5.0m/s",
+        "esc_m3": 2.83,
+        "pav_m2": 5.67,
+        "tubo_barras": 2
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361386.3349099621,
+            7351641.264195936
+          ],
+          [
+            361392.2549810045,
+            7351646.773560926
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "068",
+        "pv_ini": "PV_088",
+        "pv_fim": "PV_089",
+        "dn_mm": 200,
+        "ext_m": 5.69,
+        "decl_pct": 40.775,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 16.2658,
+        "ct_fim": 19.7859,
+        "cf_ini": 15.6658,
+        "cf_fim": 17.9859,
+        "prof_ini": 0.6,
+        "prof_fim": 1.8,
+        "vel_ms": 6.667,
+        "vazao_ls": 209.44,
+        "tau_pa": 200.0,
+        "status_hid": "VERIFICAR: V=6.667>5.0m/s",
+        "esc_m3": 4.1,
+        "pav_m2": 4.1,
+        "tubo_barras": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361392.2549810045,
+            7351646.773560926
+          ],
+          [
+            361386.3349099621,
+            7351641.264195936
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "069",
+        "pv_ini": "PV_089",
+        "pv_fim": "PV_088",
+        "dn_mm": 200,
+        "ext_m": 1.0,
+        "decl_pct": 232.01,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 19.7859,
+        "ct_fim": 16.2658,
+        "cf_ini": 17.9859,
+        "cf_fim": 15.6658,
+        "prof_ini": 1.8,
+        "prof_fim": 0.6,
+        "vel_ms": null,
+        "vazao_ls": null,
+        "tau_pa": null,
+        "status_hid": "DECL_ABSURDA (2.3201 m/m)",
+        "esc_m3": 0.72,
+        "pav_m2": 0.72,
+        "tubo_barras": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361392.2549810045,
+            7351646.773560926
+          ],
+          [
+            361398.4273992066,
+            7351650.422175479
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "070",
+        "pv_ini": "PV_089",
+        "pv_fim": "PV_090",
+        "dn_mm": 200,
+        "ext_m": 6.77,
+        "decl_pct": 19.149,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 19.7859,
+        "ct_fim": 17.0895,
+        "cf_ini": 17.9859,
+        "cf_fim": 16.6895,
+        "prof_ini": 1.8,
+        "prof_fim": 0.4,
+        "vel_ms": 4.569,
+        "vazao_ls": 143.53,
+        "tau_pa": 93.93,
+        "status_hid": "OK",
+        "esc_m3": 4.47,
+        "pav_m2": 4.87,
+        "tubo_barras": 2
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361392.2549810045,
+            7351646.773560926
+          ],
+          [
+            361398.4273992066,
+            7351650.422175479
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "071",
+        "pv_ini": "PV_089",
+        "pv_fim": "PV_090",
+        "dn_mm": 200,
+        "ext_m": 4.77,
+        "decl_pct": 27.178,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 19.7859,
+        "ct_fim": 17.0895,
+        "cf_ini": 17.9859,
+        "cf_fim": 16.6895,
+        "prof_ini": 1.8,
+        "prof_fim": 0.4,
+        "vel_ms": 5.443,
+        "vazao_ls": 170.99,
+        "tau_pa": 133.31,
+        "status_hid": "VERIFICAR: V=5.443>5.0m/s",
+        "esc_m3": 3.15,
+        "pav_m2": 3.43,
+        "tubo_barras": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361398.4273992066,
+            7351650.422175479
+          ],
+          [
+            361392.2549810045,
+            7351646.773560926
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "072",
+        "pv_ini": "PV_090",
+        "pv_fim": "PV_089",
+        "dn_mm": 200,
+        "ext_m": 4.2,
+        "decl_pct": 30.867,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 17.0895,
+        "ct_fim": 19.7859,
+        "cf_ini": 16.6895,
+        "cf_fim": 17.9859,
+        "prof_ini": 0.4,
+        "prof_fim": 1.8,
+        "vel_ms": 5.8,
+        "vazao_ls": 182.22,
+        "tau_pa": 151.4,
+        "status_hid": "VERIFICAR: V=5.800>5.0m/s",
+        "esc_m3": 2.77,
+        "pav_m2": 3.02,
+        "tubo_barras": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361398.4273992066,
+            7351650.422175479
+          ],
+          [
+            361392.2549810045,
+            7351646.773560926
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "073",
+        "pv_ini": "PV_090",
+        "pv_fim": "PV_089",
+        "dn_mm": 200,
+        "ext_m": 1.0,
+        "decl_pct": 129.64,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 17.0895,
+        "ct_fim": 19.7859,
+        "cf_ini": 16.6895,
+        "cf_fim": 17.9859,
+        "prof_ini": 0.4,
+        "prof_fim": 1.8,
+        "vel_ms": null,
+        "vazao_ls": null,
+        "tau_pa": null,
+        "status_hid": "DECL_ABSURDA (1.2964 m/m)",
+        "esc_m3": 0.66,
+        "pav_m2": 0.72,
+        "tubo_barras": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361398.4273992066,
+            7351650.422175479
+          ],
+          [
+            361408.0255113869,
+            7351653.69316724
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "074",
+        "pv_ini": "PV_090",
+        "pv_fim": "PV_091",
+        "dn_mm": 200,
+        "ext_m": 7.74,
+        "decl_pct": 33.649,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 17.0895,
+        "ct_fim": 19.8939,
+        "cf_ini": 16.6895,
+        "cf_fim": 19.2939,
+        "prof_ini": 0.4,
+        "prof_fim": 0.6,
+        "vel_ms": 6.056,
+        "vazao_ls": 190.26,
+        "tau_pa": 165.05,
+        "status_hid": "VERIFICAR: V=6.056>5.0m/s",
+        "esc_m3": 2.32,
+        "pav_m2": 5.57,
+        "tubo_barras": 2
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361408.0255113869,
+            7351653.69316724
+          ],
+          [
+            361398.4273992066,
+            7351650.422175479
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "075",
+        "pv_ini": "PV_091",
+        "pv_fim": "PV_090",
+        "dn_mm": 200,
+        "ext_m": 1.0,
+        "decl_pct": 260.44,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 19.8939,
+        "ct_fim": 17.0895,
+        "cf_ini": 19.2939,
+        "cf_fim": 16.6895,
+        "prof_ini": 0.6,
+        "prof_fim": 0.4,
+        "vel_ms": null,
+        "vazao_ls": null,
+        "tau_pa": null,
+        "status_hid": "DECL_ABSURDA (2.6044 m/m)",
+        "esc_m3": 0.3,
+        "pav_m2": 0.72,
+        "tubo_barras": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361316.2125777751,
+            7351668.302467474
+          ],
+          [
+            361321.0935733304,
+            7351642.786639559
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "076",
+        "pv_ini": "PV_082",
+        "pv_fim": "PV_092",
+        "dn_mm": 200,
+        "ext_m": 23.58,
+        "decl_pct": 2.151,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 4.8732,
+        "ct_fim": 5.3803,
+        "cf_ini": 4.2732,
+        "cf_fim": 4.7803,
+        "prof_ini": 0.6,
+        "prof_fim": 0.6,
+        "vel_ms": 1.531,
+        "vazao_ls": 48.1,
+        "tau_pa": 10.55,
+        "status_hid": "OK",
+        "esc_m3": 8.49,
+        "pav_m2": 16.98,
+        "tubo_barras": 4
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361321.0935733304,
+            7351642.786639559
+          ],
+          [
+            361316.2125777751,
+            7351668.302467474
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "077",
+        "pv_ini": "PV_092",
+        "pv_fim": "PV_082",
+        "dn_mm": 200,
+        "ext_m": 2.0,
+        "decl_pct": 25.355,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 5.3803,
+        "ct_fim": 4.8732,
+        "cf_ini": 4.7803,
+        "cf_fim": 4.2732,
+        "prof_ini": 0.6,
+        "prof_fim": 0.6,
+        "vel_ms": 5.257,
+        "vazao_ls": 165.15,
+        "tau_pa": 124.37,
+        "status_hid": "VERIFICAR: V=5.257>5.0m/s",
+        "esc_m3": 0.72,
+        "pav_m2": 1.44,
+        "tubo_barras": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361321.0935733304,
+            7351642.786639559
+          ],
+          [
+            361330.4636045244,
+            7351634.591318314
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "078",
+        "pv_ini": "PV_092",
+        "pv_fim": "PV_093",
+        "dn_mm": 200,
+        "ext_m": 10.05,
+        "decl_pct": 25.686,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 5.3803,
+        "ct_fim": 7.9617,
+        "cf_ini": 4.7803,
+        "cf_fim": 7.361699999999999,
+        "prof_ini": 0.6,
+        "prof_fim": 0.6,
+        "vel_ms": 5.291,
+        "vazao_ls": 166.23,
+        "tau_pa": 125.99,
+        "status_hid": "VERIFICAR: V=5.291>5.0m/s",
+        "esc_m3": 3.62,
+        "pav_m2": 7.24,
+        "tubo_barras": 2
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361330.4636045244,
+            7351634.591318314
+          ],
+          [
+            361321.0935733304,
+            7351642.786639559
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "079",
+        "pv_ini": "PV_093",
+        "pv_fim": "PV_092",
+        "dn_mm": 200,
+        "ext_m": 2.0,
+        "decl_pct": 129.07,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 7.9617,
+        "ct_fim": 5.3803,
+        "cf_ini": 7.361699999999999,
+        "cf_fim": 4.7803,
+        "prof_ini": 0.6,
+        "prof_fim": 0.6,
+        "vel_ms": null,
+        "vazao_ls": null,
+        "tau_pa": null,
+        "status_hid": "DECL_ABSURDA (1.2907 m/m)",
+        "esc_m3": 0.72,
+        "pav_m2": 1.44,
+        "tubo_barras": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361330.4636045244,
+            7351634.591318314
+          ],
+          [
+            361342.6961912961,
+            7351632.695816906
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "080",
+        "pv_ini": "PV_093",
+        "pv_fim": "PV_073",
+        "dn_mm": 200,
+        "ext_m": 9.98,
+        "decl_pct": 22.277,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 7.9617,
+        "ct_fim": 10.1849,
+        "cf_ini": 7.361699999999999,
+        "cf_fim": 9.5849,
+        "prof_ini": 0.6,
+        "prof_fim": 0.6,
+        "vel_ms": 4.928,
+        "vazao_ls": 154.8,
+        "tau_pa": 109.27,
+        "status_hid": "OK",
+        "esc_m3": 3.59,
+        "pav_m2": 7.19,
+        "tubo_barras": 2
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361342.6961912961,
+            7351632.695816906
+          ],
+          [
+            361330.4636045244,
+            7351634.591318314
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "081",
+        "pv_ini": "PV_073",
+        "pv_fim": "PV_093",
+        "dn_mm": 200,
+        "ext_m": 2.0,
+        "decl_pct": 111.16,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 10.1849,
+        "ct_fim": 7.9617,
+        "cf_ini": 9.5849,
+        "cf_fim": 7.361699999999999,
+        "prof_ini": 0.6,
+        "prof_fim": 0.6,
+        "vel_ms": null,
+        "vazao_ls": null,
+        "tau_pa": null,
+        "status_hid": "DECL_ABSURDA (1.1116 m/m)",
+        "esc_m3": 0.72,
+        "pav_m2": 1.44,
+        "tubo_barras": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361291.9305624949,
+            7351696.181460916
+          ],
+          [
+            361287.3839780424,
+            7351696.302324528
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "082",
+        "pv_ini": "PV_094",
+        "pv_fim": "PV_032",
+        "dn_mm": 200,
+        "ext_m": 6.22,
+        "decl_pct": 2.987,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 5.3673,
+        "ct_fim": 5.1815,
+        "cf_ini": 4.767299999999998,
+        "cf_fim": 4.5815,
+        "prof_ini": 0.6,
+        "prof_fim": 0.6,
+        "vel_ms": 1.804,
+        "vazao_ls": 56.69,
+        "tau_pa": 14.65,
+        "status_hid": "OK",
+        "esc_m3": 2.24,
+        "pav_m2": 4.48,
+        "tubo_barras": 2
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361291.9305624949,
+            7351696.181460916
+          ],
+          [
+            361287.3839780424,
+            7351696.302324528
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "083",
+        "pv_ini": "PV_094",
+        "pv_fim": "PV_032",
+        "dn_mm": 200,
+        "ext_m": 2.15,
+        "decl_pct": 8.642,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 5.3673,
+        "ct_fim": 5.1815,
+        "cf_ini": 4.767299999999998,
+        "cf_fim": 4.5815,
+        "prof_ini": 0.6,
+        "prof_fim": 0.6,
+        "vel_ms": 3.069,
+        "vazao_ls": 96.42,
+        "tau_pa": 42.39,
+        "status_hid": "OK",
+        "esc_m3": 0.77,
+        "pav_m2": 1.55,
+        "tubo_barras": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361291.9305624949,
+            7351696.181460916
+          ],
+          [
+            361287.3839780424,
+            7351696.302324528
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "084",
+        "pv_ini": "PV_094",
+        "pv_fim": "PV_032",
+        "dn_mm": 200,
+        "ext_m": 2.0,
+        "decl_pct": 9.29,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 5.3673,
+        "ct_fim": 5.1815,
+        "cf_ini": 4.767299999999998,
+        "cf_fim": 4.5815,
+        "prof_ini": 0.6,
+        "prof_fim": 0.6,
+        "vel_ms": 3.182,
+        "vazao_ls": 99.97,
+        "tau_pa": 45.57,
+        "status_hid": "OK",
+        "esc_m3": 0.72,
+        "pav_m2": 1.44,
+        "tubo_barras": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361291.9305624949,
+            7351696.181460916
+          ],
+          [
+            361300.4792283752,
+            7351664.555144905
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "085",
+        "pv_ini": "PV_094",
+        "pv_fim": "PV_083",
+        "dn_mm": 200,
+        "ext_m": 30.36,
+        "decl_pct": 3.668,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 5.3673,
+        "ct_fim": 4.2536,
+        "cf_ini": 4.767299999999998,
+        "cf_fim": 3.653599999999998,
+        "prof_ini": 0.6,
+        "prof_fim": 0.6,
+        "vel_ms": 2.0,
+        "vazao_ls": 62.82,
+        "tau_pa": 17.99,
+        "status_hid": "OK",
+        "esc_m3": 10.93,
+        "pav_m2": 21.86,
+        "tubo_barras": 6
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361291.9305624949,
+            7351696.181460916
+          ],
+          [
+            361300.4792283752,
+            7351664.555144905
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "086",
+        "pv_ini": "PV_094",
+        "pv_fim": "PV_083",
+        "dn_mm": 200,
+        "ext_m": 2.0,
+        "decl_pct": 55.685,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 5.3673,
+        "ct_fim": 4.2536,
+        "cf_ini": 4.767299999999998,
+        "cf_fim": 3.653599999999998,
+        "prof_ini": 0.6,
+        "prof_fim": 0.6,
+        "vel_ms": 7.791,
+        "vazao_ls": 244.75,
+        "tau_pa": 273.13,
+        "status_hid": "VERIFICAR: V=7.791>5.0m/s",
+        "esc_m3": 0.72,
+        "pav_m2": 1.44,
+        "tubo_barras": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361405.7406307018,
+            7351657.743345259
+          ],
+          [
+            361408.0255113869,
+            7351653.69316724
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "087",
+        "pv_ini": "PV_098",
+        "pv_fim": "PV_091",
+        "dn_mm": 200,
+        "ext_m": 5.07,
+        "decl_pct": 28.613,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 21.3446,
+        "ct_fim": 19.8939,
+        "cf_ini": 20.7446,
+        "cf_fim": 19.2939,
+        "prof_ini": 0.6,
+        "prof_fim": 0.6,
+        "vel_ms": 5.585,
+        "vazao_ls": 175.44,
+        "tau_pa": 140.35,
+        "status_hid": "VERIFICAR: V=5.585>5.0m/s",
+        "esc_m3": 1.83,
+        "pav_m2": 3.65,
+        "tubo_barras": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361408.0255113869,
+            7351653.69316724
+          ],
+          [
+            361405.7406307018,
+            7351657.743345259
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "088",
+        "pv_ini": "PV_091",
+        "pv_fim": "PV_098",
+        "dn_mm": 200,
+        "ext_m": 2.25,
+        "decl_pct": 64.476,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 19.8939,
+        "ct_fim": 21.3446,
+        "cf_ini": 19.2939,
+        "cf_fim": 20.7446,
+        "prof_ini": 0.6,
+        "prof_fim": 0.6,
+        "vel_ms": 8.383,
+        "vazao_ls": 263.36,
+        "tau_pa": 316.25,
+        "status_hid": "VERIFICAR: V=8.383>5.0m/s",
+        "esc_m3": 0.81,
+        "pav_m2": 1.62,
+        "tubo_barras": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361405.7406307018,
+            7351657.743345259
+          ],
+          [
+            361408.0255113869,
+            7351653.69316724
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "089",
+        "pv_ini": "PV_098",
+        "pv_fim": "PV_091",
+        "dn_mm": 200,
+        "ext_m": 1.0,
+        "decl_pct": 145.07,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 21.3446,
+        "ct_fim": 19.8939,
+        "cf_ini": 20.7446,
+        "cf_fim": 19.2939,
+        "prof_ini": 0.6,
+        "prof_fim": 0.6,
+        "vel_ms": null,
+        "vazao_ls": null,
+        "tau_pa": null,
+        "status_hid": "DECL_ABSURDA (1.4507 m/m)",
+        "esc_m3": 0.36,
+        "pav_m2": 0.72,
+        "tubo_barras": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361405.7406307018,
+            7351657.743345259
+          ],
+          [
+            361401.2268265299,
+            7351658.90380651
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "090",
+        "pv_ini": "PV_098",
+        "pv_fim": "PV_099",
+        "dn_mm": 200,
+        "ext_m": 2.26,
+        "decl_pct": 121.071,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 21.3446,
+        "ct_fim": 24.0808,
+        "cf_ini": 20.7446,
+        "cf_fim": 23.4808,
+        "prof_ini": 0.6,
+        "prof_fim": 0.6,
+        "vel_ms": null,
+        "vazao_ls": null,
+        "tau_pa": null,
+        "status_hid": "DECL_ABSURDA (1.2107 m/m)",
+        "esc_m3": 0.81,
+        "pav_m2": 1.63,
+        "tubo_barras": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361401.2268265299,
+            7351658.90380651
+          ],
+          [
+            361405.7406307018,
+            7351657.743345259
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "091",
+        "pv_ini": "PV_099",
+        "pv_fim": "PV_098",
+        "dn_mm": 200,
+        "ext_m": 1.0,
+        "decl_pct": 273.62,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 24.0808,
+        "ct_fim": 21.3446,
+        "cf_ini": 23.4808,
+        "cf_fim": 20.7446,
+        "prof_ini": 0.6,
+        "prof_fim": 0.6,
+        "vel_ms": null,
+        "vazao_ls": null,
+        "tau_pa": null,
+        "status_hid": "DECL_ABSURDA (2.7362 m/m)",
+        "esc_m3": 0.36,
+        "pav_m2": 0.72,
+        "tubo_barras": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361401.2268265299,
+            7351658.90380651
+          ],
+          [
+            361392.1663462167,
+            7351657.545348362
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "092",
+        "pv_ini": "PV_099",
+        "pv_fim": "PV_100",
+        "dn_mm": 200,
+        "ext_m": 6.76,
+        "decl_pct": 0.516,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 24.0808,
+        "ct_fim": 24.1048,
+        "cf_ini": 23.4808,
+        "cf_fim": 23.5157,
+        "prof_ini": 0.6,
+        "prof_fim": 0.5891,
+        "vel_ms": 0.75,
+        "vazao_ls": 23.57,
+        "tau_pa": 2.53,
+        "status_hid": "OK",
+        "esc_m3": 2.41,
+        "pav_m2": 4.87,
+        "tubo_barras": 2
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361401.2268265299,
+            7351658.90380651
+          ],
+          [
+            361392.1663462167,
+            7351657.545348362
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "093",
+        "pv_ini": "PV_099",
+        "pv_fim": "PV_100",
+        "dn_mm": 200,
+        "ext_m": 5.07,
+        "decl_pct": 0.688,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 24.0808,
+        "ct_fim": 24.1048,
+        "cf_ini": 23.4808,
+        "cf_fim": 23.5157,
+        "prof_ini": 0.6,
+        "prof_fim": 0.5891,
+        "vel_ms": 0.866,
+        "vazao_ls": 27.21,
+        "tau_pa": 3.38,
+        "status_hid": "OK",
+        "esc_m3": 1.81,
+        "pav_m2": 3.65,
+        "tubo_barras": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361392.1663462167,
+            7351657.545348362
+          ],
+          [
+            361401.2268265299,
+            7351658.90380651
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "094",
+        "pv_ini": "PV_100",
+        "pv_fim": "PV_099",
+        "dn_mm": 200,
+        "ext_m": 1.0,
+        "decl_pct": 3.49,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 24.1048,
+        "ct_fim": 24.0808,
+        "cf_ini": 23.5157,
+        "cf_fim": 23.4808,
+        "prof_ini": 0.5891,
+        "prof_fim": 0.6,
+        "vel_ms": 1.95,
+        "vazao_ls": 61.27,
+        "tau_pa": 17.12,
+        "status_hid": "OK",
+        "esc_m3": 0.36,
+        "pav_m2": 0.72,
+        "tubo_barras": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361342.0631944612,
+            7351583.909562896
+          ],
+          [
+            361329.1155874236,
+            7351579.20005946
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "095",
+        "pv_ini": "PV_066",
+        "pv_fim": "PV_078",
+        "dn_mm": 200,
+        "ext_m": 11.38,
+        "decl_pct": 5.129,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 3.9627,
+        "ct_fim": 4.0298,
+        "cf_ini": 3.962699999999999,
+        "cf_fim": 3.378999999999999,
+        "prof_ini": 0.0,
+        "prof_fim": 0.6508,
+        "vel_ms": 2.364,
+        "vazao_ls": 74.28,
+        "tau_pa": 25.16,
+        "status_hid": "OK",
+        "esc_m3": 2.22,
+        "pav_m2": 8.19,
+        "tubo_barras": 2
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361342.0631944612,
+            7351583.909562896
+          ],
+          [
+            361329.1155874236,
+            7351579.20005946
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "096",
+        "pv_ini": "PV_066",
+        "pv_fim": "PV_078",
+        "dn_mm": 300,
+        "ext_m": 2.0,
+        "decl_pct": 29.185,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 3.9627,
+        "ct_fim": 4.0298,
+        "cf_ini": 3.962699999999999,
+        "cf_fim": 3.378999999999999,
+        "prof_ini": 0.0,
+        "prof_fim": 0.6508,
+        "vel_ms": 7.391,
+        "vazao_ls": 522.41,
+        "tau_pa": 214.73,
+        "status_hid": "VERIFICAR: V=7.391>5.0m/s",
+        "esc_m3": 0.39,
+        "pav_m2": 1.44,
+        "tubo_barras": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361415.6929917929,
+            7351608.994383613
+          ],
+          [
+            361342.0631944612,
+            7351583.909562896
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "097",
+        "pv_ini": "PV_061",
+        "pv_fim": "PV_066",
+        "dn_mm": 300,
+        "ext_m": 75.39,
+        "decl_pct": 2.499,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 5.8469,
+        "ct_fim": 3.9627,
+        "cf_ini": 5.846899999999998,
+        "cf_fim": 3.962699999999999,
+        "prof_ini": 0.0,
+        "prof_fim": 0.0,
+        "vel_ms": 2.163,
+        "vazao_ls": 152.88,
+        "tau_pa": 18.39,
+        "status_hid": "OK",
+        "esc_m3": null,
+        "pav_m2": null,
+        "tubo_barras": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361342.0631944612,
+            7351583.909562896
+          ],
+          [
+            361346.5559625204,
+            7351585.440197033
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "098",
+        "pv_ini": "PV_066",
+        "pv_fim": "PV_065",
+        "dn_mm": 300,
+        "ext_m": 3.33,
+        "decl_pct": 3.453,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 3.9627,
+        "ct_fim": 4.0777,
+        "cf_ini": 3.962699999999999,
+        "cf_fim": 4.077670757549251,
+        "prof_ini": 0.0,
+        "prof_fim": 0.0,
+        "vel_ms": 2.542,
+        "vazao_ls": 179.68,
+        "tau_pa": 25.4,
+        "status_hid": "OK",
+        "esc_m3": null,
+        "pav_m2": null,
+        "tubo_barras": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361260.9527900001,
+            7351678.8088
+          ],
+          [
+            361267.1887755612,
+            7351656.465372781
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "099",
+        "pv_ini": "PV_036",
+        "pv_fim": "PV_037",
+        "dn_mm": 300,
+        "ext_m": 22.24,
+        "decl_pct": 1.269,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 3.1874,
+        "ct_fim": 2.9955,
+        "cf_ini": 2.5777,
+        "cf_fim": 2.2955,
+        "prof_ini": 0.6097000000000002,
+        "prof_fim": 0.7,
+        "vel_ms": 1.541,
+        "vazao_ls": 108.93,
+        "tau_pa": 9.34,
+        "status_hid": "OK",
+        "esc_m3": 8.74,
+        "pav_m2": 16.01,
+        "tubo_barras": 4
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361260.9527900001,
+            7351678.8088
+          ],
+          [
+            361267.1887755612,
+            7351656.465372781
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "100",
+        "pv_ini": "PV_036",
+        "pv_fim": "PV_037",
+        "dn_mm": 300,
+        "ext_m": 2.0,
+        "decl_pct": 14.11,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 3.1874,
+        "ct_fim": 2.9955,
+        "cf_ini": 2.5777,
+        "cf_fim": 2.2955,
+        "prof_ini": 0.6097000000000002,
+        "prof_fim": 0.7,
+        "vel_ms": 5.139,
+        "vazao_ls": 363.24,
+        "tau_pa": 103.81,
+        "status_hid": "VERIFICAR: V=5.139>5.0m/s",
+        "esc_m3": 0.79,
+        "pav_m2": 1.44,
+        "tubo_barras": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361267.1887755612,
+            7351656.465372781
+          ],
+          [
+            361273.5992494278,
+            7351637.441992489
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "101",
+        "pv_ini": "PV_037",
+        "pv_fim": "PV_038",
+        "dn_mm": 300,
+        "ext_m": 19.12,
+        "decl_pct": 1.256,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 2.9955,
+        "ct_fim": 2.6668,
+        "cf_ini": 2.2955,
+        "cf_fim": 2.0554,
+        "prof_ini": 0.7,
+        "prof_fim": 0.6114,
+        "vel_ms": 1.533,
+        "vazao_ls": 108.36,
+        "tau_pa": 9.24,
+        "status_hid": "OK",
+        "esc_m3": 7.53,
+        "pav_m2": 13.77,
+        "tubo_barras": 4
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361273.5992494278,
+            7351637.441992489
+          ],
+          [
+            361267.1887755612,
+            7351656.465372781
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "102",
+        "pv_ini": "PV_038",
+        "pv_fim": "PV_037",
+        "dn_mm": 300,
+        "ext_m": 2.0,
+        "decl_pct": 12.005,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 2.6668,
+        "ct_fim": 2.9955,
+        "cf_ini": 2.0554,
+        "cf_fim": 2.2955,
+        "prof_ini": 0.6114,
+        "prof_fim": 0.7,
+        "vel_ms": 4.74,
+        "vazao_ls": 335.05,
+        "tau_pa": 88.33,
+        "status_hid": "OK",
+        "esc_m3": 0.79,
+        "pav_m2": 1.44,
+        "tubo_barras": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361273.5992494278,
+            7351637.441992489
+          ],
+          [
+            361312.3781430886,
+            7351573.286954079
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "103",
+        "pv_ini": "PV_038",
+        "pv_fim": "PV_X043",
+        "dn_mm": 300,
+        "ext_m": 73.29,
+        "decl_pct": 1.111,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 2.6668,
+        "ct_fim": 3.47,
+        "cf_ini": 2.0554,
+        "cf_fim": 2.87,
+        "prof_ini": 0.6114,
+        "prof_fim": 0.6,
+        "vel_ms": 1.442,
+        "vazao_ls": 101.95,
+        "tau_pa": 8.18,
+        "status_hid": "OK",
+        "esc_m3": 26.65,
+        "pav_m2": 52.77,
+        "tubo_barras": 13
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361287.3839780424,
+            7351696.302324528
+          ],
+          [
+            361252.561785945,
+            7351696.770110066
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "104",
+        "pv_ini": "PV_032",
+        "pv_fim": "PV_039",
+        "dn_mm": 300,
+        "ext_m": 33.15,
+        "decl_pct": 7.153,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 5.1815,
+        "ct_fim": 3.2104,
+        "cf_ini": 4.5815,
+        "cf_fim": 2.210399999999999,
+        "prof_ini": 0.6,
+        "prof_fim": 1.0,
+        "vel_ms": 3.659,
+        "vazao_ls": 258.62,
+        "tau_pa": 52.63,
+        "status_hid": "OK",
+        "esc_m3": 15.91,
+        "pav_m2": 23.87,
+        "tubo_barras": 6
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361287.3839780424,
+            7351696.302324528
+          ],
+          [
+            361252.561785945,
+            7351696.770110066
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "105",
+        "pv_ini": "PV_032",
+        "pv_fim": "PV_039",
+        "dn_mm": 300,
+        "ext_m": 2.0,
+        "decl_pct": 118.555,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 5.1815,
+        "ct_fim": 3.2104,
+        "cf_ini": 4.5815,
+        "cf_fim": 2.210399999999999,
+        "prof_ini": 0.6,
+        "prof_fim": 1.0,
+        "vel_ms": null,
+        "vazao_ls": null,
+        "tau_pa": null,
+        "status_hid": "DECL_ABSURDA (1.1856 m/m)",
+        "esc_m3": 0.96,
+        "pav_m2": 1.44,
+        "tubo_barras": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361249.0702262887,
+            7351696.817014096
+          ],
+          [
+            361252.561785945,
+            7351696.770110066
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "106",
+        "pv_ini": "PV_X019",
+        "pv_fim": "PV_039",
+        "dn_mm": 300,
+        "ext_m": 2.0,
+        "decl_pct": 41.73,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 4.045,
+        "ct_fim": 3.2104,
+        "cf_ini": 3.044999999999998,
+        "cf_fim": 2.210399999999999,
+        "prof_ini": 1.0,
+        "prof_fim": 1.0,
+        "vel_ms": 8.837,
+        "vazao_ls": 624.67,
+        "tau_pa": 307.03,
+        "status_hid": "VERIFICAR: V=8.837>5.0m/s",
+        "esc_m3": 1.2,
+        "pav_m2": 1.44,
+        "tubo_barras": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361249.0702262887,
+            7351696.817014096
+          ],
+          [
+            361252.561785945,
+            7351696.770110066
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "107",
+        "pv_ini": "PV_X019",
+        "pv_fim": "PV_039",
+        "dn_mm": 300,
+        "ext_m": 1.81,
+        "decl_pct": 46.11,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 4.045,
+        "ct_fim": 3.2104,
+        "cf_ini": 3.044999999999998,
+        "cf_fim": 2.210399999999999,
+        "prof_ini": 1.0,
+        "prof_fim": 1.0,
+        "vel_ms": 9.29,
+        "vazao_ls": 656.64,
+        "tau_pa": 339.26,
+        "status_hid": "VERIFICAR: V=9.290>5.0m/s",
+        "esc_m3": 1.09,
+        "pav_m2": 1.3,
+        "tubo_barras": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361170.1452143325,
+            7351623.342880671
+          ],
+          [
+            361167.6547087873,
+            7351623.420678808
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "108",
+        "pv_ini": "ND_0082",
+        "pv_fim": "ND_0083",
+        "dn_mm": 300,
+        "ext_m": 2.49,
+        "decl_pct": null,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": null,
+        "ct_fim": null,
+        "cf_ini": null,
+        "cf_fim": null,
+        "prof_ini": null,
+        "prof_fim": null,
+        "vel_ms": null,
+        "vazao_ls": null,
+        "tau_pa": null,
+        "status_hid": "SEM_DADOS",
+        "esc_m3": 0.75,
+        "pav_m2": 1.79,
+        "tubo_barras": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361149.0811956912,
+            7351593.013405212
+          ],
+          [
+            361146.3051973692,
+            7351592.94586676
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "109",
+        "pv_ini": "ND_0084",
+        "pv_fim": "ND_0085",
+        "dn_mm": 300,
+        "ext_m": 2.78,
+        "decl_pct": null,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": null,
+        "ct_fim": null,
+        "cf_ini": null,
+        "cf_fim": null,
+        "prof_ini": null,
+        "prof_fim": null,
+        "vel_ms": null,
+        "vazao_ls": null,
+        "tau_pa": null,
+        "status_hid": "SEM_DADOS",
+        "esc_m3": 0.83,
+        "pav_m2": 2.0,
+        "tubo_barras": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361130.5501530733,
+            7351567.529702406
+          ],
+          [
+            361126.7289097806,
+            7351567.298617649
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "110",
+        "pv_ini": "ND_0086",
+        "pv_fim": "ND_0087",
+        "dn_mm": 300,
+        "ext_m": 3.83,
+        "decl_pct": null,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": null,
+        "ct_fim": null,
+        "cf_ini": null,
+        "cf_fim": null,
+        "prof_ini": null,
+        "prof_fim": null,
+        "vel_ms": null,
+        "vazao_ls": null,
+        "tau_pa": null,
+        "status_hid": "SEM_DADOS",
+        "esc_m3": 1.15,
+        "pav_m2": 2.76,
+        "tubo_barras": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361148.9231989057,
+            7351454.275294667
+          ],
+          [
+            361155.0862495528,
+            7351457.498969583
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "111",
+        "pv_ini": "ND_0093",
+        "pv_fim": "ND_0094",
+        "dn_mm": 300,
+        "ext_m": 6.96,
+        "decl_pct": null,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": null,
+        "ct_fim": null,
+        "cf_ini": null,
+        "cf_fim": null,
+        "prof_ini": null,
+        "prof_fim": null,
+        "vel_ms": null,
+        "vazao_ls": null,
+        "tau_pa": null,
+        "status_hid": "SEM_DADOS",
+        "esc_m3": 2.09,
+        "pav_m2": 5.01,
+        "tubo_barras": 2
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361252.561785945,
+            7351696.770110066
+          ],
+          [
+            361260.9527900001,
+            7351678.8088
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "112",
+        "pv_ini": "PV_039",
+        "pv_fim": "PV_036",
+        "dn_mm": 300,
+        "ext_m": 18.86,
+        "decl_pct": 1.948,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 3.2104,
+        "ct_fim": 3.1874,
+        "cf_ini": 2.210399999999999,
+        "cf_fim": 2.5777,
+        "prof_ini": 1.0,
+        "prof_fim": 0.6097000000000002,
+        "vel_ms": 1.909,
+        "vazao_ls": 134.95,
+        "tau_pa": 14.33,
+        "status_hid": "OK",
+        "esc_m3": 9.11,
+        "pav_m2": 13.58,
+        "tubo_barras": 4
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361252.561785945,
+            7351696.770110066
+          ],
+          [
+            361260.9527900001,
+            7351678.8088
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "113",
+        "pv_ini": "PV_039",
+        "pv_fim": "PV_036",
+        "dn_mm": 300,
+        "ext_m": 0.8,
+        "decl_pct": 45.913,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 3.2104,
+        "ct_fim": 3.1874,
+        "cf_ini": 2.210399999999999,
+        "cf_fim": 2.5777,
+        "prof_ini": 1.0,
+        "prof_fim": 0.6097000000000002,
+        "vel_ms": 9.27,
+        "vazao_ls": 655.23,
+        "tau_pa": 337.8,
+        "status_hid": "VERIFICAR: V=9.270>5.0m/s",
+        "esc_m3": 0.39,
+        "pav_m2": 0.58,
+        "tubo_barras": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361260.9527900001,
+            7351678.8088
+          ],
+          [
+            361249.0702262887,
+            7351696.817014096
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "114",
+        "pv_ini": "PV_036",
+        "pv_fim": "PV_X019",
+        "dn_mm": 300,
+        "ext_m": 2.0,
+        "decl_pct": 23.365,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 3.1874,
+        "ct_fim": 4.045,
+        "cf_ini": 2.5777,
+        "cf_fim": 3.044999999999998,
+        "prof_ini": 0.6097000000000002,
+        "prof_fim": 1.0,
+        "vel_ms": 6.613,
+        "vazao_ls": 467.43,
+        "tau_pa": 171.91,
+        "status_hid": "VERIFICAR: V=6.613>5.0m/s",
+        "esc_m3": 0.97,
+        "pav_m2": 1.44,
+        "tubo_barras": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361121.1839604169,
+            7351442.634840598
+          ],
+          [
+            361119.3339788299,
+            7351441.874861566
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "115",
+        "pv_ini": "ND_0108",
+        "pv_fim": "ND_0109",
+        "dn_mm": 300,
+        "ext_m": 2.0,
+        "decl_pct": null,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": null,
+        "ct_fim": null,
+        "cf_ini": null,
+        "cf_fim": null,
+        "prof_ini": null,
+        "prof_fim": null,
+        "vel_ms": null,
+        "vazao_ls": null,
+        "tau_pa": null,
+        "status_hid": "SEM_DADOS",
+        "esc_m3": 0.6,
+        "pav_m2": 1.44,
+        "tubo_barras": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361141.0608227817,
+            7351581.244172379
+          ],
+          [
+            361139.8878431236,
+            7351579.624259195
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "116",
+        "pv_ini": "ND_0116",
+        "pv_fim": "ND_0117",
+        "dn_mm": 300,
+        "ext_m": 2.0,
+        "decl_pct": null,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": null,
+        "ct_fim": null,
+        "cf_ini": null,
+        "cf_fim": null,
+        "prof_ini": null,
+        "prof_fim": null,
+        "vel_ms": null,
+        "vazao_ls": null,
+        "tau_pa": null,
+        "status_hid": "SEM_DADOS",
+        "esc_m3": 0.6,
+        "pav_m2": 1.44,
+        "tubo_barras": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361183.1254065779,
+            7351642.315097262
+          ],
+          [
+            361182.0449101069,
+            7351640.632085861
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "117",
+        "pv_ini": "ND_0119",
+        "pv_fim": "ND_0120",
+        "dn_mm": 300,
+        "ext_m": 2.0,
+        "decl_pct": null,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": null,
+        "ct_fim": null,
+        "cf_ini": null,
+        "cf_fim": null,
+        "prof_ini": null,
+        "prof_fim": null,
+        "vel_ms": null,
+        "vazao_ls": null,
+        "tau_pa": null,
+        "status_hid": "SEM_DADOS",
+        "esc_m3": 0.6,
+        "pav_m2": 1.44,
+        "tubo_barras": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361300.4792283752,
+            7351664.555144905
+          ],
+          [
+            361272.179037176,
+            7351658.698320355
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "118",
+        "pv_ini": "PV_083",
+        "pv_fim": "PV_084",
+        "dn_mm": 300,
+        "ext_m": 26.5,
+        "decl_pct": 2.466,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 4.2536,
+        "ct_fim": 3.6,
+        "cf_ini": 3.653599999999998,
+        "cf_fim": 3.0,
+        "prof_ini": 0.6,
+        "prof_fim": 0.6,
+        "vel_ms": 2.148,
+        "vazao_ls": 151.87,
+        "tau_pa": 18.15,
+        "status_hid": "OK",
+        "esc_m3": 9.54,
+        "pav_m2": 19.08,
+        "tubo_barras": 5
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361300.4792283752,
+            7351664.555144905
+          ],
+          [
+            361272.179037176,
+            7351658.698320355
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "119",
+        "pv_ini": "PV_083",
+        "pv_fim": "PV_084",
+        "dn_mm": 300,
+        "ext_m": 0.5,
+        "decl_pct": 130.72,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 4.2536,
+        "ct_fim": 3.6,
+        "cf_ini": 3.653599999999998,
+        "cf_fim": 3.0,
+        "prof_ini": 0.6,
+        "prof_fim": 0.6,
+        "vel_ms": null,
+        "vazao_ls": null,
+        "tau_pa": null,
+        "status_hid": "DECL_ABSURDA (1.3072 m/m)",
+        "esc_m3": 0.18,
+        "pav_m2": 0.36,
+        "tubo_barras": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361272.179037176,
+            7351658.698320355
+          ],
+          [
+            361267.1887755612,
+            7351656.465372781
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "120",
+        "pv_ini": "PV_084",
+        "pv_fim": "PV_037",
+        "dn_mm": 300,
+        "ext_m": 3.79,
+        "decl_pct": 18.588,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 3.6,
+        "ct_fim": 2.9955,
+        "cf_ini": 3.0,
+        "cf_fim": 2.2955,
+        "prof_ini": 0.6,
+        "prof_fim": 0.7,
+        "vel_ms": 5.898,
+        "vazao_ls": 416.92,
+        "tau_pa": 136.76,
+        "status_hid": "VERIFICAR: V=5.898>5.0m/s",
+        "esc_m3": 1.48,
+        "pav_m2": 2.73,
+        "tubo_barras": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361337.1499725297,
+            7351691.170722492
+          ],
+          [
+            361352.7978306802,
+            7351689.375632043
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "121",
+        "pv_ini": "PV_034",
+        "pv_fim": "PV_042",
+        "dn_mm": 200,
+        "ext_m": 14.31,
+        "decl_pct": 34.596,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 12.3488,
+        "ct_fim": 17.2995,
+        "cf_ini": 11.7488,
+        "cf_fim": 16.6995,
+        "prof_ini": 0.6,
+        "prof_fim": 0.6,
+        "vel_ms": 6.141,
+        "vazao_ls": 192.92,
+        "tau_pa": 169.69,
+        "status_hid": "VERIFICAR: V=6.141>5.0m/s",
+        "esc_m3": 5.15,
+        "pav_m2": 10.3,
+        "tubo_barras": 3
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361313.6886208945,
+            7351694.115918648
+          ],
+          [
+            361291.9305624949,
+            7351696.181460916
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "122",
+        "pv_ini": "PV_033",
+        "pv_fim": "PV_094",
+        "dn_mm": 200,
+        "ext_m": 1.0,
+        "decl_pct": 350.46,
+        "material": "PVC",
+        "rua": "Travessa da Juvantude",
+        "ct_ini": 8.8719,
+        "ct_fim": 5.3673,
+        "cf_ini": 8.2719,
+        "cf_fim": 4.767299999999998,
+        "prof_ini": 0.6,
+        "prof_fim": 0.6,
+        "vel_ms": null,
+        "vazao_ls": null,
+        "tau_pa": null,
+        "status_hid": "DECL_ABSURDA (3.5046 m/m)",
+        "esc_m3": 0.36,
+        "pav_m2": 0.72,
+        "tubo_barras": 1
+      }
+    }
+  ]
+}

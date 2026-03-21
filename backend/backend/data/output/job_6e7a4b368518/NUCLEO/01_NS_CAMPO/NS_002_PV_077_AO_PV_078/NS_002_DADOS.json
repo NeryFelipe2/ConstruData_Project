@@ -1,0 +1,53 @@
+{
+  "ns_id": "002",
+  "nucleo": "Nucleo",
+  "contrato": "11481051",
+  "empresa": "CONSÓRCIO SE LIGA NA REDE",
+  "rua": "Travessa 7",
+  "tipo": "esgoto",
+  "pv_ini": {
+    "nome": "PV_077",
+    "x_utm": 361323.0285354229,
+    "y_utm": 7351592.972444053,
+    "lat": -23.94139079,
+    "lon": -46.36273697,
+    "ct": 4.0035,
+    "cf": 3.4035,
+    "prof": 0.6
+  },
+  "pv_fim": {
+    "nome": "PV_078",
+    "x_utm": 361329.1155874236,
+    "y_utm": 7351579.20005946,
+    "lat": -23.94151569,
+    "lon": -46.36267848,
+    "ct": 4.0298,
+    "cf": 3.378999999999999,
+    "prof": 0.6508
+  },
+  "dn_mm": null,
+  "material": "PVC",
+  "ext_m": 2.0,
+  "decl_mm": 0.01225,
+  "decl_pct": 1.225,
+  "prof_media": 0.625,
+  "hidraulica": {
+    "vel_ms": null,
+    "vazao_ls": null,
+    "tau_pa": null,
+    "status": "SEM_DADOS"
+  },
+  "quantitativos": {
+    "esc_m3": 0.75,
+    "lastro_m3": 0.18,
+    "envolt_m3": 0.51,
+    "brita_m3": 0.18,
+    "reat_m3": 0,
+    "pav_m2": 1.44,
+    "tubo_barras": 1
+  },
+  "materiais_agua": null,
+  "pressao_mca": null,
+  "gerado_em": "2026-03-21T11:32:36.383277",
+  "software": "ConstruData BIM SABESP v5.0"
+}

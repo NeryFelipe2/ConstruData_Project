@@ -1,0 +1,53 @@
+{
+  "ns_id": "005",
+  "nucleo": "Nucleo",
+  "contrato": "11481051",
+  "empresa": "CONSÓRCIO SE LIGA NA REDE",
+  "rua": "RUA CANANÉIA",
+  "tipo": "esgoto",
+  "pv_ini": {
+    "nome": "PI_21",
+    "x_utm": 362467.7655748037,
+    "y_utm": 7352582.643938257,
+    "lat": -23.9325536,
+    "lon": -46.35139737,
+    "ct": -1.422,
+    "cf": -2.022,
+    "prof": 0.6
+  },
+  "pv_fim": {
+    "nome": "PI_14",
+    "x_utm": 362439.4204726185,
+    "y_utm": 7352574.49314205,
+    "lat": -23.93262475,
+    "lon": -46.3516766,
+    "ct": -1.829,
+    "cf": -2.629,
+    "prof": 0.8
+  },
+  "dn_mm": 300,
+  "material": "PVC",
+  "ext_m": 31.56,
+  "decl_mm": 0.0173,
+  "decl_pct": 1.73,
+  "prof_media": 0.7,
+  "hidraulica": {
+    "vel_ms": 1.799,
+    "vazao_ls": 127.19,
+    "tau_pa": 12.73,
+    "status": "OK"
+  },
+  "quantitativos": {
+    "esc_m3": 13.26,
+    "lastro_m3": 2.84,
+    "envolt_m3": 8.18,
+    "brita_m3": 2.84,
+    "reat_m3": 0,
+    "pav_m2": 22.72,
+    "tubo_barras": 6
+  },
+  "materiais_agua": null,
+  "pressao_mca": null,
+  "gerado_em": "2026-03-20T21:54:24.847281",
+  "software": "ConstruData BIM SABESP v5.0"
+}

@@ -1,0 +1,206 @@
+{
+  "type": "FeatureCollection",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "urn:ogc:def:crs:EPSG::31983"
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            358208.8980366046,
+            7353938.407714913
+          ],
+          [
+            358202.1348902119,
+            7353922.831636126
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "001",
+        "pv_ini": "ND_0001",
+        "pv_fim": "ND_0002",
+        "dn_mm": 63,
+        "ext_m": 18.48,
+        "decl_pct": null,
+        "material": "PE80",
+        "rua": "Sem Rua",
+        "ct_ini": null,
+        "ct_fim": null,
+        "cf_ini": null,
+        "cf_fim": null,
+        "prof_ini": null,
+        "prof_fim": null,
+        "vel_ms": null,
+        "vazao_ls": null,
+        "tau_pa": null,
+        "status_hid": "SEM_DADOS",
+        "esc_m3": 5.54,
+        "pav_m2": 13.31,
+        "tubo_barras": 4
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            358202.1348902119,
+            7353922.831636126
+          ],
+          [
+            358176.7888621276,
+            7353862.945082919
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "002",
+        "pv_ini": "ND_0002",
+        "pv_fim": "ND_0003",
+        "dn_mm": 63,
+        "ext_m": 65.03,
+        "decl_pct": null,
+        "material": "PE80",
+        "rua": "Sem Rua",
+        "ct_ini": null,
+        "ct_fim": null,
+        "cf_ini": null,
+        "cf_fim": null,
+        "prof_ini": null,
+        "prof_fim": null,
+        "vel_ms": null,
+        "vazao_ls": null,
+        "tau_pa": null,
+        "status_hid": "SEM_DADOS",
+        "esc_m3": 19.51,
+        "pav_m2": 46.82,
+        "tubo_barras": 11
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            358176.7888621276,
+            7353862.945082919
+          ],
+          [
+            358166.9766239962,
+            7353846.835699272
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "003",
+        "pv_ini": "ND_0003",
+        "pv_fim": "ND_0004",
+        "dn_mm": 63,
+        "ext_m": 18.88,
+        "decl_pct": null,
+        "material": "PE80",
+        "rua": "Sem Rua",
+        "ct_ini": null,
+        "ct_fim": null,
+        "cf_ini": null,
+        "cf_fim": null,
+        "prof_ini": null,
+        "prof_fim": null,
+        "vel_ms": null,
+        "vazao_ls": null,
+        "tau_pa": null,
+        "status_hid": "SEM_DADOS",
+        "esc_m3": 5.66,
+        "pav_m2": 13.59,
+        "tubo_barras": 4
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            358166.9766239962,
+            7353846.835699272
+          ],
+          [
+            358153.8049201987,
+            7353820.483569226
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "004",
+        "pv_ini": "ND_0004",
+        "pv_fim": "ND_0005",
+        "dn_mm": 63,
+        "ext_m": 29.45,
+        "decl_pct": null,
+        "material": "PE80",
+        "rua": "Sem Rua",
+        "ct_ini": null,
+        "ct_fim": null,
+        "cf_ini": null,
+        "cf_fim": null,
+        "prof_ini": null,
+        "prof_fim": null,
+        "vel_ms": null,
+        "vazao_ls": null,
+        "tau_pa": null,
+        "status_hid": "SEM_DADOS",
+        "esc_m3": 8.83,
+        "pav_m2": 21.2,
+        "tubo_barras": 5
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            358153.8049201987,
+            7353820.483569226
+          ],
+          [
+            358146.7608898116,
+            7353805.625859072
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "005",
+        "pv_ini": "ND_0005",
+        "pv_fim": "ND_0006",
+        "dn_mm": 110,
+        "ext_m": 16.44,
+        "decl_pct": null,
+        "material": "PE80",
+        "rua": "Sem Rua",
+        "ct_ini": null,
+        "ct_fim": null,
+        "cf_ini": null,
+        "cf_fim": null,
+        "prof_ini": null,
+        "prof_fim": null,
+        "vel_ms": null,
+        "vazao_ls": null,
+        "tau_pa": null,
+        "status_hid": "SEM_DADOS",
+        "esc_m3": 4.93,
+        "pav_m2": 11.84,
+        "tubo_barras": 3
+      }
+    }
+  ]
+}

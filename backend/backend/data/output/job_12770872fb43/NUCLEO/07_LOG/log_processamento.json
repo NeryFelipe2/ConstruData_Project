@@ -1,0 +1,1887 @@
+{
+  "nucleo": "Nucleo",
+  "contrato": "11481051",
+  "arquivo": "85ae3529_TETÉU_ESGOTO22.dxf",
+  "tipo_rede": "ESGOTO",
+  "n_pvs": 228,
+  "n_trechos": 122,
+  "n_ns_geradas": 122,
+  "n_ns_ok": 122,
+  "n_ns_erros": 0,
+  "erros_validacao": [
+    "V001 [PV_082]: DN300->DN200 afoga",
+    "V004: Ciclo: PV_043 -> PV_042",
+    "V004: Ciclo: PV_043 -> PV_044",
+    "V004: Ciclo: PV_033 -> PV_034",
+    "V002 [PV_033→PV_034]: sifao CF 8.272->11.749",
+    "V002 [PV_034→PV_041]: sifao CF 11.749->13.658",
+    "V002 [PV_041→PV_042]: sifao CF 13.658->16.700",
+    "V002 [PV_041→PV_042]: sifao CF 13.658->16.700",
+    "V002 [PV_042→PV_043]: sifao CF 16.700->19.434",
+    "V002 [PV_042→PV_043]: sifao CF 16.700->19.434",
+    "V002 [PV_043→PV_044]: sifao CF 19.434->21.572",
+    "V002 [PV_043→PV_044]: sifao CF 19.434->21.572",
+    "V002 [PV_044→PV_045]: sifao CF 21.572->23.710",
+    "V002 [PV_044→PV_045]: sifao CF 21.572->23.710",
+    "V002 [PV_045→PV_272]: sifao CF 23.710->26.733",
+    "V002 [PV_045→PV_272]: sifao CF 23.710->26.733",
+    "V002 [PV_272→PV_047]: sifao CF 26.733->29.735",
+    "V002 [PV_272→PV_047]: sifao CF 26.733->29.735",
+    "V002 [PV_047→PV_048]: sifao CF 29.735->31.507",
+    "V002 [PV_048→PV_049]: sifao CF 31.507->33.997"
+  ],
+  "avisos_validacao": [
+    "V003: 8 partes desconectadas",
+    "V006 [PV_077→PV_078]: decl=0.194% < 0.20%",
+    "V007 [PV_077→PV_078]: V=0.459m/s < 0.60m/s",
+    "V008 [PV_077→PV_078]: tau=0.95Pa < 1.0Pa",
+    "V005 [PV_066→PV_078]: prof_ini=0.00m < 0.30m",
+    "V005 [PV_066→PV_078]: prof_ini=0.00m < 0.30m",
+    "V005 [PV_061→PV_066]: prof_ini=0.00m < 0.30m",
+    "V005 [PV_061→PV_066]: prof_fim=0.00m < 0.30m",
+    "V005 [PV_066→PV_065]: prof_ini=0.00m < 0.30m",
+    "V005 [PV_066→PV_065]: prof_fim=0.00m < 0.30m"
+  ],
+  "tempo_s": 79.1,
+  "gerado_em": "2026-03-21T12:14:39.267325",
+  "resultados_ns": [
+    {
+      "ns_id": "001",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_001_PV_033_AO_PV_034",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_001_PV_033_AO_PV_034\\NS_001_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_001_PV_033_AO_PV_034\\NS_001_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_001_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_001_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_001.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "002",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_002_PV_034_AO_PV_033",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_002_PV_034_AO_PV_033\\NS_002_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_002_PV_034_AO_PV_033\\NS_002_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_002_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_002_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_002.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "003",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_003_PV_034_AO_PV_041",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_003_PV_034_AO_PV_041\\NS_003_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_003_PV_034_AO_PV_041\\NS_003_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_003_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_003_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_003.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "004",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_004_PV_041_AO_PV_034",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_004_PV_041_AO_PV_034\\NS_004_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_004_PV_041_AO_PV_034\\NS_004_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_004_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_004_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_004.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "005",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_005_PV_041_AO_PV_042",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_005_PV_041_AO_PV_042\\NS_005_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_005_PV_041_AO_PV_042\\NS_005_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_005_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_005_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_005.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "006",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_006_PV_041_AO_PV_042",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_006_PV_041_AO_PV_042\\NS_006_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_006_PV_041_AO_PV_042\\NS_006_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_006_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_006_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_006.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "007",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_007_PV_042_AO_PV_041",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_007_PV_042_AO_PV_041\\NS_007_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_007_PV_042_AO_PV_041\\NS_007_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_007_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_007_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_007.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "008",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_008_PV_042_AO_PV_043",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_008_PV_042_AO_PV_043\\NS_008_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_008_PV_042_AO_PV_043\\NS_008_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_008_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_008_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_008.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "009",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_009_PV_042_AO_PV_043",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_009_PV_042_AO_PV_043\\NS_009_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_009_PV_042_AO_PV_043\\NS_009_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_009_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_009_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_009.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "010",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_010_PV_043_AO_PV_042",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_010_PV_043_AO_PV_042\\NS_010_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_010_PV_043_AO_PV_042\\NS_010_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_010_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_010_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_010.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "011",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_011_PV_043_AO_PV_044",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_011_PV_043_AO_PV_044\\NS_011_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_011_PV_043_AO_PV_044\\NS_011_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_011_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_011_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_011.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "012",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_012_PV_043_AO_PV_044",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_012_PV_043_AO_PV_044\\NS_012_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_012_PV_043_AO_PV_044\\NS_012_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_012_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_012_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_012.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "013",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_013_PV_044_AO_PV_043",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_013_PV_044_AO_PV_043\\NS_013_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_013_PV_044_AO_PV_043\\NS_013_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_013_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_013_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_013.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "014",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_014_PV_044_AO_PV_045",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_014_PV_044_AO_PV_045\\NS_014_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_014_PV_044_AO_PV_045\\NS_014_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_014_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_014_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_014.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "015",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_015_PV_044_AO_PV_045",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_015_PV_044_AO_PV_045\\NS_015_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_015_PV_044_AO_PV_045\\NS_015_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_015_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_015_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_015.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "016",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_016_PV_045_AO_PV_044",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_016_PV_045_AO_PV_044\\NS_016_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_016_PV_045_AO_PV_044\\NS_016_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_016_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_016_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_016.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "017",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_017_PV_045_AO_PV_272",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_017_PV_045_AO_PV_272\\NS_017_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_017_PV_045_AO_PV_272\\NS_017_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_017_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_017_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_017.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "018",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_018_PV_045_AO_PV_272",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_018_PV_045_AO_PV_272\\NS_018_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_018_PV_045_AO_PV_272\\NS_018_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_018_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_018_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_018.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "019",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_019_PV_272_AO_PV_045",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_019_PV_272_AO_PV_045\\NS_019_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_019_PV_272_AO_PV_045\\NS_019_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_019_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_019_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_019.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "020",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_020_PV_272_AO_PV_047",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_020_PV_272_AO_PV_047\\NS_020_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_020_PV_272_AO_PV_047\\NS_020_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_020_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_020_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_020.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "021",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_021_PV_272_AO_PV_047",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_021_PV_272_AO_PV_047\\NS_021_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_021_PV_272_AO_PV_047\\NS_021_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_021_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_021_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_021.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "022",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_022_PV_047_AO_PV_272",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_022_PV_047_AO_PV_272\\NS_022_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_022_PV_047_AO_PV_272\\NS_022_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_022_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_022_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_022.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "023",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_023_PV_047_AO_PV_048",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_023_PV_047_AO_PV_048\\NS_023_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_023_PV_047_AO_PV_048\\NS_023_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_023_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_023_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_023.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "024",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_024_PV_048_AO_PV_047",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_024_PV_048_AO_PV_047\\NS_024_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_024_PV_048_AO_PV_047\\NS_024_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_024_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_024_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_024.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "025",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_025_PV_048_AO_PV_049",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_025_PV_048_AO_PV_049\\NS_025_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_025_PV_048_AO_PV_049\\NS_025_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_025_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_025_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_025.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "026",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_026_PV_049_AO_PV_048",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_026_PV_049_AO_PV_048\\NS_026_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_026_PV_049_AO_PV_048\\NS_026_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_026_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_026_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_026.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "027",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_027_PV_067_AO_PV_068",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_027_PV_067_AO_PV_068\\NS_027_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_027_PV_067_AO_PV_068\\NS_027_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_027_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_027_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_027.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "028",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_028_PV_067_AO_PV_068",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_028_PV_067_AO_PV_068\\NS_028_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_028_PV_067_AO_PV_068\\NS_028_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_028_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_028_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_028.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "029",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_029_PV_068_AO_PV_069",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_029_PV_068_AO_PV_069\\NS_029_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_029_PV_068_AO_PV_069\\NS_029_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_029_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_029_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_029.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "030",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_030_PV_068_AO_PV_069",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_030_PV_068_AO_PV_069\\NS_030_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_030_PV_068_AO_PV_069\\NS_030_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_030_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_030_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_030.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "031",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_031_PV_069_AO_PV_100",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_031_PV_069_AO_PV_100\\NS_031_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_031_PV_069_AO_PV_100\\NS_031_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_031_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_031_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_031.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "032",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_032_PV_100_AO_PV_071",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_032_PV_100_AO_PV_071\\NS_032_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_032_PV_100_AO_PV_071\\NS_032_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_032_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_032_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_032.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "033",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_033_PV_100_AO_PV_071",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_033_PV_100_AO_PV_071\\NS_033_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_033_PV_100_AO_PV_071\\NS_033_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_033_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_033_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_033.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "034",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_034_PV_071_AO_PV_072",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_034_PV_071_AO_PV_072\\NS_034_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_034_PV_071_AO_PV_072\\NS_034_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_034_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_034_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_034.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "035",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_035_PV_071_AO_PV_072",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_035_PV_071_AO_PV_072\\NS_035_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_035_PV_071_AO_PV_072\\NS_035_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_035_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_035_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_035.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "036",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_036_PV_072_AO_PV_073",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_036_PV_072_AO_PV_073\\NS_036_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_036_PV_072_AO_PV_073\\NS_036_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_036_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_036_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_036.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "037",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_037_PV_073_AO_PV_072",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_037_PV_073_AO_PV_072\\NS_037_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_037_PV_073_AO_PV_072\\NS_037_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_037_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_037_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_037.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "038",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_038_PV_072_AO_PV_073",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_038_PV_072_AO_PV_073\\NS_038_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_038_PV_072_AO_PV_073\\NS_038_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_038_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_038_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_038.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "039",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_039_PV_073_AO_PV_074",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_039_PV_073_AO_PV_074\\NS_039_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_039_PV_073_AO_PV_074\\NS_039_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_039_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_039_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_039.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "040",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_040_PV_073_AO_PV_074",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_040_PV_073_AO_PV_074\\NS_040_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_040_PV_073_AO_PV_074\\NS_040_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_040_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_040_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_040.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "041",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_041_PV_074_AO_PV_075",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_041_PV_074_AO_PV_075\\NS_041_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_041_PV_074_AO_PV_075\\NS_041_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_041_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_041_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_041.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "042",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_042_PV_074_AO_PV_075",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_042_PV_074_AO_PV_075\\NS_042_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_042_PV_074_AO_PV_075\\NS_042_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_042_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_042_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_042.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "043",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_043_PV_075_AO_PV_076",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_043_PV_075_AO_PV_076\\NS_043_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_043_PV_075_AO_PV_076\\NS_043_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_043_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_043_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_043.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "044",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_044_PV_075_AO_PV_076",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_044_PV_075_AO_PV_076\\NS_044_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_044_PV_075_AO_PV_076\\NS_044_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_044_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_044_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_044.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "045",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_045_PV_077_AO_PV_076",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_045_PV_077_AO_PV_076\\NS_045_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_045_PV_077_AO_PV_076\\NS_045_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_045_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_045_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_045.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "046",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_046_PV_076_AO_PV_077",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_046_PV_076_AO_PV_077\\NS_046_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_046_PV_076_AO_PV_077\\NS_046_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_046_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_046_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_046.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "047",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_047_PV_076_AO_PV_077",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_047_PV_076_AO_PV_077\\NS_047_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_047_PV_076_AO_PV_077\\NS_047_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_047_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_047_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_047.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "048",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_048_PV_077_AO_PV_078",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_048_PV_077_AO_PV_078\\NS_048_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_048_PV_077_AO_PV_078\\NS_048_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_048_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_048_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_048.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "049",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_049_PV_077_AO_PV_078",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_049_PV_077_AO_PV_078\\NS_049_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_049_PV_077_AO_PV_078\\NS_049_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_049_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_049_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_049.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "050",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_050_PV_X043_AO_PV_078",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_050_PV_X043_AO_PV_078\\NS_050_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_050_PV_X043_AO_PV_078\\NS_050_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_050_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_050_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_050.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "051",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_051_PV_078_AO_PV_X043",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_051_PV_078_AO_PV_X043\\NS_051_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_051_PV_078_AO_PV_X043\\NS_051_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_051_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_051_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_051.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "052",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_052_PV_049_AO_PV_067",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_052_PV_049_AO_PV_067\\NS_052_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_052_PV_049_AO_PV_067\\NS_052_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_052_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_052_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_052.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "053",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_053_PV_067_AO_PV_049",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_053_PV_067_AO_PV_049\\NS_053_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_053_PV_067_AO_PV_049\\NS_053_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_053_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_053_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_053.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "054",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_054_PV_041_AO_PV_080",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_054_PV_041_AO_PV_080\\NS_054_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_054_PV_041_AO_PV_080\\NS_054_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_054_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_054_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_054.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "055",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_055_PV_041_AO_PV_080",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_055_PV_041_AO_PV_080\\NS_055_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_055_PV_041_AO_PV_080\\NS_055_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_055_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_055_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_055.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "056",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_056_PV_080_AO_PV_081",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_056_PV_080_AO_PV_081\\NS_056_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_056_PV_080_AO_PV_081\\NS_056_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_056_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_056_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_056.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "057",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_057_PV_080_AO_PV_081",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_057_PV_080_AO_PV_081\\NS_057_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_057_PV_080_AO_PV_081\\NS_057_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_057_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_057_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_057.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "058",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_058_PV_081_AO_PV_082",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_058_PV_081_AO_PV_082\\NS_058_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_058_PV_081_AO_PV_082\\NS_058_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_058_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_058_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_058.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "059",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_059_PV_081_AO_PV_082",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_059_PV_081_AO_PV_082\\NS_059_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_059_PV_081_AO_PV_082\\NS_059_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_059_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_059_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_059.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "060",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_060_PV_082_AO_PV_083",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_060_PV_082_AO_PV_083\\NS_060_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_060_PV_082_AO_PV_083\\NS_060_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_060_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_060_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_060.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "061",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_061_PV_082_AO_PV_083",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_061_PV_082_AO_PV_083\\NS_061_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_061_PV_082_AO_PV_083\\NS_061_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_061_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_061_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_061.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "062",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_062_PV_074_AO_PV_085",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_062_PV_074_AO_PV_085\\NS_062_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_062_PV_074_AO_PV_085\\NS_062_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_062_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_062_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_062.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "063",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_063_PV_085_AO_PV_074",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_063_PV_085_AO_PV_074\\NS_063_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_063_PV_085_AO_PV_074\\NS_063_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_063_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_063_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_063.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "064",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_064_PV_085_AO_PV_086",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_064_PV_085_AO_PV_086\\NS_064_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_064_PV_085_AO_PV_086\\NS_064_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_064_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_064_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_064.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "065",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_065_PV_086_AO_PV_085",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_065_PV_086_AO_PV_085\\NS_065_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_065_PV_086_AO_PV_085\\NS_065_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_065_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_065_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_065.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "066",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_066_PV_086_AO_PV_088",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_066_PV_086_AO_PV_088\\NS_066_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_066_PV_086_AO_PV_088\\NS_066_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_066_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_066_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_066.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "067",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_067_PV_088_AO_PV_086",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_067_PV_088_AO_PV_086\\NS_067_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_067_PV_088_AO_PV_086\\NS_067_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_067_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_067_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_067.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "068",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_068_PV_088_AO_PV_089",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_068_PV_088_AO_PV_089\\NS_068_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_068_PV_088_AO_PV_089\\NS_068_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_068_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_068_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_068.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "069",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_069_PV_089_AO_PV_088",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_069_PV_089_AO_PV_088\\NS_069_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_069_PV_089_AO_PV_088\\NS_069_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_069_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_069_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_069.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "070",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_070_PV_089_AO_PV_090",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_070_PV_089_AO_PV_090\\NS_070_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_070_PV_089_AO_PV_090\\NS_070_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_070_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_070_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_070.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "071",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_071_PV_089_AO_PV_090",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_071_PV_089_AO_PV_090\\NS_071_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_071_PV_089_AO_PV_090\\NS_071_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_071_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_071_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_071.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "072",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_072_PV_090_AO_PV_089",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_072_PV_090_AO_PV_089\\NS_072_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_072_PV_090_AO_PV_089\\NS_072_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_072_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_072_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_072.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "073",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_073_PV_090_AO_PV_089",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_073_PV_090_AO_PV_089\\NS_073_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_073_PV_090_AO_PV_089\\NS_073_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_073_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_073_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_073.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "074",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_074_PV_090_AO_PV_091",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_074_PV_090_AO_PV_091\\NS_074_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_074_PV_090_AO_PV_091\\NS_074_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_074_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_074_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_074.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "075",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_075_PV_091_AO_PV_090",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_075_PV_091_AO_PV_090\\NS_075_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_075_PV_091_AO_PV_090\\NS_075_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_075_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_075_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_075.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "076",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_076_PV_082_AO_PV_092",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_076_PV_082_AO_PV_092\\NS_076_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_076_PV_082_AO_PV_092\\NS_076_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_076_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_076_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_076.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "077",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_077_PV_092_AO_PV_082",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_077_PV_092_AO_PV_082\\NS_077_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_077_PV_092_AO_PV_082\\NS_077_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_077_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_077_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_077.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "078",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_078_PV_092_AO_PV_093",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_078_PV_092_AO_PV_093\\NS_078_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_078_PV_092_AO_PV_093\\NS_078_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_078_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_078_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_078.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "079",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_079_PV_093_AO_PV_092",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_079_PV_093_AO_PV_092\\NS_079_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_079_PV_093_AO_PV_092\\NS_079_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_079_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_079_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_079.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "080",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_080_PV_093_AO_PV_073",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_080_PV_093_AO_PV_073\\NS_080_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_080_PV_093_AO_PV_073\\NS_080_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_080_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_080_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_080.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "081",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_081_PV_073_AO_PV_093",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_081_PV_073_AO_PV_093\\NS_081_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_081_PV_073_AO_PV_093\\NS_081_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_081_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_081_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_081.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "082",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_082_PV_094_AO_PV_032",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_082_PV_094_AO_PV_032\\NS_082_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_082_PV_094_AO_PV_032\\NS_082_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_082_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_082_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_082.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "083",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_083_PV_094_AO_PV_032",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_083_PV_094_AO_PV_032\\NS_083_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_083_PV_094_AO_PV_032\\NS_083_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_083_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_083_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_083.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "084",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_084_PV_094_AO_PV_032",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_084_PV_094_AO_PV_032\\NS_084_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_084_PV_094_AO_PV_032\\NS_084_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_084_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_084_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_084.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "085",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_085_PV_094_AO_PV_083",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_085_PV_094_AO_PV_083\\NS_085_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_085_PV_094_AO_PV_083\\NS_085_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_085_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_085_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_085.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "086",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_086_PV_094_AO_PV_083",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_086_PV_094_AO_PV_083\\NS_086_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_086_PV_094_AO_PV_083\\NS_086_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_086_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_086_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_086.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "087",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_087_PV_098_AO_PV_091",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_087_PV_098_AO_PV_091\\NS_087_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_087_PV_098_AO_PV_091\\NS_087_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_087_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_087_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_087.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "088",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_088_PV_091_AO_PV_098",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_088_PV_091_AO_PV_098\\NS_088_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_088_PV_091_AO_PV_098\\NS_088_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_088_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_088_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_088.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "089",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_089_PV_098_AO_PV_091",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_089_PV_098_AO_PV_091\\NS_089_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_089_PV_098_AO_PV_091\\NS_089_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_089_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_089_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_089.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "090",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_090_PV_098_AO_PV_099",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_090_PV_098_AO_PV_099\\NS_090_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_090_PV_098_AO_PV_099\\NS_090_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_090_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_090_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_090.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "091",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_091_PV_099_AO_PV_098",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_091_PV_099_AO_PV_098\\NS_091_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_091_PV_099_AO_PV_098\\NS_091_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_091_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_091_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_091.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "092",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_092_PV_099_AO_PV_100",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_092_PV_099_AO_PV_100\\NS_092_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_092_PV_099_AO_PV_100\\NS_092_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_092_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_092_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_092.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "093",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_093_PV_099_AO_PV_100",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_093_PV_099_AO_PV_100\\NS_093_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_093_PV_099_AO_PV_100\\NS_093_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_093_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_093_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_093.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "094",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_094_PV_100_AO_PV_099",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_094_PV_100_AO_PV_099\\NS_094_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_094_PV_100_AO_PV_099\\NS_094_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_094_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_094_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_094.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "095",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_095_PV_066_AO_PV_078",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_095_PV_066_AO_PV_078\\NS_095_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_095_PV_066_AO_PV_078\\NS_095_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_095_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_095_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_095.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "096",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_096_PV_066_AO_PV_078",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_096_PV_066_AO_PV_078\\NS_096_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_096_PV_066_AO_PV_078\\NS_096_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_096_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_096_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_096.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "097",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_097_PV_061_AO_PV_066",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_097_PV_061_AO_PV_066\\NS_097_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_097_PV_061_AO_PV_066\\NS_097_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_097_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_097_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_097.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "098",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_098_PV_066_AO_PV_065",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_098_PV_066_AO_PV_065\\NS_098_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_098_PV_066_AO_PV_065\\NS_098_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_098_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_098_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_098.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "099",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_099_PV_036_AO_PV_037",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_099_PV_036_AO_PV_037\\NS_099_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_099_PV_036_AO_PV_037\\NS_099_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_099_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_099_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_099.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "100",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_100_PV_036_AO_PV_037",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_100_PV_036_AO_PV_037\\NS_100_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_100_PV_036_AO_PV_037\\NS_100_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_100_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_100_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_100.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "101",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_101_PV_037_AO_PV_038",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_101_PV_037_AO_PV_038\\NS_101_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_101_PV_037_AO_PV_038\\NS_101_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_101_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_101_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_101.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "102",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_102_PV_038_AO_PV_037",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_102_PV_038_AO_PV_037\\NS_102_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_102_PV_038_AO_PV_037\\NS_102_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_102_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_102_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_102.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "103",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_103_PV_038_AO_PV_X043",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_103_PV_038_AO_PV_X043\\NS_103_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_103_PV_038_AO_PV_X043\\NS_103_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_103_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_103_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_103.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "104",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_104_PV_032_AO_PV_039",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_104_PV_032_AO_PV_039\\NS_104_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_104_PV_032_AO_PV_039\\NS_104_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_104_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_104_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_104.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "105",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_105_PV_032_AO_PV_039",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_105_PV_032_AO_PV_039\\NS_105_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_105_PV_032_AO_PV_039\\NS_105_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_105_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_105_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_105.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "106",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_106_PV_X019_AO_PV_039",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_106_PV_X019_AO_PV_039\\NS_106_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_106_PV_X019_AO_PV_039\\NS_106_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_106_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_106_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_106.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "107",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_107_PV_X019_AO_PV_039",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_107_PV_X019_AO_PV_039\\NS_107_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_107_PV_X019_AO_PV_039\\NS_107_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_107_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_107_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_107.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "108",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_108_ND_0082_AO_ND_0083",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_108_ND_0082_AO_ND_0083\\NS_108_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_108_ND_0082_AO_ND_0083\\NS_108_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_108_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_108_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_108.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "109",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_109_ND_0084_AO_ND_0085",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_109_ND_0084_AO_ND_0085\\NS_109_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_109_ND_0084_AO_ND_0085\\NS_109_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_109_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_109_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_109.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "110",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_110_ND_0086_AO_ND_0087",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_110_ND_0086_AO_ND_0087\\NS_110_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_110_ND_0086_AO_ND_0087\\NS_110_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_110_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_110_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_110.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "111",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_111_ND_0093_AO_ND_0094",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_111_ND_0093_AO_ND_0094\\NS_111_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_111_ND_0093_AO_ND_0094\\NS_111_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_111_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_111_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_111.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "112",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_112_PV_039_AO_PV_036",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_112_PV_039_AO_PV_036\\NS_112_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_112_PV_039_AO_PV_036\\NS_112_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_112_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_112_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_112.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "113",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_113_PV_039_AO_PV_036",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_113_PV_039_AO_PV_036\\NS_113_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_113_PV_039_AO_PV_036\\NS_113_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_113_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_113_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_113.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "114",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_114_PV_036_AO_PV_X019",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_114_PV_036_AO_PV_X019\\NS_114_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_114_PV_036_AO_PV_X019\\NS_114_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_114_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_114_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_114.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "115",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_115_ND_0108_AO_ND_0109",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_115_ND_0108_AO_ND_0109\\NS_115_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_115_ND_0108_AO_ND_0109\\NS_115_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_115_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_115_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_115.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "116",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_116_ND_0116_AO_ND_0117",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_116_ND_0116_AO_ND_0117\\NS_116_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_116_ND_0116_AO_ND_0117\\NS_116_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_116_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_116_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_116.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "117",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_117_ND_0119_AO_ND_0120",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_117_ND_0119_AO_ND_0120\\NS_117_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_117_ND_0119_AO_ND_0120\\NS_117_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_117_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_117_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_117.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "118",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_118_PV_083_AO_PV_084",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_118_PV_083_AO_PV_084\\NS_118_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_118_PV_083_AO_PV_084\\NS_118_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_118_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_118_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_118.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "119",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_119_PV_083_AO_PV_084",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_119_PV_083_AO_PV_084\\NS_119_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_119_PV_083_AO_PV_084\\NS_119_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_119_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_119_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_119.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "120",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_120_PV_084_AO_PV_037",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_120_PV_084_AO_PV_037\\NS_120_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_120_PV_084_AO_PV_037\\NS_120_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_120_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_120_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_120.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "121",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_121_PV_034_AO_PV_042",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_121_PV_034_AO_PV_042\\NS_121_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_121_PV_034_AO_PV_042\\NS_121_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_121_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_121_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_121.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "122",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_122_PV_033_AO_PV_094",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_122_PV_033_AO_PV_094\\NS_122_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\01_NS_CAMPO\\NS_122_PV_033_AO_PV_094\\NS_122_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\02_OSE\\NS_122_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\03_DESENHOS\\NS_122_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\04_HTML\\NS_122.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_12770872fb43\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    }
+  ],
+  "log_entries": [
+    {
+      "ts": "12:14:36",
+      "nivel": "STEP",
+      "msg": "Gerando IFC LOD500: REDE_NUCLEO.ifc"
+    },
+    {
+      "ts": "12:14:36",
+      "nivel": "OK",
+      "msg": "  ✅ CRS: 210 PVs em UTM (EPSG:31983)"
+    },
+    {
+      "ts": "12:14:36",
+      "nivel": "OK",
+      "msg": "  IFC LOD500: REDE_NUCLEO.ifc (10KB) | 1 pipes | 2 estruturas"
+    },
+    {
+      "ts": "12:14:36",
+      "nivel": "OK",
+      "msg": "    IFC: REDE_NUCLEO.ifc"
+    },
+    {
+      "ts": "12:14:36",
+      "nivel": "INFO",
+      "msg": "  NS 120: PV_084 → PV_037 | DN300 | 3.79m | Travessa da Juvantude"
+    },
+    {
+      "ts": "12:14:36",
+      "nivel": "OK",
+      "msg": "    A4: NS_120_A4.pdf"
+    },
+    {
+      "ts": "12:14:36",
+      "nivel": "OK",
+      "msg": "    DADOS: NS_120_DADOS.json"
+    },
+    {
+      "ts": "12:14:36",
+      "nivel": "OK",
+      "msg": "    OSE: NS_120_OSE.xlsx"
+    },
+    {
+      "ts": "12:14:36",
+      "nivel": "OK",
+      "msg": "    DESENHO: NS_120_DESENHO.pdf"
+    },
+    {
+      "ts": "12:14:36",
+      "nivel": "OK",
+      "msg": "    HTML: NS_120.html"
+    },
+    {
+      "ts": "12:14:36",
+      "nivel": "STEP",
+      "msg": "Gerando IFC LOD500: REDE_NUCLEO.ifc"
+    },
+    {
+      "ts": "12:14:36",
+      "nivel": "OK",
+      "msg": "  ✅ CRS: 210 PVs em UTM (EPSG:31983)"
+    },
+    {
+      "ts": "12:14:36",
+      "nivel": "OK",
+      "msg": "  IFC LOD500: REDE_NUCLEO.ifc (10KB) | 1 pipes | 2 estruturas"
+    },
+    {
+      "ts": "12:14:36",
+      "nivel": "OK",
+      "msg": "    IFC: REDE_NUCLEO.ifc"
+    },
+    {
+      "ts": "12:14:36",
+      "nivel": "INFO",
+      "msg": "  NS 121: PV_034 → PV_042 | DN200 | 14.31m | Travessa da Juvantude"
+    },
+    {
+      "ts": "12:14:37",
+      "nivel": "OK",
+      "msg": "    A4: NS_121_A4.pdf"
+    },
+    {
+      "ts": "12:14:37",
+      "nivel": "OK",
+      "msg": "    DADOS: NS_121_DADOS.json"
+    },
+    {
+      "ts": "12:14:37",
+      "nivel": "OK",
+      "msg": "    OSE: NS_121_OSE.xlsx"
+    },
+    {
+      "ts": "12:14:37",
+      "nivel": "OK",
+      "msg": "    DESENHO: NS_121_DESENHO.pdf"
+    },
+    {
+      "ts": "12:14:37",
+      "nivel": "OK",
+      "msg": "    HTML: NS_121.html"
+    },
+    {
+      "ts": "12:14:37",
+      "nivel": "STEP",
+      "msg": "Gerando IFC LOD500: REDE_NUCLEO.ifc"
+    },
+    {
+      "ts": "12:14:37",
+      "nivel": "OK",
+      "msg": "  ✅ CRS: 210 PVs em UTM (EPSG:31983)"
+    },
+    {
+      "ts": "12:14:37",
+      "nivel": "OK",
+      "msg": "  IFC LOD500: REDE_NUCLEO.ifc (10KB) | 1 pipes | 2 estruturas"
+    },
+    {
+      "ts": "12:14:37",
+      "nivel": "OK",
+      "msg": "    IFC: REDE_NUCLEO.ifc"
+    },
+    {
+      "ts": "12:14:37",
+      "nivel": "INFO",
+      "msg": "  NS 122: PV_033 → PV_094 | DN200 | 1.0m | Travessa da Juvantude"
+    },
+    {
+      "ts": "12:14:37",
+      "nivel": "OK",
+      "msg": "    A4: NS_122_A4.pdf"
+    },
+    {
+      "ts": "12:14:37",
+      "nivel": "OK",
+      "msg": "    DADOS: NS_122_DADOS.json"
+    },
+    {
+      "ts": "12:14:37",
+      "nivel": "OK",
+      "msg": "    OSE: NS_122_OSE.xlsx"
+    },
+    {
+      "ts": "12:14:38",
+      "nivel": "OK",
+      "msg": "    DESENHO: NS_122_DESENHO.pdf"
+    },
+    {
+      "ts": "12:14:38",
+      "nivel": "OK",
+      "msg": "    HTML: NS_122.html"
+    },
+    {
+      "ts": "12:14:38",
+      "nivel": "STEP",
+      "msg": "Gerando IFC LOD500: REDE_NUCLEO.ifc"
+    },
+    {
+      "ts": "12:14:38",
+      "nivel": "OK",
+      "msg": "  ✅ CRS: 210 PVs em UTM (EPSG:31983)"
+    },
+    {
+      "ts": "12:14:38",
+      "nivel": "OK",
+      "msg": "  IFC LOD500: REDE_NUCLEO.ifc (10KB) | 1 pipes | 2 estruturas"
+    },
+    {
+      "ts": "12:14:38",
+      "nivel": "OK",
+      "msg": "    IFC: REDE_NUCLEO.ifc"
+    },
+    {
+      "ts": "12:14:38",
+      "nivel": "STEP",
+      "msg": "Gerando CUSTOS_POR_TRECHO.xlsx..."
+    },
+    {
+      "ts": "12:14:38",
+      "nivel": "OK",
+      "msg": "  CUSTOS: CUSTOS_POR_TRECHO.xlsx (122 trechos / R$ 171,859.02)"
+    },
+    {
+      "ts": "12:14:38",
+      "nivel": "STEP",
+      "msg": "Gerando COMPARATIVO_PROSANEAMENTO.xlsx..."
+    },
+    {
+      "ts": "12:14:38",
+      "nivel": "OK",
+      "msg": "  COMPARATIVO: COMPARATIVO_PROSANEAMENTO.xlsx (122 trechos, 115 com cota, 122 com rua)"
+    },
+    {
+      "ts": "12:14:38",
+      "nivel": "STEP",
+      "msg": "Gerando GIS (GeoJSON + rede_dynamo.json)..."
+    },
+    {
+      "ts": "12:14:38",
+      "nivel": "OK",
+      "msg": "  GeoJSON: 122 trechos → rede_definida.json"
+    },
+    {
+      "ts": "12:14:38",
+      "nivel": "OK",
+      "msg": "  rede_dynamo.json: rede_dynamo.json"
+    },
+    {
+      "ts": "12:14:38",
+      "nivel": "STEP",
+      "msg": "Gerando mapas HTML e dashboard de qualidade..."
+    },
+    {
+      "ts": "12:14:38",
+      "nivel": "OK",
+      "msg": "  REDE HTML: 63 PVs, 122 trechos -> REDE_GERAL.html"
+    },
+    {
+      "ts": "12:14:38",
+      "nivel": "OK",
+      "msg": "  DASHBOARD HTML: 228 PVs, 122 trechos -> DASHBOARD_QUALIDADE.html"
+    },
+    {
+      "ts": "12:14:38",
+      "nivel": "STEP",
+      "msg": "Gerando IFC LOD500 da rede completa..."
+    },
+    {
+      "ts": "12:14:38",
+      "nivel": "STEP",
+      "msg": "Gerando IFC LOD500: REDE_NUCLEO.ifc"
+    },
+    {
+      "ts": "12:14:38",
+      "nivel": "OK",
+      "msg": "  ✅ CRS: 210 PVs em UTM (EPSG:31983)"
+    },
+    {
+      "ts": "12:14:39",
+      "nivel": "OK",
+      "msg": "  IFC LOD500: REDE_NUCLEO.ifc (585KB) | 122 pipes | 63 estruturas"
+    },
+    {
+      "ts": "12:14:39",
+      "nivel": "OK",
+      "msg": "  IFC global: REDE_NUCLEO.ifc"
+    },
+    {
+      "ts": "12:14:39",
+      "nivel": "OK",
+      "msg": "  Dynamo script: dynamo_pipe_network_v5.py"
+    }
+  ]
+}

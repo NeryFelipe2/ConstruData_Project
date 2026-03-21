@@ -1,0 +1,53 @@
+{
+  "ns_id": "005",
+  "nucleo": "Nucleo",
+  "contrato": "11481051",
+  "empresa": "CONSÓRCIO SE LIGA NA REDE",
+  "rua": "Beco do Moacir",
+  "tipo": "esgoto",
+  "pv_ini": {
+    "nome": "PV_061",
+    "x_utm": 361415.6929917929,
+    "y_utm": 7351608.994383613,
+    "lat": -23.94125419,
+    "lon": -46.36182507,
+    "ct": 5.8469,
+    "cf": 5.846899999999998,
+    "prof": 0.0
+  },
+  "pv_fim": {
+    "nome": "PV_163",
+    "x_utm": 361473.3402460392,
+    "y_utm": 7351634.586275739,
+    "lat": -23.94102812,
+    "lon": -46.36125629,
+    "ct": 12.2744,
+    "cf": 11.6744,
+    "prof": 0.6
+  },
+  "dn_mm": 300,
+  "material": "PVC",
+  "ext_m": 60.67,
+  "decl_mm": 0.09605,
+  "decl_pct": 9.605,
+  "prof_media": 0.3,
+  "hidraulica": {
+    "vel_ms": 4.24,
+    "vazao_ls": 299.7,
+    "tau_pa": 70.67,
+    "status": "OK"
+  },
+  "quantitativos": {
+    "esc_m3": 10.92,
+    "lastro_m3": 5.46,
+    "envolt_m3": 1.17,
+    "brita_m3": 5.46,
+    "reat_m3": 0,
+    "pav_m2": 43.68,
+    "tubo_barras": 11
+  },
+  "materiais_agua": null,
+  "pressao_mca": null,
+  "gerado_em": "2026-03-21T11:32:38.024285",
+  "software": "ConstruData BIM SABESP v5.0"
+}

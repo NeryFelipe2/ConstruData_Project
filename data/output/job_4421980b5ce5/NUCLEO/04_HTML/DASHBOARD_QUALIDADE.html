@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Dashboard de Qualidade - Nucleo - SABESP</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Arial,sans-serif;background:#0A0E1A;color:#fff;padding:20px}
+header{background:linear-gradient(135deg,#1F4E79 0%,#0A2342 100%);padding:20px 30px;border-radius:12px;margin-bottom:20px;box-shadow:0 4px 20px rgba(0,0,0,.4)}
+header h1{font-size:24px;font-weight:700;margin-bottom:6px}
+header .sub{font-size:12px;color:#aac}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-bottom:24px}
+.kpi{background:linear-gradient(135deg,#1a1a2e 0%,#16213e 100%);padding:18px;border-radius:12px;text-align:center;border:1px solid #334}
+.kpi .num{font-size:28px;font-weight:700;color:#00d4ff;margin-bottom:4px}
+.kpi .lbl{font-size:11px;color:#88a;text-transform:uppercase}
+.kpi.alerta .num{color:#f39c12}
+.kpi.erro .num{color:#e74c3c}
+.kpi.sucesso .num{color:#27ae60}
+.painel{background:#1a1a2e;border-radius:12px;padding:20px;margin-bottom:20px;border:1px solid #334}
+.painel h2{font-size:16px;font-weight:600;margin-bottom:16px;color:#00d4ff;border-bottom:2px solid #1F4E79;padding-bottom:8px}
+.grids{display:grid;grid-template-columns:repeat(auto-fit,minmax(350px,1fr));gap:20px}
+.grafico{background:#16213e;padding:16px;border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:11px}
+th,td{padding:10px;text-align:left;border-bottom:1px solid #334}
+th{background:#1F4E79;color:#fff;font-weight:600}
+tr:hover{background:rgba(255,255,255,.05)}
+.badge{padding:3px 8px;border-radius:4px;font-size:10px;font-weight:600;display:inline-block}
+.badge.ok{background:#27ae60;color:#fff}
+.badge.alerta{background:#f39c12;color:#000}
+.badge.erro{background:#e74c3c;color:#fff}
+footer{text-align:center;padding:20px;font-size:10px;color:#668}
+</style>
+</head>
+<body>
+<header>
+  <h1>DASHBOARD DE QUALIDADE - NUCLEO</h1>
+  <div class="sub">SABESP SANTOS | Contrato 11481051 | CONSÓRCIO SE LIGA NA REDE | Gerado em 20/03/2026 21:59</div>
+</header>
+
+<!-- KPIS -->
+<div class="kpis">
+  <div class="kpi sucesso"><div class="num">392</div><div class="lbl">PVs</div></div>
+  <div class="kpi"><div class="num">5</div><div class="lbl">Trechos</div></div>
+  <div class="kpi"><div class="num">104 m</div><div class="lbl">Extensão Total</div></div>
+  <div class="kpi"><div class="num">R$23,924</div><div class="lbl">Custo Total</div></div>
+  <div class="kpi sucesso"><div class="num">5</div><div class="lbl">Trechos OK</div></div>
+  <div class="kpi alerta"><div class="num">0</div><div class="lbl">Alertas</div></div>
+  <div class="kpi erro"><div class="num">0</div><div class="lbl">Erros</div></div>
+  <div class="kpi alerta"><div class="num">0.0%</div><div class="lbl">V < 0.6 m/s</div></div>
+  <div class="kpi alerta"><div class="num">0.0%</div><div class="lbl">Tau < 1.0 Pa</div></div>
+  <div class="kpi alerta"><div class="num">0.0%</div><div class="lbl">Prof < 0.30m</div></div>
+</div>
+
+<!-- GRÁFICOS -->
+<div class="painel">
+  <h2>HISTOGRAMA DE DNs</h2>
+  <div class="grids">
+    <div class="grafico"><canvas id="dnChart"></canvas></div>
+    <div class="grafico"><canvas id="velChart"></canvas></div>
+  </div>
+</div>
+
+<div class="painel">
+  <h2>CUSTO POR RUA (TOP 10)</h2>
+  <div class="grafico"><canvas id="ruaChart"></canvas></div>
+</div>
+
+<!-- TABELA -->
+<div class="painel">
+  <h2>TODOS OS TRECHOS</h2>
+  <table id="tabela-trechos">
+    <thead>
+      <tr><th>NS</th><th>PV Ini</th><th>PV Fim</th><th>DN</th><th>Ext (m)</th><th>Decl (%)</th><th>Vel (m/s)</th><th>Tau (Pa)</th><th>Status</th><th>Rua</th></tr>
+    </thead>
+    <tbody>
+<tr>
+          <td>001</td>
+          <td>PI_30</td>
+          <td>PI_122</td>
+          <td>DN200</td>
+          <td>17.5</td>
+          <td>1.93</td>
+          <td>1.45</td>
+          <td>9.47</td>
+          <td><span class="badge ok">OK</span></td>
+          <td>RUA 11</td>
+        </tr><tr>
+          <td>002</td>
+          <td>PI_30</td>
+          <td>PI_122</td>
+          <td>DN300</td>
+          <td>15.5</td>
+          <td>3.92</td>
+          <td>2.71</td>
+          <td>28.84</td>
+          <td><span class="badge ok">OK</span></td>
+          <td>RUA 11</td>
+        </tr><tr>
+          <td>003</td>
+          <td>PI_122</td>
+          <td>PI_27</td>
+          <td>DN300</td>
+          <td>25.4</td>
+          <td>0.63</td>
+          <td>1.09</td>
+          <td>4.64</td>
+          <td><span class="badge ok">OK</span></td>
+          <td>RUA 11</td>
+        </tr><tr>
+          <td>004</td>
+          <td>PI_27</td>
+          <td>PI_21</td>
+          <td>DN300</td>
+          <td>14.4</td>
+          <td>1.91</td>
+          <td>1.89</td>
+          <td>14.05</td>
+          <td><span class="badge ok">OK</span></td>
+          <td>RUA 16</td>
+        </tr><tr>
+          <td>005</td>
+          <td>PI_21</td>
+          <td>PI_14</td>
+          <td>DN300</td>
+          <td>31.6</td>
+          <td>1.73</td>
+          <td>1.80</td>
+          <td>12.73</td>
+          <td><span class="badge ok">OK</span></td>
+          <td>RUA CANANÉIA</td>
+        </tr>
+    </tbody>
+  </table>
+</div>
+
+<footer>
+  ConstruData SABESP v5.0 | Dados em UTM SIRGAS 2000
+</footer>
+
+<script>
+// Gráfico DN
+new Chart(document.getElementById('dnChart'), {
+  type: 'bar',
+  data: {
+    labels: [200, 300],
+    datasets: [{
+      label: 'Quantidade de Trechos',
+      data: [1, 4],
+      backgroundColor: '#4488ff',
+      borderColor: '#1F4E79',
+      borderWidth: 1
+    }]
+  },
+  options: {
+    responsive: true,
+    plugins: { legend: { display: false } },
+    scales: {
+      y: { beginAtZero: true, grid: { color: '#334' }, ticks: { color: '#88a' } },
+      x: { grid: { display: false }, ticks: { color: '#88a' } }
+    }
+  }
+});
+
+// Gráfico Velocidades
+new Chart(document.getElementById('velChart'), {
+  type: 'bar',
+  data: {
+    labels: ["0-0.3", "0.3-0.6", "0.6-1.0", "1.0-2.0", "2.0-3.0", "3.0+"],
+    datasets: [{
+      label: 'Faixa de Velocidade (m/s)',
+      data: [0, 0, 0, 4, 1, 0],
+      backgroundColor: ['#e74c3c', '#f39c12', '#f1c40f', '#27ae60', '#2ecc71', '#1abc9c'],
+      borderColor: '#334',
+      borderWidth: 1
+    }]
+  },
+  options: {
+    responsive: true,
+    plugins: { legend: { display: false } },
+    scales: {
+      y: { beginAtZero: true, grid: { color: '#334' }, ticks: { color: '#88a' } },
+      x: { grid: { display: false }, ticks: { color: '#88a' } }
+    }
+  }
+});
+
+// Gráfico Ruas
+new Chart(document.getElementById('ruaChart'), {
+  type: 'bar',
+  data: {
+    labels: ["RUA 11", "RUA CANAN\u00c9IA", "RUA 16"],
+    datasets: [{
+      label: 'Custo (R$)',
+      data: [13091.98, 7457.82, 3374.55],
+      backgroundColor: '#27ae60',
+      borderColor: '#1F4E79',
+      borderWidth: 1
+    }]
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true,
+    plugins: { legend: { display: false } },
+    scales: {
+      y: { grid: { color: '#334' }, ticks: { color: '#88a' } },
+      x: { grid: { color: '#334' }, ticks: { color: '#88a', callback: function(v) { return 'R$'+v.toLocaleString(); } } }
+    }
+  }
+});
+</script>
+</body>
+</html>

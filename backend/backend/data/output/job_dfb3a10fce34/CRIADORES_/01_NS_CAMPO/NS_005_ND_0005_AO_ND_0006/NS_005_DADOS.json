@@ -1,0 +1,59 @@
+{
+  "ns_id": "005",
+  "nucleo": "CRIADORES ",
+  "contrato": "11481051",
+  "empresa": "CONSÓRCIO SE LIGA NA REDE",
+  "rua": "Sem Rua",
+  "tipo": "agua",
+  "pv_ini": {
+    "nome": "ND_0005",
+    "x_utm": 358153.8049201987,
+    "y_utm": 7353820.483569226,
+    "lat": -23.92099766,
+    "lon": -46.39365691,
+    "ct": null,
+    "cf": null,
+    "prof": null
+  },
+  "pv_fim": {
+    "nome": "ND_0006",
+    "x_utm": 358146.7608898116,
+    "y_utm": 7353805.625859072,
+    "lat": -23.92113119,
+    "lon": -46.39372754,
+    "ct": null,
+    "cf": null,
+    "prof": null
+  },
+  "dn_mm": 110,
+  "material": "PE80",
+  "ext_m": 16.44,
+  "decl_mm": null,
+  "decl_pct": null,
+  "prof_media": 0.5,
+  "hidraulica": {
+    "vel_ms": null,
+    "vazao_ls": null,
+    "tau_pa": null,
+    "status": "SEM_DADOS"
+  },
+  "quantitativos": {
+    "esc_m3": 4.93,
+    "lastro_m3": 1.48,
+    "envolt_m3": 3.3,
+    "brita_m3": 1.48,
+    "reat_m3": 0,
+    "pav_m2": 11.84,
+    "tubo_barras": 3
+  },
+  "materiais_agua": {
+    "Tubo PE80 DN110 PN10 (m)": 16.44,
+    "Sela de derivação PE80 DN110×20 (un)": 2,
+    "Chave de serviço DN20 (un)": 2,
+    "Tampão PE80 DN110 (un)": 2,
+    "Registro de gaveta FoFo DN110 (un)": 2
+  },
+  "pressao_mca": null,
+  "gerado_em": "2026-03-20T21:34:42.613511",
+  "software": "ConstruData BIM SABESP v5.0"
+}

@@ -1,0 +1,53 @@
+{
+  "ns_id": "102",
+  "nucleo": "Nucleo",
+  "contrato": "11481051",
+  "empresa": "CONSÓRCIO SE LIGA NA REDE",
+  "rua": "Travessa da Juvantude",
+  "tipo": "esgoto",
+  "pv_ini": {
+    "nome": "PV_038",
+    "x_utm": 361273.5992494278,
+    "y_utm": 7351637.441992489,
+    "lat": -23.94098493,
+    "lon": -46.36321837,
+    "ct": 2.6668,
+    "cf": 2.0554,
+    "prof": 0.6114
+  },
+  "pv_fim": {
+    "nome": "PV_037",
+    "x_utm": 361267.1887755612,
+    "y_utm": 7351656.465372781,
+    "lat": -23.9408126,
+    "lon": -46.36327955,
+    "ct": 2.9955,
+    "cf": 2.2955,
+    "prof": 0.7
+  },
+  "dn_mm": 300,
+  "material": "PVC",
+  "ext_m": 2.0,
+  "decl_mm": 0.12005,
+  "decl_pct": 12.005,
+  "prof_media": 0.656,
+  "hidraulica": {
+    "vel_ms": 4.74,
+    "vazao_ls": 335.05,
+    "tau_pa": 88.33,
+    "status": "OK"
+  },
+  "quantitativos": {
+    "esc_m3": 0.79,
+    "lastro_m3": 0.18,
+    "envolt_m3": 0.47,
+    "brita_m3": 0.18,
+    "reat_m3": 0,
+    "pav_m2": 1.44,
+    "tubo_barras": 1
+  },
+  "materiais_agua": null,
+  "pressao_mca": null,
+  "gerado_em": "2026-03-21T12:07:46.646256",
+  "software": "ConstruData BIM SABESP v5.0"
+}

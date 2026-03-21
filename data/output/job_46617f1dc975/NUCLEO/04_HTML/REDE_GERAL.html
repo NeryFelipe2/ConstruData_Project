@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Rede Geral - Nucleo - SABESP</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Arial,sans-serif;background:#1a1a2e;color:#fff}
+header{background:linear-gradient(135deg,#1F4E79 0%,#0A2342 100%);padding:16px 24px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 10px rgba(0,0,0,.3)}
+header h1{font-size:20px;font-weight:700}
+header .sub{font-size:11px;color:#aac;margin-top:4px}
+.stats{display:flex;gap:12px;flex-wrap:wrap}
+.stat{background:rgba(255,255,255,.12);padding:6px 14px;border-radius:8px;text-align:center}
+.stat .num{font-size:18px;font-weight:700;color:#00d4ff}
+.stat .lbl{font-size:10px;color:#aaa;margin-top:2px}
+#mapa{height:calc(100vh - 140px);width:100%}
+.legend{position:fixed;bottom:20px;left:20px;background:rgba(26,26,46,.95);padding:14px 18px;border-radius:10px;font-size:11px;z-index:1000;box-shadow:0 2px 12px rgba(0,0,0,.5);border:1px solid #334}
+.legend b{color:#00d4ff;margin-bottom:8px;display:block}
+.legend div{margin:4px 0;display:flex;align-items:center;gap:8px}
+.legend .dot{width:16px;height:4px;border-radius:2px;display:inline-block}
+.legend .pv{width:10px;height:10px;border-radius:50%}
+.controls{position:fixed;top:20px;right:20px;background:rgba(26,26,46,.95);padding:12px 16px;border-radius:10px;font-size:11px;z-index:1000;box-shadow:0 2px 12px rgba(0,0,0,.5)}
+.controls label{display:block;margin:4px 0;cursor:pointer}
+.controls input{margin-right:6px}
+.dn-filter{position:fixed;top:20px;left:20px;background:rgba(26,26,46,.95);padding:12px 16px;border-radius:10px;font-size:11px;z-index:1000;box-shadow:0 2px 12px rgba(0,0,0,.5)}
+.dn-filter button{background:#1F4E79;color:#fff;border:1px solid #4488ff;padding:4px 10px;margin:2px;border-radius:4px;cursor:pointer;font-size:10px}
+.dn-filter button:hover,.dn-filter button.ativo{background:#4488ff}
+footer{background:#1F4E79;text-align:center;padding:10px;font-size:10px;color:#88a}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>REDE GERAL - NUCLEO</h1>
+    <div class="sub">SABESP SANTOS | Contrato 11481051 | CONSÓRCIO SE LIGA NA REDE</div>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="num">6</div><div class="lbl">PVs</div></div>
+    <div class="stat"><div class="num">5</div><div class="lbl">Trechos</div></div>
+    <div class="stat"><div class="num">148m</div><div class="lbl">Extensão</div></div>
+    <div class="stat"><div class="num">0</div><div class="lbl">Hid. OK</div></div>
+    <div class="stat"><div class="num">0</div><div class="lbl">Verificar</div></div>
+    <div class="stat"><div class="num">R$20,964</div><div class="lbl">Custo Total</div></div>
+  </div>
+</header>
+<div id="mapa"></div>
+<div class="dn-filter">
+  <b style='color:#00d4ff;display:block;margin-bottom:6px;'>FILTRAR POR DN</b>
+  <div id="dn-buttons"></div>
+</div>
+<div class="controls">
+  <b style='color:#00d4ff;display:block;margin-bottom:6px;'>CAMADAS</b>
+  <label><input type="checkbox" checked onchange="toggleLayer('trechos')"> Trechos</label>
+  <label><input type="checkbox" checked onchange="toggleLayer('pvs')"> PVs</label>
+  <label><input type="checkbox" checked onchange="toggleLayer('ruas')"> Ruas</label>
+</div>
+<div class="legend">
+  <b>LEGENDA</b>
+  <div><span class="dot" style="background:#27ae60"></span> Hidráulica OK (0)</div>
+  <div><span class="dot" style="background:#e74c3c"></span> Verificar (0)</div>
+  <div><span class="dot" style="background:#f39c12"></span> Sem dados (0)</div>
+  <div><span class="dot" style="background:#1E6B3C"></span> Rede de água (5)</div>
+  <div><span class="pv" style="background:#4488ff"></span> Poço de Visita (6)</div>
+</div>
+<script>
+var map = L.map('mapa').setView([-23.920586925,-46.39343550499999],16);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+  {attribution:'&copy; OpenStreetMap contributors',maxZoom:20}).addTo(map);
+
+// Camadas
+var map_trechos = L.layerGroup().addTo(map);
+var map_pvs = L.layerGroup().addTo(map);
+var map_ruas = L.layerGroup();
+
+// Ruas (nomes)
+var ruas = ["Sem Rua"];
+ruas.forEach(function(rua) {
+  L.marker([-23.920586925,-46.39343550499999],{opacity:0}).bindPopup('<b>Rua:</b> '+rua).addTo(map_ruas);
+});
+
+// Trechos
+L.polyline([[-23.91993774,-46.39310432],[-23.92007779,-46.39317226]],{color:'#1E6B3C',weight:3.5,opacity:0.85}).addTo(map_trechos).bindPopup("<div style='font-family:Arial,sans-serif;font-size:11px;'><b style='color:#1F4E79;font-size:13px;'>NS 001</b><hr style='margin:4px 0;border:0;border-top:1px solid #ccc;'><b>Trecho:</b> ND_0001 &rarr; ND_0002<br><b>DN:</b> 63 mm | <b>Ext:</b> 18.5 m<br><b>Decl:</b> ---% | <b>Material:</b> PE80<br><b>Rua:</b> Sem Rua<br><b>Vel:</b> --- m/s | <b>Vazão:</b> --- l/s<br><b>Tau:</b> --- Pa<br><b>Status:</b> <b style='color:#1E6B3C;font-size:12px;'>SEM_DADOS</b></div>");
+L.polyline([[-23.92007779,-46.39317226],[-23.92061629,-46.39342703]],{color:'#1E6B3C',weight:3.5,opacity:0.85}).addTo(map_trechos).bindPopup("<div style='font-family:Arial,sans-serif;font-size:11px;'><b style='color:#1F4E79;font-size:13px;'>NS 002</b><hr style='margin:4px 0;border:0;border-top:1px solid #ccc;'><b>Trecho:</b> ND_0002 &rarr; ND_0003<br><b>DN:</b> 63 mm | <b>Ext:</b> 65.0 m<br><b>Decl:</b> ---% | <b>Material:</b> PE80<br><b>Rua:</b> Sem Rua<br><b>Vel:</b> --- m/s | <b>Vazão:</b> --- l/s<br><b>Tau:</b> --- Pa<br><b>Status:</b> <b style='color:#1E6B3C;font-size:12px;'>SEM_DADOS</b></div>");
+L.polyline([[-23.92061629,-46.39342703],[-23.92076088,-46.39352497]],{color:'#1E6B3C',weight:3.5,opacity:0.85}).addTo(map_trechos).bindPopup("<div style='font-family:Arial,sans-serif;font-size:11px;'><b style='color:#1F4E79;font-size:13px;'>NS 003</b><hr style='margin:4px 0;border:0;border-top:1px solid #ccc;'><b>Trecho:</b> ND_0003 &rarr; ND_0004<br><b>DN:</b> 63 mm | <b>Ext:</b> 18.9 m<br><b>Decl:</b> ---% | <b>Material:</b> PE80<br><b>Rua:</b> Sem Rua<br><b>Vel:</b> --- m/s | <b>Vazão:</b> --- l/s<br><b>Tau:</b> --- Pa<br><b>Status:</b> <b style='color:#1E6B3C;font-size:12px;'>SEM_DADOS</b></div>");
+L.polyline([[-23.92076088,-46.39352497],[-23.92099766,-46.39365691]],{color:'#1E6B3C',weight:3.5,opacity:0.85}).addTo(map_trechos).bindPopup("<div style='font-family:Arial,sans-serif;font-size:11px;'><b style='color:#1F4E79;font-size:13px;'>NS 004</b><hr style='margin:4px 0;border:0;border-top:1px solid #ccc;'><b>Trecho:</b> ND_0004 &rarr; ND_0005<br><b>DN:</b> 63 mm | <b>Ext:</b> 29.4 m<br><b>Decl:</b> ---% | <b>Material:</b> PE80<br><b>Rua:</b> Sem Rua<br><b>Vel:</b> --- m/s | <b>Vazão:</b> --- l/s<br><b>Tau:</b> --- Pa<br><b>Status:</b> <b style='color:#1E6B3C;font-size:12px;'>SEM_DADOS</b></div>");
+L.polyline([[-23.92099766,-46.39365691],[-23.92113119,-46.39372754]],{color:'#1E6B3C',weight:3.5,opacity:0.85}).addTo(map_trechos).bindPopup("<div style='font-family:Arial,sans-serif;font-size:11px;'><b style='color:#1F4E79;font-size:13px;'>NS 005</b><hr style='margin:4px 0;border:0;border-top:1px solid #ccc;'><b>Trecho:</b> ND_0005 &rarr; ND_0006<br><b>DN:</b> 110 mm | <b>Ext:</b> 16.4 m<br><b>Decl:</b> ---% | <b>Material:</b> PE80<br><b>Rua:</b> Sem Rua<br><b>Vel:</b> --- m/s | <b>Vazão:</b> --- l/s<br><b>Tau:</b> --- Pa<br><b>Status:</b> <b style='color:#1E6B3C;font-size:12px;'>SEM_DADOS</b></div>");
+
+// PVs
+L.circleMarker([-23.91993774,-46.39310432],{radius:6,color:'#1F4E79',fillColor:'#4488ff',fillOpacity:0.9,weight:2}).addTo(map_pvs).bindPopup("<div style='font-family:Arial,sans-serif;font-size:11px;'><b style='color:#1F4E79;font-size:13px;'>ND_0001</b><br><b>Tipo:</b> ND<hr style='margin:4px 0;border:0;border-top:1px solid #ccc;'><b>CT:</b> --- m<br><b>CF:</b> --- m<br><b>Prof:</b> --- m</div>");
+L.circleMarker([-23.92007779,-46.39317226],{radius:6,color:'#1F4E79',fillColor:'#4488ff',fillOpacity:0.9,weight:2}).addTo(map_pvs).bindPopup("<div style='font-family:Arial,sans-serif;font-size:11px;'><b style='color:#1F4E79;font-size:13px;'>ND_0002</b><br><b>Tipo:</b> ND<hr style='margin:4px 0;border:0;border-top:1px solid #ccc;'><b>CT:</b> --- m<br><b>CF:</b> --- m<br><b>Prof:</b> --- m</div>");
+L.circleMarker([-23.92061629,-46.39342703],{radius:6,color:'#1F4E79',fillColor:'#4488ff',fillOpacity:0.9,weight:2}).addTo(map_pvs).bindPopup("<div style='font-family:Arial,sans-serif;font-size:11px;'><b style='color:#1F4E79;font-size:13px;'>ND_0003</b><br><b>Tipo:</b> ND<hr style='margin:4px 0;border:0;border-top:1px solid #ccc;'><b>CT:</b> --- m<br><b>CF:</b> --- m<br><b>Prof:</b> --- m</div>");
+L.circleMarker([-23.92076088,-46.39352497],{radius:6,color:'#1F4E79',fillColor:'#4488ff',fillOpacity:0.9,weight:2}).addTo(map_pvs).bindPopup("<div style='font-family:Arial,sans-serif;font-size:11px;'><b style='color:#1F4E79;font-size:13px;'>ND_0004</b><br><b>Tipo:</b> ND<hr style='margin:4px 0;border:0;border-top:1px solid #ccc;'><b>CT:</b> --- m<br><b>CF:</b> --- m<br><b>Prof:</b> --- m</div>");
+L.circleMarker([-23.92099766,-46.39365691],{radius:6,color:'#1F4E79',fillColor:'#4488ff',fillOpacity:0.9,weight:2}).addTo(map_pvs).bindPopup("<div style='font-family:Arial,sans-serif;font-size:11px;'><b style='color:#1F4E79;font-size:13px;'>ND_0005</b><br><b>Tipo:</b> ND<hr style='margin:4px 0;border:0;border-top:1px solid #ccc;'><b>CT:</b> --- m<br><b>CF:</b> --- m<br><b>Prof:</b> --- m</div>");
+L.circleMarker([-23.92113119,-46.39372754],{radius:6,color:'#1F4E79',fillColor:'#4488ff',fillOpacity:0.9,weight:2}).addTo(map_pvs).bindPopup("<div style='font-family:Arial,sans-serif;font-size:11px;'><b style='color:#1F4E79;font-size:13px;'>ND_0006</b><br><b>Tipo:</b> ND<hr style='margin:4px 0;border:0;border-top:1px solid #ccc;'><b>CT:</b> --- m<br><b>CF:</b> --- m<br><b>Prof:</b> --- m</div>");
+
+// Controles de camada
+function toggleLayer(name) {
+  if(name==='trechos') { map.hasLayer(map_trechos) ? map.removeLayer(map_trechos) : map.addLayer(map_trechos); }
+  if(name==='pvs') { map.hasLayer(map_pvs) ? map.removeLayer(map_pvs) : map.addLayer(map_pvs); }
+  if(name==='ruas') { map.hasLayer(map_ruas) ? map.removeLayer(map_ruas) : map.addLayer(map_ruas); }
+}
+
+// Filtro DN
+var dnCounts = {"63": 4, "110": 1};
+var dnBtns = document.getElementById('dn-buttons');
+var dnAtivo = null;
+var trechosLayer = map_trechos;
+
+Object.keys(dnCounts).sort((a,b)=>a-b).forEach(function(dn) {
+  var btn = document.createElement('button');
+  btn.textContent = 'DN'+dn+' ('+dnCounts[dn]+')';
+  btn.onclick = function() {
+    if(dnAtivo === dn) {
+      dnAtivo = null;
+      btn.classList.remove('ativo');
+      trechosLayer.eachLayer(l => l.setStyle({opacity: 0.8}));
+    } else {
+      if(dnAtivo) document.querySelector('.dn-filter button.ativo')?.classList.remove('ativo');
+      dnAtivo = dn;
+      btn.classList.add('ativo');
+      trechosLayer.eachLayer(function(layer) {
+        var popup = layer.getPopup();
+        var content = popup ? popup.getContent() : '';
+        var dnMatch = content.includes('DN:'+dn) || content.includes('DN '+dn);
+        layer.setStyle({opacity: dnMatch ? 0.9 : 0.1});
+        if(!dnMatch && layer._popup) { layer._popup._container.style.display = 'none'; }
+      });
+    }
+  };
+  dnBtns.appendChild(btn);
+});
+
+// Popup handler - mostrar info do PV com grau de conexão
+var grauCount = {};
+L.circleMarker([-23.91993774,-46.39310432],{radius:6,color:'#1F4E79',fillColor:'#4488ff',fillOpacity:0.9,weight:2}).addTo(map_pvs).bindPopup("<div style='font-family:Arial,sans-serif;font-size:11px;'><b style='color:#1F4E79;font-size:13px;'>ND_0001</b><br><b>Tipo:</b> ND<hr style='margin:4px 0;border:0;border-top:1px solid #ccc;'><b>CT:</b> --- m<br><b>CF:</b> --- m<br><b>Prof:</b> --- m</div>");
+L.circleMarker([-23.92007779,-46.39317226],{radius:6,color:'#1F4E79',fillColor:'#4488ff',fillOpacity:0.9,weight:2}).addTo(map_pvs).bindPopup("<div style='font-family:Arial,sans-serif;font-size:11px;'><b style='color:#1F4E79;font-size:13px;'>ND_0002</b><br><b>Tipo:</b> ND<hr style='margin:4px 0;border:0;border-top:1px solid #ccc;'><b>CT:</b> --- m<br><b>CF:</b> --- m<br><b>Prof:</b> --- m</div>");
+L.circleMarker([-23.92061629,-46.39342703],{radius:6,color:'#1F4E79',fillColor:'#4488ff',fillOpacity:0.9,weight:2}).addTo(map_pvs).bindPopup("<div style='font-family:Arial,sans-serif;font-size:11px;'><b style='color:#1F4E79;font-size:13px;'>ND_0003</b><br><b>Tipo:</b> ND<hr style='margin:4px 0;border:0;border-top:1px solid #ccc;'><b>CT:</b> --- m<br><b>CF:</b> --- m<br><b>Prof:</b> --- m</div>");
+L.circleMarker([-23.92076088,-46.39352497],{radius:6,color:'#1F4E79',fillColor:'#4488ff',fillOpacity:0.9,weight:2}).addTo(map_pvs).bindPopup("<div style='font-family:Arial,sans-serif;font-size:11px;'><b style='color:#1F4E79;font-size:13px;'>ND_0004</b><br><b>Tipo:</b> ND<hr style='margin:4px 0;border:0;border-top:1px solid #ccc;'><b>CT:</b> --- m<br><b>CF:</b> --- m<br><b>Prof:</b> --- m</div>");
+L.circleMarker([-23.92099766,-46.39365691],{radius:6,color:'#1F4E79',fillColor:'#4488ff',fillOpacity:0.9,weight:2}).addTo(map_pvs).bindPopup("<div style='font-family:Arial,sans-serif;font-size:11px;'><b style='color:#1F4E79;font-size:13px;'>ND_0005</b><br><b>Tipo:</b> ND<hr style='margin:4px 0;border:0;border-top:1px solid #ccc;'><b>CT:</b> --- m<br><b>CF:</b> --- m<br><b>Prof:</b> --- m</div>");
+L.circleMarker([-23.92113119,-46.39372754],{radius:6,color:'#1F4E79',fillColor:'#4488ff',fillOpacity:0.9,weight:2}).addTo(map_pvs).bindPopup("<div style='font-family:Arial,sans-serif;font-size:11px;'><b style='color:#1F4E79;font-size:13px;'>ND_0006</b><br><b>Tipo:</b> ND<hr style='margin:4px 0;border:0;border-top:1px solid #ccc;'><b>CT:</b> --- m<br><b>CF:</b> --- m<br><b>Prof:</b> --- m</div>");
+// Calcular grau de conexão
+document.querySelectorAll('.leaflet-popup-content').forEach(function(p) {
+  var nome = p.querySelector('b')?.textContent;
+  if(nome) { grauCount[nome] = (grauCount[nome]||0)+1; }
+});
+</script>
+<footer>
+  ConstruData SABESP v5.0 | Gerado em 20/03/2026 21:38 | Dados em UTM SIRGAS 2000
+</footer>
+</body>
+</html>

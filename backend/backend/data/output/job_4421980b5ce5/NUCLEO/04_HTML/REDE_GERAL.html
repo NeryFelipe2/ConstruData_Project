@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Rede Geral - Nucleo - SABESP</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Arial,sans-serif;background:#1a1a2e;color:#fff}
+header{background:linear-gradient(135deg,#1F4E79 0%,#0A2342 100%);padding:16px 24px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 10px rgba(0,0,0,.3)}
+header h1{font-size:20px;font-weight:700}
+header .sub{font-size:11px;color:#aac;margin-top:4px}
+.stats{display:flex;gap:12px;flex-wrap:wrap}
+.stat{background:rgba(255,255,255,.12);padding:6px 14px;border-radius:8px;text-align:center}
+.stat .num{font-size:18px;font-weight:700;color:#00d4ff}
+.stat .lbl{font-size:10px;color:#aaa;margin-top:2px}
+#mapa{height:calc(100vh - 140px);width:100%}
+.legend{position:fixed;bottom:20px;left:20px;background:rgba(26,26,46,.95);padding:14px 18px;border-radius:10px;font-size:11px;z-index:1000;box-shadow:0 2px 12px rgba(0,0,0,.5);border:1px solid #334}
+.legend b{color:#00d4ff;margin-bottom:8px;display:block}
+.legend div{margin:4px 0;display:flex;align-items:center;gap:8px}
+.legend .dot{width:16px;height:4px;border-radius:2px;display:inline-block}
+.legend .pv{width:10px;height:10px;border-radius:50%}
+.controls{position:fixed;top:20px;right:20px;background:rgba(26,26,46,.95);padding:12px 16px;border-radius:10px;font-size:11px;z-index:1000;box-shadow:0 2px 12px rgba(0,0,0,.5)}
+.controls label{display:block;margin:4px 0;cursor:pointer}
+.controls input{margin-right:6px}
+.dn-filter{position:fixed;top:20px;left:20px;background:rgba(26,26,46,.95);padding:12px 16px;border-radius:10px;font-size:11px;z-index:1000;box-shadow:0 2px 12px rgba(0,0,0,.5)}
+.dn-filter button{background:#1F4E79;color:#fff;border:1px solid #4488ff;padding:4px 10px;margin:2px;border-radius:4px;cursor:pointer;font-size:10px}
+.dn-filter button:hover,.dn-filter button.ativo{background:#4488ff}
+footer{background:#1F4E79;text-align:center;padding:10px;font-size:10px;color:#88a}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>REDE GERAL - NUCLEO</h1>
+    <div class="sub">SABESP SANTOS | Contrato 11481051 | CONSÓRCIO SE LIGA NA REDE</div>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="num">5</div><div class="lbl">PVs</div></div>
+    <div class="stat"><div class="num">5</div><div class="lbl">Trechos</div></div>
+    <div class="stat"><div class="num">104m</div><div class="lbl">Extensão</div></div>
+    <div class="stat"><div class="num">5</div><div class="lbl">Hid. OK</div></div>
+    <div class="stat"><div class="num">0</div><div class="lbl">Verificar</div></div>
+    <div class="stat"><div class="num">R$23,924</div><div class="lbl">Custo Total</div></div>
+  </div>
+</header>
+<div id="mapa"></div>
+<div class="dn-filter">
+  <b style='color:#00d4ff;display:block;margin-bottom:6px;'>FILTRAR POR DN</b>
+  <div id="dn-buttons"></div>
+</div>
+<div class="controls">
+  <b style='color:#00d4ff;display:block;margin-bottom:6px;'>CAMADAS</b>
+  <label><input type="checkbox" checked onchange="toggleLayer('trechos')"> Trechos</label>
+  <label><input type="checkbox" checked onchange="toggleLayer('pvs')"> PVs</label>
+  <label><input type="checkbox" checked onchange="toggleLayer('ruas')"> Ruas</label>
+</div>
+<div class="legend">
+  <b>LEGENDA</b>
+  <div><span class="dot" style="background:#27ae60"></span> Hidráulica OK (5)</div>
+  <div><span class="dot" style="background:#e74c3c"></span> Verificar (0)</div>
+  <div><span class="dot" style="background:#f39c12"></span> Sem dados (0)</div>
+  <div><span class="dot" style="background:#1E6B3C"></span> Rede de água (0)</div>
+  <div><span class="dot" style="background:#9b59b6"></span> Prolongamento (0)</div>
+  <div><span class="pv" style="background:#4488ff"></span> Poço de Visita (5)</div>
+</div>
+<script>
+var map = L.map('mapa').setView([-23.932659555999997,-46.351173513999996],16);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+  {attribution:'&copy; OpenStreetMap contributors',maxZoom:20}).addTo(map);
+
+// Camadas
+var map_trechos = L.layerGroup().addTo(map);
+var map_pvs = L.layerGroup().addTo(map);
+var map_ruas = L.layerGroup();
+
+// Ruas (nomes)
+var ruas = ["RUA CANANÉIA", "RUA 16", "RUA 11"];
+ruas.forEach(function(rua) {
+  L.marker([-23.932659555999997,-46.351173513999996],{opacity:0}).bindPopup('<b>Rua:</b> '+rua).addTo(map_ruas);
+});
+
+// Trechos
+L.polyline([[-23.93263569,-46.35080183],[-23.93293061,-46.35085584]],{color:'#27ae60',weight:3.5,opacity:0.85}).addTo(map_trechos).bindPopup("<div style='font-family:Arial,sans-serif;font-size:11px;'><b style='color:#1F4E79;font-size:13px;'>NS 001</b><hr style='margin:4px 0;border:0;border-top:1px solid #ccc;'><b>Trecho:</b> PI_30 &rarr; PI_122<br><b>DN:</b> 200 mm | <b>Ext:</b> 17.5 m<br><b>Decl:</b> 1.93% | <b>Material:</b> PVC<br><b>Rua:</b> RUA 11<br><b>Vel:</b> 1.45 m/s | <b>Vazão:</b> 45.6 l/s<br><b>Tau:</b> 9.47 Pa<br><b>Status:</b> <b style='color:#27ae60;font-size:12px;'>OK</b></div>");
+L.polyline([[-23.93263569,-46.35080183],[-23.93293061,-46.35085584]],{color:'#27ae60',weight:3.5,opacity:0.85}).addTo(map_trechos).bindPopup("<div style='font-family:Arial,sans-serif;font-size:11px;'><b style='color:#1F4E79;font-size:13px;'>NS 002</b><hr style='margin:4px 0;border:0;border-top:1px solid #ccc;'><b>Trecho:</b> PI_30 &rarr; PI_122<br><b>DN:</b> 300 mm | <b>Ext:</b> 15.5 m<br><b>Decl:</b> 3.92% | <b>Material:</b> PVC<br><b>Rua:</b> RUA 11<br><b>Vel:</b> 2.71 m/s | <b>Vazão:</b> 191.5 l/s<br><b>Tau:</b> 28.84 Pa<br><b>Status:</b> <b style='color:#27ae60;font-size:12px;'>OK</b></div>");
+L.polyline([[-23.93293061,-46.35085584],[-23.93255313,-46.35113593]],{color:'#27ae60',weight:3.5,opacity:0.85}).addTo(map_trechos).bindPopup("<div style='font-family:Arial,sans-serif;font-size:11px;'><b style='color:#1F4E79;font-size:13px;'>NS 003</b><hr style='margin:4px 0;border:0;border-top:1px solid #ccc;'><b>Trecho:</b> PI_122 &rarr; PI_27<br><b>DN:</b> 300 mm | <b>Ext:</b> 25.4 m<br><b>Decl:</b> 0.63% | <b>Material:</b> PVC<br><b>Rua:</b> RUA 11<br><b>Vel:</b> 1.09 m/s | <b>Vazão:</b> 76.8 l/s<br><b>Tau:</b> 4.64 Pa<br><b>Status:</b> <b style='color:#27ae60;font-size:12px;'>OK</b></div>");
+L.polyline([[-23.93255313,-46.35113593],[-23.9325536,-46.35139737]],{color:'#27ae60',weight:3.5,opacity:0.85}).addTo(map_trechos).bindPopup("<div style='font-family:Arial,sans-serif;font-size:11px;'><b style='color:#1F4E79;font-size:13px;'>NS 004</b><hr style='margin:4px 0;border:0;border-top:1px solid #ccc;'><b>Trecho:</b> PI_27 &rarr; PI_21<br><b>DN:</b> 300 mm | <b>Ext:</b> 14.4 m<br><b>Decl:</b> 1.91% | <b>Material:</b> PVC<br><b>Rua:</b> RUA 16<br><b>Vel:</b> 1.89 m/s | <b>Vazão:</b> 133.6 l/s<br><b>Tau:</b> 14.05 Pa<br><b>Status:</b> <b style='color:#27ae60;font-size:12px;'>OK</b></div>");
+L.polyline([[-23.9325536,-46.35139737],[-23.93262475,-46.3516766]],{color:'#27ae60',weight:3.5,opacity:0.85}).addTo(map_trechos).bindPopup("<div style='font-family:Arial,sans-serif;font-size:11px;'><b style='color:#1F4E79;font-size:13px;'>NS 005</b><hr style='margin:4px 0;border:0;border-top:1px solid #ccc;'><b>Trecho:</b> PI_21 &rarr; PI_14<br><b>DN:</b> 300 mm | <b>Ext:</b> 31.6 m<br><b>Decl:</b> 1.73% | <b>Material:</b> PVC<br><b>Rua:</b> RUA CANANÉIA<br><b>Vel:</b> 1.80 m/s | <b>Vazão:</b> 127.2 l/s<br><b>Tau:</b> 12.73 Pa<br><b>Status:</b> <b style='color:#27ae60;font-size:12px;'>OK</b></div>");
+
+// PVs
+L.circleMarker([-23.93263569,-46.35080183],{radius:6,color:'#1F4E79',fillColor:'#4488ff',fillOpacity:0.9,weight:2}).addTo(map_pvs).bindPopup("<div style='font-family:Arial,sans-serif;font-size:11px;'><b style='color:#1F4E79;font-size:13px;'>PI_30</b><br><b>Tipo:</b> PI<hr style='margin:4px 0;border:0;border-top:1px solid #ccc;'><b>CT:</b> -1.097 m<br><b>CF:</b> -2.447 m<br><b>Prof:</b> 1.35 m</div>");
+L.circleMarker([-23.93293061,-46.35085584],{radius:6,color:'#1F4E79',fillColor:'#4488ff',fillOpacity:0.9,weight:2}).addTo(map_pvs).bindPopup("<div style='font-family:Arial,sans-serif;font-size:11px;'><b style='color:#1F4E79;font-size:13px;'>PI_122</b><br><b>Tipo:</b> PI<hr style='margin:4px 0;border:0;border-top:1px solid #ccc;'><b>CT:</b> -0.851 m<br><b>CF:</b> -1.451 m<br><b>Prof:</b> 0.60 m</div>");
+L.circleMarker([-23.93255313,-46.35113593],{radius:6,color:'#1F4E79',fillColor:'#4488ff',fillOpacity:0.9,weight:2}).addTo(map_pvs).bindPopup("<div style='font-family:Arial,sans-serif;font-size:11px;'><b style='color:#1F4E79;font-size:13px;'>PI_27</b><br><b>Tipo:</b> PI<hr style='margin:4px 0;border:0;border-top:1px solid #ccc;'><b>CT:</b> -1.386 m<br><b>CF:</b> -1.986 m<br><b>Prof:</b> 0.60 m</div>");
+L.circleMarker([-23.9325536,-46.35139737],{radius:6,color:'#1F4E79',fillColor:'#4488ff',fillOpacity:0.9,weight:2}).addTo(map_pvs).bindPopup("<div style='font-family:Arial,sans-serif;font-size:11px;'><b style='color:#1F4E79;font-size:13px;'>PI_21</b><br><b>Tipo:</b> PI<hr style='margin:4px 0;border:0;border-top:1px solid #ccc;'><b>CT:</b> -1.422 m<br><b>CF:</b> -2.022 m<br><b>Prof:</b> 0.60 m</div>");
+L.circleMarker([-23.93262475,-46.3516766],{radius:6,color:'#1F4E79',fillColor:'#4488ff',fillOpacity:0.9,weight:2}).addTo(map_pvs).bindPopup("<div style='font-family:Arial,sans-serif;font-size:11px;'><b style='color:#1F4E79;font-size:13px;'>PI_14</b><br><b>Tipo:</b> PI<hr style='margin:4px 0;border:0;border-top:1px solid #ccc;'><b>CT:</b> -1.829 m<br><b>CF:</b> -2.629 m<br><b>Prof:</b> 0.80 m</div>");
+
+// Controles de camada
+function toggleLayer(name) {
+  if(name==='trechos') { map.hasLayer(map_trechos) ? map.removeLayer(map_trechos) : map.addLayer(map_trechos); }
+  if(name==='pvs') { map.hasLayer(map_pvs) ? map.removeLayer(map_pvs) : map.addLayer(map_pvs); }
+  if(name==='ruas') { map.hasLayer(map_ruas) ? map.removeLayer(map_ruas) : map.addLayer(map_ruas); }
+}
+
+// Filtro DN
+var dnCounts = {"200": 1, "300": 4};
+var dnBtns = document.getElementById('dn-buttons');
+var dnAtivo = null;
+var trechosLayer = map_trechos;
+
+Object.keys(dnCounts).sort((a,b)=>a-b).forEach(function(dn) {
+  var btn = document.createElement('button');
+  btn.textContent = 'DN'+dn+' ('+dnCounts[dn]+')';
+  btn.onclick = function() {
+    if(dnAtivo === dn) {
+      dnAtivo = null;
+      btn.classList.remove('ativo');
+      trechosLayer.eachLayer(l => l.setStyle({opacity: 0.8}));
+    } else {
+      if(dnAtivo) document.querySelector('.dn-filter button.ativo')?.classList.remove('ativo');
+      dnAtivo = dn;
+      btn.classList.add('ativo');
+      trechosLayer.eachLayer(function(layer) {
+        var popup = layer.getPopup();
+        var content = popup ? popup.getContent() : '';
+        var dnMatch = content.includes('DN:'+dn) || content.includes('DN '+dn);
+        layer.setStyle({opacity: dnMatch ? 0.9 : 0.1});
+        if(!dnMatch && layer._popup) { layer._popup._container.style.display = 'none'; }
+      });
+    }
+  };
+  dnBtns.appendChild(btn);
+});
+
+// Popup handler - mostrar info do PV com grau de conexão
+var grauCount = {};
+L.circleMarker([-23.93263569,-46.35080183],{radius:6,color:'#1F4E79',fillColor:'#4488ff',fillOpacity:0.9,weight:2}).addTo(map_pvs).bindPopup("<div style='font-family:Arial,sans-serif;font-size:11px;'><b style='color:#1F4E79;font-size:13px;'>PI_30</b><br><b>Tipo:</b> PI<hr style='margin:4px 0;border:0;border-top:1px solid #ccc;'><b>CT:</b> -1.097 m<br><b>CF:</b> -2.447 m<br><b>Prof:</b> 1.35 m</div>");
+L.circleMarker([-23.93293061,-46.35085584],{radius:6,color:'#1F4E79',fillColor:'#4488ff',fillOpacity:0.9,weight:2}).addTo(map_pvs).bindPopup("<div style='font-family:Arial,sans-serif;font-size:11px;'><b style='color:#1F4E79;font-size:13px;'>PI_122</b><br><b>Tipo:</b> PI<hr style='margin:4px 0;border:0;border-top:1px solid #ccc;'><b>CT:</b> -0.851 m<br><b>CF:</b> -1.451 m<br><b>Prof:</b> 0.60 m</div>");
+L.circleMarker([-23.93255313,-46.35113593],{radius:6,color:'#1F4E79',fillColor:'#4488ff',fillOpacity:0.9,weight:2}).addTo(map_pvs).bindPopup("<div style='font-family:Arial,sans-serif;font-size:11px;'><b style='color:#1F4E79;font-size:13px;'>PI_27</b><br><b>Tipo:</b> PI<hr style='margin:4px 0;border:0;border-top:1px solid #ccc;'><b>CT:</b> -1.386 m<br><b>CF:</b> -1.986 m<br><b>Prof:</b> 0.60 m</div>");
+L.circleMarker([-23.9325536,-46.35139737],{radius:6,color:'#1F4E79',fillColor:'#4488ff',fillOpacity:0.9,weight:2}).addTo(map_pvs).bindPopup("<div style='font-family:Arial,sans-serif;font-size:11px;'><b style='color:#1F4E79;font-size:13px;'>PI_21</b><br><b>Tipo:</b> PI<hr style='margin:4px 0;border:0;border-top:1px solid #ccc;'><b>CT:</b> -1.422 m<br><b>CF:</b> -2.022 m<br><b>Prof:</b> 0.60 m</div>");
+L.circleMarker([-23.93262475,-46.3516766],{radius:6,color:'#1F4E79',fillColor:'#4488ff',fillOpacity:0.9,weight:2}).addTo(map_pvs).bindPopup("<div style='font-family:Arial,sans-serif;font-size:11px;'><b style='color:#1F4E79;font-size:13px;'>PI_14</b><br><b>Tipo:</b> PI<hr style='margin:4px 0;border:0;border-top:1px solid #ccc;'><b>CT:</b> -1.829 m<br><b>CF:</b> -2.629 m<br><b>Prof:</b> 0.80 m</div>");
+// Calcular grau de conexão
+document.querySelectorAll('.leaflet-popup-content').forEach(function(p) {
+  var nome = p.querySelector('b')?.textContent;
+  if(nome) { grauCount[nome] = (grauCount[nome]||0)+1; }
+});
+</script>
+<footer>
+  ConstruData SABESP v5.0 | Gerado em 20/03/2026 21:59 | Dados em UTM SIRGAS 2000
+</footer>
+</body>
+</html>

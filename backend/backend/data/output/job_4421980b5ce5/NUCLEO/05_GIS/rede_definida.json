@@ -1,0 +1,206 @@
+{
+  "type": "FeatureCollection",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "urn:ogc:def:crs:EPSG::31983"
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            362528.4682042666,
+            7352574.132814934
+          ],
+          [
+            362523.2833901562,
+            7352541.423090567
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "001",
+        "pv_ini": "PI_30",
+        "pv_fim": "PI_122",
+        "dn_mm": 200,
+        "ext_m": 17.54,
+        "decl_pct": 1.93,
+        "material": "PVC",
+        "rua": "RUA 11",
+        "ct_ini": -1.097,
+        "ct_fim": -0.851,
+        "cf_ini": -2.447,
+        "cf_fim": -1.451,
+        "prof_ini": 1.35,
+        "prof_fim": 0.6,
+        "vel_ms": 1.45,
+        "vazao_ls": 45.57,
+        "tau_pa": 9.47,
+        "status_hid": "OK",
+        "esc_m3": 10.26,
+        "pav_m2": 12.63,
+        "tubo_barras": 3
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            362528.4682042666,
+            7352574.132814934
+          ],
+          [
+            362523.2833901562,
+            7352541.423090567
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "002",
+        "pv_ini": "PI_30",
+        "pv_fim": "PI_122",
+        "dn_mm": 300,
+        "ext_m": 15.49,
+        "decl_pct": 3.92,
+        "material": "PVC",
+        "rua": "RUA 11",
+        "ct_ini": -1.097,
+        "ct_fim": -0.851,
+        "cf_ini": -2.447,
+        "cf_fim": -1.451,
+        "prof_ini": 1.35,
+        "prof_fim": 0.6,
+        "vel_ms": 2.709,
+        "vazao_ls": 191.46,
+        "tau_pa": 28.84,
+        "status_hid": "OK",
+        "esc_m3": 9.06,
+        "pav_m2": 11.15,
+        "tubo_barras": 3
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            362523.2833901562,
+            7352541.423090567
+          ],
+          [
+            362494.3754414771,
+            7352582.950335985
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "003",
+        "pv_ini": "PI_122",
+        "pv_fim": "PI_27",
+        "dn_mm": 300,
+        "ext_m": 25.39,
+        "decl_pct": 0.63,
+        "material": "PVC",
+        "rua": "RUA 11",
+        "ct_ini": -0.851,
+        "ct_fim": -1.386,
+        "cf_ini": -1.451,
+        "cf_fim": -1.986,
+        "prof_ini": 0.6,
+        "prof_fim": 0.6,
+        "vel_ms": 1.086,
+        "vazao_ls": 76.75,
+        "tau_pa": 4.64,
+        "status_hid": "OK",
+        "esc_m3": 9.14,
+        "pav_m2": 18.28,
+        "tubo_barras": 5
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            362494.3754414771,
+            7352582.950335985
+          ],
+          [
+            362467.7655748037,
+            7352582.643938257
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "004",
+        "pv_ini": "PI_27",
+        "pv_fim": "PI_21",
+        "dn_mm": 300,
+        "ext_m": 14.42,
+        "decl_pct": 1.91,
+        "material": "PVC",
+        "rua": "RUA 16",
+        "ct_ini": -1.386,
+        "ct_fim": -1.422,
+        "cf_ini": -1.986,
+        "cf_fim": -2.022,
+        "prof_ini": 0.6,
+        "prof_fim": 0.6,
+        "vel_ms": 1.891,
+        "vazao_ls": 133.64,
+        "tau_pa": 14.05,
+        "status_hid": "OK",
+        "esc_m3": 5.19,
+        "pav_m2": 10.38,
+        "tubo_barras": 3
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            362467.7655748037,
+            7352582.643938257
+          ],
+          [
+            362439.4204726185,
+            7352574.49314205
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "005",
+        "pv_ini": "PI_21",
+        "pv_fim": "PI_14",
+        "dn_mm": 300,
+        "ext_m": 31.56,
+        "decl_pct": 1.73,
+        "material": "PVC",
+        "rua": "RUA CANANÉIA",
+        "ct_ini": -1.422,
+        "ct_fim": -1.829,
+        "cf_ini": -2.022,
+        "cf_fim": -2.629,
+        "prof_ini": 0.6,
+        "prof_fim": 0.8,
+        "vel_ms": 1.799,
+        "vazao_ls": 127.19,
+        "tau_pa": 12.73,
+        "status_hid": "OK",
+        "esc_m3": 13.26,
+        "pav_m2": 22.72,
+        "tubo_barras": 6
+      }
+    }
+  ]
+}

@@ -1,0 +1,312 @@
+{
+  "nucleo": "Nucleo",
+  "contrato": "11481051",
+  "arquivo": "01f1c5c8_TETÉU_ESGOTO22.dxf",
+  "tipo_rede": "ESGOTO",
+  "n_pvs": 146,
+  "n_trechos": 66,
+  "n_ns_geradas": 1,
+  "n_ns_ok": 1,
+  "n_ns_erros": 0,
+  "erros_validacao": [
+    "V001 [PV_082]: DN300->DN200 afoga",
+    "V004: Ciclo: PV_X019 -> PV_039 -> PV_036",
+    "V004: Ciclo: PV_033 -> PV_034",
+    "V004: Ciclo: PV_073 -> PV_074 -> PV_085 -> PV_086 -> PV_088 -> PV_089 -> PV_090 -> PV_091 -> PV_098 -> PV_099 -> PV_100 -> PV_071 -> PV_072",
+    "V002 [PV_033→PV_034]: sifao CF 8.272->11.749",
+    "V002 [PV_034→PV_041]: sifao CF 11.749->13.658",
+    "V002 [PV_041→PV_042]: sifao CF 13.658->16.700",
+    "V002 [PV_042→PV_043]: sifao CF 16.700->19.434",
+    "V002 [PV_043→PV_044]: sifao CF 19.434->21.572",
+    "V002 [PV_044→PV_045]: sifao CF 21.572->23.710",
+    "V002 [PV_045→PV_272]: sifao CF 23.710->26.733",
+    "V002 [PV_272→PV_047]: sifao CF 26.733->29.735",
+    "V002 [PV_047→PV_048]: sifao CF 29.735->31.507",
+    "V002 [PV_048→PV_049]: sifao CF 31.507->33.997",
+    "V002 [PV_X043→PV_078]: sifao CF 2.870->3.379",
+    "V002 [PV_049→PV_067]: sifao CF 33.997->34.257",
+    "V002 [PV_074→PV_085]: sifao CF 5.302->9.137",
+    "V002 [PV_086→PV_088]: sifao CF 8.813->15.666",
+    "V002 [PV_088→PV_089]: sifao CF 15.666->17.986",
+    "V002 [PV_090→PV_091]: sifao CF 16.689->19.294"
+  ],
+  "avisos_validacao": [
+    "V006 [PV_077→PV_078]: decl=0.194% < 0.20%",
+    "V007 [PV_077→PV_078]: V=0.459m/s < 0.60m/s",
+    "V008 [PV_077→PV_078]: tau=0.95Pa < 1.0Pa",
+    "V005 [PV_066→PV_078]: prof_ini=0.00m < 0.30m",
+    "V005 [PV_061→PV_066]: prof_ini=0.00m < 0.30m",
+    "V005 [PV_061→PV_066]: prof_fim=0.00m < 0.30m",
+    "V005 [PV_066→PV_065]: prof_ini=0.00m < 0.30m",
+    "V005 [PV_066→PV_065]: prof_fim=0.00m < 0.30m"
+  ],
+  "tempo_s": 3.8,
+  "gerado_em": "2026-03-21T14:29:02.766510",
+  "resultados_ns": [
+    {
+      "ns_id": "001",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_65731564b4ef\\NUCLEO\\01_NS_CAMPO\\NS_001_PV_033_AO_PV_034",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_65731564b4ef\\NUCLEO\\01_NS_CAMPO\\NS_001_PV_033_AO_PV_034\\NS_001_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_65731564b4ef\\NUCLEO\\01_NS_CAMPO\\NS_001_PV_033_AO_PV_034\\NS_001_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_65731564b4ef\\NUCLEO\\02_OSE\\NS_001_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_65731564b4ef\\NUCLEO\\03_DESENHOS\\NS_001_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_65731564b4ef\\NUCLEO\\04_HTML\\NS_001.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_65731564b4ef\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    }
+  ],
+  "log_entries": [
+    {
+      "ts": "14:29:01",
+      "nivel": "INFO",
+      "msg": "  Filtro rede: DXF esgoto, excluindo 1 layers agua"
+    },
+    {
+      "ts": "14:29:01",
+      "nivel": "OK",
+      "msg": "  PS_PONTOS: 59 PVs (UTM)"
+    },
+    {
+      "ts": "14:29:01",
+      "nivel": "OK",
+      "msg": "  PVs (XDATA fallback): 74"
+    },
+    {
+      "ts": "14:29:01",
+      "nivel": "OK",
+      "msg": "  PVs totais: 74"
+    },
+    {
+      "ts": "14:29:01",
+      "nivel": "INFO",
+      "msg": "  Bifilar filter: 3 tubos duplicados removidos"
+    },
+    {
+      "ts": "14:29:01",
+      "nivel": "INFO",
+      "msg": "  Filtro: 193 → 144 tubos (removidos <2m)"
+    },
+    {
+      "ts": "14:29:01",
+      "nivel": "INFO",
+      "msg": "  Nós sintéticos criados: 72 (endpoints sem PV a 5.0m)"
+    },
+    {
+      "ts": "14:29:01",
+      "nivel": "INFO",
+      "msg": "  Duplicados: PV_094->PV_032 = 3 trechos, mantido DN200"
+    },
+    {
+      "ts": "14:29:01",
+      "nivel": "INFO",
+      "msg": "  Filtro: 67 → 66 trechos (removidos ND_→ND_)"
+    },
+    {
+      "ts": "14:29:01",
+      "nivel": "OK",
+      "msg": "  Trechos: 66 (sem match: 56) | Tipo: ESGOTO"
+    },
+    {
+      "ts": "14:29:01",
+      "nivel": "OK",
+      "msg": "  Ruas: 109 textos de logradouro"
+    },
+    {
+      "ts": "14:29:01",
+      "nivel": "STEP",
+      "msg": "Enriquecendo trechos (Manning + Quant + Custos)..."
+    },
+    {
+      "ts": "14:29:01",
+      "nivel": "STEP",
+      "msg": "Validando rede..."
+    },
+    {
+      "ts": "14:29:01",
+      "nivel": "ERR",
+      "msg": "V001 [PV_082]: DN300->DN200 afoga"
+    },
+    {
+      "ts": "14:29:01",
+      "nivel": "ERR",
+      "msg": "V004: Ciclo: PV_X019 -> PV_039 -> PV_036"
+    },
+    {
+      "ts": "14:29:01",
+      "nivel": "ERR",
+      "msg": "V004: Ciclo: PV_033 -> PV_034"
+    },
+    {
+      "ts": "14:29:01",
+      "nivel": "ERR",
+      "msg": "V004: Ciclo: PV_073 -> PV_074 -> PV_085 -> PV_086 -> PV_088 -> PV_089 -> PV_090 -> PV_091 -> PV_098 -> PV_099 -> PV_100 -> PV_071 -> PV_072"
+    },
+    {
+      "ts": "14:29:01",
+      "nivel": "ERR",
+      "msg": "V002 [PV_033→PV_034]: sifao CF 8.272->11.749"
+    },
+    {
+      "ts": "14:29:01",
+      "nivel": "WARN",
+      "msg": "V006 [PV_077→PV_078]: decl=0.194% < 0.20%"
+    },
+    {
+      "ts": "14:29:01",
+      "nivel": "WARN",
+      "msg": "V007 [PV_077→PV_078]: V=0.459m/s < 0.60m/s"
+    },
+    {
+      "ts": "14:29:01",
+      "nivel": "WARN",
+      "msg": "V008 [PV_077→PV_078]: tau=0.95Pa < 1.0Pa"
+    },
+    {
+      "ts": "14:29:01",
+      "nivel": "WARN",
+      "msg": "V005 [PV_066→PV_078]: prof_ini=0.00m < 0.30m"
+    },
+    {
+      "ts": "14:29:01",
+      "nivel": "WARN",
+      "msg": "V005 [PV_061→PV_066]: prof_ini=0.00m < 0.30m"
+    },
+    {
+      "ts": "14:29:01",
+      "nivel": "STEP",
+      "msg": "Gerando 66 NS..."
+    },
+    {
+      "ts": "14:29:01",
+      "nivel": "INFO",
+      "msg": "  NS 001: PV_033 → PV_034 | DN200 | 21.25m | Travessa da Juvantude"
+    },
+    {
+      "ts": "14:29:01",
+      "nivel": "OK",
+      "msg": "    A4: NS_001_A4.pdf"
+    },
+    {
+      "ts": "14:29:01",
+      "nivel": "OK",
+      "msg": "    DADOS: NS_001_DADOS.json"
+    },
+    {
+      "ts": "14:29:01",
+      "nivel": "OK",
+      "msg": "    OSE: NS_001_OSE.xlsx"
+    },
+    {
+      "ts": "14:29:02",
+      "nivel": "OK",
+      "msg": "    DESENHO: NS_001_DESENHO.pdf"
+    },
+    {
+      "ts": "14:29:02",
+      "nivel": "OK",
+      "msg": "    HTML: NS_001.html"
+    },
+    {
+      "ts": "14:29:02",
+      "nivel": "STEP",
+      "msg": "Gerando IFC LOD500: REDE_NUCLEO.ifc"
+    },
+    {
+      "ts": "14:29:02",
+      "nivel": "OK",
+      "msg": "  ✅ CRS: 128 PVs em UTM (EPSG:31983)"
+    },
+    {
+      "ts": "14:29:02",
+      "nivel": "OK",
+      "msg": "  IFC LOD500: REDE_NUCLEO.ifc (10KB) | 1 pipes | 2 estruturas"
+    },
+    {
+      "ts": "14:29:02",
+      "nivel": "OK",
+      "msg": "    IFC: REDE_NUCLEO.ifc"
+    },
+    {
+      "ts": "14:29:02",
+      "nivel": "STEP",
+      "msg": "Gerando CUSTOS_POR_TRECHO.xlsx..."
+    },
+    {
+      "ts": "14:29:02",
+      "nivel": "OK",
+      "msg": "  CUSTOS: CUSTOS_POR_TRECHO.xlsx (1 trechos / R$ 3,847.71)"
+    },
+    {
+      "ts": "14:29:02",
+      "nivel": "STEP",
+      "msg": "Gerando COMPARATIVO_PROSANEAMENTO.xlsx..."
+    },
+    {
+      "ts": "14:29:02",
+      "nivel": "OK",
+      "msg": "  COMPARATIVO: COMPARATIVO_PROSANEAMENTO.xlsx (1 trechos, 1 com cota, 1 com rua)"
+    },
+    {
+      "ts": "14:29:02",
+      "nivel": "STEP",
+      "msg": "Gerando GIS (GeoJSON + rede_dynamo.json)..."
+    },
+    {
+      "ts": "14:29:02",
+      "nivel": "OK",
+      "msg": "  GeoJSON: 1 trechos → rede_definida.json"
+    },
+    {
+      "ts": "14:29:02",
+      "nivel": "OK",
+      "msg": "  rede_dynamo.json: rede_dynamo.json"
+    },
+    {
+      "ts": "14:29:02",
+      "nivel": "STEP",
+      "msg": "Gerando mapas HTML e dashboard de qualidade..."
+    },
+    {
+      "ts": "14:29:02",
+      "nivel": "OK",
+      "msg": "  REDE HTML: 2 PVs, 1 trechos -> REDE_GERAL.html"
+    },
+    {
+      "ts": "14:29:02",
+      "nivel": "OK",
+      "msg": "  DASHBOARD HTML: 146 PVs, 1 trechos -> DASHBOARD_QUALIDADE.html"
+    },
+    {
+      "ts": "14:29:02",
+      "nivel": "STEP",
+      "msg": "Gerando IFC LOD500 da rede completa..."
+    },
+    {
+      "ts": "14:29:02",
+      "nivel": "STEP",
+      "msg": "Gerando IFC LOD500: REDE_NUCLEO.ifc"
+    },
+    {
+      "ts": "14:29:02",
+      "nivel": "OK",
+      "msg": "  ✅ CRS: 128 PVs em UTM (EPSG:31983)"
+    },
+    {
+      "ts": "14:29:02",
+      "nivel": "OK",
+      "msg": "  IFC LOD500: REDE_NUCLEO.ifc (10KB) | 1 pipes | 2 estruturas"
+    },
+    {
+      "ts": "14:29:02",
+      "nivel": "OK",
+      "msg": "  IFC global: REDE_NUCLEO.ifc"
+    },
+    {
+      "ts": "14:29:02",
+      "nivel": "OK",
+      "msg": "  Dynamo script: dynamo_pipe_network_v5.py"
+    }
+  ]
+}

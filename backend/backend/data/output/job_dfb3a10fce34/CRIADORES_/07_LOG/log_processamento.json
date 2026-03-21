@@ -1,0 +1,342 @@
+{
+  "nucleo": "CRIADORES ",
+  "contrato": "11481051",
+  "arquivo": "CRIADORES_ÁGUA.dxf",
+  "tipo_rede": "AGUA",
+  "n_pvs": 171,
+  "n_trechos": 130,
+  "n_ns_geradas": 5,
+  "n_ns_ok": 5,
+  "n_ns_erros": 0,
+  "erros_validacao": [
+    "V001 [ND_0006]: DN110->DN63 afoga",
+    "V001 [ND_0006]: DN110->DN63 afoga",
+    "V001 [ND_0008]: DN110->DN63 afoga",
+    "V001 [ND_0098]: DN110->DN63 afoga",
+    "V001 [ND_0104]: DN110->DN63 afoga"
+  ],
+  "avisos_validacao": [
+    "V007 [ND_0120→N_2]: V=0.596m/s < 0.60m/s"
+  ],
+  "tempo_s": 3.8,
+  "gerado_em": "2026-03-20T21:34:43.055859",
+  "resultados_ns": [
+    {
+      "ns_id": "001",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_dfb3a10fce34\\CRIADORES_\\01_NS_CAMPO\\NS_001_ND_0001_AO_ND_0002",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_dfb3a10fce34\\CRIADORES_\\01_NS_CAMPO\\NS_001_ND_0001_AO_ND_0002\\NS_001_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_dfb3a10fce34\\CRIADORES_\\01_NS_CAMPO\\NS_001_ND_0001_AO_ND_0002\\NS_001_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_dfb3a10fce34\\CRIADORES_\\02_OSE\\NS_001_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_dfb3a10fce34\\CRIADORES_\\03_DESENHOS\\NS_001_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_dfb3a10fce34\\CRIADORES_\\04_HTML\\NS_001.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_dfb3a10fce34\\CRIADORES_\\06_BIM\\REDE_CRIADORES_.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "002",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_dfb3a10fce34\\CRIADORES_\\01_NS_CAMPO\\NS_002_ND_0002_AO_ND_0003",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_dfb3a10fce34\\CRIADORES_\\01_NS_CAMPO\\NS_002_ND_0002_AO_ND_0003\\NS_002_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_dfb3a10fce34\\CRIADORES_\\01_NS_CAMPO\\NS_002_ND_0002_AO_ND_0003\\NS_002_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_dfb3a10fce34\\CRIADORES_\\02_OSE\\NS_002_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_dfb3a10fce34\\CRIADORES_\\03_DESENHOS\\NS_002_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_dfb3a10fce34\\CRIADORES_\\04_HTML\\NS_002.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_dfb3a10fce34\\CRIADORES_\\06_BIM\\REDE_CRIADORES_.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "003",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_dfb3a10fce34\\CRIADORES_\\01_NS_CAMPO\\NS_003_ND_0003_AO_ND_0004",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_dfb3a10fce34\\CRIADORES_\\01_NS_CAMPO\\NS_003_ND_0003_AO_ND_0004\\NS_003_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_dfb3a10fce34\\CRIADORES_\\01_NS_CAMPO\\NS_003_ND_0003_AO_ND_0004\\NS_003_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_dfb3a10fce34\\CRIADORES_\\02_OSE\\NS_003_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_dfb3a10fce34\\CRIADORES_\\03_DESENHOS\\NS_003_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_dfb3a10fce34\\CRIADORES_\\04_HTML\\NS_003.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_dfb3a10fce34\\CRIADORES_\\06_BIM\\REDE_CRIADORES_.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "004",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_dfb3a10fce34\\CRIADORES_\\01_NS_CAMPO\\NS_004_ND_0004_AO_ND_0005",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_dfb3a10fce34\\CRIADORES_\\01_NS_CAMPO\\NS_004_ND_0004_AO_ND_0005\\NS_004_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_dfb3a10fce34\\CRIADORES_\\01_NS_CAMPO\\NS_004_ND_0004_AO_ND_0005\\NS_004_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_dfb3a10fce34\\CRIADORES_\\02_OSE\\NS_004_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_dfb3a10fce34\\CRIADORES_\\03_DESENHOS\\NS_004_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_dfb3a10fce34\\CRIADORES_\\04_HTML\\NS_004.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_dfb3a10fce34\\CRIADORES_\\06_BIM\\REDE_CRIADORES_.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "005",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_dfb3a10fce34\\CRIADORES_\\01_NS_CAMPO\\NS_005_ND_0005_AO_ND_0006",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_dfb3a10fce34\\CRIADORES_\\01_NS_CAMPO\\NS_005_ND_0005_AO_ND_0006\\NS_005_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_dfb3a10fce34\\CRIADORES_\\01_NS_CAMPO\\NS_005_ND_0005_AO_ND_0006\\NS_005_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_dfb3a10fce34\\CRIADORES_\\02_OSE\\NS_005_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_dfb3a10fce34\\CRIADORES_\\03_DESENHOS\\NS_005_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_dfb3a10fce34\\CRIADORES_\\04_HTML\\NS_005.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_dfb3a10fce34\\CRIADORES_\\06_BIM\\REDE_CRIADORES_.ifc"
+      },
+      "erros": []
+    }
+  ],
+  "log_entries": [
+    {
+      "ts": "21:34:41",
+      "nivel": "STEP",
+      "msg": "Gerando IFC LOD500: REDE_CRIADORES_.ifc"
+    },
+    {
+      "ts": "21:34:41",
+      "nivel": "OK",
+      "msg": "  ✅ CRS: 171 PVs em UTM (EPSG:31983)"
+    },
+    {
+      "ts": "21:34:41",
+      "nivel": "OK",
+      "msg": "  IFC LOD500: REDE_CRIADORES_.ifc (9KB) | 1 pipes | 2 estruturas"
+    },
+    {
+      "ts": "21:34:41",
+      "nivel": "OK",
+      "msg": "    IFC: REDE_CRIADORES_.ifc"
+    },
+    {
+      "ts": "21:34:41",
+      "nivel": "INFO",
+      "msg": "  NS 003: ND_0003 → ND_0004 | DN63 | 18.88m | Sem Rua"
+    },
+    {
+      "ts": "21:34:41",
+      "nivel": "OK",
+      "msg": "    A4: NS_003_A4.pdf"
+    },
+    {
+      "ts": "21:34:41",
+      "nivel": "OK",
+      "msg": "    DADOS: NS_003_DADOS.json"
+    },
+    {
+      "ts": "21:34:41",
+      "nivel": "OK",
+      "msg": "    OSE: NS_003_OSE.xlsx"
+    },
+    {
+      "ts": "21:34:41",
+      "nivel": "OK",
+      "msg": "    DESENHO: NS_003_DESENHO.pdf"
+    },
+    {
+      "ts": "21:34:41",
+      "nivel": "OK",
+      "msg": "    HTML: NS_003.html"
+    },
+    {
+      "ts": "21:34:41",
+      "nivel": "STEP",
+      "msg": "Gerando IFC LOD500: REDE_CRIADORES_.ifc"
+    },
+    {
+      "ts": "21:34:41",
+      "nivel": "OK",
+      "msg": "  ✅ CRS: 171 PVs em UTM (EPSG:31983)"
+    },
+    {
+      "ts": "21:34:41",
+      "nivel": "OK",
+      "msg": "  IFC LOD500: REDE_CRIADORES_.ifc (9KB) | 1 pipes | 2 estruturas"
+    },
+    {
+      "ts": "21:34:41",
+      "nivel": "OK",
+      "msg": "    IFC: REDE_CRIADORES_.ifc"
+    },
+    {
+      "ts": "21:34:41",
+      "nivel": "INFO",
+      "msg": "  NS 004: ND_0004 → ND_0005 | DN63 | 29.45m | Sem Rua"
+    },
+    {
+      "ts": "21:34:42",
+      "nivel": "OK",
+      "msg": "    A4: NS_004_A4.pdf"
+    },
+    {
+      "ts": "21:34:42",
+      "nivel": "OK",
+      "msg": "    DADOS: NS_004_DADOS.json"
+    },
+    {
+      "ts": "21:34:42",
+      "nivel": "OK",
+      "msg": "    OSE: NS_004_OSE.xlsx"
+    },
+    {
+      "ts": "21:34:42",
+      "nivel": "OK",
+      "msg": "    DESENHO: NS_004_DESENHO.pdf"
+    },
+    {
+      "ts": "21:34:42",
+      "nivel": "OK",
+      "msg": "    HTML: NS_004.html"
+    },
+    {
+      "ts": "21:34:42",
+      "nivel": "STEP",
+      "msg": "Gerando IFC LOD500: REDE_CRIADORES_.ifc"
+    },
+    {
+      "ts": "21:34:42",
+      "nivel": "OK",
+      "msg": "  ✅ CRS: 171 PVs em UTM (EPSG:31983)"
+    },
+    {
+      "ts": "21:34:42",
+      "nivel": "OK",
+      "msg": "  IFC LOD500: REDE_CRIADORES_.ifc (9KB) | 1 pipes | 2 estruturas"
+    },
+    {
+      "ts": "21:34:42",
+      "nivel": "OK",
+      "msg": "    IFC: REDE_CRIADORES_.ifc"
+    },
+    {
+      "ts": "21:34:42",
+      "nivel": "INFO",
+      "msg": "  NS 005: ND_0005 → ND_0006 | DN110 | 16.44m | Sem Rua"
+    },
+    {
+      "ts": "21:34:42",
+      "nivel": "OK",
+      "msg": "    A4: NS_005_A4.pdf"
+    },
+    {
+      "ts": "21:34:42",
+      "nivel": "OK",
+      "msg": "    DADOS: NS_005_DADOS.json"
+    },
+    {
+      "ts": "21:34:42",
+      "nivel": "OK",
+      "msg": "    OSE: NS_005_OSE.xlsx"
+    },
+    {
+      "ts": "21:34:42",
+      "nivel": "OK",
+      "msg": "    DESENHO: NS_005_DESENHO.pdf"
+    },
+    {
+      "ts": "21:34:42",
+      "nivel": "OK",
+      "msg": "    HTML: NS_005.html"
+    },
+    {
+      "ts": "21:34:42",
+      "nivel": "STEP",
+      "msg": "Gerando IFC LOD500: REDE_CRIADORES_.ifc"
+    },
+    {
+      "ts": "21:34:42",
+      "nivel": "OK",
+      "msg": "  ✅ CRS: 171 PVs em UTM (EPSG:31983)"
+    },
+    {
+      "ts": "21:34:42",
+      "nivel": "OK",
+      "msg": "  IFC LOD500: REDE_CRIADORES_.ifc (9KB) | 1 pipes | 2 estruturas"
+    },
+    {
+      "ts": "21:34:42",
+      "nivel": "OK",
+      "msg": "    IFC: REDE_CRIADORES_.ifc"
+    },
+    {
+      "ts": "21:34:42",
+      "nivel": "STEP",
+      "msg": "Gerando CUSTOS_POR_TRECHO.xlsx..."
+    },
+    {
+      "ts": "21:34:42",
+      "nivel": "OK",
+      "msg": "  CUSTOS: CUSTOS_POR_TRECHO.xlsx (5 trechos / R$ 20,964.32)"
+    },
+    {
+      "ts": "21:34:42",
+      "nivel": "STEP",
+      "msg": "Gerando COMPARATIVO_PROSANEAMENTO.xlsx..."
+    },
+    {
+      "ts": "21:34:43",
+      "nivel": "OK",
+      "msg": "  COMPARATIVO: COMPARATIVO_PROSANEAMENTO.xlsx (5 trechos, 0 com cota, 0 com rua)"
+    },
+    {
+      "ts": "21:34:43",
+      "nivel": "STEP",
+      "msg": "Gerando GIS (GeoJSON + rede_dynamo.json)..."
+    },
+    {
+      "ts": "21:34:43",
+      "nivel": "OK",
+      "msg": "  GeoJSON: 5 trechos → rede_definida.json"
+    },
+    {
+      "ts": "21:34:43",
+      "nivel": "OK",
+      "msg": "  rede_dynamo.json: rede_dynamo.json"
+    },
+    {
+      "ts": "21:34:43",
+      "nivel": "STEP",
+      "msg": "Gerando mapas HTML e dashboard de qualidade..."
+    },
+    {
+      "ts": "21:34:43",
+      "nivel": "OK",
+      "msg": "  REDE HTML: 6 PVs, 5 trechos -> REDE_GERAL.html"
+    },
+    {
+      "ts": "21:34:43",
+      "nivel": "OK",
+      "msg": "  DASHBOARD HTML: 171 PVs, 5 trechos -> DASHBOARD_QUALIDADE.html"
+    },
+    {
+      "ts": "21:34:43",
+      "nivel": "STEP",
+      "msg": "Gerando IFC LOD500 da rede completa..."
+    },
+    {
+      "ts": "21:34:43",
+      "nivel": "STEP",
+      "msg": "Gerando IFC LOD500: REDE_CRIADORES_.ifc"
+    },
+    {
+      "ts": "21:34:43",
+      "nivel": "OK",
+      "msg": "  ✅ CRS: 171 PVs em UTM (EPSG:31983)"
+    },
+    {
+      "ts": "21:34:43",
+      "nivel": "OK",
+      "msg": "  IFC LOD500: REDE_CRIADORES_.ifc (30KB) | 5 pipes | 6 estruturas"
+    },
+    {
+      "ts": "21:34:43",
+      "nivel": "OK",
+      "msg": "  IFC global: REDE_CRIADORES_.ifc"
+    },
+    {
+      "ts": "21:34:43",
+      "nivel": "OK",
+      "msg": "  Dynamo script: dynamo_pipe_network_v5.py"
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "metadata": {
+    "projeto": "PANTANAL_ESGOTO.dxf",
+    "contrato": "11481051",
+    "nucleo": "Nucleo",
+    "datum": "SIRGAS 2000 UTM 23S",
+    "unidade_linear": "metros",
+    "total_pvs": 6,
+    "total_trechos": 5,
+    "data_exportacao": "2026-03-20 21:45:16",
+    "software": "ConstruData BIM SABESP v5.0",
+    "civil3d_api": {
+      "versao_minima": "Civil 3D 2025.1",
+      "nodes_usar": [
+        "PipeNetwork.ByName   → cria a rede",
+        "Structure.ByPoint    → cria cada PV com CT/CF",
+        "Pipe.ByStructures    → conecta dois PVs com tubo"
+      ],
+      "nodes_NAO_usar": [
+        "PipeNetwork.Create   → API antiga 2020-2023",
+        "network.AddStructure → API antiga 2020-2023"
+      ],
+      "nota": "Usar CPython 3 (não IronPython). Importar este JSON com JSON.FromFile no nó Python do Dynamo. Script de exemplo em: 07_LOG/dynamo_pipe_network_v5.py"
+    }
+  },
+  "pontos": [
+    {
+      "id": "ND_0001",
+      "tipo": "ND",
+      "x": 362547.0098978843,
+      "y": 7352555.129220742,
+      "z": 0,
+      "ct": null,
+      "cf": null,
+      "prof": null,
+      "dn_tampa_mm": 600
+    },
+    {
+      "id": "ND_0002",
+      "tipo": "ND",
+      "x": 362533.5045557994,
+      "y": 7352553.846006854,
+      "z": 0,
+      "ct": null,
+      "cf": null,
+      "prof": null,
+      "dn_tampa_mm": 600
+    },
+    {
+      "id": "ND_0003",
+      "tipo": "ND",
+      "x": 362515.2474586408,
+      "y": 7352550.496653703,
+      "z": 0,
+      "ct": null,
+      "cf": null,
+      "prof": null,
+      "dn_tampa_mm": 600
+    },
+    {
+      "id": "ND_0004",
+      "tipo": "ND",
+      "x": 362490.7920959512,
+      "y": 7352556.953828166,
+      "z": 0,
+      "ct": null,
+      "cf": null,
+      "prof": null,
+      "dn_tampa_mm": 600
+    },
+    {
+      "id": "ND_0005",
+      "tipo": "ND",
+      "x": 362477.4145189532,
+      "y": 7352562.309563153,
+      "z": 0,
+      "ct": null,
+      "cf": null,
+      "prof": null,
+      "dn_tampa_mm": 600
+    },
+    {
+      "id": "ND_0006",
+      "tipo": "ND",
+      "x": 362446.016338514,
+      "y": 7352564.998084394,
+      "z": 0,
+      "ct": null,
+      "cf": null,
+      "prof": null,
+      "dn_tampa_mm": 600
+    }
+  ],
+  "tubulacoes": [
+    {
+      "id": "TRECHO-001",
+      "pv_ini": "ND_0001",
+      "pv_fim": "ND_0002",
+      "dn_mm": 300,
+      "material": "PVC",
+      "ext_m": 15.49,
+      "decl_mm": 0.0392
+    },
+    {
+      "id": "TRECHO-002",
+      "pv_ini": "ND_0002",
+      "pv_fim": "ND_0003",
+      "dn_mm": 300,
+      "material": "PVC",
+      "ext_m": 18.57,
+      "decl_mm": 0.0275
+    },
+    {
+      "id": "TRECHO-003",
+      "pv_ini": "ND_0003",
+      "pv_fim": "ND_0004",
+      "dn_mm": 300,
+      "material": "PVC",
+      "ext_m": 25.39,
+      "decl_mm": 0.0063
+    },
+    {
+      "id": "TRECHO-004",
+      "pv_ini": "ND_0004",
+      "pv_fim": "ND_0005",
+      "dn_mm": 300,
+      "material": "PVC",
+      "ext_m": 14.42,
+      "decl_mm": 0.0191
+    },
+    {
+      "id": "TRECHO-005",
+      "pv_ini": "ND_0005",
+      "pv_fim": "ND_0006",
+      "dn_mm": 300,
+      "material": "PVC",
+      "ext_m": 31.56,
+      "decl_mm": 0.0173
+    }
+  ],
+  "pipe_network": {
+    "name": "REDE_NUCLEO",
+    "description": "ConstruData v5 — Nucleo",
+    "structure_family": "Sabesp_Tampa_PV",
+    "pipe_family": "Sabesp_Tubo_PVC"
+  }
+}

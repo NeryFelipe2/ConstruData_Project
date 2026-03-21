@@ -13,22 +13,69 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { toast } from "sonner";
 import { SidebarLayout } from "@/components/layouts/SidebarLayout";
 import { DXFImportDialog } from "@/components/import/DXFImportDialog";
-import {
-  parseCSV, parseGeoJSON, detectarFormato,
-  getCSVPreview, CANONICAL_COLUMNS, type LogFn,
-} from "@/lib/parsers/universalParser";
-// Parsers loaded dynamically to avoid TDZ crashes if any module has issues
-const lazyParseDXF = () => import("@/lib/parsers/dxfParser").then(m => m.parseDXFData);
-const lazyParseDWG = () => import("@/lib/parsers/dwgParser").then(m => m.parseDWGData);
-const lazyParseSHP = () => import("@/lib/parsers/shpParser").then(m => m.parseSHPData);
-const lazyParseGPKG = () => import("@/lib/parsers/gpkgParser").then(m => m.parseGPKGData);
-const lazyParseIFC = () => import("@/lib/parsers/ifcParser").then(m => m.parseIFCData);
-const lazyParseLandXML = () => import("@/lib/parsers/landxmlParser").then(m => m.parseLandXMLData);
 import { setTrechos, getTrechos, loadDemoData, type Trecho } from "@/lib/store";
 import { setDadosBrutos, getProjectState } from "@/store/useProjectStore";
 import type { TrechoRede } from "@/lib/engines/engineeringTypes";
 import type { RawTrecho } from "@/types/core";
-import type { WorkerResponse } from "@/engine/importWorker";
+import type { WorkerResponse } from "@/engine/importWorkerTypes";
+
+// LogFn é um type-only import (erasado pelo bundler)
+type LogFn = (msg: string) => void;
+
+// Inline constant to avoid importing universalParser at module level
+const CANONICAL_COLUMNS = [
+  { name: 'Montante', required: true, description: 'PV de montante (inicio)' },
+  { name: 'Jusante', required: false, description: 'PV de jusante (fim)' },
+  { name: 'Trecho_Num', required: false, description: 'Numero/ID do trecho' },
+  { name: 'Extensao', required: true, description: 'Comprimento do trecho (m)' },
+  { name: 'Diametro', required: false, description: 'Diametro do tubo (mm ou m)' },
+  { name: 'Material', required: false, description: 'Material do tubo' },
+  { name: 'Declividade', required: false, description: 'Declividade (m/m)' },
+  { name: 'Cota_Ter_M', required: false, description: 'Cota do terreno montante' },
+  { name: 'Cota_Ter_J', required: false, description: 'Cota do terreno jusante' },
+  { name: 'Cota_Col_M', required: false, description: 'Cota do coletor/fundo montante' },
+  { name: 'Cota_Col_J', required: false, description: 'Cota do coletor/fundo jusante' },
+  { name: 'Prof_Col_M', required: false, description: 'Profundidade montante (m)' },
+  { name: 'Prof_Col_J', required: false, description: 'Profundidade jusante (m)' },
+  { name: 'Tipo_Acessorio', required: false, description: 'Tipo do acessorio/no' },
+  { name: 'Nome_Rua', required: false, description: 'Nome da rua/logradouro' },
+  { name: 'Coord_X', required: false, description: 'Coordenada X / Este (UTM)' },
+  { name: 'Coord_Y', required: false, description: 'Coordenada Y / Norte (UTM)' },
+  { name: 'Vazao', required: false, description: 'Vazao (m3/s ou L/s)' },
+  { name: 'Pavimento', required: false, description: 'Tipo de pavimento' },
+  { name: 'Area', required: false, description: 'Area / bairro / setor' },
+  { name: 'Nucleo', required: false, description: 'Tag do nucleo' },
+];
+
+// Import lazy para evitar TDZ
+let _universalParser: any = null;
+const getUniversalParser = async () => {
+  if (!_universalParser) {
+    _universalParser = await import("@/lib/parsers/universalParser");
+  }
+  return _universalParser;
+};
+
+// Helper functions para parse
+const parseCSV = async (text: string, fileName: string, logFn: any) => {
+  const parser = await getUniversalParser();
+  return parser.parseCSV(text, fileName, logFn);
+};
+
+const getCSVPreview = async (text: string) => {
+  const parser = await getUniversalParser();
+  return parser.getCSVPreview(text);
+};
+
+const parseGeoJSON = async (json: any, fileName: string, logFn: any) => {
+  const parser = await getUniversalParser();
+  return parser.parseGeoJSON(json, fileName, logFn);
+};
+
+const detectarFormato = async (fileName: string) => {
+  const parser = await getUniversalParser();
+  return parser.detectarFormato(fileName);
+};
 
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000";
 const MAX_FILE_SIZE = 50 * 1024 * 1024;
@@ -293,7 +340,7 @@ export default function ImportarDados() {
     if (ext === 'xls' || ext === 'xlsx') {
       addLog('INFO', 'Sistema', `Lendo planilha ${ext.toUpperCase()}...`);
       const reader = new FileReader();
-      reader.onload = (ev) => {
+      reader.onload = async (ev) => {
         try {
           const buffer = ev.target?.result as ArrayBuffer;
           if (typeof (window as any).XLSX !== 'undefined') {
@@ -301,7 +348,7 @@ export default function ImportarDados() {
             const sheetName = wb.SheetNames[0];
             const rows: any[][] = (window as any).XLSX.utils.sheet_to_json(wb.Sheets[sheetName], { header: 1, defval: '' });
             const csvLines = rows.map((r: any[]) => r.join(';')).join('\n');
-            const result = parseCSV(csvLines, file.name, logFn);
+            const result = await parseCSV(csvLines, file.name, logFn);
             if (result.trechos.length > 0) {
               showPreview(rawToStore(result.trechos), ext.toUpperCase(), file.name);
             } else {
@@ -433,13 +480,13 @@ export default function ImportarDados() {
         } else {
           // CSV — offload to worker
           if (!parseInWorker('CSV', text, file.name)) {
-            const result = parseCSV(text, file.name, logFn);
+            const result = await parseCSV(text, file.name, logFn);
             if (result.trechos.length > 0) {
               showPreview(rawToStore(result.trechos), 'CSV', file.name);
             } else {
               // Fallback: mapeamento manual
               addLog('WARNING', 'Sistema', 'Nenhum trecho detectado. Abrindo mapeamento manual...');
-              const preview = getCSVPreview(text);
+              const preview = await getCSVPreview(text);
               setCsvText(text);
               setCsvHeaders(preview.headers);
               setCsvSample(preview.sampleRows);
@@ -529,11 +576,11 @@ export default function ImportarDados() {
   }, [addLog, showPreview]);
 
   // ── Aplicar mapeamento manual ────────────────────────────────────────────
-  const handleApplyMapping = useCallback(() => {
+  const handleApplyMapping = useCallback(async () => {
     if (!csvText) return;
     // Re-parse with the user's column mapping hints
     // For now, re-run parseCSV which should pick up most cases
-    const result = parseCSV(csvText, 'manual.csv', logFn);
+    const result = await parseCSV(csvText, 'manual.csv', logFn);
     if (result.trechos.length > 0) {
       setShowMapping(false);
       showPreview(rawToStore(result.trechos), 'CSV (mapeado)', 'arquivo.csv');

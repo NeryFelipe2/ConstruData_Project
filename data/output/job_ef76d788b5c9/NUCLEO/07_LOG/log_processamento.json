@@ -1,0 +1,310 @@
+{
+  "nucleo": "Nucleo",
+  "contrato": "11481051",
+  "arquivo": "PROLONGAMENTO TETEU.dxf",
+  "tipo_rede": "ESGOTO",
+  "n_pvs": 7,
+  "n_trechos": 3,
+  "n_ns_geradas": 3,
+  "n_ns_ok": 3,
+  "n_ns_erros": 0,
+  "erros_validacao": [],
+  "avisos_validacao": [
+    "V003: 3 partes desconectadas"
+  ],
+  "tempo_s": 2.5,
+  "gerado_em": "2026-03-20T21:43:07.175934",
+  "resultados_ns": [
+    {
+      "ns_id": "001",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_ef76d788b5c9\\NUCLEO\\01_NS_CAMPO\\NS_001_ND_0001_AO_ND_0002",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_ef76d788b5c9\\NUCLEO\\01_NS_CAMPO\\NS_001_ND_0001_AO_ND_0002\\NS_001_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_ef76d788b5c9\\NUCLEO\\01_NS_CAMPO\\NS_001_ND_0001_AO_ND_0002\\NS_001_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_ef76d788b5c9\\NUCLEO\\02_OSE\\NS_001_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_ef76d788b5c9\\NUCLEO\\03_DESENHOS\\NS_001_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_ef76d788b5c9\\NUCLEO\\04_HTML\\NS_001.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_ef76d788b5c9\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "002",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_ef76d788b5c9\\NUCLEO\\01_NS_CAMPO\\NS_002_ND_0003_AO_ND_0004",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_ef76d788b5c9\\NUCLEO\\01_NS_CAMPO\\NS_002_ND_0003_AO_ND_0004\\NS_002_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_ef76d788b5c9\\NUCLEO\\01_NS_CAMPO\\NS_002_ND_0003_AO_ND_0004\\NS_002_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_ef76d788b5c9\\NUCLEO\\02_OSE\\NS_002_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_ef76d788b5c9\\NUCLEO\\03_DESENHOS\\NS_002_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_ef76d788b5c9\\NUCLEO\\04_HTML\\NS_002.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_ef76d788b5c9\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    },
+    {
+      "ns_id": "003",
+      "pasta": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_ef76d788b5c9\\NUCLEO\\01_NS_CAMPO\\NS_003_ND_0005_AO_ND_0006",
+      "arquivos": {
+        "A4": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_ef76d788b5c9\\NUCLEO\\01_NS_CAMPO\\NS_003_ND_0005_AO_ND_0006\\NS_003_A4.pdf",
+        "DADOS": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_ef76d788b5c9\\NUCLEO\\01_NS_CAMPO\\NS_003_ND_0005_AO_ND_0006\\NS_003_DADOS.json",
+        "OSE": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_ef76d788b5c9\\NUCLEO\\02_OSE\\NS_003_OSE.xlsx",
+        "DESENHO": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_ef76d788b5c9\\NUCLEO\\03_DESENHOS\\NS_003_DESENHO.pdf",
+        "HTML": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_ef76d788b5c9\\NUCLEO\\04_HTML\\NS_003.html",
+        "IFC": "C:\\Users\\felip\\Downloads\\ConstruData_Project\\backend\\backend\\data\\output\\job_ef76d788b5c9\\NUCLEO\\06_BIM\\REDE_NUCLEO.ifc"
+      },
+      "erros": []
+    }
+  ],
+  "log_entries": [
+    {
+      "ts": "21:43:04",
+      "nivel": "INFO",
+      "msg": "  NS 001: ND_0001 → ND_0002 | DNNone | 2.77m | ESTRADA DE TERRA"
+    },
+    {
+      "ts": "21:43:05",
+      "nivel": "OK",
+      "msg": "    A4: NS_001_A4.pdf"
+    },
+    {
+      "ts": "21:43:05",
+      "nivel": "OK",
+      "msg": "    DADOS: NS_001_DADOS.json"
+    },
+    {
+      "ts": "21:43:05",
+      "nivel": "OK",
+      "msg": "    OSE: NS_001_OSE.xlsx"
+    },
+    {
+      "ts": "21:43:05",
+      "nivel": "OK",
+      "msg": "    DESENHO: NS_001_DESENHO.pdf"
+    },
+    {
+      "ts": "21:43:05",
+      "nivel": "OK",
+      "msg": "    HTML: NS_001.html"
+    },
+    {
+      "ts": "21:43:05",
+      "nivel": "STEP",
+      "msg": "Gerando IFC LOD500: REDE_NUCLEO.ifc"
+    },
+    {
+      "ts": "21:43:05",
+      "nivel": "WARN",
+      "msg": "  ⚠️ CRS: 4 PVs em coords locais, 2 em UTM"
+    },
+    {
+      "ts": "21:43:05",
+      "nivel": "WARN",
+      "msg": "     IFC pode estar georeferenciado incorretamente"
+    },
+    {
+      "ts": "21:43:05",
+      "nivel": "OK",
+      "msg": "  IFC LOD500: REDE_NUCLEO.ifc (9KB) | 1 pipes | 2 estruturas"
+    },
+    {
+      "ts": "21:43:05",
+      "nivel": "OK",
+      "msg": "    IFC: REDE_NUCLEO.ifc"
+    },
+    {
+      "ts": "21:43:05",
+      "nivel": "INFO",
+      "msg": "  NS 002: ND_0003 → ND_0004 | DNNone | 42.0m | ESTRADA DE TERRA"
+    },
+    {
+      "ts": "21:43:06",
+      "nivel": "OK",
+      "msg": "    A4: NS_002_A4.pdf"
+    },
+    {
+      "ts": "21:43:06",
+      "nivel": "OK",
+      "msg": "    DADOS: NS_002_DADOS.json"
+    },
+    {
+      "ts": "21:43:06",
+      "nivel": "OK",
+      "msg": "    OSE: NS_002_OSE.xlsx"
+    },
+    {
+      "ts": "21:43:06",
+      "nivel": "OK",
+      "msg": "    DESENHO: NS_002_DESENHO.pdf"
+    },
+    {
+      "ts": "21:43:06",
+      "nivel": "OK",
+      "msg": "    HTML: NS_002.html"
+    },
+    {
+      "ts": "21:43:06",
+      "nivel": "STEP",
+      "msg": "Gerando IFC LOD500: REDE_NUCLEO.ifc"
+    },
+    {
+      "ts": "21:43:06",
+      "nivel": "WARN",
+      "msg": "  ⚠️ CRS: 4 PVs em coords locais, 2 em UTM"
+    },
+    {
+      "ts": "21:43:06",
+      "nivel": "WARN",
+      "msg": "     IFC pode estar georeferenciado incorretamente"
+    },
+    {
+      "ts": "21:43:06",
+      "nivel": "OK",
+      "msg": "  IFC LOD500: REDE_NUCLEO.ifc (9KB) | 1 pipes | 2 estruturas"
+    },
+    {
+      "ts": "21:43:06",
+      "nivel": "OK",
+      "msg": "    IFC: REDE_NUCLEO.ifc"
+    },
+    {
+      "ts": "21:43:06",
+      "nivel": "INFO",
+      "msg": "  NS 003: ND_0005 → ND_0006 | DNNone | 13.82m | Sem Rua"
+    },
+    {
+      "ts": "21:43:06",
+      "nivel": "OK",
+      "msg": "    A4: NS_003_A4.pdf"
+    },
+    {
+      "ts": "21:43:06",
+      "nivel": "OK",
+      "msg": "    DADOS: NS_003_DADOS.json"
+    },
+    {
+      "ts": "21:43:06",
+      "nivel": "OK",
+      "msg": "    OSE: NS_003_OSE.xlsx"
+    },
+    {
+      "ts": "21:43:07",
+      "nivel": "OK",
+      "msg": "    DESENHO: NS_003_DESENHO.pdf"
+    },
+    {
+      "ts": "21:43:07",
+      "nivel": "OK",
+      "msg": "    HTML: NS_003.html"
+    },
+    {
+      "ts": "21:43:07",
+      "nivel": "STEP",
+      "msg": "Gerando IFC LOD500: REDE_NUCLEO.ifc"
+    },
+    {
+      "ts": "21:43:07",
+      "nivel": "WARN",
+      "msg": "  ⚠️ CRS: 4 PVs em coords locais, 2 em UTM"
+    },
+    {
+      "ts": "21:43:07",
+      "nivel": "WARN",
+      "msg": "     IFC pode estar georeferenciado incorretamente"
+    },
+    {
+      "ts": "21:43:07",
+      "nivel": "OK",
+      "msg": "  IFC LOD500: REDE_NUCLEO.ifc (9KB) | 1 pipes | 2 estruturas"
+    },
+    {
+      "ts": "21:43:07",
+      "nivel": "OK",
+      "msg": "    IFC: REDE_NUCLEO.ifc"
+    },
+    {
+      "ts": "21:43:07",
+      "nivel": "STEP",
+      "msg": "Gerando CUSTOS_POR_TRECHO.xlsx..."
+    },
+    {
+      "ts": "21:43:07",
+      "nivel": "OK",
+      "msg": "  CUSTOS: CUSTOS_POR_TRECHO.xlsx (3 trechos / R$ 10,473.99)"
+    },
+    {
+      "ts": "21:43:07",
+      "nivel": "STEP",
+      "msg": "Gerando COMPARATIVO_PROSANEAMENTO.xlsx..."
+    },
+    {
+      "ts": "21:43:07",
+      "nivel": "OK",
+      "msg": "  COMPARATIVO: COMPARATIVO_PROSANEAMENTO.xlsx (3 trechos, 0 com cota, 2 com rua)"
+    },
+    {
+      "ts": "21:43:07",
+      "nivel": "STEP",
+      "msg": "Gerando GIS (GeoJSON + rede_dynamo.json)..."
+    },
+    {
+      "ts": "21:43:07",
+      "nivel": "OK",
+      "msg": "  GeoJSON: 3 trechos → rede_definida.json"
+    },
+    {
+      "ts": "21:43:07",
+      "nivel": "OK",
+      "msg": "  rede_dynamo.json: rede_dynamo.json"
+    },
+    {
+      "ts": "21:43:07",
+      "nivel": "STEP",
+      "msg": "Gerando mapas HTML e dashboard de qualidade..."
+    },
+    {
+      "ts": "21:43:07",
+      "nivel": "OK",
+      "msg": "  REDE HTML: 2 PVs, 1 trechos -> REDE_GERAL.html"
+    },
+    {
+      "ts": "21:43:07",
+      "nivel": "OK",
+      "msg": "  DASHBOARD HTML: 7 PVs, 3 trechos -> DASHBOARD_QUALIDADE.html"
+    },
+    {
+      "ts": "21:43:07",
+      "nivel": "STEP",
+      "msg": "Gerando IFC LOD500 da rede completa..."
+    },
+    {
+      "ts": "21:43:07",
+      "nivel": "STEP",
+      "msg": "Gerando IFC LOD500: REDE_NUCLEO.ifc"
+    },
+    {
+      "ts": "21:43:07",
+      "nivel": "WARN",
+      "msg": "  ⚠️ CRS: 4 PVs em coords locais, 2 em UTM"
+    },
+    {
+      "ts": "21:43:07",
+      "nivel": "WARN",
+      "msg": "     IFC pode estar georeferenciado incorretamente"
+    },
+    {
+      "ts": "21:43:07",
+      "nivel": "OK",
+      "msg": "  IFC LOD500: REDE_NUCLEO.ifc (24KB) | 3 pipes | 6 estruturas"
+    },
+    {
+      "ts": "21:43:07",
+      "nivel": "OK",
+      "msg": "  IFC global: REDE_NUCLEO.ifc"
+    },
+    {
+      "ts": "21:43:07",
+      "nivel": "OK",
+      "msg": "  Dynamo script: dynamo_pipe_network_v5.py"
+    }
+  ]
+}

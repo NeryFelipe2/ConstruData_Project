@@ -1,0 +1,206 @@
+{
+  "type": "FeatureCollection",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "urn:ogc:def:crs:EPSG::31983"
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361323.0285354229,
+            7351592.972444053
+          ],
+          [
+            361329.1155874236,
+            7351579.20005946
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "001",
+        "pv_ini": "PV_077",
+        "pv_fim": "PV_078",
+        "dn_mm": 200,
+        "ext_m": 12.66,
+        "decl_pct": 0.194,
+        "material": "PVC",
+        "rua": "Travessa 7",
+        "ct_ini": 4.0035,
+        "ct_fim": 4.0298,
+        "cf_ini": 3.4035,
+        "cf_fim": 3.378999999999999,
+        "prof_ini": 0.6,
+        "prof_fim": 0.6508,
+        "vel_ms": 0.459,
+        "vazao_ls": 14.43,
+        "tau_pa": 0.95,
+        "status_hid": "VERIFICAR: V=0.459<0.6m/s, tau=0.95<1.0Pa",
+        "esc_m3": 4.75,
+        "pav_m2": 9.12,
+        "tubo_barras": 3
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361323.0285354229,
+            7351592.972444053
+          ],
+          [
+            361329.1155874236,
+            7351579.20005946
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "002",
+        "pv_ini": "PV_077",
+        "pv_fim": "PV_078",
+        "dn_mm": null,
+        "ext_m": 2.0,
+        "decl_pct": 1.225,
+        "material": "PVC",
+        "rua": "Travessa 7",
+        "ct_ini": 4.0035,
+        "ct_fim": 4.0298,
+        "cf_ini": 3.4035,
+        "cf_fim": 3.378999999999999,
+        "prof_ini": 0.6,
+        "prof_fim": 0.6508,
+        "vel_ms": null,
+        "vazao_ls": null,
+        "tau_pa": null,
+        "status_hid": "SEM_DADOS",
+        "esc_m3": 0.75,
+        "pav_m2": 1.44,
+        "tubo_barras": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361312.3781430886,
+            7351573.286954079
+          ],
+          [
+            361329.1155874236,
+            7351579.20005946
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "003",
+        "pv_ini": "PV_X021",
+        "pv_fim": "PV_078",
+        "dn_mm": 300,
+        "ext_m": 15.35,
+        "decl_pct": 3.316,
+        "material": "PVC",
+        "rua": "Travessa 7",
+        "ct_ini": 3.47,
+        "ct_fim": 4.0298,
+        "cf_ini": 2.87,
+        "cf_fim": 3.378999999999999,
+        "prof_ini": 0.6,
+        "prof_fim": 0.6508,
+        "vel_ms": 2.491,
+        "vazao_ls": 176.09,
+        "tau_pa": 24.4,
+        "status_hid": "OK",
+        "esc_m3": 5.76,
+        "pav_m2": 11.05,
+        "tubo_barras": 3
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361329.1155874236,
+            7351579.20005946
+          ],
+          [
+            361312.3781430886,
+            7351573.286954079
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "004",
+        "pv_ini": "PV_078",
+        "pv_fim": "PV_X021",
+        "dn_mm": null,
+        "ext_m": 2.0,
+        "decl_pct": 25.45,
+        "material": "PVC",
+        "rua": "Travessa 7",
+        "ct_ini": 4.0298,
+        "ct_fim": 3.47,
+        "cf_ini": 3.378999999999999,
+        "cf_fim": 2.87,
+        "prof_ini": 0.6508,
+        "prof_fim": 0.6,
+        "vel_ms": null,
+        "vazao_ls": null,
+        "tau_pa": null,
+        "status_hid": "SEM_DADOS",
+        "esc_m3": 0.75,
+        "pav_m2": 1.44,
+        "tubo_barras": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            361415.6929917929,
+            7351608.994383613
+          ],
+          [
+            361473.3402460392,
+            7351634.586275739
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "005",
+        "pv_ini": "PV_061",
+        "pv_fim": "PV_163",
+        "dn_mm": 300,
+        "ext_m": 60.67,
+        "decl_pct": 9.605,
+        "material": "PVC",
+        "rua": "Beco do Moacir",
+        "ct_ini": 5.8469,
+        "ct_fim": 12.2744,
+        "cf_ini": 5.846899999999998,
+        "cf_fim": 11.6744,
+        "prof_ini": 0.0,
+        "prof_fim": 0.6,
+        "vel_ms": 4.24,
+        "vazao_ls": 299.7,
+        "tau_pa": 70.67,
+        "status_hid": "OK",
+        "esc_m3": 10.92,
+        "pav_m2": 43.68,
+        "tubo_barras": 11
+      }
+    }
+  ]
+}

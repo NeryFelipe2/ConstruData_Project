@@ -1,0 +1,53 @@
+{
+  "ns_id": "001",
+  "nucleo": "Nucleo",
+  "contrato": "11481051",
+  "empresa": "CONSÓRCIO SE LIGA NA REDE",
+  "rua": "RUA 10",
+  "tipo": "esgoto",
+  "pv_ini": {
+    "nome": "ND_0001",
+    "x_utm": 362547.0098978843,
+    "y_utm": 7352555.129220742,
+    "lat": -23.93280889,
+    "lon": -46.35062147,
+    "ct": null,
+    "cf": null,
+    "prof": null
+  },
+  "pv_fim": {
+    "nome": "ND_0002",
+    "x_utm": 362533.5045557994,
+    "y_utm": 7352553.846006854,
+    "lat": -23.93281932,
+    "lon": -46.35075426,
+    "ct": null,
+    "cf": null,
+    "prof": null
+  },
+  "dn_mm": 300,
+  "material": "PVC",
+  "ext_m": 15.49,
+  "decl_mm": 0.0392,
+  "decl_pct": 3.92,
+  "prof_media": 0.5,
+  "hidraulica": {
+    "vel_ms": 2.709,
+    "vazao_ls": 191.46,
+    "tau_pa": 28.84,
+    "status": "OK"
+  },
+  "quantitativos": {
+    "esc_m3": 4.65,
+    "lastro_m3": 1.39,
+    "envolt_m3": 2.16,
+    "brita_m3": 1.39,
+    "reat_m3": 0,
+    "pav_m2": 11.15,
+    "tubo_barras": 3
+  },
+  "materiais_agua": null,
+  "pressao_mca": null,
+  "gerado_em": "2026-03-20T21:45:13.439675",
+  "software": "ConstruData BIM SABESP v5.0"
+}

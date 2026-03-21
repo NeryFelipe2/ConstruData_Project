@@ -1,0 +1,128 @@
+{
+  "type": "FeatureCollection",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "urn:ogc:def:crs:EPSG::31983"
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            2.073989836964756,
+            -2.765319782309234
+          ],
+          [
+            2.073989836964756,
+            0.0
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "001",
+        "pv_ini": "ND_0001",
+        "pv_fim": "ND_0002",
+        "dn_mm": null,
+        "ext_m": 2.77,
+        "decl_pct": null,
+        "material": "PVC",
+        "rua": "ESTRADA DE TERRA",
+        "ct_ini": null,
+        "ct_fim": null,
+        "cf_ini": null,
+        "cf_fim": null,
+        "prof_ini": null,
+        "prof_fim": null,
+        "vel_ms": null,
+        "vazao_ls": null,
+        "tau_pa": null,
+        "status_hid": "SEM_DADOS",
+        "esc_m3": 0.83,
+        "pav_m2": 1.99,
+        "tubo_barras": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -30.19999999995344,
+            -17.5
+          ],
+          [
+            -30.19999999995344,
+            24.5
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "002",
+        "pv_ini": "ND_0003",
+        "pv_fim": "ND_0004",
+        "dn_mm": null,
+        "ext_m": 42.0,
+        "decl_pct": null,
+        "material": "PVC",
+        "rua": "ESTRADA DE TERRA",
+        "ct_ini": null,
+        "ct_fim": null,
+        "cf_ini": null,
+        "cf_fim": null,
+        "prof_ini": null,
+        "prof_fim": null,
+        "vel_ms": null,
+        "vazao_ls": null,
+        "tau_pa": null,
+        "status_hid": "SEM_DADOS",
+        "esc_m3": 12.6,
+        "pav_m2": 30.24,
+        "tubo_barras": 7
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            360705.2017638273,
+            7351253.636901811
+          ],
+          [
+            360698.1486269854,
+            7351241.757959122
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "003",
+        "pv_ini": "ND_0005",
+        "pv_fim": "ND_0006",
+        "dn_mm": null,
+        "ext_m": 13.82,
+        "decl_pct": null,
+        "material": "PVC",
+        "rua": "Sem Rua",
+        "ct_ini": null,
+        "ct_fim": null,
+        "cf_ini": null,
+        "cf_fim": null,
+        "prof_ini": null,
+        "prof_fim": null,
+        "vel_ms": null,
+        "vazao_ls": null,
+        "tau_pa": null,
+        "status_hid": "SEM_DADOS",
+        "esc_m3": 4.15,
+        "pav_m2": 9.95,
+        "tubo_barras": 3
+      }
+    }
+  ]
+}

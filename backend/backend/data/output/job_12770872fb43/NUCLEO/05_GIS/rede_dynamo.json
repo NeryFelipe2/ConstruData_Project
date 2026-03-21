@@ -1,0 +1,1827 @@
+{
+  "metadata": {
+    "projeto": "85ae3529_TETÉU_ESGOTO22.dxf",
+    "contrato": "11481051",
+    "nucleo": "Nucleo",
+    "datum": "SIRGAS 2000 UTM 23S",
+    "unidade_linear": "metros",
+    "total_pvs": 63,
+    "total_trechos": 122,
+    "data_exportacao": "2026-03-21 12:14:38",
+    "software": "ConstruData BIM SABESP v5.0",
+    "civil3d_api": {
+      "versao_minima": "Civil 3D 2025.1",
+      "nodes_usar": [
+        "PipeNetwork.ByName   → cria a rede",
+        "Structure.ByPoint    → cria cada PV com CT/CF",
+        "Pipe.ByStructures    → conecta dois PVs com tubo"
+      ],
+      "nodes_NAO_usar": [
+        "PipeNetwork.Create   → API antiga 2020-2023",
+        "network.AddStructure → API antiga 2020-2023"
+      ],
+      "nota": "Usar CPython 3 (não IronPython). Importar este JSON com JSON.FromFile no nó Python do Dynamo. Script de exemplo em: 07_LOG/dynamo_pipe_network_v5.py"
+    }
+  },
+  "pontos": [
+    {
+      "id": "PV_033",
+      "tipo": "PV",
+      "x": 361313.6886208945,
+      "y": 7351694.115918648,
+      "z": 8.8719,
+      "ct": 8.8719,
+      "cf": 8.2719,
+      "prof": 0.6,
+      "dn_tampa_mm": 600
+    },
+    {
+      "id": "PV_034",
+      "tipo": "PV",
+      "x": 361337.1499725297,
+      "y": 7351691.170722492,
+      "z": 12.3488,
+      "ct": 12.3488,
+      "cf": 11.7488,
+      "prof": 0.6,
+      "dn_tampa_mm": 600
+    },
+    {
+      "id": "PV_041",
+      "tipo": "PV",
+      "x": 361343.0720443423,
+      "y": 7351688.824250127,
+      "z": 14.2581,
+      "ct": 14.2581,
+      "cf": 13.6581,
+      "prof": 0.6,
+      "dn_tampa_mm": 600
+    },
+    {
+      "id": "PV_042",
+      "tipo": "PV",
+      "x": 361352.7978306802,
+      "y": 7351689.375632043,
+      "z": 17.2995,
+      "ct": 17.2995,
+      "cf": 16.6995,
+      "prof": 0.6,
+      "dn_tampa_mm": 600
+    },
+    {
+      "id": "PV_043",
+      "tipo": "PV",
+      "x": 361361.5974687613,
+      "y": 7351683.693707126,
+      "z": 20.0339,
+      "ct": 20.0339,
+      "cf": 19.4339,
+      "prof": 0.6,
+      "dn_tampa_mm": 600
+    },
+    {
+      "id": "PV_044",
+      "tipo": "PV",
+      "x": 361368.2095562471,
+      "y": 7351686.130150494,
+      "z": 22.1715,
+      "ct": 22.1715,
+      "cf": 21.5715,
+      "prof": 0.6,
+      "dn_tampa_mm": 600
+    },
+    {
+      "id": "PV_045",
+      "tipo": "PV",
+      "x": 361376.2282686521,
+      "y": 7351687.618822484,
+      "z": 24.3104,
+      "ct": 24.3104,
+      "cf": 23.7104,
+      "prof": 0.6,
+      "dn_tampa_mm": 600
+    },
+    {
+      "id": "PV_272",
+      "tipo": "PV",
+      "x": 361384.5658121486,
+      "y": 7351686.75055638,
+      "z": 27.3329,
+      "ct": 27.3329,
+      "cf": 26.7329,
+      "prof": 0.6,
+      "dn_tampa_mm": 600
+    },
+    {
+      "id": "PV_047",
+      "tipo": "PV",
+      "x": 361392.6648471466,
+      "y": 7351690.711756698,
+      "z": 30.3349,
+      "ct": 30.3349,
+      "cf": 29.7349,
+      "prof": 0.6,
+      "dn_tampa_mm": 600
+    },
+    {
+      "id": "PV_048",
+      "tipo": "PV",
+      "x": 361398.2547493989,
+      "y": 7351686.812867956,
+      "z": 32.107,
+      "ct": 32.107,
+      "cf": 31.507,
+      "prof": 0.6,
+      "dn_tampa_mm": 600
+    },
+    {
+      "id": "PV_049",
+      "tipo": "PV",
+      "x": 361402.1129849161,
+      "y": 7351691.229498771,
+      "z": 35.497,
+      "ct": 35.497,
+      "cf": 33.997,
+      "prof": 1.5,
+      "dn_tampa_mm": 600
+    },
+    {
+      "id": "PV_067",
+      "tipo": "PV",
+      "x": 361409.1907517001,
+      "y": 7351684.847304495,
+      "z": 34.8565,
+      "ct": 34.8565,
+      "cf": 34.2565,
+      "prof": 0.6,
+      "dn_tampa_mm": 600
+    },
+    {
+      "id": "PV_068",
+      "tipo": "PV",
+      "x": 361397.0447835316,
+      "y": 7351670.714599826,
+      "z": 30.0588,
+      "ct": 30.0588,
+      "cf": 29.4588,
+      "prof": 0.6,
+      "dn_tampa_mm": 600
+    },
+    {
+      "id": "PV_069",
+      "tipo": "PV",
+      "x": 361392.0807472533,
+      "y": 7351664.623000825,
+      "z": 27.7519,
+      "ct": 27.7519,
+      "cf": 27.1519,
+      "prof": 0.6,
+      "dn_tampa_mm": 600
+    },
+    {
+      "id": "PV_100",
+      "tipo": "PV",
+      "x": 361392.1663462167,
+      "y": 7351657.545348362,
+      "z": 24.1048,
+      "ct": 24.1048,
+      "cf": 23.5157,
+      "prof": 0.5891,
+      "dn_tampa_mm": 600
+    },
+    {
+      "id": "PV_071",
+      "tipo": "PV",
+      "x": 361377.6902065348,
+      "y": 7351651.120202184,
+      "z": 21.2116,
+      "ct": 21.2116,
+      "cf": 20.6116,
+      "prof": 0.6,
+      "dn_tampa_mm": 600
+    },
+    {
+      "id": "PV_072",
+      "tipo": "PV",
+      "x": 361356.449945169,
+      "y": 7351638.772075516,
+      "z": 13.286,
+      "ct": 13.286,
+      "cf": 12.686,
+      "prof": 0.6,
+      "dn_tampa_mm": 600
+    },
+    {
+      "id": "PV_073",
+      "tipo": "PV",
+      "x": 361342.6961912961,
+      "y": 7351632.695816906,
+      "z": 10.1849,
+      "ct": 10.1849,
+      "cf": 9.5849,
+      "prof": 0.6,
+      "dn_tampa_mm": 600
+    },
+    {
+      "id": "PV_074",
+      "tipo": "PV",
+      "x": 361348.2115231703,
+      "y": 7351617.955539329,
+      "z": 5.902,
+      "ct": 5.902,
+      "cf": 5.301999999999998,
+      "prof": 0.6,
+      "dn_tampa_mm": 600
+    },
+    {
+      "id": "PV_075",
+      "tipo": "PV",
+      "x": 361325.9702513904,
+      "y": 7351604.701955843,
+      "z": 4.4621,
+      "ct": 4.4621,
+      "cf": 3.862099999999998,
+      "prof": 0.6,
+      "dn_tampa_mm": 600
+    },
+    {
+      "id": "PV_076",
+      "tipo": "PV",
+      "x": 361329.1181300693,
+      "y": 7351596.60982975,
+      "z": 4.2873,
+      "ct": 4.2873,
+      "cf": 3.6873,
+      "prof": 0.6,
+      "dn_tampa_mm": 600
+    },
+    {
+      "id": "PV_077",
+      "tipo": "PV",
+      "x": 361323.0285354229,
+      "y": 7351592.972444053,
+      "z": 4.0035,
+      "ct": 4.0035,
+      "cf": 3.4035,
+      "prof": 0.6,
+      "dn_tampa_mm": 600
+    },
+    {
+      "id": "PV_078",
+      "tipo": "PV",
+      "x": 361329.1155874236,
+      "y": 7351579.20005946,
+      "z": 4.0298,
+      "ct": 4.0298,
+      "cf": 3.378999999999999,
+      "prof": 0.6508,
+      "dn_tampa_mm": 600
+    },
+    {
+      "id": "PV_X043",
+      "tipo": "PV",
+      "x": 361312.3781430886,
+      "y": 7351573.286954079,
+      "z": 3.47,
+      "ct": 3.47,
+      "cf": 2.87,
+      "prof": 0.6,
+      "dn_tampa_mm": 600
+    },
+    {
+      "id": "PV_080",
+      "tipo": "PV",
+      "x": 361338.5557221118,
+      "y": 7351676.547499105,
+      "z": 11.6813,
+      "ct": 11.6813,
+      "cf": 11.0813,
+      "prof": 0.6,
+      "dn_tampa_mm": 600
+    },
+    {
+      "id": "PV_081",
+      "tipo": "PV",
+      "x": 361331.6102979496,
+      "y": 7351672.668622954,
+      "z": 9.3612,
+      "ct": 9.3612,
+      "cf": 8.7612,
+      "prof": 0.6,
+      "dn_tampa_mm": 600
+    },
+    {
+      "id": "PV_082",
+      "tipo": "PV",
+      "x": 361316.2125777751,
+      "y": 7351668.302467474,
+      "z": 4.8732,
+      "ct": 4.8732,
+      "cf": 4.2732,
+      "prof": 0.6,
+      "dn_tampa_mm": 600
+    },
+    {
+      "id": "PV_083",
+      "tipo": "PV",
+      "x": 361300.4792283752,
+      "y": 7351664.555144905,
+      "z": 4.2536,
+      "ct": 4.2536,
+      "cf": 3.653599999999998,
+      "prof": 0.6,
+      "dn_tampa_mm": 600
+    },
+    {
+      "id": "PV_085",
+      "tipo": "PV",
+      "x": 361362.711230921,
+      "y": 7351623.683376399,
+      "z": 10.1372,
+      "ct": 10.1372,
+      "cf": 9.137199999999998,
+      "prof": 1.0,
+      "dn_tampa_mm": 600
+    },
+    {
+      "id": "PV_086",
+      "tipo": "PV",
+      "x": 361367.5248342786,
+      "y": 7351619.92507416,
+      "z": 9.4129,
+      "ct": 9.4129,
+      "cf": 8.8129,
+      "prof": 0.6,
+      "dn_tampa_mm": 600
+    },
+    {
+      "id": "PV_088",
+      "tipo": "PV",
+      "x": 361386.3349099621,
+      "y": 7351641.264195936,
+      "z": 16.2658,
+      "ct": 16.2658,
+      "cf": 15.6658,
+      "prof": 0.6,
+      "dn_tampa_mm": 600
+    },
+    {
+      "id": "PV_089",
+      "tipo": "PV",
+      "x": 361392.2549810045,
+      "y": 7351646.773560926,
+      "z": 19.7859,
+      "ct": 19.7859,
+      "cf": 17.9859,
+      "prof": 1.8,
+      "dn_tampa_mm": 600
+    },
+    {
+      "id": "PV_090",
+      "tipo": "PV",
+      "x": 361398.4273992066,
+      "y": 7351650.422175479,
+      "z": 17.0895,
+      "ct": 17.0895,
+      "cf": 16.6895,
+      "prof": 0.4,
+      "dn_tampa_mm": 600
+    },
+    {
+      "id": "PV_091",
+      "tipo": "PV",
+      "x": 361408.0255113869,
+      "y": 7351653.69316724,
+      "z": 19.8939,
+      "ct": 19.8939,
+      "cf": 19.2939,
+      "prof": 0.6,
+      "dn_tampa_mm": 600
+    },
+    {
+      "id": "PV_092",
+      "tipo": "PV",
+      "x": 361321.0935733304,
+      "y": 7351642.786639559,
+      "z": 5.3803,
+      "ct": 5.3803,
+      "cf": 4.7803,
+      "prof": 0.6,
+      "dn_tampa_mm": 600
+    },
+    {
+      "id": "PV_093",
+      "tipo": "PV",
+      "x": 361330.4636045244,
+      "y": 7351634.591318314,
+      "z": 7.9617,
+      "ct": 7.9617,
+      "cf": 7.361699999999999,
+      "prof": 0.6,
+      "dn_tampa_mm": 600
+    },
+    {
+      "id": "PV_094",
+      "tipo": "PV",
+      "x": 361291.9305624949,
+      "y": 7351696.181460916,
+      "z": 5.3673,
+      "ct": 5.3673,
+      "cf": 4.767299999999998,
+      "prof": 0.6,
+      "dn_tampa_mm": 600
+    },
+    {
+      "id": "PV_032",
+      "tipo": "PV",
+      "x": 361287.3839780424,
+      "y": 7351696.302324528,
+      "z": 5.1815,
+      "ct": 5.1815,
+      "cf": 4.5815,
+      "prof": 0.6,
+      "dn_tampa_mm": 600
+    },
+    {
+      "id": "PV_098",
+      "tipo": "PV",
+      "x": 361405.7406307018,
+      "y": 7351657.743345259,
+      "z": 21.3446,
+      "ct": 21.3446,
+      "cf": 20.7446,
+      "prof": 0.6,
+      "dn_tampa_mm": 600
+    },
+    {
+      "id": "PV_099",
+      "tipo": "PV",
+      "x": 361401.2268265299,
+      "y": 7351658.90380651,
+      "z": 24.0808,
+      "ct": 24.0808,
+      "cf": 23.4808,
+      "prof": 0.6,
+      "dn_tampa_mm": 600
+    },
+    {
+      "id": "PV_066",
+      "tipo": "PV",
+      "x": 361342.0631944612,
+      "y": 7351583.909562896,
+      "z": 3.9627,
+      "ct": 3.9627,
+      "cf": 3.962699999999999,
+      "prof": 0.0,
+      "dn_tampa_mm": 600
+    },
+    {
+      "id": "PV_061",
+      "tipo": "PV",
+      "x": 361415.6929917929,
+      "y": 7351608.994383613,
+      "z": 5.8469,
+      "ct": 5.8469,
+      "cf": 5.846899999999998,
+      "prof": 0.0,
+      "dn_tampa_mm": 600
+    },
+    {
+      "id": "PV_065",
+      "tipo": "PV",
+      "x": 361346.5559625204,
+      "y": 7351585.440197033,
+      "z": 4.0777,
+      "ct": 4.0777,
+      "cf": 4.077670757549251,
+      "prof": 0.0,
+      "dn_tampa_mm": 600
+    },
+    {
+      "id": "PV_036",
+      "tipo": "PV",
+      "x": 361260.9527900001,
+      "y": 7351678.8088,
+      "z": 3.1874,
+      "ct": 3.1874,
+      "cf": 2.5777,
+      "prof": 0.6097000000000002,
+      "dn_tampa_mm": 600
+    },
+    {
+      "id": "PV_037",
+      "tipo": "PV",
+      "x": 361267.1887755612,
+      "y": 7351656.465372781,
+      "z": 2.9955,
+      "ct": 2.9955,
+      "cf": 2.2955,
+      "prof": 0.7,
+      "dn_tampa_mm": 600
+    },
+    {
+      "id": "PV_038",
+      "tipo": "PV",
+      "x": 361273.5992494278,
+      "y": 7351637.441992489,
+      "z": 2.6668,
+      "ct": 2.6668,
+      "cf": 2.0554,
+      "prof": 0.6114,
+      "dn_tampa_mm": 600
+    },
+    {
+      "id": "PV_039",
+      "tipo": "PV",
+      "x": 361252.561785945,
+      "y": 7351696.770110066,
+      "z": 3.2104,
+      "ct": 3.2104,
+      "cf": 2.210399999999999,
+      "prof": 1.0,
+      "dn_tampa_mm": 600
+    },
+    {
+      "id": "PV_X019",
+      "tipo": "PV",
+      "x": 361249.0702262887,
+      "y": 7351696.817014096,
+      "z": 4.045,
+      "ct": 4.045,
+      "cf": 3.044999999999998,
+      "prof": 1.0,
+      "dn_tampa_mm": 600
+    },
+    {
+      "id": "ND_0082",
+      "tipo": "ND",
+      "x": 361170.1452143325,
+      "y": 7351623.342880671,
+      "z": 0,
+      "ct": null,
+      "cf": null,
+      "prof": null,
+      "dn_tampa_mm": 600
+    },
+    {
+      "id": "ND_0083",
+      "tipo": "ND",
+      "x": 361167.6547087873,
+      "y": 7351623.420678808,
+      "z": 0,
+      "ct": null,
+      "cf": null,
+      "prof": null,
+      "dn_tampa_mm": 600
+    },
+    {
+      "id": "ND_0084",
+      "tipo": "ND",
+      "x": 361149.0811956912,
+      "y": 7351593.013405212,
+      "z": 0,
+      "ct": null,
+      "cf": null,
+      "prof": null,
+      "dn_tampa_mm": 600
+    },
+    {
+      "id": "ND_0085",
+      "tipo": "ND",
+      "x": 361146.3051973692,
+      "y": 7351592.94586676,
+      "z": 0,
+      "ct": null,
+      "cf": null,
+      "prof": null,
+      "dn_tampa_mm": 600
+    },
+    {
+      "id": "ND_0086",
+      "tipo": "ND",
+      "x": 361130.5501530733,
+      "y": 7351567.529702406,
+      "z": 0,
+      "ct": null,
+      "cf": null,
+      "prof": null,
+      "dn_tampa_mm": 600
+    },
+    {
+      "id": "ND_0087",
+      "tipo": "ND",
+      "x": 361126.7289097806,
+      "y": 7351567.298617649,
+      "z": 0,
+      "ct": null,
+      "cf": null,
+      "prof": null,
+      "dn_tampa_mm": 600
+    },
+    {
+      "id": "ND_0093",
+      "tipo": "ND",
+      "x": 361148.9231989057,
+      "y": 7351454.275294667,
+      "z": 0,
+      "ct": null,
+      "cf": null,
+      "prof": null,
+      "dn_tampa_mm": 600
+    },
+    {
+      "id": "ND_0094",
+      "tipo": "ND",
+      "x": 361155.0862495528,
+      "y": 7351457.498969583,
+      "z": 0,
+      "ct": null,
+      "cf": null,
+      "prof": null,
+      "dn_tampa_mm": 600
+    },
+    {
+      "id": "ND_0108",
+      "tipo": "ND",
+      "x": 361121.1839604169,
+      "y": 7351442.634840598,
+      "z": 0,
+      "ct": null,
+      "cf": null,
+      "prof": null,
+      "dn_tampa_mm": 600
+    },
+    {
+      "id": "ND_0109",
+      "tipo": "ND",
+      "x": 361119.3339788299,
+      "y": 7351441.874861566,
+      "z": 0,
+      "ct": null,
+      "cf": null,
+      "prof": null,
+      "dn_tampa_mm": 600
+    },
+    {
+      "id": "ND_0116",
+      "tipo": "ND",
+      "x": 361141.0608227817,
+      "y": 7351581.244172379,
+      "z": 0,
+      "ct": null,
+      "cf": null,
+      "prof": null,
+      "dn_tampa_mm": 600
+    },
+    {
+      "id": "ND_0117",
+      "tipo": "ND",
+      "x": 361139.8878431236,
+      "y": 7351579.624259195,
+      "z": 0,
+      "ct": null,
+      "cf": null,
+      "prof": null,
+      "dn_tampa_mm": 600
+    },
+    {
+      "id": "ND_0119",
+      "tipo": "ND",
+      "x": 361183.1254065779,
+      "y": 7351642.315097262,
+      "z": 0,
+      "ct": null,
+      "cf": null,
+      "prof": null,
+      "dn_tampa_mm": 600
+    },
+    {
+      "id": "ND_0120",
+      "tipo": "ND",
+      "x": 361182.0449101069,
+      "y": 7351640.632085861,
+      "z": 0,
+      "ct": null,
+      "cf": null,
+      "prof": null,
+      "dn_tampa_mm": 600
+    },
+    {
+      "id": "PV_084",
+      "tipo": "PV",
+      "x": 361272.179037176,
+      "y": 7351658.698320355,
+      "z": 3.6,
+      "ct": 3.6,
+      "cf": 3.0,
+      "prof": 0.6,
+      "dn_tampa_mm": 600
+    }
+  ],
+  "tubulacoes": [
+    {
+      "id": "TRECHO-001",
+      "pv_ini": "PV_033",
+      "pv_fim": "PV_034",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 21.25,
+      "decl_mm": 0.16362
+    },
+    {
+      "id": "TRECHO-002",
+      "pv_ini": "PV_034",
+      "pv_fim": "PV_033",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 2.0,
+      "decl_mm": 1.73845
+    },
+    {
+      "id": "TRECHO-003",
+      "pv_ini": "PV_034",
+      "pv_fim": "PV_041",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 3.97,
+      "decl_mm": 0.48093
+    },
+    {
+      "id": "TRECHO-004",
+      "pv_ini": "PV_041",
+      "pv_fim": "PV_034",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 1.0,
+      "decl_mm": 1.9093
+    },
+    {
+      "id": "TRECHO-005",
+      "pv_ini": "PV_041",
+      "pv_fim": "PV_042",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 8.09,
+      "decl_mm": 0.37595
+    },
+    {
+      "id": "TRECHO-006",
+      "pv_ini": "PV_041",
+      "pv_fim": "PV_042",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 7.34,
+      "decl_mm": 0.41436
+    },
+    {
+      "id": "TRECHO-007",
+      "pv_ini": "PV_042",
+      "pv_fim": "PV_041",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 1.0,
+      "decl_mm": 3.0414
+    },
+    {
+      "id": "TRECHO-008",
+      "pv_ini": "PV_042",
+      "pv_fim": "PV_043",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 8.08,
+      "decl_mm": 0.33842
+    },
+    {
+      "id": "TRECHO-009",
+      "pv_ini": "PV_042",
+      "pv_fim": "PV_043",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 5.7,
+      "decl_mm": 0.47972
+    },
+    {
+      "id": "TRECHO-010",
+      "pv_ini": "PV_043",
+      "pv_fim": "PV_042",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 1.0,
+      "decl_mm": 2.7344
+    },
+    {
+      "id": "TRECHO-011",
+      "pv_ini": "PV_043",
+      "pv_fim": "PV_044",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 5.57,
+      "decl_mm": 0.38377
+    },
+    {
+      "id": "TRECHO-012",
+      "pv_ini": "PV_043",
+      "pv_fim": "PV_044",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 4.65,
+      "decl_mm": 0.4597
+    },
+    {
+      "id": "TRECHO-013",
+      "pv_ini": "PV_044",
+      "pv_fim": "PV_043",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 1.0,
+      "decl_mm": 2.1376
+    },
+    {
+      "id": "TRECHO-014",
+      "pv_ini": "PV_044",
+      "pv_fim": "PV_045",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 5.76,
+      "decl_mm": 0.37134
+    },
+    {
+      "id": "TRECHO-015",
+      "pv_ini": "PV_044",
+      "pv_fim": "PV_045",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 5.49,
+      "decl_mm": 0.3896
+    },
+    {
+      "id": "TRECHO-016",
+      "pv_ini": "PV_045",
+      "pv_fim": "PV_044",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 1.0,
+      "decl_mm": 2.1389
+    },
+    {
+      "id": "TRECHO-017",
+      "pv_ini": "PV_045",
+      "pv_fim": "PV_272",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 5.98,
+      "decl_mm": 0.50543
+    },
+    {
+      "id": "TRECHO-018",
+      "pv_ini": "PV_045",
+      "pv_fim": "PV_272",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 5.39,
+      "decl_mm": 0.56076
+    },
+    {
+      "id": "TRECHO-019",
+      "pv_ini": "PV_272",
+      "pv_fim": "PV_045",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 1.0,
+      "decl_mm": 3.0225
+    },
+    {
+      "id": "TRECHO-020",
+      "pv_ini": "PV_272",
+      "pv_fim": "PV_047",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 6.62,
+      "decl_mm": 0.45347
+    },
+    {
+      "id": "TRECHO-021",
+      "pv_ini": "PV_272",
+      "pv_fim": "PV_047",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 4.91,
+      "decl_mm": 0.61141
+    },
+    {
+      "id": "TRECHO-022",
+      "pv_ini": "PV_047",
+      "pv_fim": "PV_272",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 1.0,
+      "decl_mm": 3.002
+    },
+    {
+      "id": "TRECHO-023",
+      "pv_ini": "PV_047",
+      "pv_fim": "PV_048",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 4.42,
+      "decl_mm": 0.40093
+    },
+    {
+      "id": "TRECHO-024",
+      "pv_ini": "PV_048",
+      "pv_fim": "PV_047",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 1.0,
+      "decl_mm": 1.7721
+    },
+    {
+      "id": "TRECHO-025",
+      "pv_ini": "PV_048",
+      "pv_fim": "PV_049",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 3.47,
+      "decl_mm": 0.71758
+    },
+    {
+      "id": "TRECHO-026",
+      "pv_ini": "PV_049",
+      "pv_fim": "PV_048",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 1.0,
+      "decl_mm": 2.49
+    },
+    {
+      "id": "TRECHO-027",
+      "pv_ini": "PV_067",
+      "pv_fim": "PV_068",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 16.24,
+      "decl_mm": 0.29542
+    },
+    {
+      "id": "TRECHO-028",
+      "pv_ini": "PV_067",
+      "pv_fim": "PV_068",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 1.0,
+      "decl_mm": 4.7977
+    },
+    {
+      "id": "TRECHO-029",
+      "pv_ini": "PV_068",
+      "pv_fim": "PV_069",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 5.46,
+      "decl_mm": 0.42251
+    },
+    {
+      "id": "TRECHO-030",
+      "pv_ini": "PV_068",
+      "pv_fim": "PV_069",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 1.0,
+      "decl_mm": 2.3069
+    },
+    {
+      "id": "TRECHO-031",
+      "pv_ini": "PV_069",
+      "pv_fim": "PV_100",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 5.77,
+      "decl_mm": 0.63019
+    },
+    {
+      "id": "TRECHO-032",
+      "pv_ini": "PV_100",
+      "pv_fim": "PV_071",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 10.94,
+      "decl_mm": 0.26546
+    },
+    {
+      "id": "TRECHO-033",
+      "pv_ini": "PV_100",
+      "pv_fim": "PV_071",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 9.17,
+      "decl_mm": 0.3167
+    },
+    {
+      "id": "TRECHO-034",
+      "pv_ini": "PV_071",
+      "pv_fim": "PV_072",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 22.17,
+      "decl_mm": 0.35749
+    },
+    {
+      "id": "TRECHO-035",
+      "pv_ini": "PV_071",
+      "pv_fim": "PV_072",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 1.0,
+      "decl_mm": 7.9256
+    },
+    {
+      "id": "TRECHO-036",
+      "pv_ini": "PV_072",
+      "pv_fim": "PV_073",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 12.64,
+      "decl_mm": 0.24534
+    },
+    {
+      "id": "TRECHO-037",
+      "pv_ini": "PV_073",
+      "pv_fim": "PV_072",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 8.91,
+      "decl_mm": 0.34805
+    },
+    {
+      "id": "TRECHO-038",
+      "pv_ini": "PV_072",
+      "pv_fim": "PV_073",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 1.0,
+      "decl_mm": 3.1011
+    },
+    {
+      "id": "TRECHO-039",
+      "pv_ini": "PV_073",
+      "pv_fim": "PV_074",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 13.34,
+      "decl_mm": 0.32106
+    },
+    {
+      "id": "TRECHO-040",
+      "pv_ini": "PV_073",
+      "pv_fim": "PV_074",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 1.0,
+      "decl_mm": 4.2829
+    },
+    {
+      "id": "TRECHO-041",
+      "pv_ini": "PV_074",
+      "pv_fim": "PV_075",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 23.49,
+      "decl_mm": 0.0613
+    },
+    {
+      "id": "TRECHO-042",
+      "pv_ini": "PV_074",
+      "pv_fim": "PV_075",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 2.0,
+      "decl_mm": 0.71995
+    },
+    {
+      "id": "TRECHO-043",
+      "pv_ini": "PV_075",
+      "pv_fim": "PV_076",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 6.28,
+      "decl_mm": 0.02783
+    },
+    {
+      "id": "TRECHO-044",
+      "pv_ini": "PV_075",
+      "pv_fim": "PV_076",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 2.0,
+      "decl_mm": 0.0874
+    },
+    {
+      "id": "TRECHO-045",
+      "pv_ini": "PV_077",
+      "pv_fim": "PV_076",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 5.33,
+      "decl_mm": 0.05325
+    },
+    {
+      "id": "TRECHO-046",
+      "pv_ini": "PV_076",
+      "pv_fim": "PV_077",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 4.69,
+      "decl_mm": 0.06051
+    },
+    {
+      "id": "TRECHO-047",
+      "pv_ini": "PV_076",
+      "pv_fim": "PV_077",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 2.0,
+      "decl_mm": 0.1419
+    },
+    {
+      "id": "TRECHO-048",
+      "pv_ini": "PV_077",
+      "pv_fim": "PV_078",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 12.66,
+      "decl_mm": 0.00194
+    },
+    {
+      "id": "TRECHO-049",
+      "pv_ini": "PV_077",
+      "pv_fim": "PV_078",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 2.0,
+      "decl_mm": 0.01225
+    },
+    {
+      "id": "TRECHO-050",
+      "pv_ini": "PV_X043",
+      "pv_fim": "PV_078",
+      "dn_mm": 300,
+      "material": "PVC",
+      "ext_m": 15.35,
+      "decl_mm": 0.03316
+    },
+    {
+      "id": "TRECHO-051",
+      "pv_ini": "PV_078",
+      "pv_fim": "PV_X043",
+      "dn_mm": 300,
+      "material": "PVC",
+      "ext_m": 2.0,
+      "decl_mm": 0.2545
+    },
+    {
+      "id": "TRECHO-052",
+      "pv_ini": "PV_049",
+      "pv_fim": "PV_067",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 7.13,
+      "decl_mm": 0.0364
+    },
+    {
+      "id": "TRECHO-053",
+      "pv_ini": "PV_067",
+      "pv_fim": "PV_049",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 1.0,
+      "decl_mm": 0.2595
+    },
+    {
+      "id": "TRECHO-054",
+      "pv_ini": "PV_041",
+      "pv_fim": "PV_080",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 10.68,
+      "decl_mm": 0.24127
+    },
+    {
+      "id": "TRECHO-055",
+      "pv_ini": "PV_041",
+      "pv_fim": "PV_080",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 1.0,
+      "decl_mm": 2.5768
+    },
+    {
+      "id": "TRECHO-056",
+      "pv_ini": "PV_080",
+      "pv_fim": "PV_081",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 5.56,
+      "decl_mm": 0.41728
+    },
+    {
+      "id": "TRECHO-057",
+      "pv_ini": "PV_080",
+      "pv_fim": "PV_081",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 2.0,
+      "decl_mm": 1.16005
+    },
+    {
+      "id": "TRECHO-058",
+      "pv_ini": "PV_081",
+      "pv_fim": "PV_082",
+      "dn_mm": 300,
+      "material": "PVC",
+      "ext_m": 13.61,
+      "decl_mm": 0.32976
+    },
+    {
+      "id": "TRECHO-059",
+      "pv_ini": "PV_081",
+      "pv_fim": "PV_082",
+      "dn_mm": 300,
+      "material": "PVC",
+      "ext_m": 0.8,
+      "decl_mm": 5.61
+    },
+    {
+      "id": "TRECHO-060",
+      "pv_ini": "PV_082",
+      "pv_fim": "PV_083",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 13.78,
+      "decl_mm": 0.04496
+    },
+    {
+      "id": "TRECHO-061",
+      "pv_ini": "PV_082",
+      "pv_fim": "PV_083",
+      "dn_mm": 300,
+      "material": "PVC",
+      "ext_m": 2.0,
+      "decl_mm": 0.3098
+    },
+    {
+      "id": "TRECHO-062",
+      "pv_ini": "PV_074",
+      "pv_fim": "PV_085",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 13.19,
+      "decl_mm": 0.29077
+    },
+    {
+      "id": "TRECHO-063",
+      "pv_ini": "PV_085",
+      "pv_fim": "PV_074",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 1.0,
+      "decl_mm": 3.8352
+    },
+    {
+      "id": "TRECHO-064",
+      "pv_ini": "PV_085",
+      "pv_fim": "PV_086",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 3.71,
+      "decl_mm": 0.08741
+    },
+    {
+      "id": "TRECHO-065",
+      "pv_ini": "PV_086",
+      "pv_fim": "PV_085",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 1.0,
+      "decl_mm": 0.3243
+    },
+    {
+      "id": "TRECHO-066",
+      "pv_ini": "PV_086",
+      "pv_fim": "PV_088",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 17.97,
+      "decl_mm": 0.38135
+    },
+    {
+      "id": "TRECHO-067",
+      "pv_ini": "PV_088",
+      "pv_fim": "PV_086",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 7.87,
+      "decl_mm": 0.87076
+    },
+    {
+      "id": "TRECHO-068",
+      "pv_ini": "PV_088",
+      "pv_fim": "PV_089",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 5.69,
+      "decl_mm": 0.40775
+    },
+    {
+      "id": "TRECHO-069",
+      "pv_ini": "PV_089",
+      "pv_fim": "PV_088",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 1.0,
+      "decl_mm": 2.3201
+    },
+    {
+      "id": "TRECHO-070",
+      "pv_ini": "PV_089",
+      "pv_fim": "PV_090",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 6.77,
+      "decl_mm": 0.19149
+    },
+    {
+      "id": "TRECHO-071",
+      "pv_ini": "PV_089",
+      "pv_fim": "PV_090",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 4.77,
+      "decl_mm": 0.27178
+    },
+    {
+      "id": "TRECHO-072",
+      "pv_ini": "PV_090",
+      "pv_fim": "PV_089",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 4.2,
+      "decl_mm": 0.30867
+    },
+    {
+      "id": "TRECHO-073",
+      "pv_ini": "PV_090",
+      "pv_fim": "PV_089",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 1.0,
+      "decl_mm": 1.2964
+    },
+    {
+      "id": "TRECHO-074",
+      "pv_ini": "PV_090",
+      "pv_fim": "PV_091",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 7.74,
+      "decl_mm": 0.33649
+    },
+    {
+      "id": "TRECHO-075",
+      "pv_ini": "PV_091",
+      "pv_fim": "PV_090",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 1.0,
+      "decl_mm": 2.6044
+    },
+    {
+      "id": "TRECHO-076",
+      "pv_ini": "PV_082",
+      "pv_fim": "PV_092",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 23.58,
+      "decl_mm": 0.02151
+    },
+    {
+      "id": "TRECHO-077",
+      "pv_ini": "PV_092",
+      "pv_fim": "PV_082",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 2.0,
+      "decl_mm": 0.25355
+    },
+    {
+      "id": "TRECHO-078",
+      "pv_ini": "PV_092",
+      "pv_fim": "PV_093",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 10.05,
+      "decl_mm": 0.25686
+    },
+    {
+      "id": "TRECHO-079",
+      "pv_ini": "PV_093",
+      "pv_fim": "PV_092",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 2.0,
+      "decl_mm": 1.2907
+    },
+    {
+      "id": "TRECHO-080",
+      "pv_ini": "PV_093",
+      "pv_fim": "PV_073",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 9.98,
+      "decl_mm": 0.22277
+    },
+    {
+      "id": "TRECHO-081",
+      "pv_ini": "PV_073",
+      "pv_fim": "PV_093",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 2.0,
+      "decl_mm": 1.1116
+    },
+    {
+      "id": "TRECHO-082",
+      "pv_ini": "PV_094",
+      "pv_fim": "PV_032",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 6.22,
+      "decl_mm": 0.02987
+    },
+    {
+      "id": "TRECHO-083",
+      "pv_ini": "PV_094",
+      "pv_fim": "PV_032",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 2.15,
+      "decl_mm": 0.08642
+    },
+    {
+      "id": "TRECHO-084",
+      "pv_ini": "PV_094",
+      "pv_fim": "PV_032",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 2.0,
+      "decl_mm": 0.0929
+    },
+    {
+      "id": "TRECHO-085",
+      "pv_ini": "PV_094",
+      "pv_fim": "PV_083",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 30.36,
+      "decl_mm": 0.03668
+    },
+    {
+      "id": "TRECHO-086",
+      "pv_ini": "PV_094",
+      "pv_fim": "PV_083",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 2.0,
+      "decl_mm": 0.55685
+    },
+    {
+      "id": "TRECHO-087",
+      "pv_ini": "PV_098",
+      "pv_fim": "PV_091",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 5.07,
+      "decl_mm": 0.28613
+    },
+    {
+      "id": "TRECHO-088",
+      "pv_ini": "PV_091",
+      "pv_fim": "PV_098",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 2.25,
+      "decl_mm": 0.64476
+    },
+    {
+      "id": "TRECHO-089",
+      "pv_ini": "PV_098",
+      "pv_fim": "PV_091",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 1.0,
+      "decl_mm": 1.4507
+    },
+    {
+      "id": "TRECHO-090",
+      "pv_ini": "PV_098",
+      "pv_fim": "PV_099",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 2.26,
+      "decl_mm": 1.21071
+    },
+    {
+      "id": "TRECHO-091",
+      "pv_ini": "PV_099",
+      "pv_fim": "PV_098",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 1.0,
+      "decl_mm": 2.7362
+    },
+    {
+      "id": "TRECHO-092",
+      "pv_ini": "PV_099",
+      "pv_fim": "PV_100",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 6.76,
+      "decl_mm": 0.00516
+    },
+    {
+      "id": "TRECHO-093",
+      "pv_ini": "PV_099",
+      "pv_fim": "PV_100",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 5.07,
+      "decl_mm": 0.00688
+    },
+    {
+      "id": "TRECHO-094",
+      "pv_ini": "PV_100",
+      "pv_fim": "PV_099",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 1.0,
+      "decl_mm": 0.0349
+    },
+    {
+      "id": "TRECHO-095",
+      "pv_ini": "PV_066",
+      "pv_fim": "PV_078",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 11.38,
+      "decl_mm": 0.05129
+    },
+    {
+      "id": "TRECHO-096",
+      "pv_ini": "PV_066",
+      "pv_fim": "PV_078",
+      "dn_mm": 300,
+      "material": "PVC",
+      "ext_m": 2.0,
+      "decl_mm": 0.29185
+    },
+    {
+      "id": "TRECHO-097",
+      "pv_ini": "PV_061",
+      "pv_fim": "PV_066",
+      "dn_mm": 300,
+      "material": "PVC",
+      "ext_m": 75.39,
+      "decl_mm": 0.02499
+    },
+    {
+      "id": "TRECHO-098",
+      "pv_ini": "PV_066",
+      "pv_fim": "PV_065",
+      "dn_mm": 300,
+      "material": "PVC",
+      "ext_m": 3.33,
+      "decl_mm": 0.03453
+    },
+    {
+      "id": "TRECHO-099",
+      "pv_ini": "PV_036",
+      "pv_fim": "PV_037",
+      "dn_mm": 300,
+      "material": "PVC",
+      "ext_m": 22.24,
+      "decl_mm": 0.01269
+    },
+    {
+      "id": "TRECHO-100",
+      "pv_ini": "PV_036",
+      "pv_fim": "PV_037",
+      "dn_mm": 300,
+      "material": "PVC",
+      "ext_m": 2.0,
+      "decl_mm": 0.1411
+    },
+    {
+      "id": "TRECHO-101",
+      "pv_ini": "PV_037",
+      "pv_fim": "PV_038",
+      "dn_mm": 300,
+      "material": "PVC",
+      "ext_m": 19.12,
+      "decl_mm": 0.01256
+    },
+    {
+      "id": "TRECHO-102",
+      "pv_ini": "PV_038",
+      "pv_fim": "PV_037",
+      "dn_mm": 300,
+      "material": "PVC",
+      "ext_m": 2.0,
+      "decl_mm": 0.12005
+    },
+    {
+      "id": "TRECHO-103",
+      "pv_ini": "PV_038",
+      "pv_fim": "PV_X043",
+      "dn_mm": 300,
+      "material": "PVC",
+      "ext_m": 73.29,
+      "decl_mm": 0.01111
+    },
+    {
+      "id": "TRECHO-104",
+      "pv_ini": "PV_032",
+      "pv_fim": "PV_039",
+      "dn_mm": 300,
+      "material": "PVC",
+      "ext_m": 33.15,
+      "decl_mm": 0.07153
+    },
+    {
+      "id": "TRECHO-105",
+      "pv_ini": "PV_032",
+      "pv_fim": "PV_039",
+      "dn_mm": 300,
+      "material": "PVC",
+      "ext_m": 2.0,
+      "decl_mm": 1.18555
+    },
+    {
+      "id": "TRECHO-106",
+      "pv_ini": "PV_X019",
+      "pv_fim": "PV_039",
+      "dn_mm": 300,
+      "material": "PVC",
+      "ext_m": 2.0,
+      "decl_mm": 0.4173
+    },
+    {
+      "id": "TRECHO-107",
+      "pv_ini": "PV_X019",
+      "pv_fim": "PV_039",
+      "dn_mm": 300,
+      "material": "PVC",
+      "ext_m": 1.81,
+      "decl_mm": 0.4611
+    },
+    {
+      "id": "TRECHO-108",
+      "pv_ini": "ND_0082",
+      "pv_fim": "ND_0083",
+      "dn_mm": 300,
+      "material": "PVC",
+      "ext_m": 2.49,
+      "decl_mm": null
+    },
+    {
+      "id": "TRECHO-109",
+      "pv_ini": "ND_0084",
+      "pv_fim": "ND_0085",
+      "dn_mm": 300,
+      "material": "PVC",
+      "ext_m": 2.78,
+      "decl_mm": null
+    },
+    {
+      "id": "TRECHO-110",
+      "pv_ini": "ND_0086",
+      "pv_fim": "ND_0087",
+      "dn_mm": 300,
+      "material": "PVC",
+      "ext_m": 3.83,
+      "decl_mm": null
+    },
+    {
+      "id": "TRECHO-111",
+      "pv_ini": "ND_0093",
+      "pv_fim": "ND_0094",
+      "dn_mm": 300,
+      "material": "PVC",
+      "ext_m": 6.96,
+      "decl_mm": null
+    },
+    {
+      "id": "TRECHO-112",
+      "pv_ini": "PV_039",
+      "pv_fim": "PV_036",
+      "dn_mm": 300,
+      "material": "PVC",
+      "ext_m": 18.86,
+      "decl_mm": 0.01948
+    },
+    {
+      "id": "TRECHO-113",
+      "pv_ini": "PV_039",
+      "pv_fim": "PV_036",
+      "dn_mm": 300,
+      "material": "PVC",
+      "ext_m": 0.8,
+      "decl_mm": 0.45913
+    },
+    {
+      "id": "TRECHO-114",
+      "pv_ini": "PV_036",
+      "pv_fim": "PV_X019",
+      "dn_mm": 300,
+      "material": "PVC",
+      "ext_m": 2.0,
+      "decl_mm": 0.23365
+    },
+    {
+      "id": "TRECHO-115",
+      "pv_ini": "ND_0108",
+      "pv_fim": "ND_0109",
+      "dn_mm": 300,
+      "material": "PVC",
+      "ext_m": 2.0,
+      "decl_mm": null
+    },
+    {
+      "id": "TRECHO-116",
+      "pv_ini": "ND_0116",
+      "pv_fim": "ND_0117",
+      "dn_mm": 300,
+      "material": "PVC",
+      "ext_m": 2.0,
+      "decl_mm": null
+    },
+    {
+      "id": "TRECHO-117",
+      "pv_ini": "ND_0119",
+      "pv_fim": "ND_0120",
+      "dn_mm": 300,
+      "material": "PVC",
+      "ext_m": 2.0,
+      "decl_mm": null
+    },
+    {
+      "id": "TRECHO-118",
+      "pv_ini": "PV_083",
+      "pv_fim": "PV_084",
+      "dn_mm": 300,
+      "material": "PVC",
+      "ext_m": 26.5,
+      "decl_mm": 0.02466
+    },
+    {
+      "id": "TRECHO-119",
+      "pv_ini": "PV_083",
+      "pv_fim": "PV_084",
+      "dn_mm": 300,
+      "material": "PVC",
+      "ext_m": 0.5,
+      "decl_mm": 1.3072
+    },
+    {
+      "id": "TRECHO-120",
+      "pv_ini": "PV_084",
+      "pv_fim": "PV_037",
+      "dn_mm": 300,
+      "material": "PVC",
+      "ext_m": 3.79,
+      "decl_mm": 0.18588
+    },
+    {
+      "id": "TRECHO-121",
+      "pv_ini": "PV_034",
+      "pv_fim": "PV_042",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 14.31,
+      "decl_mm": 0.34596
+    },
+    {
+      "id": "TRECHO-122",
+      "pv_ini": "PV_033",
+      "pv_fim": "PV_094",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 1.0,
+      "decl_mm": 3.5046
+    }
+  ],
+  "pipe_network": {
+    "name": "REDE_NUCLEO",
+    "description": "ConstruData v5 — Nucleo",
+    "structure_family": "Sabesp_Tampa_PV",
+    "pipe_family": "Sabesp_Tubo_PVC"
+  }
+}

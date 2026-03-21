@@ -1,0 +1,206 @@
+{
+  "type": "FeatureCollection",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "urn:ogc:def:crs:EPSG::31983"
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            362547.0098978843,
+            7352555.129220742
+          ],
+          [
+            362533.5045557994,
+            7352553.846006854
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "001",
+        "pv_ini": "ND_0001",
+        "pv_fim": "ND_0002",
+        "dn_mm": 300,
+        "ext_m": 15.49,
+        "decl_pct": 3.92,
+        "material": "PVC",
+        "rua": "RUA 10",
+        "ct_ini": null,
+        "ct_fim": null,
+        "cf_ini": null,
+        "cf_fim": null,
+        "prof_ini": null,
+        "prof_fim": null,
+        "vel_ms": 2.709,
+        "vazao_ls": 191.46,
+        "tau_pa": 28.84,
+        "status_hid": "OK",
+        "esc_m3": 4.65,
+        "pav_m2": 11.15,
+        "tubo_barras": 3
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            362533.5045557994,
+            7352553.846006854
+          ],
+          [
+            362515.2474586408,
+            7352550.496653703
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "002",
+        "pv_ini": "ND_0002",
+        "pv_fim": "ND_0003",
+        "dn_mm": 300,
+        "ext_m": 18.57,
+        "decl_pct": 2.75,
+        "material": "PVC",
+        "rua": "RUA 11",
+        "ct_ini": null,
+        "ct_fim": null,
+        "cf_ini": null,
+        "cf_fim": null,
+        "prof_ini": null,
+        "prof_fim": null,
+        "vel_ms": 2.269,
+        "vazao_ls": 160.36,
+        "tau_pa": 20.23,
+        "status_hid": "OK",
+        "esc_m3": 5.57,
+        "pav_m2": 13.37,
+        "tubo_barras": 4
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            362515.2474586408,
+            7352550.496653703
+          ],
+          [
+            362490.7920959512,
+            7352556.953828166
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "003",
+        "pv_ini": "ND_0003",
+        "pv_fim": "ND_0004",
+        "dn_mm": 300,
+        "ext_m": 25.39,
+        "decl_pct": 0.63,
+        "material": "PVC",
+        "rua": "RUA 11",
+        "ct_ini": null,
+        "ct_fim": null,
+        "cf_ini": null,
+        "cf_fim": null,
+        "prof_ini": null,
+        "prof_fim": null,
+        "vel_ms": 1.086,
+        "vazao_ls": 76.75,
+        "tau_pa": 4.64,
+        "status_hid": "OK",
+        "esc_m3": 7.62,
+        "pav_m2": 18.28,
+        "tubo_barras": 5
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            362490.7920959512,
+            7352556.953828166
+          ],
+          [
+            362477.4145189532,
+            7352562.309563153
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "004",
+        "pv_ini": "ND_0004",
+        "pv_fim": "ND_0005",
+        "dn_mm": 300,
+        "ext_m": 14.42,
+        "decl_pct": 1.91,
+        "material": "PVC",
+        "rua": "RUA 16",
+        "ct_ini": null,
+        "ct_fim": null,
+        "cf_ini": null,
+        "cf_fim": null,
+        "prof_ini": null,
+        "prof_fim": null,
+        "vel_ms": 1.891,
+        "vazao_ls": 133.64,
+        "tau_pa": 14.05,
+        "status_hid": "OK",
+        "esc_m3": 4.33,
+        "pav_m2": 10.38,
+        "tubo_barras": 3
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            362477.4145189532,
+            7352562.309563153
+          ],
+          [
+            362446.016338514,
+            7352564.998084394
+          ]
+        ]
+      },
+      "properties": {
+        "ns_id": "005",
+        "pv_ini": "ND_0005",
+        "pv_fim": "ND_0006",
+        "dn_mm": 300,
+        "ext_m": 31.56,
+        "decl_pct": 1.73,
+        "material": "PVC",
+        "rua": "RUA 16",
+        "ct_ini": null,
+        "ct_fim": null,
+        "cf_ini": null,
+        "cf_fim": null,
+        "prof_ini": null,
+        "prof_fim": null,
+        "vel_ms": 1.799,
+        "vazao_ls": 127.19,
+        "tau_pa": 12.73,
+        "status_hid": "OK",
+        "esc_m3": 9.47,
+        "pav_m2": 22.72,
+        "tubo_barras": 6
+      }
+    }
+  ]
+}

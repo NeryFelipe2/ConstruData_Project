@@ -1,0 +1,67 @@
+{
+  "metadata": {
+    "projeto": "61c89769_TETÉU_ESGOTO22.dxf",
+    "contrato": "11481051",
+    "nucleo": "Nucleo",
+    "datum": "SIRGAS 2000 UTM 23S",
+    "unidade_linear": "metros",
+    "total_pvs": 2,
+    "total_trechos": 1,
+    "data_exportacao": "2026-03-21 15:12:01",
+    "software": "ConstruData BIM SABESP v5.0",
+    "civil3d_api": {
+      "versao_minima": "Civil 3D 2025.1",
+      "nodes_usar": [
+        "PipeNetwork.ByName   → cria a rede",
+        "Structure.ByPoint    → cria cada PV com CT/CF",
+        "Pipe.ByStructures    → conecta dois PVs com tubo"
+      ],
+      "nodes_NAO_usar": [
+        "PipeNetwork.Create   → API antiga 2020-2023",
+        "network.AddStructure → API antiga 2020-2023"
+      ],
+      "nota": "Usar CPython 3 (não IronPython). Importar este JSON com JSON.FromFile no nó Python do Dynamo. Script de exemplo em: 07_LOG/dynamo_pipe_network_v5.py"
+    }
+  },
+  "pontos": [
+    {
+      "id": "PV_033",
+      "tipo": "PV",
+      "x": 361313.6886208945,
+      "y": 7351694.115918648,
+      "z": 8.8719,
+      "ct": 8.8719,
+      "cf": 8.2719,
+      "prof": 0.6,
+      "dn_tampa_mm": 600
+    },
+    {
+      "id": "PV_034",
+      "tipo": "PV",
+      "x": 361337.1499725297,
+      "y": 7351691.170722492,
+      "z": 12.3488,
+      "ct": 12.3488,
+      "cf": 11.7488,
+      "prof": 0.6,
+      "dn_tampa_mm": 600
+    }
+  ],
+  "tubulacoes": [
+    {
+      "id": "TRECHO-001",
+      "pv_ini": "PV_033",
+      "pv_fim": "PV_034",
+      "dn_mm": 200,
+      "material": "PVC",
+      "ext_m": 21.25,
+      "decl_mm": 0.16362
+    }
+  ],
+  "pipe_network": {
+    "name": "REDE_NUCLEO",
+    "description": "ConstruData v5 — Nucleo",
+    "structure_family": "Sabesp_Tampa_PV",
+    "pipe_family": "Sabesp_Tubo_PVC"
+  }
+}
