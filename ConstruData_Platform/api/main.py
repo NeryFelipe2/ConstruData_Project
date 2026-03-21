@@ -31,10 +31,12 @@ app.add_middleware(
 
 # ── Routers v2.0 ─────────────────────────────────────────────
 from routers import ns, lps, ifc, gis
+from routers.rdo_reports import router as rdo_router
 app.include_router(ns.router)
 app.include_router(lps.router)
 app.include_router(ifc.router)
 app.include_router(gis.router)
+app.include_router(rdo_router)
 
 
 # ── Health ────────────────────────────────────────────────────
