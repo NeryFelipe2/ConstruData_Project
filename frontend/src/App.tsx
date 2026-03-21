@@ -1,4 +1,4 @@
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect } from "react";
 import { useProjectStore } from "@/store";
 import { RawImport } from "@/types/core";
 import { hydro, getManningN, calcDiametroMinimo, declividadeMinima } from "@/lib/engines/hydroEngine";
@@ -121,6 +121,125 @@ function downloadBlob(content: string, filename: string, type = "text/csv;charse
   URL.revokeObjectURL(url);
 }
 
+// ── Component: Gerar NS (após upload DXF v5) ────────────────────────────────
+
+function PageGerarNS({ uploadId, meta }: { uploadId: string; meta: any }) {
+  const [jobId, setJobId] = useState<string | null>(null);
+  const [status, setStatus] = useState<string>("");
+  const [arquivos, setArquivos] = useState<any[]>([]);
+  const [nucleo, setNucleo] = useState("Nucleo");
+  const [loading, setLoading] = useState(false);
+
+  const iniciar = async () => {
+    setLoading(true);
+    try {
+      const { apiV5Processar } = await import("@/api");
+      const r = await apiV5Processar(uploadId, nucleo, 5);
+      setJobId(r.job_id);
+      setStatus("queued");
+    } catch (e: any) {
+      setStatus(`Erro: ${e.message}`);
+    }
+    setLoading(false);
+  };
+
+  // Polling do job
+  useEffect(() => {
+    if (!jobId || status === "done" || status === "error") return;
+    const timer = setInterval(async () => {
+      try {
+        const { apiV5JobStatus } = await import("@/api");
+        const r = await apiV5JobStatus(jobId);
+        setStatus(r.status);
+        if (r.status === "done" && r.arquivos) {
+          setArquivos(r.arquivos);
+          clearInterval(timer);
+        }
+        if (r.status === "error") {
+          setStatus(`Erro: ${r.erro}`);
+          clearInterval(timer);
+        }
+      } catch { /* retry */ }
+    }, 2000);
+    return () => clearInterval(timer);
+  }, [jobId, status]);
+
+  const iconeTipo: Record<string, string> = {
+    ".pdf": "PDF", ".xlsx": "Excel", ".html": "HTML",
+    ".json": "JSON", ".ifc": "IFC", ".geojson": "GeoJSON",
+  };
+
+  return (
+    <div style={css.card}>
+      <h3 style={css.h3}>NOVA NS v5 — Gerar Documentos</h3>
+      <div style={css.row}>
+        <Stat label="PVs Reais" value={meta.n_pvs_reais} />
+        <Stat label="Trechos" value={meta.n_trechos} />
+        <Stat label="Tipo" value={meta.tipo} />
+      </div>
+      <div style={{ ...css.row, alignItems: "flex-end", marginTop: 12 }}>
+        <label style={css.label}>
+          Nome do Nucleo
+          <input style={css.input} value={nucleo} onChange={(e) => setNucleo(e.target.value)} />
+        </label>
+        <button style={css.btn("primary")} onClick={iniciar} disabled={loading || status === "processing"}>
+          {loading ? "Enviando..." : status === "processing" ? "Processando..." : "Gerar NS Completa"}
+        </button>
+      </div>
+
+      {status && (
+        <div style={{ marginTop: 12, fontSize: 13, color: status === "done" ? "#22c55e" : status.startsWith("Erro") ? "#f87171" : "#fbbf24" }}>
+          Status: {status === "processing" ? "Gerando PDFs, Excel, HTML, IFC..." : status}
+        </div>
+      )}
+
+      {arquivos.length > 0 && (
+        <div style={{ marginTop: 12 }}>
+          <div style={{ fontSize: 13, color: "#22c55e", marginBottom: 8 }}>
+            {arquivos.length} arquivos gerados!
+          </div>
+          <div style={{ maxHeight: 300, overflow: "auto" }}>
+            <table style={css.table}>
+              <thead>
+                <tr>
+                  <th style={css.th}>Tipo</th>
+                  <th style={css.th}>Arquivo</th>
+                  <th style={css.th}>Tam</th>
+                  <th style={css.th}></th>
+                </tr>
+              </thead>
+              <tbody>
+                {arquivos.map((a, i) => (
+                  <tr key={i}>
+                    <td style={css.td}>
+                      <span style={css.tag(a.tipo === ".pdf" ? "#7c3aed" : a.tipo === ".xlsx" ? "#059669" : a.tipo === ".html" ? "#2563eb" : "#6b7280")}>
+                        {iconeTipo[a.tipo] || a.tipo}
+                      </span>
+                    </td>
+                    <td style={css.td}>{a.nome}</td>
+                    <td style={css.td}>{a.tamanho_kb}KB</td>
+                    <td style={css.td}>
+                      <button
+                        style={{ ...css.btn("ghost"), padding: "4px 10px", fontSize: 11 }}
+                        onClick={async () => {
+                          const { apiV5Download } = await import("@/api");
+                          apiV5Download(jobId!, a.caminho);
+                        }}
+                      >
+                        Baixar
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
 // ── Page: Upload ────────────────────────────────────────────────────────────
 
 function PageUpload() {
@@ -132,12 +251,47 @@ function PageUpload() {
   const storeErros = useProjectStore((s) => s.erros);
   const etapaPipeline = useProjectStore((s) => s.etapaPipeline);
 
+  const [v5Result, setV5Result] = useState<any>(null);
+
   const handle = useCallback(async (file: File) => {
     setLoading(true);
     setResult("");
+    setV5Result(null);
     try {
       const ext = file.name.split(".").pop()?.toLowerCase() || "";
-      const formatosTexto = ["csv", "tsv", "dxf", "geojson", "json"];
+
+      // DXF: enviar para backend v5 (ezdxf + XDATA + snap adaptativo)
+      if (ext === "dxf") {
+        const { apiV5UploadDXF } = await import("@/api");
+        const r = await apiV5UploadDXF(file);
+        setV5Result(r);
+        // Converter trechos v5 para formato do store
+        const trechosRaw = r.trechos.map((t: any) => ({
+          montante: t.pvInicio,
+          jusante: t.pvFim,
+          extensao: t.comprimento_m,
+          dn: t.dn_mm || 200,
+          declividade: t.decliv_m_m || 0,
+          profundidade: t.prof_ini || 1.5,
+          material: t.material || "PVC",
+          rua: t.rua || "",
+          ct_montante: t.ct_ini,
+          ct_jusante: t.ct_fim,
+          cf_montante: t.cf_ini,
+          cf_jusante: t.cf_fim,
+        }));
+        // Importar como CSV (formato que o store entende)
+        const csvHeader = "montante,jusante,extensao,dn,declividade,profundidade,material,rua";
+        const csvRows = trechosRaw.map((t: any) =>
+          `${t.montante},${t.jusante},${t.extensao},${t.dn},${t.declividade},${t.profundidade},${t.material},${t.rua}`
+        );
+        const csvText = [csvHeader, ...csvRows].join("\n");
+        importarArquivo(csvText, file.name.replace(".dxf", ".csv"));
+        setResult(`DXF processado via NOVA NS v5: ${r.meta.n_pvs_reais} PVs reais, ${r.meta.n_trechos} trechos (${r.meta.tipo})`);
+        return;
+      }
+
+      const formatosTexto = ["csv", "tsv", "geojson", "json"];
       const formatosBinario = ["xlsx", "xls"];
 
       if (formatosTexto.includes(ext)) {
@@ -203,6 +357,10 @@ function PageUpload() {
             <Stat label="Equipes" value={storeResumo.numEquipes} />
           </div>
         </div>
+      )}
+
+      {v5Result && (
+        <PageGerarNS uploadId={v5Result.upload_id} meta={v5Result.meta} />
       )}
 
       <div style={css.card}>
