@@ -42,7 +42,7 @@ from openpyxl.worksheet.datavalidation import DataValidation
 
 # ─── Configuração Flask ────────────────────────────────────────────────────────
 app = Flask(__name__)
-app.config['MAX_CONTENT_LENGTH'] = 50 * 1024 * 1024  # 50MB
+app.config['MAX_CONTENT_LENGTH'] = 300 * 1024 * 1024  # 300MB (Teteu=248MB)
 
 BASE_DIR    = Path(__file__).parent
 UPLOAD_DIR  = BASE_DIR / "data" / "uploads"
