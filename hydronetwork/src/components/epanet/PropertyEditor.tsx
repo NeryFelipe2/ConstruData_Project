@@ -217,10 +217,10 @@ const PropertyEditor: React.FC<PropertyEditorProps> = ({
   const patternOpts = useMemo(
     () => [
       { value: '', label: '(nenhum)' },
-      ...patterns.map((p) => ({ value: p.id, label: p.id })),
+      ...(patterns ?? []).map((p) => ({ value: p.id, label: p.id })),
       // Always include built-in patterns
       ...['Residencial', 'Comercial', 'Industrial']
-        .filter((n) => !patterns.some((p) => p.id === n))
+        .filter((n) => !(patterns ?? []).some((p) => p.id === n))
         .map((n) => ({ value: n, label: n })),
     ],
     [patterns],
@@ -229,7 +229,7 @@ const PropertyEditor: React.FC<PropertyEditorProps> = ({
   const curveOpts = useMemo(
     () => [
       { value: '', label: '(nenhuma)' },
-      ...curves.map((c) => ({ value: c.id, label: `${c.id} (${c.type})` })),
+      ...(curves ?? []).map((c) => ({ value: c.id, label: `${c.id} (${c.type})` })),
     ],
     [curves],
   );

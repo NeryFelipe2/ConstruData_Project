@@ -169,6 +169,7 @@ export default function EpanetDesktop() {
             nodeResults={state.nodeResults}
             linkResults={state.linkResults}
             patterns={state.patterns}
+            curves={state.curves}
             onUpdate={state.updateElement}
             onDelete={state.deleteElement}
           />

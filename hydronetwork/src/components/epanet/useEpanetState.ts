@@ -87,8 +87,8 @@ export function useEpanetState() {
     setValves(ex.valves);
     setCoords(ex.coords);
     setVertices(ex.vertices);
-    setPatterns(ex.patterns);
-    setCurves(ex.curves);
+    setPatterns(ex.patterns ?? []);
+    setCurves(ex.curves ?? []);
     // Clear previous results
     setNodeResults([]);
     setLinkResults([]);
@@ -108,8 +108,8 @@ export function useEpanetState() {
     setValves(parsed.valves);
     setCoords(parsed.coords);
     setVertices(parsed.vertices);
-    setPatterns(parsed.patterns);
-    setCurves(parsed.curves);
+    setPatterns(parsed.patterns ?? []);
+    setCurves(parsed.curves ?? []);
     // Merge parsed options into config
     setConfig(prev => ({
       ...prev,
