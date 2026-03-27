@@ -1,0 +1,14 @@
+app = "construdatamax-api"
+primary_region = "gru"
+
+[build]
+  dockerfile = "../backend/Dockerfile"
+
+[http_service]
+  internal_port = 8000
+  force_https = true
+  auto_stop_machines = true
+  min_machines_running = 0
+
+[env]
+  UPLOAD_DIR = "/tmp/uploads"

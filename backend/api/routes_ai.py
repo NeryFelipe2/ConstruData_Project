@@ -1,0 +1,179 @@
+"""Rotas REST para operacoes de IA: Gemini, LLM assistant, resumos."""
+from __future__ import annotations
+
+import base64
+from typing import Any
+
+from fastapi import APIRouter, HTTPException, UploadFile, File, Form
+
+router = APIRouter(tags=["ai"])
+
+
+# ---------------------------------------------------------------------------
+# POST /api/ai/analyze-photo
+# ---------------------------------------------------------------------------
+@router.post("/api/ai/analyze-photo")
+async def api_analyze_photo(
+    file: UploadFile = File(...),
+    prompt: str = Form(default="Analise esta foto de obra de saneamento. Identifique: tipo de servico, condicao da vala, tubulacao visivel, EPIs, e eventuais nao-conformidades."),
+):
+    """Analisa foto de campo via Gemini Vision."""
+    try:
+        from motors.motor_gemini import analisar_imagem
+    except ImportError:
+        raise HTTPException(
+            status_code=501,
+            detail="Motor Gemini nao disponivel (instale google-generativeai e configure GEMINI_API_KEY)",
+        )
+
+    if not file.filename:
+        raise HTTPException(status_code=400, detail="Nenhum arquivo enviado")
+
+    allowed_types = {"image/jpeg", "image/png", "image/webp", "image/heic"}
+    if file.content_type and file.content_type not in allowed_types:
+        raise HTTPException(
+            status_code=400,
+            detail=f"Tipo '{file.content_type}' nao suportado. Aceitos: {sorted(allowed_types)}",
+        )
+
+    try:
+        image_bytes = await file.read()
+        image_b64 = base64.b64encode(image_bytes).decode("utf-8")
+
+        resultado = analisar_imagem(
+            image_data=image_b64,
+            prompt=prompt,
+            mime_type=file.content_type or "image/jpeg",
+        )
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=f"Erro na analise Gemini: {exc}")
+
+    return {
+        "ok": True,
+        "filename": file.filename,
+        "analise": resultado if isinstance(resultado, dict) else {"texto": str(resultado)},
+    }
+
+
+# ---------------------------------------------------------------------------
+# POST /api/ai/assistant
+# ---------------------------------------------------------------------------
+@router.post("/api/ai/assistant")
+def api_assistant(payload: dict):
+    """Assistente IA para perguntas sobre o projeto, normas SABESP, ProSaneamento."""
+    pergunta = payload.get("pergunta", "").strip()
+    contexto = payload.get("contexto", "")
+
+    if not pergunta:
+        raise HTTPException(status_code=400, detail="Campo 'pergunta' obrigatorio")
+
+    try:
+        from motors.motor_llm import perguntar
+    except ImportError:
+        # Fallback: respostas pre-definidas para perguntas comuns
+        respostas_faq: dict[str, str] = {
+            "declividade": "Declividade minima para esgoto DN150: 0.005 m/m (NTS181 SABESP). Para DN200: 0.003 m/m.",
+            "profundidade": "Profundidade minima de rede coletora: 0.90m em passeio, 1.00m em via publica (NTS025).",
+            "manning": "Coeficiente de Manning para esgoto PVC: n=0.013 (NTS025 SABESP).",
+            "vala": "Largura minima de vala: DN + 0.30m em cada lado. Para DN150: 0.60m. Lastro de brita: 0.15m.",
+            "bdi": "BDI padrao contrato SLNR: 1.25 (25%). Conforme LST_VALA.DEF ProSaneamento.",
+        }
+
+        resposta = None
+        pergunta_lower = pergunta.lower()
+        for chave, resp in respostas_faq.items():
+            if chave in pergunta_lower:
+                resposta = resp
+                break
+
+        if resposta is None:
+            resposta = (
+                "Motor LLM nao disponivel. Configure OPENAI_API_KEY ou GEMINI_API_KEY. "
+                "Para duvidas sobre normas SABESP, consulte NTS025, NTS181, NTS292."
+            )
+
+        return {
+            "resposta": resposta,
+            "motor_disponivel": False,
+            "fonte": "FAQ interno",
+        }
+
+    try:
+        resposta = perguntar(pergunta=pergunta, contexto=contexto)
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=f"Erro no assistente IA: {exc}")
+
+    return {
+        "resposta": resposta if isinstance(resposta, str) else str(resposta),
+        "motor_disponivel": True,
+        "fonte": "LLM",
+    }
+
+
+# ---------------------------------------------------------------------------
+# POST /api/ai/summary
+# ---------------------------------------------------------------------------
+@router.post("/api/ai/summary")
+def api_summary(payload: dict = {}):
+    """Gera resumo executivo do projeto (status, producao, pendencias)."""
+    nucleo = payload.get("nucleo", "")
+
+    # Coletar dados do banco para o resumo
+    from core.database import get_session
+    from core.models import NS
+    from sqlalchemy import func
+
+    with get_session() as session:
+        query = session.query(NS)
+        if nucleo:
+            query = query.filter(NS.nucleo == nucleo)
+
+        total = query.count()
+        status_counts = (
+            session.query(NS.status, func.count(NS.id))
+            .group_by(NS.status)
+        )
+        if nucleo:
+            status_counts = status_counts.filter(NS.nucleo == nucleo)
+        status_counts = {s or "sem_status": c for s, c in status_counts.all()}
+
+    dados_resumo = {
+        "nucleo": nucleo or "TODOS",
+        "total_ns": total,
+        "por_status": status_counts,
+    }
+
+    # Tentar resumo via LLM
+    try:
+        from motors.motor_llm import gerar_resumo_executivo
+    except ImportError:
+        gerar_resumo_executivo = None
+
+    if gerar_resumo_executivo is not None:
+        try:
+            texto = gerar_resumo_executivo(dados=dados_resumo)
+            return {
+                "ok": True,
+                "resumo_texto": texto,
+                "dados": dados_resumo,
+                "motor_disponivel": True,
+            }
+        except Exception:
+            pass
+
+    # Fallback: resumo formatado sem IA
+    linhas = [
+        f"RESUMO EXECUTIVO - Nucleo: {dados_resumo['nucleo']}",
+        f"Total de NS: {total}",
+        "Status:",
+    ]
+    for status, count in status_counts.items():
+        pct = round(100 * count / total, 1) if total > 0 else 0
+        linhas.append(f"  - {status}: {count} ({pct}%)")
+
+    return {
+        "ok": True,
+        "resumo_texto": "\n".join(linhas),
+        "dados": dados_resumo,
+        "motor_disponivel": False,
+    }

@@ -1,0 +1,150 @@
+"""Rotas REST para planejamento: LPS, microplanejamento, ML, OS, status."""
+from __future__ import annotations
+
+from datetime import date
+from typing import Any
+
+from fastapi import APIRouter, HTTPException, Query
+
+from core.config import PROJECT_ROOT
+from core.database import get_session
+
+router = APIRouter(tags=["planning"])
+
+
+# ---------------------------------------------------------------------------
+# GET /api/planning/lps
+# ---------------------------------------------------------------------------
+@router.get("/api/planning/lps")
+def api_lps(nucleo: str = Query(default="")):
+    """Retorna entradas LPS (Last Planner System) para o nucleo."""
+    try:
+        from motors.motor_lean_lps import obter_lps
+    except ImportError:
+        # Motor nao disponivel — retornar dados placeholder
+        return {
+            "items": [],
+            "motor_disponivel": False,
+            "mensagem": "Motor Lean LPS nao disponivel (dependencias faltando)",
+        }
+
+    try:
+        items = obter_lps(nucleo=nucleo if nucleo else None)
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=f"Erro no motor LPS: {exc}")
+
+    return {"items": items if isinstance(items, list) else [], "motor_disponivel": True}
+
+
+# ---------------------------------------------------------------------------
+# GET /api/planning/microplan/{nucleo}
+# ---------------------------------------------------------------------------
+@router.get("/api/planning/microplan/{nucleo}")
+def api_microplan(nucleo: str):
+    """Retorna dados de microplanejamento para o nucleo."""
+    try:
+        from motors.motor_microplanejamento import obter_microplanejamento
+    except ImportError:
+        return {
+            "nucleo": nucleo,
+            "etapas": [],
+            "motor_disponivel": False,
+            "mensagem": "Motor microplanejamento nao disponivel",
+        }
+
+    try:
+        resultado = obter_microplanejamento(nucleo)
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=f"Erro no microplanejamento: {exc}")
+
+    if isinstance(resultado, dict):
+        resultado["motor_disponivel"] = True
+        return resultado
+
+    return {"nucleo": nucleo, "etapas": resultado, "motor_disponivel": True}
+
+
+# ---------------------------------------------------------------------------
+# GET /api/planning/scenarios
+# ---------------------------------------------------------------------------
+@router.get("/api/planning/scenarios")
+def api_ml_scenarios():
+    """Retorna cenarios de predicao ML (produtividade, prazo, custo)."""
+    try:
+        from motors.motor_ml import gerar_cenarios
+    except ImportError:
+        return {
+            "cenarios": [
+                {"nome": "Otimista", "prazo_dias": 90, "custo_bdi": 1.15, "produtividade": 1.2},
+                {"nome": "Base", "prazo_dias": 120, "custo_bdi": 1.25, "produtividade": 1.0},
+                {"nome": "Pessimista", "prazo_dias": 150, "custo_bdi": 1.35, "produtividade": 0.8},
+            ],
+            "motor_disponivel": False,
+            "mensagem": "Motor ML nao disponivel — cenarios placeholder",
+        }
+
+    try:
+        cenarios = gerar_cenarios()
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=f"Erro no motor ML: {exc}")
+
+    return {"cenarios": cenarios, "motor_disponivel": True}
+
+
+# ---------------------------------------------------------------------------
+# POST /api/planning/os
+# ---------------------------------------------------------------------------
+@router.post("/api/planning/os")
+def api_gerar_os(payload: dict):
+    """Gera Ordem de Servico para NS(s) selecionadas."""
+    ns_ids = payload.get("ns_ids", [])
+    if not ns_ids:
+        raise HTTPException(status_code=400, detail="Campo 'ns_ids' obrigatorio (lista de IDs)")
+
+    with get_session() as session:
+        from core.models import NS
+
+        notas = session.query(NS).filter(NS.id.in_(ns_ids)).all()
+        if not notas:
+            raise HTTPException(status_code=404, detail="Nenhuma NS encontrada para os IDs informados")
+
+        os_data: list[dict[str, Any]] = []
+        for ns in notas:
+            os_data.append({
+                "ns_id": ns.id,
+                "ns_numero": getattr(ns, "numero", None) or ns.id,
+                "nucleo": getattr(ns, "nucleo", ""),
+                "status": getattr(ns, "status", ""),
+                "endereco": getattr(ns, "endereco", ""),
+                "data_os": date.today().isoformat(),
+            })
+
+    return {"ok": True, "ordens_servico": os_data, "total": len(os_data)}
+
+
+# ---------------------------------------------------------------------------
+# GET /api/planning/status-summary
+# ---------------------------------------------------------------------------
+@router.get("/api/planning/status-summary")
+def api_status_summary():
+    """Retorna contagem de NS por status."""
+    try:
+        from motors.motor_status_ns import resumo_status
+    except ImportError:
+        # Fallback: consultar direto no banco
+        pass
+    else:
+        try:
+            return {"summary": resumo_status(), "motor_disponivel": True}
+        except Exception:
+            pass
+
+    # Fallback via SQLAlchemy direto
+    with get_session() as session:
+        from core.models import NS
+        from sqlalchemy import func
+
+        rows = session.query(NS.status, func.count(NS.id)).group_by(NS.status).all()
+        summary = {status or "sem_status": count for status, count in rows}
+
+    return {"summary": summary, "motor_disponivel": False}
