@@ -1,4 +1,4 @@
-import { NSDetail } from '../../../../store/nsStore';
+import type { NSDetail } from '../../../../store/nsStore';
 
 export function NSCustosTab({ ns }: { ns: NSDetail }) {
   const economia = ns.kpi?.economia || 0;

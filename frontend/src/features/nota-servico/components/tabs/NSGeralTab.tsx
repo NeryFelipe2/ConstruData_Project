@@ -1,4 +1,4 @@
-import { NSDetail } from '../../../../store/nsStore';
+import type { NSDetail } from '../../../../store/nsStore';
 
 export function NSGeralTab({ ns }: { ns: NSDetail }) {
   return (

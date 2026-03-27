@@ -1,4 +1,4 @@
-import { NSDetail } from '../../../../store/nsStore';
+import type { NSDetail } from '../../../../store/nsStore';
 
 export function NSChecklistTab({ ns }: { ns: NSDetail }) {
   const concluidos = ns.checklist?.filter(c => c.concluido).length || 0;
