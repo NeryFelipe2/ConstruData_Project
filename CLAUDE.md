@@ -5,6 +5,23 @@ CONSTRUDATAMAX — Plataforma unificada de gestao de obras
 Fusao de 3 plataformas: NOVA NS V5 (motor) + PALANTIR (layout) + ConstruData_Project (deploy)
 Contrato SABESP 11481051 — SE LIGA NA REDE — Santos/SP — Felipe Nery — DGS/FCN
 
+## 🚀 Deploy (Importante!)
+
+**Documentação completa de deploy:**
+
+| Documento | Descrição |
+|-----------|-----------|
+| **[README_DEPLOY.md](README_DEPLOY.md)** | ⭐ **COMECE AQUI** — Índice de todos os docs |
+| **[RESUMO_DEPLOY.md](RESUMO_DEPLOY.md)** | Visão geral rápida (5 min) |
+| **[DEPLOY_GUIDE.md](DEPLOY_GUIDE.md)** | Guia completo (20+ páginas) |
+| **[CHECKLIST_DEPLOY.md](CHECKLIST_DEPLOY.md)** | Checklist imprimível |
+| **[FLUXOGRAMA_DEPLOY.md](FLUXOGRAMA_DEPLOY.md)** | Fluxo visual do processo |
+| **[CONFIG_PRODUCAO.md](CONFIG_PRODUCAO.md)** | Configurações avançadas |
+
+**Scripts de validação:**
+- Windows: `deploy.bat`
+- Linux/Mac: `deploy.sh`
+
 ## Stack
 - **Frontend:** React 19 + Vite 8 + Zustand 5 + Tailwind CSS v4 + Three.js + Leaflet
 - **Backend:** FastAPI + SQLAlchemy 2.0 + SQLite/PostgreSQL
