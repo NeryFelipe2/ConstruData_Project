@@ -1,243 +1,111 @@
 import { useState } from 'react';
-import { useNSStore, NotaServico } from '../../../store/nsStore';
+import { useNSStore } from '../../../store/nsStore';
+import { NSTabs } from './NSTabs';
+import { NSGeralTab } from './tabs/NSGeralTab';
+import { NSRdosTab } from './tabs/NSRdosTab';
+import { NSBimTab } from './tabs/NSBimTab';
+import { NSCronogramaTab } from './tabs/NSCronogramaTab';
+import { NSCustosTab } from './tabs/NSCustosTab';
+import { NSChecklistTab } from './tabs/NSChecklistTab';
+import { NSWhatsAppTab } from './tabs/NSWhatsAppTab';
 
 export function NSDetail() {
-  const { selectedNS, updateStatus, selectNS } = useNSStore();
-  const [editingStatus, setEditingStatus] = useState(false);
-  const [newStatus, setNewStatus] = useState('');
-  const [dataReferencia, setDataReferencia] = useState('');
+  const { selectedNS, selectNS, activeTab, setActiveTab, loading } = useNSStore();
+
+  if (loading) {
+    return (
+      <div className="flex items-center justify-center h-64">
+        <div className="text-gray-500">Carregando dados da NS...</div>
+      </div>
+    );
+  }
 
   if (!selectedNS) {
     return (
       <div className="flex items-center justify-center h-64">
         <div className="text-gray-500">
-          Selecione uma nota de serviço na lista para ver os detalhes
+          Selecione uma nota de serviço na lista para ver os detalhes completos
         </div>
       </div>
     );
   }
 
-  const handleUpdateStatus = async () => {
-    if (!newStatus) return;
-    
-    try {
-      await updateStatus(selectedNS.id, newStatus, dataReferencia || undefined);
-      setEditingStatus(false);
-      setNewStatus('');
-      setDataReferencia('');
-    } catch (error) {
-      alert('Erro ao atualizar status');
-    }
-  };
-
   const statusColors = {
-    PLANEJADA: 'bg-blue-100 text-blue-800',
-    EM_EXECUCAO: 'bg-yellow-100 text-yellow-800',
-    CONCLUIDA: 'bg-green-100 text-green-800',
-    MEDIDA: 'bg-purple-100 text-purple-800',
-    BLOQUEADA: 'bg-red-100 text-red-800',
+    PLANEJADA: 'bg-blue-100 text-blue-800 border-blue-300',
+    EM_EXECUCAO: 'bg-yellow-100 text-yellow-800 border-yellow-300',
+    CONCLUIDA: 'bg-green-100 text-green-800 border-green-300',
+    MEDIDA: 'bg-purple-100 text-purple-800 border-purple-300',
+    BLOQUEADA: 'bg-red-100 text-red-800 border-red-300',
   };
 
   return (
-    <div className="max-w-6xl mx-auto">
+    <div className="max-w-7xl mx-auto">
       {/* Header */}
       <div className="bg-white rounded-lg shadow p-6 mb-6">
-        <div className="flex items-center justify-between mb-4">
+        <div className="flex items-start justify-between mb-4">
           <div>
-            <h2 className="text-2xl font-bold text-gray-900">
-              {selectedNS.codigo || `NS_${String(selectedNS.seq).padStart(3, '0')}`}
-            </h2>
-            <p className="text-gray-500">{selectedNS.nucleo}</p>
-          </div>
-          <span
-            className={`px-4 py-2 rounded-full text-sm font-semibold ${
-              statusColors[selectedNS.status as keyof typeof statusColors]
-            }`}
-          >
-            {selectedNS.status.replace('_', ' ')}
-          </span>
-        </div>
-
-        {/* Status Update */}
-        {editingStatus ? (
-          <div className="bg-gray-50 p-4 rounded-lg mt-4">
-            <h3 className="text-sm font-medium text-gray-700 mb-3">
-              Atualizar Status
-            </h3>
-            <div className="grid grid-cols-3 gap-4">
-              <select
-                value={newStatus}
-                onChange={(e) => setNewStatus(e.target.value)}
-                className="px-3 py-2 border border-gray-300 rounded-lg"
+            <div className="flex items-center gap-3 mb-2">
+              <h2 className="text-2xl font-bold text-gray-900">
+                {selectedNS.codigo || `NS_${String(selectedNS.seq).padStart(3, '0')}`}
+              </h2>
+              <span
+                className={`px-3 py-1 rounded-full text-sm font-semibold border-2 ${
+                  statusColors[selectedNS.status as keyof typeof statusColors]
+                }`}
               >
-                <option value="">Selecione...</option>
-                <option value="PLANEJADA">Planejada</option>
-                <option value="EM_EXECUCAO">Em Execução</option>
-                <option value="CONCLUIDA">Concluída</option>
-                <option value="MEDIDA">Medida</option>
-                <option value="BLOQUEADA">Bloqueada</option>
-              </select>
-              <input
-                type="date"
-                value={dataReferencia}
-                onChange={(e) => setDataReferencia(e.target.value)}
-                className="px-3 py-2 border border-gray-300 rounded-lg"
-                placeholder="Data de referência"
-              />
-              <div className="flex gap-2">
-                <button
-                  onClick={handleUpdateStatus}
-                  className="flex-1 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700"
-                >
-                  Salvar
-                </button>
-                <button
-                  onClick={() => setEditingStatus(false)}
-                  className="flex-1 bg-gray-200 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-300"
-                >
-                  Cancelar
-                </button>
-              </div>
+                {selectedNS.status.replace('_', ' ')}
+              </span>
             </div>
+            <p className="text-gray-500">{selectedNS.nucleo} • {selectedNS.pv_ini} → {selectedNS.pv_fim}</p>
+            {selectedNS.rua && <p className="text-gray-500">{selectedNS.rua}</p>}
           </div>
-        ) : (
           <button
-            onClick={() => {
-              setEditingStatus(true);
-              setNewStatus(selectedNS.status);
-            }}
-            className="mt-4 text-blue-600 hover:text-blue-800 text-sm font-medium"
+            onClick={() => selectNS(null)}
+            className="text-gray-400 hover:text-gray-600"
           >
-            Atualizar Status
+            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+            </svg>
           </button>
-        )}
-      </div>
-
-      {/* Informações Principais */}
-      <div className="grid grid-cols-2 gap-6 mb-6">
-        {/* Trecho */}
-        <div className="bg-white rounded-lg shadow p-6">
-          <h3 className="text-lg font-semibold text-gray-900 mb-4">Trecho</h3>
-          <dl className="space-y-3">
-            <div>
-              <dt className="text-sm text-gray-500">PV Início</dt>
-              <dd className="text-base font-medium text-gray-900">{selectedNS.pv_ini}</dd>
-            </div>
-            <div>
-              <dt className="text-sm text-gray-500">PV Fim</dt>
-              <dd className="text-base font-medium text-gray-900">{selectedNS.pv_fim}</dd>
-            </div>
-            <div>
-              <dt className="text-sm text-gray-500">Extensão (m)</dt>
-              <dd className="text-base font-medium text-gray-900">
-                {selectedNS.ext_m?.toFixed(2) || '-'}
-              </dd>
-            </div>
-            <div>
-              <dt className="text-sm text-gray-500">DN (mm)</dt>
-              <dd className="text-base font-medium text-gray-900">
-                {selectedNS.dn_mm || '-'}
-              </dd>
-            </div>
-            <div>
-              <dt className="text-sm text-gray-500">Material</dt>
-              <dd className="text-base font-medium text-gray-900">
-                {selectedNS.material || '-'}
-              </dd>
-            </div>
-            <div>
-              <dt className="text-sm text-gray-500">Rua</dt>
-              <dd className="text-base font-medium text-gray-900">
-                {selectedNS.rua || '-'}
-              </dd>
-            </div>
-          </dl>
         </div>
 
-        {/* Custos */}
-        <div className="bg-white rounded-lg shadow p-6">
-          <h3 className="text-lg font-semibold text-gray-900 mb-4">Custos</h3>
-          <dl className="space-y-3">
-            <div>
-              <dt className="text-sm text-gray-500">Custo Previsto</dt>
-              <dd className="text-base font-medium text-gray-900">
-                {selectedNS.custo_previsto
-                  ? `R$ ${selectedNS.custo_previsto.toFixed(2)}`
-                  : '-'}
-              </dd>
-            </div>
-            <div>
-              <dt className="text-sm text-gray-500">Custo Realizado</dt>
-              <dd className="text-base font-medium text-gray-900">
-                {selectedNS.custo_realizado
-                  ? `R$ ${selectedNS.custo_realizado.toFixed(2)}`
-                  : '-'}
-              </dd>
-            </div>
-            <div>
-              <dt className="text-sm text-gray-500">BM Número</dt>
-              <dd className="text-base font-medium text-gray-900">
-                {selectedNS.bm_numero || '-'}
-              </dd>
-            </div>
-            <div>
-              <dt className="text-sm text-gray-500">BM Valor</dt>
-              <dd className="text-base font-medium text-gray-900">
-                {selectedNS.bm_valor
-                  ? `R$ ${selectedNS.bm_valor.toFixed(2)}`
-                  : '-'}
-              </dd>
-            </div>
-          </dl>
-        </div>
-      </div>
-
-      {/* Datas */}
-      <div className="bg-white rounded-lg shadow p-6 mb-6">
-        <h3 className="text-lg font-semibold text-gray-900 mb-4">Datas</h3>
-        <div className="grid grid-cols-2 gap-6">
+        {/* KPIs Rápidos */}
+        <div className="grid grid-cols-4 gap-4 mt-4 pt-4 border-t border-gray-200">
           <div>
-            <dt className="text-sm text-gray-500">Data de Início</dt>
-            <dd className="text-base font-medium text-gray-900">
-              {selectedNS.data_inicio || '-'}
-            </dd>
+            <div className="text-sm text-gray-500">Progresso Físico</div>
+            <div className="text-xl font-bold text-gray-900">{selectedNS.kpi?.progresso_fisico || 0}%</div>
           </div>
           <div>
-            <dt className="text-sm text-gray-500">Data de Fim</dt>
-            <dd className="text-base font-medium text-gray-900">
-              {selectedNS.data_fim || '-'}
-            </dd>
+            <div className="text-sm text-gray-500">RDOs</div>
+            <div className="text-xl font-bold text-gray-900">{selectedNS.rdos_count}</div>
+          </div>
+          <div>
+            <div className="text-sm text-gray-500">Fotos</div>
+            <div className="text-xl font-bold text-gray-900">{selectedNS.kpi?.fotos_count || 0}</div>
+          </div>
+          <div>
+            <div className="text-sm text-gray-500">Economia</div>
+            <div className={`text-xl font-bold ${
+              (selectedNS.kpi?.economia || 0) >= 0 ? 'text-green-600' : 'text-red-600'
+            }`}>
+              {(selectedNS.kpi?.economia || 0) >= 0 ? '+' : ''}{selectedNS.kpi?.economia_pct || 0}%
+            </div>
           </div>
         </div>
       </div>
 
-      {/* Cadastro */}
-      <div className="bg-white rounded-lg shadow p-6">
-        <h3 className="text-lg font-semibold text-gray-900 mb-4">Cadastro</h3>
-        <div className="space-y-3">
-          <div className="flex items-center gap-2">
-            <span className="text-sm text-gray-500">Cadastro OK:</span>
-            {selectedNS.cadastro_ok ? (
-              <span className="px-2 py-1 bg-green-100 text-green-800 rounded text-xs font-medium">
-                Sim
-              </span>
-            ) : (
-              <span className="px-2 py-1 bg-red-100 text-red-800 rounded text-xs font-medium">
-                Não
-              </span>
-            )}
-          </div>
-        </div>
-      </div>
+      {/* Tabs */}
+      <NSTabs activeTab={activeTab} setActiveTab={setActiveTab} />
 
-      {/* Voltar */}
+      {/* Tab Content */}
       <div className="mt-6">
-        <button
-          onClick={() => selectNS(null)}
-          className="bg-gray-200 text-gray-700 px-6 py-2 rounded-lg hover:bg-gray-300"
-        >
-          ← Voltar para lista
-        </button>
+        {activeTab === 'geral' && <NSGeralTab ns={selectedNS} />}
+        {activeTab === 'rdos' && <NSRdosTab ns={selectedNS} />}
+        {activeTab === 'bim' && <NSBimTab ns={selectedNS} />}
+        {activeTab === 'cronograma' && <NSCronogramaTab ns={selectedNS} />}
+        {activeTab === 'custos' && <NSCustosTab ns={selectedNS} />}
+        {activeTab === 'checklist' && <NSChecklistTab ns={selectedNS} />}
+        {activeTab === 'whatsapp' && <NSWhatsAppTab ns={selectedNS} />}
       </div>
     </div>
   );

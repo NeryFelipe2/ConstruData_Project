@@ -447,6 +447,130 @@ def get_ns_por_id(ns_id: int) -> dict[str, Any] | None:
         return ns_obj.to_dict() if ns_obj else None
 
 
+def detalhe_ns_completo(ns_id: int) -> dict[str, Any] | None:
+    """Retorna NS com TODOS os dados integrados (RDO, WhatsApp, BIM, Custos, Cronograma)."""
+    with get_session() as session:
+        stmt = (
+            select(NS)
+            .where(NS.id == ns_id)
+            .options(
+                selectinload(NS.pvs),
+                selectinload(NS.trechos),
+                selectinload(NS.checklist),
+                selectinload(NS.fotos),
+                selectinload(NS.apontamentos),
+            )
+        )
+        ns_obj = session.execute(stmt).scalar_one_or_none()
+        if ns_obj is None:
+            return None
+        
+        # Dados básicos
+        data = ns_obj.to_dict()
+        data["pvs"] = [pv.to_dict() for pv in ns_obj.pvs]
+        data["trechos"] = [
+            {
+                "id": t.id,
+                "ns_id": t.ns_id,
+                "pv_ini": t.pv_ini,
+                "pv_fim": t.pv_fim,
+                "ext_m": t.ext_m,
+                "dn_mm": t.dn_mm,
+                "material": t.material,
+                "decl_mm": t.decl_mm,
+                "ct_ini": t.ct_ini,
+                "cf_ini": t.cf_ini,
+                "ct_fim": t.ct_fim,
+                "cf_fim": t.cf_fim,
+            }
+            for t in ns_obj.trechos
+        ]
+        data["checklist"] = [item.to_dict() for item in ns_obj.checklist]
+        data["fotos"] = [foto.to_dict() for foto in ns_obj.fotos]
+        data["apontamentos"] = [ap.to_dict() for ap in ns_obj.apontamentos]
+        
+        # RDOs vinculados
+        rdos = session.execute(
+            select(RDO)
+            .where(RDO.nucleo == ns_obj.nucleo)
+            .order_by(RDO.data.desc())
+        ).scalars().all()
+        
+        # Filtra RDOs que tem apontamentos desta NS
+        rdos_vinculados = []
+        for rdo in rdos:
+            apontamentos_ns = [
+                ap.to_dict() for ap in rdo.apontamentos 
+                if ap.ns_id == ns_id
+            ]
+            if apontamentos_ns:
+                rdo_data = rdo.to_dict()
+                rdo_data["apontamentos_ns"] = apontamentos_ns
+                rdos_vinculados.append(rdo_data)
+        
+        data["rdos"] = rdos_vinculados
+        data["rdos_count"] = len(rdos_vinculados)
+        
+        # WhatsApp Session
+        wa_session = session.execute(
+            select(WhatsAppSession).where(WhatsAppSession.ns_id == ns_id)
+        ).scalar_one_or_none()
+        data["whatsapp"] = wa_session.to_dict() if wa_session else None
+        
+        # KPIs da NS
+        total_apontamentos = len(ns_obj.apontamentos)
+        checklist_concluidos = sum(1 for c in ns_obj.checklist if c.concluido)
+        checklist_total = len(ns_obj.checklist)
+        
+        data["kpi"] = {
+            "progresso_fisico": round((checklist_concluidos / checklist_total * 100) if checklist_total > 0 else 0, 1),
+            "checklist_pct": round((checklist_concluidos / checklist_total * 100) if checklist_total > 0 else 0, 1),
+            "rdos_vinculados": len(rdos_vinculados),
+            "fotos_count": len(ns_obj.fotos),
+            "custo_previsto": ns_obj.custo_previsto or 0,
+            "custo_realizado": ns_obj.custo_realizado or 0,
+            "economia": (ns_obj.custo_previsto or 0) - (ns_obj.custo_realizado or 0),
+            "economia_pct": round(((ns_obj.custo_previsto or 0) - (ns_obj.custo_realizado or 0)) / (ns_obj.custo_previsto or 1) * 100, 1),
+        }
+        
+        # BIM: coordenadas dos PVs para visualização 3D
+        bim_coords = []
+        for pv in ns_obj.pvs:
+            if pv.x is not None and pv.y is not None:
+                bim_coords.append({
+                    "nome": pv.nome,
+                    "x": pv.x,
+                    "y": pv.y,
+                    "ct": pv.ct,
+                    "cf": pv.cf,
+                    "prof": pv.prof,
+                    "tipo": pv.tipo,
+                })
+        data["bim"] = {
+            "coords": bim_coords,
+            "trechos_count": len(ns_obj.trechos),
+            "extensao_total": sum(t.ext_m or 0 for t in ns_obj.trechos),
+        }
+        
+        # Cronograma
+        data["cronograma"] = {
+            "data_inicio": str(ns_obj.data_inicio) if ns_obj.data_inicio else None,
+            "data_fim": str(ns_obj.data_fim) if ns_obj.data_fim else None,
+            "duracao_dias": None,
+            "status": ns_obj.status.value,
+        }
+        if ns_obj.data_inicio and ns_obj.data_fim:
+            try:
+                from datetime import datetime
+                inicio = datetime.strptime(str(ns_obj.data_inicio), "%Y-%m-%d")
+                fim = datetime.strptime(str(ns_obj.data_fim), "%Y-%m-%d")
+                data["cronograma"]["duracao_dias"] = (fim - inicio).days
+            except:
+                pass
+        
+        return data
+
+
 def detalhe_ns(ns_id: int) -> dict[str, Any] | None:
     with get_session() as session:
         stmt = (
