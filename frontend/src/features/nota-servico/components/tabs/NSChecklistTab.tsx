@@ -29,7 +29,7 @@ export function NSChecklistTab({ ns }: { ns: NSDetail }) {
 
       {/* Itens do Checklist */}
       <div className="space-y-2">
-        {ns.checklist?.map((item, idx) => (
+        {ns.checklist?.map((item) => (
           <div
             key={item.id}
             className={`flex items-center gap-3 p-3 rounded-lg border ${
