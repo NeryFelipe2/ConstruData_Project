@@ -9,4 +9,3 @@ SAIDA_*/
 .vite/
 *.egg-info/
 .DS_Store
-package-lock.json
