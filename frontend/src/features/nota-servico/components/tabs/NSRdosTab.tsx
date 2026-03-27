@@ -1,4 +1,4 @@
-import { NSDetail } from '../../store/nsStore';
+import { NSDetail } from '../../../../store/nsStore';
 
 export function NSRdosTab({ ns }: { ns: NSDetail }) {
   if (!ns.rdos || ns.rdos.length === 0) {

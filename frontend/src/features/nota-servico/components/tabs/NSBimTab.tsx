@@ -1,4 +1,4 @@
-import { NSDetail } from '../../store/nsStore';
+import { NSDetail } from '../../../../store/nsStore';
 
 export function NSBimTab({ ns }: { ns: NSDetail }) {
   return (
