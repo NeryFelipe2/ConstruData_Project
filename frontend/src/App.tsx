@@ -17,6 +17,7 @@ import { MapaInterativoPage }       from '@/features/mapa-interativo/index'
 import { RdoPage }                  from '@/features/rdo/index'
 import { QuantitativosPage }        from '@/features/quantitativos/index'
 import { Rede360Page }              from '@/features/rede-360/index'
+import { NotaServicoPage }          from '@/features/nota-servico/index'
 import { lazy, Suspense } from 'react'
 
 const BimPage = lazy(() => import('@/features/bim/index').then((m) => ({ default: m.BimPage })))
@@ -48,6 +49,7 @@ function App() {
           <Route path="rdo"                 element={<RdoPage />} />
           <Route path="quantitativos"       element={<QuantitativosPage />} />
           <Route path="rede-360"            element={<Rede360Page />} />
+          <Route path="nota-servico"        element={<NotaServicoPage />} />
           <Route path="bim"                 element={
             <Suspense fallback={<div className="flex items-center justify-center h-full text-gray-400">Carregando módulo 3D...</div>}>
               <BimPage />

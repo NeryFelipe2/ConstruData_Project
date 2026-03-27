@@ -4,7 +4,7 @@ import {
   ClipboardList, Calendar, FolderKanban, Radio,
   Sun, Moon, Wrench, FileSearch, PackageSearch, Users, FlaskConical,
   Cpu, ChevronRight, ChevronLeft, LayoutDashboard, CalendarClock, FileText,
-  Calculator, Layers, Target, Map, X, Network,
+  Calculator, Layers, Target, Map, X, Network, FileCheck,
 } from 'lucide-react'
 import { useShallow } from 'zustand/react/shallow'
 import { cn } from '@/lib/utils'
@@ -28,8 +28,9 @@ const navItems = [
   { label: 'Planejamento',    icon: CalendarClock,    to: '/app/planejamento'        },
   { label: 'LPS/Lean',        icon: Target,           to: '/app/lps-lean'            },
   { label: 'RDO',             icon: FileText,         to: '/app/rdo'                 },
+  { label: 'Nota de Serviço', icon: FileCheck,        to: '/app/nota-servico'        },
   { label: 'Quantitativos',   icon: Calculator,       to: '/app/quantitativos'       },
-  { label: 'BIM 3D/4D/5D',   icon: Layers,           to: '/app/bim'                 },
+  { label: 'BIM 3D/4D/5D',    icon: Layers,           to: '/app/bim'                 },
   { label: 'Frota',           icon: Cpu,              to: '/app/otimizacao-frota'    },
   { label: 'Rede 360',        icon: Network,          to: '/app/rede-360'            },
 ]
