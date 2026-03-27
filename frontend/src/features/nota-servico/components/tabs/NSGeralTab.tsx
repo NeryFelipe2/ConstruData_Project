@@ -1,4 +1,4 @@
-import { NotaServico, NSDetail } from '../../../store/nsStore';
+import { NSDetail } from '../../store/nsStore';
 
 export function NSGeralTab({ ns }: { ns: NSDetail }) {
   return (

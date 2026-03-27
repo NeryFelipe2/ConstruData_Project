@@ -1,5 +1,3 @@
-import { useNSStore } from '../../../store/nsStore';
-
 const tabs = [
   { id: 'geral', label: '📊 Geral', icon: '📊' },
   { id: 'rdos', label: '📝 RDOs', icon: '📝' },

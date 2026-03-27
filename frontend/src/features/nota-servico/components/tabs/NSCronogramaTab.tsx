@@ -1,4 +1,4 @@
-import { NSDetail } from '../../../store/nsStore';
+import { NSDetail } from '../../store/nsStore';
 
 export function NSCronogramaTab({ ns }: { ns: NSDetail }) {
   const progresso = ns.kpi?.progresso_fisico || 0;

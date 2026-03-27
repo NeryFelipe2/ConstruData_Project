@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { useNSStore } from '../../../store/nsStore';
 import { NSTabs } from './NSTabs';
 import { NSGeralTab } from './tabs/NSGeralTab';
