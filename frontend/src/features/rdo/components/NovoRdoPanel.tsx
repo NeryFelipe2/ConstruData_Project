@@ -13,6 +13,7 @@ import {
   CloudSun, Users, Wrench, ClipboardList, Route, Camera, Pencil,
 } from 'lucide-react'
 import { useRdoStore } from '@/store/rdoStore'
+import { useAppModeStore } from '@/store/appModeStore'
 import { rdoSchema } from '../schemas'
 import type { RdoFormData } from '../schemas'
 import type { RdoEquipmentEntry, RdoServiceEntry, RdoTrechoEntry, RdoPhoto, RdoTrechoStatus } from '@/types'
@@ -76,7 +77,8 @@ const selectCls = 'w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-
 // ─── Main component ───────────────────────────────────────────────────────────
 
 export function NovoRdoPanel() {
-  const { rdos, addRdo, setActiveTab, loadTrechosFromPlanejamento } = useRdoStore()
+  const { rdos, addRdo, createRdoViaApi, setActiveTab, loadTrechosFromPlanejamento } = useRdoStore()
+  const isDemoMode = useAppModeStore((s) => s.isDemoMode)
   const nextNumber = rdos.length + 1
 
   // react-hook-form for core fields (rdoSchema)
@@ -233,9 +235,9 @@ export function NovoRdoPanel() {
   }
 
   // ── Submit ────────────────────────────────────────────────────────────────
-  function onValid(data: RdoFormData) {
+  async function onValid(data: RdoFormData) {
     setSubmitError(null)
-    addRdo({
+    const rdoPayload = {
       date:        data.date,
       responsible: data.responsible,
       weather:     data.weather,
@@ -247,7 +249,19 @@ export function NovoRdoPanel() {
       trechos:     trechos.map((t) => ({ ...t, id: crypto.randomUUID() })),
       photos:      photos.map((p) => ({ ...p, id: crypto.randomUUID() })),
       geolocation,
-    })
+    }
+
+    if (isDemoMode) {
+      addRdo(rdoPayload)
+    } else {
+      try {
+        // Backend expects "data" (date string), not "date"
+        await createRdoViaApi({ ...rdoPayload, data: data.date })
+      } catch (err) {
+        setSubmitError((err as Error).message)
+        return
+      }
+    }
     setActiveTab('historico')
   }
 

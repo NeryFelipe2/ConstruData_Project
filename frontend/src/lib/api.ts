@@ -89,20 +89,24 @@ export const costApi = {
 
 // ==================== Contracts ====================
 export const contractsApi = {
-  list: () => get<unknown[]>('/api/contracts'),
+  list: () => get<{ items: unknown[]; motor_disponivel: boolean }>('/api/contracts'),
   create: (payload: Record<string, unknown>) => post<unknown>('/api/contracts', payload),
   activate: (id: number) => patch<unknown>(`/api/contracts/${id}/activate`),
-  nucleos: (id: number) => get<unknown[]>(`/api/contracts/${id}/nucleos`),
+  nucleos: (id: number) => get<{ contrato_id: number; nucleos: unknown[]; motor_disponivel: boolean }>(`/api/contracts/${id}/nucleos`),
 };
 
 // ==================== Export ====================
 export const exportApi = {
-  pdf: (type: string, _payload?: Record<string, unknown>) =>
-    `${BASE}/api/export/pdf/${type}`,
-  excel: () => `${BASE}/api/export/excel`,
-  ifc: () => `${BASE}/api/export/ifc`,
-  landxml: () => `${BASE}/api/export/landxml`,
-  msproject: () => `${BASE}/api/export/msproject`,
+  pdf: (type: string, payload: Record<string, unknown> = {}) =>
+    post<unknown>(`/api/export/pdf/${type}`, payload),
+  excel: (payload: Record<string, unknown> = {}) =>
+    post<unknown>('/api/export/excel', payload),
+  ifc: (payload: Record<string, unknown> = {}) =>
+    post<unknown>('/api/export/ifc', payload),
+  landxml: (payload: Record<string, unknown> = {}) =>
+    post<unknown>('/api/export/landxml', payload),
+  msproject: (payload: Record<string, unknown> = {}) =>
+    post<unknown>('/api/export/msproject', payload),
 };
 
 // ==================== AI ====================
@@ -114,7 +118,7 @@ export const aiApi = {
     if (!res.ok) throw new Error(`Photo analysis failed: ${res.status}`);
     return res.json();
   },
-  assistant: (message: string) => post<unknown>('/api/ai/assistant', { message }),
+  assistant: (pergunta: string, contexto = '') => post<unknown>('/api/ai/assistant', { pergunta, contexto }),
   summary: (nucleo = '') => post<unknown>('/api/ai/summary', { nucleo }),
 };
 
