@@ -897,6 +897,48 @@ def obter_sessao_whatsapp(telefone: str) -> dict[str, Any] | None:
         return row.to_dict() if row else None
 
 
+def get_rede_como_dicts(nucleo: str = "") -> dict[str, Any]:
+    """Extrai PVs e trechos do banco como dicts puros para uso nos motores.
+
+    Retorna: {"pvs": {nome: {...}}, "trechos": [{...}], "metadados": {...}}
+    """
+    with get_session() as session:
+        stmt_pv = select(PV)
+        stmt_tr = select(Trecho)
+        if nucleo:
+            # filtra via NS
+            ns_ids_stmt = select(NS.id).where(NS.nucleo == nucleo)
+            stmt_pv = stmt_pv.where(PV.ns_id.in_(ns_ids_stmt))
+            stmt_tr = stmt_tr.where(Trecho.ns_id.in_(ns_ids_stmt))
+
+        pvs_raw = session.execute(stmt_pv).scalars().all()
+        trechos_raw = session.execute(stmt_tr).scalars().all()
+
+    pvs = {}
+    for pv in pvs_raw:
+        pvs[pv.nome] = {
+            "x": pv.x, "y": pv.y, "ct": pv.ct, "cf": pv.cf,
+            "prof": pv.prof, "tipo": pv.tipo, "material": pv.material,
+            "lat": pv.lat, "lon": pv.lon, "is_agua": pv.is_agua,
+        }
+
+    trechos = []
+    for t in trechos_raw:
+        trechos.append({
+            "pv_ini": t.pv_ini, "pv_fim": t.pv_fim,
+            "ext_m": t.ext_m or 0, "dn_mm": t.dn_mm or 0,
+            "material": t.material or "", "decl_mm": t.decl_mm or 0,
+            "ct_ini": t.ct_ini, "cf_ini": t.cf_ini,
+            "ct_fim": t.ct_fim, "cf_fim": t.cf_fim,
+        })
+
+    return {
+        "pvs": pvs,
+        "trechos": trechos,
+        "metadados": {"nucleo": nucleo, "n_pvs": len(pvs), "n_trechos": len(trechos)},
+    }
+
+
 if __name__ == "__main__":
     result = bootstrap_database(force_import=False)
     print(json.dumps(result, indent=2, ensure_ascii=False))
