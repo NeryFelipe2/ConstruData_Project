@@ -1,64 +1,89 @@
-# CLAUDE.md — CONSTRUDATAMAX
+# CLAUDE.md - CONSTRUDATAMAX
 
 ## Projeto
-CONSTRUDATAMAX — Plataforma unificada de gestao de obras
-Fusao de 3 plataformas: NOVA NS V5 (motor) + PALANTIR (layout) + ConstruData_Project (deploy)
-Contrato SABESP 11481051 — SE LIGA NA REDE — Santos/SP — Felipe Nery — DGS/FCN
 
-## 🚀 Deploy (Importante!)
+CONSTRUDATAMAX - Plataforma unificada de gestao de obras.
+Fusao de 3 plataformas: NOVA NS V5 + PALANTIR + ConstruData_Project.
+Contrato SABESP 11481051 - SE LIGA NA REDE - Santos/SP.
 
-**Documentação completa de deploy:**
+## Leitura obrigatoria
 
-| Documento | Descrição |
-|-----------|-----------|
-| **[README_DEPLOY.md](README_DEPLOY.md)** | ⭐ **COMECE AQUI** — Índice de todos os docs |
-| **[RESUMO_DEPLOY.md](RESUMO_DEPLOY.md)** | Visão geral rápida (5 min) |
-| **[DEPLOY_GUIDE.md](DEPLOY_GUIDE.md)** | Guia completo (20+ páginas) |
-| **[CHECKLIST_DEPLOY.md](CHECKLIST_DEPLOY.md)** | Checklist imprimível |
-| **[FLUXOGRAMA_DEPLOY.md](FLUXOGRAMA_DEPLOY.md)** | Fluxo visual do processo |
-| **[CONFIG_PRODUCAO.md](CONFIG_PRODUCAO.md)** | Configurações avançadas |
+Leia nesta ordem:
 
-**Scripts de validação:**
-- Windows: `deploy.bat`
-- Linux/Mac: `deploy.sh`
+1. `superlog_construdatamax.md`
+2. `CLAUDE.md`
+3. `frontend/src/App.tsx`
+4. `frontend/src/store/appModeStore.ts`
+5. `frontend/src/lib/api.ts`
+6. `backend/main.py`
+7. `backend/requirements.txt`
+
+## Documentos no raiz
+
+- `superlog_construdatamax.md`
+- `CLAUDE.md`
+- `INICIO_RAPIDO.md`
+- `CHECKLIST_DEPLOY.md`
+- `CORRECAO_VERCEL.md`
+
+Documentacao antiga, detalhada ou historica foi movida para `docs_historicos/`.
 
 ## Stack
-- **Frontend:** React 19 + Vite 8 + Zustand 5 + Tailwind CSS v4 + Three.js + Leaflet
-- **Backend:** FastAPI + SQLAlchemy 2.0 + SQLite/PostgreSQL
-- **Deploy:** Vercel (frontend) + Render (backend)
 
-## Estrutura
-```
-frontend/src/features/   # 17 modulos PALANTIR (React)
-frontend/src/store/      # 21 Zustand stores
-frontend/src/lib/engines/ # 8 TS engines (ConstruData_Project)
-frontend/src/lib/api.ts  # Cliente API unificado
-backend/core/            # ORM models (NS, PV, Trecho, RDO, WhatsApp)
-backend/api/             # FastAPI routers (10 routers)
-backend/campo/           # RDO engine + WhatsApp bot + webhook
-backend/motors/          # 9 Python motors (custo, LPS, ML, AI, etc)
-backend/importers/       # DXF/DWG/LandXML pipeline
-backend/generators/      # NS, Civil3D, IFC, Project XML
+- Frontend: React 19 + Vite + Zustand + Tailwind CSS v4 + Three.js + Leaflet
+- Backend: FastAPI + SQLAlchemy 2.0 + SQLite/PostgreSQL
+- Deploy: Vercel + Render
+
+## Estrutura essencial
+
+```text
+frontend/src/features/
+frontend/src/store/
+frontend/src/lib/api.ts
+backend/core/
+backend/api/
+backend/campo/
+backend/motors/
+backend/importers/
+backend/generators/
 ```
 
 ## Foco
-- Gestao, planejamento, BIM 7D
-- NAO: simulacao hidraulica, Manning, perdas
-- Import de projetos existentes (DXF/DWG/LandXML)
-- RDO + WhatsApp (critical path)
+
+- gestao
+- planejamento
+- BIM 7D
+- import de projetos existentes
+- RDO + WhatsApp
+
+Nao focar em:
+
+- simulacao hidraulica
+- Manning
+- perdas
+
+## Regras de economia
+
+- Nao varrer o repo inteiro sem motivo.
+- Nao abrir `frontend/src/data/` por padrao.
+- Nao abrir `docs_historicos/` sem necessidade direta.
+- Checar primeiro demo mode, contrato de API e dependencia faltante.
 
 ## Comandos
+
 ```bash
-# Backend
-cd backend && uvicorn main:app --port 8787
+# backend
+cd backend
+pip install -r requirements.txt
+uvicorn main:app --port 8787
 
-# Frontend
-cd frontend && npm run dev
-
-# Build
-cd frontend && npm run build
+# frontend
+cd frontend
+npm run dev
+npm run build
 ```
 
 ## API
-- V5: /api/ns, /api/rdo, /webhook/whatsapp, /api/dashboard, /api/curva-s, /api/cronograma
-- New: /api/import/*, /api/planning/*, /api/cost/*, /api/contracts/*, /api/export/*, /api/ai/*
+
+- V5: `/api/ns`, `/api/rdo`, `/webhook/whatsapp`, `/api/dashboard`, `/api/curva-s`, `/api/cronograma`
+- Novas: `/api/import/*`, `/api/planning/*`, `/api/cost/*`, `/api/contracts/*`, `/api/export/*`, `/api/ai/*`
