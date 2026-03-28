@@ -39,10 +39,10 @@ deploy.bat
    ```
    Name: construdatamax-api
    Region: Oregon
-   Root Directory: backend
+   Root Directory: (deixe vazio)
    Runtime: Python
-   Build Command: pip install -r requirements.txt
-   Start Command: uvicorn main:app --host 0.0.0.0 --port $PORT
+   Build Command: pip install -r backend/requirements.txt
+   Start Command: cd backend && uvicorn main:app --host 0.0.0.0 --port $PORT
    Plan: Starter (ou Free)
    ```
 5. **Adicione Env Vars:**
