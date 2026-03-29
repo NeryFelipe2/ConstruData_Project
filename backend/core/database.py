@@ -36,8 +36,12 @@ _bootstrapped = False
 def _get_engine():
     global _engine
     if _engine is None:
-        connect_args = {"check_same_thread": False} if DATABASE_URL.startswith("sqlite") else {}
-        _engine = create_engine(DATABASE_URL, connect_args=connect_args, future=True, echo=False)
+        url = DATABASE_URL
+        if url.startswith("postgres://"):
+            url = url.replace("postgres://", "postgresql://", 1)
+        
+        connect_args = {"check_same_thread": False} if url.startswith("sqlite") else {}
+        _engine = create_engine(url, connect_args=connect_args, future=True, echo=False)
     return _engine
 
 
