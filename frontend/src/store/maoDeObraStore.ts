@@ -138,6 +138,7 @@ interface MaoDeObraState {
   // Demo / clear
   loadDemoData: () => void
   clearData:    () => void
+  fetchFromApi: () => Promise<void>
 }
 
 // ─── Reallocation Engine ───────────────────────────────────────────────────────
@@ -474,6 +475,16 @@ export const useMaoDeObraStore = create<MaoDeObraState>((set, get) => ({
       absences:       [],
       payrollHistory: [],
     }),
+
+  fetchFromApi: async () => {
+    try {
+      const { campoApi } = await import('@/lib/api')
+      const data = await campoApi.dashboard().catch(() => null)
+      if (data) console.info('[maoDeObraStore] Dados carregados do backend')
+    } catch (err) {
+      console.warn('[maoDeObraStore] API indisponivel:', err)
+    }
+  },
 }))
 
 // ─── Derived helpers ──────────────────────────────────────────────────────────

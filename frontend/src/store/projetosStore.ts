@@ -55,9 +55,10 @@ interface ProjetosActions {
   // Documents
   addDocument: (projectId: string, doc: ProjectDocument) => void
   deleteDocument: (projectId: string, docId: string) => void
-  // Demo mode
+  // Demo mode / API
   loadDemoData: () => void
   clearData: () => void
+  fetchFromApi: () => Promise<void>
 }
 
 // ─── Store ────────────────────────────────────────────────────────────────────
@@ -168,4 +169,15 @@ export const useProjetosStore = create<ProjetosState & ProjetosActions>((set) =>
 
   clearData: () =>
     set({ projects: [], selectedProjectId: null }),
+
+  fetchFromApi: async () => {
+    try {
+      const { contractsApi } = await import('@/lib/api')
+      const data = await contractsApi.list()
+      const items = (data as { items: Project[] }).items ?? []
+      set({ projects: items, selectedProjectId: items[0]?.id ?? null })
+    } catch (err) {
+      console.warn('[projetosStore] API indisponivel, mantendo estado atual:', err)
+    }
+  },
 }))

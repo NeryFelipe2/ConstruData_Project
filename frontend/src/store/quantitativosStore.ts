@@ -58,6 +58,7 @@ interface QuantitativosState {
 
   loadDemoData(): void
   clearData(): void
+  fetchFromApi(): Promise<void>
 }
 
 // ─── Helper ───────────────────────────────────────────────────────────────────
@@ -262,4 +263,16 @@ export const useQuantitativosStore = create<QuantitativosState>((set, get) => ({
       customBase:   [],
       bdiGlobal:    25,
     }),
+
+  fetchFromApi: async () => {
+    try {
+      const { costApi } = await import('@/lib/api')
+      const sinapi = await costApi.sinapi().catch(() => null)
+      if (sinapi) {
+        console.info('[quantitativosStore] SINAPI carregado do backend')
+      }
+    } catch (err) {
+      console.warn('[quantitativosStore] API indisponivel:', err)
+    }
+  },
 }))

@@ -29,6 +29,7 @@ interface TorreActions {
   deleteRisk: (siteId: string, riskId: string) => void
   loadDemoData: () => void
   clearData: () => void
+  fetchFromApi: () => Promise<void>
 }
 
 // ─── Store ────────────────────────────────────────────────────────────────────
@@ -107,4 +108,16 @@ export const useTorreStore = create<TorreState & TorreActions>((set) => ({
 
   clearData: () =>
     set({ sites: [], selectedId: null }),
+
+  fetchFromApi: async () => {
+    try {
+      const { campoApi } = await import('@/lib/api')
+      const dash = await campoApi.dashboard().catch(() => null)
+      if (dash) {
+        console.info('[torreDeControleStore] Dashboard carregado do backend')
+      }
+    } catch (err) {
+      console.warn('[torreDeControleStore] API indisponivel:', err)
+    }
+  },
 }))

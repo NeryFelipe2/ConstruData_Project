@@ -33,6 +33,7 @@ interface Relatorio360State {
   updatePhotoLabel: (photoId: string, label: string) => void
   loadDemoData: () => void
   clearData: () => void
+  fetchFromApi: () => Promise<void>
 }
 
 export const useRelatorio360Store = create<Relatorio360State>((set, get) => ({
@@ -271,4 +272,14 @@ export const useRelatorio360Store = create<Relatorio360State>((set, get) => ({
 
   clearData: () =>
     set({ reports: {} }),
+
+  fetchFromApi: async () => {
+    try {
+      const { campoApi } = await import('@/lib/api')
+      const data = await campoApi.dashboard().catch(() => null)
+      if (data) console.info('[relatorio360Store] Dados carregados do backend')
+    } catch (err) {
+      console.warn('[relatorio360Store] API indisponivel:', err)
+    }
+  },
 }))

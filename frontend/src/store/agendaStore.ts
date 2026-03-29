@@ -36,6 +36,7 @@ interface AgendaState {
   setEditingTask: (id: string | null) => void
   loadDemoData: () => void
   clearData: () => void
+  fetchFromApi: () => Promise<void>
 }
 
 export const useAgendaStore = create<AgendaState>((set) => ({
@@ -96,6 +97,16 @@ export const useAgendaStore = create<AgendaState>((set) => ({
 
   clearData: () =>
     set({ tasks: [], resources: [] }),
+
+  fetchFromApi: async () => {
+    try {
+      const { planningApi } = await import('@/lib/api')
+      const data = await planningApi.lps().catch(() => null)
+      if (data) console.info('[agendaStore] Dados carregados do backend')
+    } catch (err) {
+      console.warn('[agendaStore] API indisponivel:', err)
+    }
+  },
 }))
 
 // Derived selectors

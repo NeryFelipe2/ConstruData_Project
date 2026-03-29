@@ -62,6 +62,17 @@ app.include_router(contracts_router)
 app.include_router(export_router)
 app.include_router(ai_router)
 
+# ---------- Motor V5 Completo ----------
+from api.routes_verificacao import router as verificacao_router
+from api.routes_parametrico import router as parametrico_router
+from api.routes_perdas import router as perdas_router
+from api.routes_cronograma import router as cronograma_router
+
+app.include_router(verificacao_router)
+app.include_router(parametrico_router)
+app.include_router(perdas_router)
+app.include_router(cronograma_router)
+
 
 # ---------- Startup ----------
 @app.on_event("startup")

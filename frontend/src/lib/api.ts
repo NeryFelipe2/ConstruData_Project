@@ -122,6 +122,64 @@ export const aiApi = {
   summary: (nucleo = '') => post<unknown>('/api/ai/summary', { nucleo }),
 };
 
+// ==================== Verificacao ====================
+export const verificacaoApi = {
+  rede: () => post<unknown>('/api/verificar/rede', {}),
+  tubos: () => post<unknown>('/api/verificar/tubos', {}),
+  dwg: () => post<unknown>('/api/verificar/dwg', {}),
+  tipoRede: () => post<unknown>('/api/verificar/tipo-rede', {}),
+  completo: () => post<unknown>('/api/verificar/completo', {}),
+};
+
+// ==================== Parametrico ====================
+export const parametricoApi = {
+  resumo: () => get<unknown>('/api/parametrico/resumo'),
+  alertas: () => get<unknown>('/api/parametrico/alertas'),
+  moverPV: (nome: string, novo_x: number, novo_y: number) =>
+    post<unknown>('/api/parametrico/mover-pv', { nome, novo_x, novo_y }),
+  alterarCota: (nome: string, ct?: number, cf?: number) =>
+    post<unknown>('/api/parametrico/alterar-cota', { nome, ct, cf }),
+  alterarDN: (trecho_idx: number, novo_dn: number) =>
+    post<unknown>('/api/parametrico/alterar-dn', { trecho_idx, novo_dn }),
+  alterarMaterial: (trecho_idx: number, novo_material: string) =>
+    post<unknown>('/api/parametrico/alterar-material', { trecho_idx, novo_material }),
+  exportar: () => get<unknown>('/api/parametrico/exportar'),
+  vizinhos: (pvNome: string) => get<unknown>(`/api/parametrico/vizinhos/${pvNome}`),
+};
+
+// ==================== Perdas ====================
+export const perdasApi = {
+  balancoHidrico: (payload: Record<string, unknown>) =>
+    post<unknown>('/api/perdas/balanco-hidrico', payload),
+  uarl: (payload: Record<string, unknown>) =>
+    post<unknown>('/api/perdas/uarl', payload),
+  ili: (perdas_reais_m3_ano: number, uarl_m3_ano: number) =>
+    post<unknown>('/api/perdas/ili', { perdas_reais_m3_ano, uarl_m3_ano }),
+  mapaRisco: (nucleo = '', pressao = 25) =>
+    get<unknown>(`/api/perdas/mapa-risco?nucleo=${nucleo}&pressao=${pressao}`),
+  analiseTroca: (payload: Record<string, unknown>) =>
+    post<unknown>('/api/perdas/analise-troca', payload),
+  dmas: (n_setores = 4) => get<unknown>(`/api/perdas/dmas?n_setores=${n_setores}`),
+  relatorio: (nucleo = '', pressao = 25) =>
+    get<unknown>(`/api/perdas/relatorio?nucleo=${nucleo}&pressao=${pressao}`),
+  relatorioPdfUrl: (nucleo = '', pressao = 25) =>
+    `${BASE}/api/perdas/relatorio/pdf?nucleo=${nucleo}&pressao=${pressao}`,
+};
+
+// ==================== Cronograma Macro ====================
+export const cronogramaApi = {
+  macro: (nucleos: Record<string, unknown>[], data_inicio = '2026-04-01') =>
+    post<unknown>('/api/cronograma/macro', { nucleos, data_inicio }),
+  porNS: (payload: Record<string, unknown>) =>
+    post<unknown>('/api/cronograma/por-ns', payload),
+  exportXml: (nucleos: Record<string, unknown>[], data_inicio = '2026-04-01') =>
+    post<unknown>('/api/cronograma/macro/export/xml', { nucleos, data_inicio }),
+  exportXer: (nucleos: Record<string, unknown>[], data_inicio = '2026-04-01') =>
+    post<unknown>('/api/cronograma/macro/export/xer', { nucleos, data_inicio }),
+  exportCsv: (nucleos: Record<string, unknown>[], data_inicio = '2026-04-01') =>
+    post<unknown>('/api/cronograma/macro/export/csv', { nucleos, data_inicio }),
+};
+
 // ==================== Health ====================
 export const healthApi = {
   check: () => get<{ ok: boolean }>('/health'),

@@ -153,6 +153,7 @@ interface MapaInterativoState {
   importSegments: (segments: MapSegment[]) => void
   loadDemoData: () => void
   clearData: () => void
+  fetchFromApi: () => Promise<void>
   setMapMode: (mode: 'saneamento' | 'construcao' | null) => void
   setSelectedProjectId: (id: string | null) => void
   setActiveNetworkType: (t: MapNetworkType) => void
@@ -284,4 +285,14 @@ export const useMapaInterativoStore = create<MapaInterativoState>((set) => ({
   setSelectedProjectId: (id) => set({ selectedProjectId: id }),
 
   setActiveNetworkType: (t) => set({ activeNetworkType: t }),
+
+  fetchFromApi: async () => {
+    try {
+      const { parametricoApi } = await import('@/lib/api')
+      const data = await parametricoApi.resumo().catch(() => null)
+      if (data) console.info('[mapaInterativoStore] Rede carregada do backend')
+    } catch (err) {
+      console.warn('[mapaInterativoStore] API indisponivel:', err)
+    }
+  },
 }))

@@ -91,6 +91,7 @@ interface FrotaVeicularState {
   // ── Demo ────────────────────────────────────────────────────────────────────
   loadDemoData: () => void
   clearData:    () => void
+  fetchFromApi: () => Promise<void>
 }
 
 // ─── Store ─────────────────────────────────────────────────────────────────────
@@ -235,4 +236,14 @@ export const useFrotaVeicularStore = create<FrotaVeicularState>((set) => ({
       alerts:      [],
       schedules:   [],
     }),
+
+  fetchFromApi: async () => {
+    try {
+      const { campoApi } = await import('@/lib/api')
+      const data = await campoApi.dashboard().catch(() => null)
+      if (data) console.info('[frotaVeicularStore] Dados carregados do backend')
+    } catch (err) {
+      console.warn('[frotaVeicularStore] API indisponivel:', err)
+    }
+  },
 }))

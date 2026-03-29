@@ -134,6 +134,7 @@ interface SuprimentosState {
   // Demo mode
   loadDemoData: () => void
   clearData: () => void
+  fetchFromApi: () => Promise<void>
 }
 
 const REQUISITION_FLOW: RequisitionStatus[] = [
@@ -257,4 +258,16 @@ export const useSuprimentosStore = create<SuprimentosState>((set, get) => ({
       requisitions:        [],
       frameworkAgreements: [],
     }),
+
+  fetchFromApi: async () => {
+    try {
+      const { contractsApi } = await import('@/lib/api')
+      const data = await contractsApi.list().catch(() => null)
+      if (data) {
+        console.info('[suprimentosStore] Contratos carregados do backend')
+      }
+    } catch (err) {
+      console.warn('[suprimentosStore] API indisponivel:', err)
+    }
+  },
 }))

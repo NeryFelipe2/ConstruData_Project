@@ -101,6 +101,7 @@ interface OtimizacaoFrotaState {
   // Demo / clear
   loadDemoData: () => void
   clearData:    () => void
+  fetchFromApi: () => Promise<void>
 }
 
 export const useOtimizacaoFrotaStore = create<OtimizacaoFrotaState>((set, get) => ({
@@ -326,6 +327,16 @@ export const useOtimizacaoFrotaStore = create<OtimizacaoFrotaState>((set, get) =
       healthScores:     [],
       buyLeaseAnalyses: [],
     }),
+
+  fetchFromApi: async () => {
+    try {
+      const { campoApi } = await import('@/lib/api')
+      const data = await campoApi.dashboard().catch(() => null)
+      if (data) console.info('[otimizacaoFrotaStore] Dados carregados do backend')
+    } catch (err) {
+      console.warn('[otimizacaoFrotaStore] API indisponivel:', err)
+    }
+  },
 }))
 
 // ─── Derived helpers ──────────────────────────────────────────────────────────

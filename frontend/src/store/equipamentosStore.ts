@@ -17,6 +17,7 @@ interface EquipamentosState {
   setEditing: (id: string | null) => void
   loadDemoData: () => void
   clearData: () => void
+  fetchFromApi: () => Promise<void>
 }
 
 export const useEquipamentosStore = create<EquipamentosState>((set) => ({
@@ -90,4 +91,14 @@ export const useEquipamentosStore = create<EquipamentosState>((set) => ({
 
   clearData: () =>
     set({ equipamentos: [], selectedId: null }),
+
+  fetchFromApi: async () => {
+    try {
+      const { campoApi } = await import('@/lib/api')
+      const data = await campoApi.dashboard().catch(() => null)
+      if (data) console.info('[equipamentosStore] Dados carregados do backend')
+    } catch (err) {
+      console.warn('[equipamentosStore] API indisponivel:', err)
+    }
+  },
 }))

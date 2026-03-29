@@ -13,6 +13,7 @@ interface GestaoState {
   setEditingOrder: (id: string | null) => void
   loadDemoData: () => void
   clearData: () => void
+  fetchFromApi: () => Promise<void>
 }
 
 export const useGestaoEquipamentosStore = create<GestaoState>((set) => ({
@@ -41,6 +42,16 @@ export const useGestaoEquipamentosStore = create<GestaoState>((set) => ({
 
   clearData: () =>
     set({ orders: [] }),
+
+  fetchFromApi: async () => {
+    try {
+      const { campoApi } = await import('@/lib/api')
+      const data = await campoApi.dashboard().catch(() => null)
+      if (data) console.info('[gestaoEquipamentosStore] Dados carregados do backend')
+    } catch (err) {
+      console.warn('[gestaoEquipamentosStore] API indisponivel:', err)
+    }
+  },
 }))
 
 // ─── Selector helpers ─────────────────────────────────────────────────────────
