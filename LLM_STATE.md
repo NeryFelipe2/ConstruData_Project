@@ -25,6 +25,7 @@
 - The live OpenAPI proved only the engineering routers were loading; the base V5 and PALANTIR router groups were missing in production.
 - `backend/main.py` was rewritten to include routers one by one instead of using grouped `try` blocks, so one optional import can no longer blank entire router batches.
 - `backend/api/routes_ns.py`, `backend/api/routes_import.py`, and `backend/api/routes_ai.py` now guard multipart-only upload endpoints so a missing `python-multipart` install does not prevent non-upload routes from loading.
+- `backend/motors/motor_importacao.py` now lazy-loads `gerar_ns`, `gerar_civil3d`, `gerar_cadastro_nts292`, `gerar_ifc_lod500`, `gerar_project_xml`, and `motor_custo` inside execution paths instead of at module import time. This prevents missing optional generator dependencies on Render from removing `/api/ns` and `/api/import/*` at startup.
 
 ## Deploy access discovered in this session
 - `gh auth status` is valid for `NeryFelipe2`.

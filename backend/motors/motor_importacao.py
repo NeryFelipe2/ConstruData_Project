@@ -16,12 +16,6 @@ if str(BACKEND_ROOT) not in sys.path:
 from core.config import SAIDA_ROOT
 from core.database import get_session, listar_ns
 from core.models import NS
-from generators.gerar_cadastro_nts292 import gerar_cadastro_nts292
-from generators.gerar_civil3d import gerar_landxml
-from generators.gerar_ifc_lod500 import gerar_ifc_lod500
-from generators.gerar_ns import processar_nucleo_from_data
-from generators.gerar_project_xml import gerar_project_xml
-from motors.motor_custo import custo_nucleo, custo_trecho
 
 ALLOWED_IMPORT_EXTENSIONS = {".dxf", ".dwg", ".xml", ".landxml"}
 
@@ -86,6 +80,8 @@ def _enriquecer_trechos_com_custo(
     trechos: list[dict[str, Any]],
     nucleo: str,
 ) -> dict[str, Any]:
+    from motors.motor_custo import custo_nucleo
+
     custos = custo_nucleo(pvs, trechos, nucleo=nucleo)
     for trecho, custo in zip(trechos, custos["trechos"]):
         trecho["custo"] = custo["total"]
@@ -250,6 +246,8 @@ def importar_arquivo_projeto(
 
     custos = _enriquecer_trechos_com_custo(pvs, trechos, nucleo_final)
 
+    from generators.gerar_ns import processar_nucleo_from_data
+
     ns_ok, ns_err = processar_nucleo_from_data(pvs, trechos, nucleo_final, nucleo_dir)
     _programar_ns(nucleo_final, _coerce_start_date(data_inicio))
 
@@ -266,6 +264,8 @@ def importar_arquivo_projeto(
     }
 
     try:
+        from generators.gerar_civil3d import gerar_landxml
+
         landxml_path = bim_dir / f"{_slugify(nucleo_final)}.xml"
         gerar_landxml(pvs, trechos, nucleo_final, str(landxml_path))
         outputs["landxml"] = [str(landxml_path)]
@@ -273,6 +273,8 @@ def importar_arquivo_projeto(
         outputs["landxml_error"] = str(exc)
 
     try:
+        from generators.gerar_cadastro_nts292 import gerar_cadastro_nts292
+
         outputs["cadastro_nts292"] = gerar_cadastro_nts292(
             pvs, trechos, nucleo_final, str(cadastro_dir)
         )
@@ -280,11 +282,15 @@ def importar_arquivo_projeto(
         outputs["cadastro_nts292_error"] = str(exc)
 
     try:
+        from generators.gerar_ifc_lod500 import gerar_ifc_lod500
+
         outputs["bim_lod500"] = gerar_ifc_lod500(pvs, trechos, nucleo_final, str(bim_dir))
     except Exception as exc:
         outputs["bim_lod500_error"] = str(exc)
 
     try:
+        from generators.gerar_project_xml import gerar_project_xml
+
         project_xml = gerar_project_xml(
             pvs,
             trechos,
