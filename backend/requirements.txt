@@ -20,11 +20,10 @@ scipy
 numpy
 
 # --- GIS (opcional — GDAL deve coincidir com libgdal do sistema) ---
-# Render/Ubuntu tem libgdal 3.6.x; pinamos para não instalar 3.12+ incompatível.
-# O pipeline principal usa ezdxf (acima), não GDAL.
-# Para instalar localmente com libgdal >=3.8: remova o teto abaixo.
-geopandas>=0.12.0,<0.15.0
-GDAL>=3.6.0,<3.7.0
+# DESABILITADO no Render: libgdal do sistema não é compatível com versão pinada.
+# O pipeline principal usa ezdxf (acima), não GDAL. Habilitar apenas localmente.
+# geopandas>=0.12.0,<0.15.0
+# GDAL>=3.6.0,<3.7.0
 
 # --- BIM/CAD Generation ---
 # ifcopenshell>=0.7.0

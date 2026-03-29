@@ -1,0 +1,20 @@
+# Cursor Rules - CONSTRUDATAMAX
+
+Atue como engenheiro de software focado em **economia de tokens**.
+
+## Diretrizes de Contexto (Token Saving)
+
+1. **Nao leia tudo**: Nunca tente ler o repositorio inteiro ao abrir a pasta. Use o `superlog_construdatamax.md` e o `CLAUDE.md` como pontos de entrada e mapas.
+2. **Leitura cirurgica**: Leia apenas os arquivos e blocos de codigo estritamente necessarios para a tarefa atual.
+3. **Respostas enxutas**: Forneca mudancas diretas (como diffs ou blocos de codigo) sem explicacoes longas, a menos que solicitado.
+4. **Verificacao de Ambiente**: Sempre verifique se o problema e causado pelo `demo mode` (em `frontend/src/store/appModeStore.ts`) ou se e um erro real de integracao de API.
+5. **Ignore dados**: Nunca abra pastas de dados estaticos/mock (`frontend/src/data/`) ou documentacao historica (`docs_historicos/`) a menos que a tarefa envolva explicitamente esses dados.
+
+## Stack de Refencia
+- Frontend: React 19 + Vite + Zustand + Tailwind CSS v4.
+- Backend: FastAPI + SQLAlchemy 2.0.
+- Deploy: Vercel (Front) / Render (Back).
+
+## Etica de Codigo
+Respeite os pontos de fusao: NOVA NS V5 + PALANTIR + ConstruData.
+Contrato: SABESP SE LIGA NA REDE.

@@ -1,201 +1,122 @@
-# ANALYSIS — ConstruDataMax V5
+# ANALYSIS - ConstruDataMax production diagnosis
 
-## Data: 2026-03-29 15:00
-## Analista: Qwen Code
+## Date
+2026-03-29
 
----
+## Role
+Codex / Context analyst
 
-## 📊 Estado do Git (Atualizado)
+## Scope
+This handoff explains why the platform still looks unchanged in production.
 
-### Branch: `main`
-- Status: **6 arquivos modificados** aguardando commit
-- Último commit: `c4ab661` - "feat: restaurar motores V5 completos + fix frontend"
+## Executive summary
+- The local repository already contains important frontend integration fixes.
+- The current blocker is now the public backend deployment, not only the frontend code.
+- The Vercel build points to `https://construdata-api.onrender.com`.
+- That host answers `/health`, but the actual platform routes still return `404`.
+- Therefore the deployed frontend has no usable live API behind it.
+- There is also a local-but-uncommitted dependency change in `backend/requirements.txt` that may matter for the next correct Render deploy.
 
-### Arquivos Modificados (não commitados):
-| Arquivo | Mudanças | Descrição |
-|---------|----------|-----------|
-| `CLAUDE.md` | -128 linhas | Simplificação para foco operacional |
-| `superlog_construdatamax.md` | -135 linhas | Foco em fallback operacional |
-| `backend/core/database.py` | +6/-2 lines | Fix URL PostgreSQL (`postgres://` → `postgresql://`) |
-| `frontend/src/store/mapaInterativoStore.ts` | +4/-2 lines | Integração com demo mode |
-| `frontend/src/store/planejamentoStore.ts` | +8/-3 lines | Integração com demo mode |
-| `frontend/src/features/pre-construcao/components/UploadZone.tsx` | +20/-9 lines | Suporte a VITE_API_URL + fallback demo |
+## Production validation
 
-**Total:** +89 inserções, -211 deleções
+### Frontend
+- `https://construdataplatform.vercel.app` returns `200`
+- The published JS bundle contains:
+  - `construdata-api.onrender.com`
+  - `/api/ns/importar`
+  - `Backend retornou`
+- This indicates the published frontend is closer to the patched local code than before.
 
-### Arquivos Não Rastreados (untracked): 18 itens
-- Documentação/orquestração: `LLM_STATE.md`, `MULTI_LLM_GUIDE.md`, `ANALYSIS.md`, etc.
-- Scripts: `start_all.py`, `sync_v5_full.py`, `verify_v5_engines.py`
-- Config: `.agents/`, `.cursorrules`
+### Backend host currently used by frontend
+- `https://construdata-api.onrender.com/health` returns `200`
+- Returned payload is not the expected main API health shape from `backend/main.py`
+- `https://construdata-api.onrender.com/` returns `404`
+- `https://construdata-api.onrender.com/docs` returns `404`
+- `https://construdata-api.onrender.com/openapi.json` returns `404`
+- `https://construdata-api.onrender.com/api/ns` returns `404`
+- `https://construdata-api.onrender.com/api/parametrico/resumo` returns `404`
+- `https://construdata-api.onrender.com/api/export/bim-segments` returns `404`
 
----
+## Git and deploy context
+- Local HEAD: `040722f`
+- Remote `origin/main`: `0107071`
+- Branch is ahead of remote by 1 commit
+- There is an uncommitted local diff in `backend/requirements.txt`
+- That diff comments out:
+  - `geopandas>=0.12.0,<0.15.0`
+  - `GDAL>=3.6.0,<3.7.0`
+- Meaning:
+  - the current production blocker is still the wrong backend service behind the Render hostname
+  - but after fixing the Render target, the next deploy may still differ from local if this dependency change is required and remains uncommitted
 
-## 🔍 Análise das Mudanças Técnicas
+## Main conclusion
+- The Render hostname currently baked into the production frontend does not expose the main ConstruDataMax FastAPI app.
+- It likely points to the wrong Render service, the wrong entrypoint, or another app instance.
+- As long as that remains true, the platform will keep behaving as if the integration did not land.
 
-### 1. `backend/core/database.py` — Fix PostgreSQL
-**Problema:** URLs no formato `postgres://` (antigo) não são mais aceitas pelo SQLAlchemy.
+## Why the user still sees "the same platform"
+1. Frontend opens normally on Vercel
+2. Frontend tries to use live API host `construdata-api.onrender.com`
+3. That host does not expose the platform endpoints
+4. Live modules cannot hydrate from real backend data
+5. The user perceives the app as unchanged
 
-**Solução Implementada:**
-```python
-url = DATABASE_URL
-if url.startswith("postgres://"):
-    url = url.replace("postgres://", "postgresql://", 1)
-```
-**Impacto:** ✅ Compatibilidade com Render (que usa `postgres://` por padrão)
+## Local code findings still relevant
 
----
+### 1. Upload path in local code
+- File: `frontend/src/features/pre-construcao/components/UploadZone.tsx`
+- Current state:
+  - uses `const apiBase = import.meta.env.VITE_API_URL || ''`
+  - posts to `${apiBase}/api/ns/importar`
+  - only uses `mockBimExtraction(...)` in demo mode
+- Meaning:
+  - this file is no longer the primary production blocker by itself
+  - the remaining blocker is whether `VITE_API_URL` points to the correct backend service
 
-### 2. `frontend/src/store/mapaInterativoStore.ts` — Demo Mode Integration
-**Mudança:** Dados de demo agora são condicionais ao estado do `appModeStore`.
+### 2. Planejamento store
+- File: `frontend/src/store/planejamentoStore.ts`
+- Current state:
+  - `trechos` now start empty outside demo mode
+  - but `notes` and `scenarios` still initialize with mock defaults
+- Meaning:
+  - Planejamento can still look partially mock even after backend is fixed
+  - this is a secondary issue, not the main production blocker right now
 
-```typescript
-const _isDemo = useAppModeStore.getState().isDemoMode
+### 3. Mapa import source
+- File: `frontend/src/features/mapa-interativo/components/MapaHeader.tsx`
+- Current state:
+  - planning import now reads from `state.trechos`
+- Meaning:
+  - this earlier issue appears fixed in local code
 
-export const useMapaInterativoStore = create<MapaInterativoState>((set) => ({
-  nodes: _isDemo ? demoNodes : [],
-  segments: _isDemo ? demoSegments : [],
-}))
-```
-**Impacto:** ✅ Em modo live, a store inicia vazia (aguarda backend)
+## Repository evidence
+- `backend/main.py`
+  - defines `/`
+  - defines `/health`
+  - includes routers for `ns`, `export`, `parametrico`, and others
+- `render.yaml`
+  - service name: `construdatamax-api`
+  - start command: `cd backend && uvicorn main:app --host 0.0.0.0 --port $PORT`
+- If the published host were truly serving this app, `/`, `/docs`, and `/api/ns` should not all be `404`
 
----
+## Strong inference
+- Either:
+  - the wrong Render service URL is configured in Vercel, or
+  - Render is running a different app than the repo's `backend/main.py`, or
+  - the expected service name and actual public hostname diverged during deployment
 
-### 3. `frontend/src/store/planejamentoStore.ts` — Demo Mode Integration
-**Mudança:** Todos os mocks agora são condicionais ao demo mode.
+## Next action for Antigravity
+1. Open Render dashboard
+2. Identify which service owns `construdata-api.onrender.com`
+3. Compare it to the repo service defined in `render.yaml` as `construdatamax-api`
+4. Verify start command and deployed branch
+5. Decide whether the local `backend/requirements.txt` change must be committed before recreating or redeploying the correct backend service
+6. Retest the public API routes after correcting the service target
 
-```typescript
-trechos: useAppModeStore.getState().isDemoMode ? MOCK_TRECHOS : [],
-teams: useAppModeStore.getState().isDemoMode ? MOCK_TEAMS : [],
-productivityTable: useAppModeStore.getState().isDemoMode ? MOCK_PRODUCTIVITY : { columns: [], rows: [] },
-scheduleConfig: useAppModeStore.getState().isDemoMode ? MOCK_SCHEDULE_CONFIG : { startDate: new Date()... },
-holidays: useAppModeStore.getState().isDemoMode ? MOCK_HOLIDAYS : [],
-```
-**Impacto:** ✅ Em modo live, a store inicia vazia (aguarda backend)
+## Next action for Claude Code
+1. Hold on further frontend-only fixes until the backend hostname issue is resolved
+2. After backend host is corrected, re-check Planejamento mock defaults and any remaining partial demo boot state
 
----
-
-### 4. `UploadZone.tsx` — API URL + Fallback Demo
-**Mudanças:**
-1. Suporte a `VITE_API_URL` (variável de ambiente para deploy)
-2. Fallback para mock apenas em demo mode
-3. Erro explícito em modo live quando backend falha
-
-```typescript
-const apiBase = import.meta.env.VITE_API_URL || ''
-const res = await fetch(`${apiBase}/api/ns/importar`, { ... })
-
-if (!res.ok) throw new Error(`Backend retornou ${res.status}`)
-
-if (isDemoMode) {
-  allItems.push(...mockBimExtraction(uf.name))
-} else {
-  throw new Error('Backend não retornou dados válidos...')
-}
-```
-**Impacto:** ✅ Suporte a deploy com backend remoto + erro explícito em produção
-
----
-
-## ✅ Motores V5 - Status Confirmado
-
-| Motor | Arquivo | Status |
-|-------|---------|--------|
-| motor_perdas | `motor_perdas.py` | ✅ |
-| motor_parametrico | `motor_parametrico.py` | ✅ |
-| motor_lean_lps | `motor_lean_lps.py` | ✅ |
-| motor_status_ns | `motor_status_ns.py` | ✅ |
-
-| Gerador | Arquivo | Status |
-|---------|---------|--------|
-| gerar_cadastro_nts292 | `gerar_cadastro_nts292.py` | ✅ |
-
----
-
-## 🛣️ API Routes - Backend (16 routers)
-
-```
-backend/api/
-├── routes_ns.py           # V5 Nota de Serviço
-├── routes_rdo.py          # V5 RDO
-├── routes_campo.py        # V5 Campo
-├── routes_cadastro.py     # V5 Cadastro
-├── routes_import.py       # Importação
-├── routes_planning.py     # Planejamento
-├── routes_cost.py         # Custos
-├── routes_contracts.py    # Contratos
-├── routes_export.py       # Exportação
-├── routes_ai.py           # IA
-├── routes_verificacao.py  # Verificação
-├── routes_parametrico.py  # Paramétrico
-├── routes_perdas.py       # Perdas
-├── routes_cronograma.py   # Cronograma
-├── routes_ose_compras.py  # OSE/Compras (opcional)
-└── whatsapp_receiver.py   # WhatsApp (opcional)
-```
-
----
-
-## ⚠️ Issues Identificadas
-
-### 1. `verify_v5_engines.py` — Caminho Incorreto
-**Problema:** Script usa caminho `CONSTRUDATAMAX/backend` mas deve ser `backend`.
-
-**Draft de Correção:**
-```python
-# Linha 5
-# DE: sys.path.append(os.path.abspath("CONSTRUDATAMAX/backend"))
-# PARA: sys.path.append(os.path.abspath("backend"))
-```
-
-### 2. Arquivos Untracked (18 itens)
-**Recomendação:** Decidir se adiciona ao `.gitignore` ou commita:
-- `LLM_STATE.md`, `MULTI_LLM_GUIDE.md`, `ANALYSIS.md` (orquestração)
-- `start_all.py`, `sync_v5_full.py` (scripts)
-- `.agents/`, `.cursorrules` (config local)
-
----
-
-## 📋 Próximas Ações
-
-### Commit Sugerido:
-```bash
-git add CLAUDE.md superlog_construdatamax.md
-git add backend/core/database.py
-git add frontend/src/store/mapaInterativoStore.ts
-git add frontend/src/store/planejamentoStore.ts
-git add frontend/src/features/pre-construcao/components/UploadZone.tsx
-
-git commit -m "feat: demo mode integration + fix PostgreSQL URL
-
-- database.py: normaliza postgres:// para postgresql://
-- mapaInterativoStore/planejamentoStore: dados condicionais ao demo mode
-- UploadZone: suporte a VITE_API_URL + fallback apenas em demo
-- docs: simplificar CLAUDE.md e superlog"
-
-git push origin main
-```
-
-### Deploy Render:
-1. Monitorar build em https://render.com/dashboard
-2. Verificar logs para erros de import
-3. Testar `/health` após deploy
-
-### Deploy Vercel (após Render live):
-1. Forçar rebuild no Vercel
-2. Validar variável `VITE_API_URL` apontando para Render
-
----
-
-## 🔗 Dependências Críticas
-
-### Backend:
-- `python-multipart` no `requirements.txt`
-- Todos os imports de `motors/` funcionais
-
-### Frontend:
-- Demo mode: `frontend/src/store/appModeStore.ts`
-- API base: `frontend/src/lib/api.ts` + `VITE_API_URL`
-
----
-
-*Fim do Analysis — Handoff para Antigravity/Claude Code*
+## Notes
+- No source code was edited in this analysis pass.
+- This analysis supersedes the earlier assumption that the backend was simply down.
