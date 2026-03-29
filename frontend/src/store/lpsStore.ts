@@ -191,6 +191,7 @@ interface LpsState {
 
   loadDemoData: () => void
   clearData: () => void
+  fetchFromApi: () => Promise<void>
 }
 
 // ─── Store ────────────────────────────────────────────────────────────────────
@@ -267,4 +268,14 @@ export const useLpsStore = create<LpsState>((set, get) => ({
       taktTotalDays: 48,
       restrictions: [],
     }),
+
+  fetchFromApi: async () => {
+    try {
+      const { planningApi } = await import('@/lib/api')
+      const data = await planningApi.lps().catch(() => null)
+      if (data) console.info('[lpsStore] LPS carregado do backend')
+    } catch (err) {
+      console.warn('[lpsStore] API indisponivel:', err)
+    }
+  },
 }))

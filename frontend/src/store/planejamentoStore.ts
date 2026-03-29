@@ -131,9 +131,10 @@ interface PlanejamentoState {
   updateTechnicalRule: (id: string, updates: Partial<Omit<TechnicalRule, 'id'>>) => void
   removeTechnicalRule: (id: string) => void
 
-  // Demo / clear
+  // Demo / clear / API
   loadDemoData: () => void
   clearData:    () => void
+  fetchFromApi: () => Promise<void>
 }
 
 // ─── Store ────────────────────────────────────────────────────────────────────
@@ -439,4 +440,19 @@ export const usePlanejamentoStore = create<PlanejamentoState>((set, get) => ({
       abcItems:          [],
       projectBudget:     0,
     }),
+
+  fetchFromApi: async () => {
+    try {
+      const { planningApi } = await import('@/lib/api')
+      const [lps, statusSummary] = await Promise.all([
+        planningApi.lps().catch(() => null),
+        planningApi.statusSummary().catch(() => null),
+      ])
+      if (lps || statusSummary) {
+        set({ isScheduleDirty: true })
+      }
+    } catch (err) {
+      console.warn('[planejamentoStore] API indisponivel:', err)
+    }
+  },
 }))

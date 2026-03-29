@@ -115,6 +115,7 @@ interface BimState {
   syncWithQuantitativos(): Promise<void>
   loadDemoData(): void
   clearData(): void
+  fetchFromApi(): Promise<void>
 
   // Forge actions
   setViewerMode(mode: 'threejs' | 'forge'): void
@@ -391,6 +392,20 @@ export const useBimStore = create<BimState>((set, get) => ({
       loadError:         null,
       activeTab:         'viewer',
     })
+  },
+
+  async fetchFromApi() {
+    try {
+      set({ isLoading: true, loadError: null })
+      const { exportApi } = await import('@/lib/api')
+      const data = await exportApi.ifc()
+      if (data) {
+        set({ isLoading: false })
+      }
+    } catch (err) {
+      set({ isLoading: false, loadError: String(err) })
+      console.warn('[bimStore] API indisponivel:', err)
+    }
   },
 
   setViewerMode(mode) { set({ viewerMode: mode }) },

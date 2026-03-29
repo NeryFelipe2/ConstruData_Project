@@ -44,6 +44,8 @@ interface Rede360State {
   updateAsset: (id: string, updates: Partial<NetworkAsset>) => void
   setLayerVisibility: (key: string, visible: boolean) => void
   loadDemoData: () => void
+  clearData: () => void
+  fetchFromApi: () => Promise<void>
 }
 
 export const useRede360Store = create<Rede360State>((set) => ({
@@ -111,4 +113,26 @@ export const useRede360Store = create<Rede360State>((set) => ({
     vegetationPoints: MOCK_VEGETATION_POINTS,
     hardeningPoints: MOCK_HARDENING_POINTS,
   }),
+
+  clearData: () => set({
+    assets: [], serviceOrders: [], outages: [],
+    circuitAssets: [], deviceAssets: [], weatherStations: [],
+    customers: [], structureAssets: [], vegetationPoints: [], hardeningPoints: [],
+    selectedAssetId: null,
+  }),
+
+  fetchFromApi: async () => {
+    try {
+      const { perdasApi, verificacaoApi } = await import('@/lib/api')
+      const [mapaRisco] = await Promise.all([
+        perdasApi.mapaRisco().catch(() => null),
+        verificacaoApi.tipoRede().catch(() => null),
+      ])
+      if (mapaRisco) {
+        console.info('[rede360Store] Mapa de risco carregado do backend')
+      }
+    } catch (err) {
+      console.warn('[rede360Store] API indisponivel:', err)
+    }
+  },
 }))

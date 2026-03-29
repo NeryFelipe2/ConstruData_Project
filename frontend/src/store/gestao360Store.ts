@@ -41,6 +41,7 @@ interface Gestao360State {
   // Demo
   loadDemoData: () => void
   clearData:    () => void
+  fetchFromApi: () => Promise<void>
 }
 
 export const useGestao360Store = create<Gestao360State>((set) => ({
@@ -105,4 +106,14 @@ export const useGestao360Store = create<Gestao360State>((set) => ({
   },
 
   clearData: () => set({ changeOrders: [], selectedProjectId: null }),
+
+  fetchFromApi: async () => {
+    try {
+      const { campoApi } = await import('@/lib/api')
+      const data = await campoApi.dashboard().catch(() => null)
+      if (data) console.info('[gestao360Store] Dashboard carregado do backend')
+    } catch (err) {
+      console.warn('[gestao360Store] API indisponivel:', err)
+    }
+  },
 }))

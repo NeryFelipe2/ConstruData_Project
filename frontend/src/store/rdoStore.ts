@@ -53,6 +53,7 @@ interface RdoState {
   // ── Demo / Clear ─────────────────────────────────────────────────────────────
   loadDemoData: () => void
   clearData:    () => void
+  fetchFromApi: (nucleo?: string) => Promise<void>
 }
 
 // ─── Store ────────────────────────────────────────────────────────────────────
@@ -189,6 +190,12 @@ export const useRdoStore = create<RdoState>((set) => ({
       financialEntries: [],
       budgetBRL:        0,
     }),
+
+  fetchFromApi: async (nucleo = '') => {
+    // Reutiliza fetchRdosFromApi que ja existe
+    const store = useRdoStore.getState()
+    await store.fetchRdosFromApi(nucleo)
+  },
 }))
 
 // ─── EVM helpers (pure, exported for components) ──────────────────────────────
