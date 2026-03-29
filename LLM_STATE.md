@@ -1,12 +1,18 @@
 # LLM_STATE - Coordination register
 
 ## Last update
-2026-03-29 15:15 (Codex)
+2026-03-29 16:13 (Codex)
 
-## Current production blocker
-- Render public backend is still wrong.
-- `https://construdata-api.onrender.com/health` does not match `backend/main.py`.
-- Main platform routes in production remain blocked until Antigravity fixes the Render service and Vercel backend URL.
+## Current production status
+- Public upload is operational through `https://construdataplatform.vercel.app/api/ns/importar`.
+- Public reads are operational through `https://construdataplatform.vercel.app/api/ns` and `https://construdataplatform.vercel.app/api/export/bim-segments`.
+- The active backend host is `https://construdata-project.onrender.com`.
+
+## Latest artifact hardening in progress
+- `backend/generators/gerar_civil3d.py` was decoupled from `ler_dxf_gdal` at module import time, so LandXML generation no longer depends on GeoPandas/GDAL when called from the web import motor.
+- `backend/motors/motor_importacao.py` now normalizes the `cronograma` output when `gerar_project_xml()` returns multiple files.
+- `backend/generators/gerar_project_xml.py` now logs with ASCII-safe messages, avoiding Windows `cp1252` crashes after writing the XML/JSON outputs.
+- Local smoke test with `sample.landxml` now returns all target artifacts together: `landxml`, `cadastro_nts292`, `bim_lod500`, and `cronograma`.
 
 ## Additional deploy hardening completed
 - `frontend/src/lib/api.ts` now falls back to `https://construdata-project.onrender.com` in production when `VITE_API_URL` is not defined.

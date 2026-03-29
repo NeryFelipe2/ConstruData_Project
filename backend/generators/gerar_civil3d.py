@@ -19,7 +19,6 @@ from collections import defaultdict
 import ezdxf
 from ezdxf.enums import TextEntityAlignment
 
-from importers.ler_dxf_gdal import ler_dxf_gdal
 
 CONTRATO    = "11481051"
 CRS_EPSG    = "EPSG:31983"
@@ -286,6 +285,8 @@ def processar(dxf_path, nucleo, out_base):
     log(f"{'='*60}")
     log(f"ConstruData v6 — Civil 3D + Cadastro: {nucleo}")
     log(f"{'='*60}")
+
+    from importers.ler_dxf_gdal import ler_dxf_gdal
 
     pvs, trechos, ruas, meta = ler_dxf_gdal(dxf_path)
     if not trechos:

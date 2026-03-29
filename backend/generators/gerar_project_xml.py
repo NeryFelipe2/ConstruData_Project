@@ -265,8 +265,11 @@ def gerar_project_xml(pvs, trechos, nucleo, out_dir, data_inicio=None, info=None
         json.dump(resumo, f, indent=2, ensure_ascii=False)
     
     print(f"[PROJECT] Cronograma: {xml_path}")
-    print(f"          Duração: {dur_total} dias úteis ({dur_total/22:.1f} meses)")
-    print(f"          Início: {data_inicio.strftime('%d/%m/%Y')} → Fim: {prev_finish.strftime('%d/%m/%Y')}")
+    print(f"          Duracao: {dur_total} dias uteis ({dur_total/22:.1f} meses)")
+    print(
+        f"          Inicio: {data_inicio.strftime('%d/%m/%Y')} -> "
+        f"Fim: {prev_finish.strftime('%d/%m/%Y')}"
+    )
     
     return [str(xml_path), str(resumo_path)]
 

@@ -309,7 +309,10 @@ def importar_arquivo_projeto(
             str(cronograma_dir),
             data_inicio=datetime.combine(_coerce_start_date(data_inicio), datetime.min.time()),
         )
-        outputs["cronograma"] = [str(project_xml)] if project_xml else []
+        if isinstance(project_xml, (list, tuple, set)):
+            outputs["cronograma"] = [str(path) for path in project_xml if path]
+        else:
+            outputs["cronograma"] = [str(project_xml)] if project_xml else []
     except Exception as exc:
         outputs["cronograma_error"] = str(exc)
 
