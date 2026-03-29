@@ -57,6 +57,8 @@ interface PreConstrucaoState {
   // Actions — artifacts
   artifacts: ImportArtifact[]
   setArtifacts: (artifacts: ImportArtifact[]) => void
+  lastImportSummary: ImportSummary | null
+  setLastImportSummary: (summary: ImportSummary | null) => void
 
   // Actions — sessions
   saveSession: (fileNames: string[], totalItems: number, totalCost: number) => void
@@ -72,6 +74,14 @@ export interface ImportArtifact {
   label: string
   filename: string
   download_url: string
+}
+
+export interface ImportSummary {
+  nucleo: string
+  sourceFiles: string[]
+  takeoffCount: number
+  costMatchCount: number
+  artifactCount: number
 }
 
 export interface UploadedFile {
@@ -101,6 +111,7 @@ export const usePreConstrucaoStore = create<PreConstrucaoState>((set) => ({
   sessions:           [],
   sinapiLastRefresh:  new Date().toISOString().slice(0, 10),
   artifacts:          [],
+  lastImportSummary:  null,
 
   setStep: (step) => set({ currentStep: step }),
 
@@ -229,6 +240,7 @@ export const usePreConstrucaoStore = create<PreConstrucaoState>((set) => ({
     })),
 
   setArtifacts: (artifacts) => set({ artifacts }),
+  setLastImportSummary: (summary) => set({ lastImportSummary: summary }),
 
   setSinapiLastRefresh: (date) => set({ sinapiLastRefresh: date }),
 
@@ -240,6 +252,7 @@ export const usePreConstrucaoStore = create<PreConstrucaoState>((set) => ({
       clauses:       [],
       costMatches:   [],
       artifacts:     [],
+      lastImportSummary: null,
     }),
 
   loadDemoData: () => {
@@ -254,6 +267,14 @@ export const usePreConstrucaoStore = create<PreConstrucaoState>((set) => ({
           takeoffItems:  items,
           clauses,
           costMatches:   [],
+          artifacts:     [],
+          lastImportSummary: {
+            nucleo: 'DEMO_MODE',
+            sourceFiles: ['demo-project.ifc'],
+            takeoffCount: items.length,
+            costMatchCount: 0,
+            artifactCount: 0,
+          },
           sessions:      [],
         })
       })
@@ -269,6 +290,7 @@ export const usePreConstrucaoStore = create<PreConstrucaoState>((set) => ({
       costMatches:   [],
       sessions:      [],
       artifacts:     [],
+      lastImportSummary: null,
     }),
 }))
 

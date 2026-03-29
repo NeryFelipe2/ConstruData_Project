@@ -3,6 +3,21 @@
 ## Last update
 2026-03-29 (Claude Code)
 
+## Visual pass completed on Pre-Construcao
+- Added `lastImportSummary` to `frontend/src/store/preConstrucaoStore.ts` so the extraction step can highlight the active nucleo, source files, counts of extracted items, matched costs, and V5 artifacts.
+- `frontend/src/features/pre-construcao/components/UploadZone.tsx` now saves that summary right after a successful import, using the same V5 import payload already consumed by the pipeline.
+- `frontend/src/features/pre-construcao/components/ExtractionView.tsx` now has:
+  - a top summary strip for the imported nucleo
+  - four KPI cards (`Nucleo`, `Itens extraidos`, `Custos encontrados`, `Artefatos V5`)
+  - a more prominent artifact rail with grouped visual badges and explicit download CTA per file
+- Validation for this pass:
+  - `npm run build` - passed
+  - `python -m compileall backend` - passed
+
+## Next steps after visual pass
+1. Commit/push only the visual-pass files if the working tree still contains unrelated edits from other agents.
+2. Optionally smoke test the public Pre-Construcao screen to confirm the new summary strip and artifact cards are visible after upload.
+
 ## NS V5 closing pass completed
 All four DRAFT_CLAUDE_NS_V5 tasks executed:
 

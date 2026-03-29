@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ChevronDown, ChevronUp, Plus, Trash2, Check, X, Download } from 'lucide-react'
+import { ChevronDown, ChevronUp, Plus, Trash2, Check, X, Download, Files, Network, ReceiptText, PackageCheck } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { useShallow } from 'zustand/react/shallow'
 import { usePreConstrucaoStore } from '@/store/preConstrucaoStore'
@@ -89,14 +89,78 @@ function SeverityBadge({ severity }: { severity: ClauseSeverity }) {
   )
 }
 
+function SummaryCard({
+  icon,
+  label,
+  value,
+  accent = 'text-[#2abfdc]',
+}: {
+  icon: React.ReactNode
+  label: string
+  value: string
+  accent?: string
+}) {
+  return (
+    <div className="rounded-xl border border-[#20406a] bg-[#112645] px-4 py-3">
+      <div className={cn('mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide', accent)}>
+        {icon}
+        <span>{label}</span>
+      </div>
+      <div className="text-base font-semibold text-[#f5f5f5]">{value}</div>
+    </div>
+  )
+}
+
+function artifactMeta(kind: string, label: string, filename: string) {
+  const normalized = `${kind} ${label} ${filename}`.toLowerCase()
+
+  if (normalized.includes('landxml')) {
+    return {
+      badge: 'Geometria',
+      tone: 'text-[#2abfdc] border-[#2abfdc]/30 bg-[#2abfdc]/10',
+      note: 'Rede exportada para interoperabilidade com Civil 3D e fluxo topografico.',
+    }
+  }
+  if (normalized.includes('nts292') || filename.toLowerCase().endsWith('.dxf')) {
+    return {
+      badge: 'Cadastro',
+      tone: 'text-[#f59e0b] border-[#f59e0b]/30 bg-[#f59e0b]/10',
+      note: 'Entrega tecnica de cadastro e desenho as-built para padrao SABESP.',
+    }
+  }
+  if (normalized.includes('cronograma') || filename.toLowerCase().endsWith('.xml')) {
+    return {
+      badge: 'Planejamento',
+      tone: 'text-[#4ade80] border-[#4ade80]/30 bg-[#4ade80]/10',
+      note: 'Arquivo de planejamento e cronograma gerado a partir do nucleo importado.',
+    }
+  }
+  if (normalized.includes('bim') || filename.toLowerCase().endsWith('.csv') || filename.toLowerCase().endsWith('.json')) {
+    return {
+      badge: 'BIM',
+      tone: 'text-[#a78bfa] border-[#a78bfa]/30 bg-[#a78bfa]/10',
+      note: filename.toLowerCase().endsWith('.ifc')
+        ? 'Modelo IFC geometrico pronto para downstream BIM.'
+        : 'Pacote BIM operacional em CSV/JSON para viewer, custos e mapa.',
+    }
+  }
+
+  return {
+    badge: 'Saida',
+    tone: 'text-[#93c5fd] border-[#93c5fd]/30 bg-[#93c5fd]/10',
+    note: 'Artefato gerado pelo motor V5 desta importacao.',
+  }
+}
+
 export function ExtractionView() {
   const [clausesOpen, setClausesOpen] = useState(true)
 
-  const { takeoffItems, clauses, artifacts, setStep, addTakeoffItem, updateTakeoffItem, removeTakeoffItem } =
+  const { takeoffItems, clauses, artifacts, lastImportSummary, setStep, addTakeoffItem, updateTakeoffItem, removeTakeoffItem } =
     usePreConstrucaoStore(useShallow((s) => ({
       takeoffItems:      s.takeoffItems,
       clauses:           s.clauses,
       artifacts:         s.artifacts,
+      lastImportSummary: s.lastImportSummary,
       setStep:           s.setStep,
       addTakeoffItem:    s.addTakeoffItem,
       updateTakeoffItem: s.updateTakeoffItem,
@@ -104,9 +168,56 @@ export function ExtractionView() {
     })))
 
   return (
-    <div className="flex gap-4 h-full">
+    <div className="flex h-full flex-col gap-4">
+      {(lastImportSummary || artifacts.length > 0) && (
+        <div className="rounded-2xl border border-[#2abfdc]/25 bg-[linear-gradient(135deg,rgba(42,191,220,0.16),rgba(17,38,69,0.92))] p-4">
+          <div className="mb-4 flex flex-col gap-1 md:flex-row md:items-end md:justify-between">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#2abfdc]">
+                Importacao V5 consolidada
+              </p>
+              <h2 className="text-lg font-semibold text-[#f5f5f5]">
+                {lastImportSummary?.nucleo || 'Nucleo importado com artefatos prontos'}
+              </h2>
+            </div>
+            {lastImportSummary && (
+              <p className="text-xs text-[#cbd5e1]">
+                Arquivos fonte: {lastImportSummary.sourceFiles.join(', ')}
+              </p>
+            )}
+          </div>
+
+          <div className="grid gap-3 md:grid-cols-4">
+            <SummaryCard
+              icon={<Network size={14} />}
+              label="Nucleo"
+              value={lastImportSummary?.nucleo || 'V5 ativo'}
+            />
+            <SummaryCard
+              icon={<PackageCheck size={14} />}
+              label="Itens extraidos"
+              value={String(lastImportSummary?.takeoffCount ?? takeoffItems.length)}
+              accent="text-[#4ade80]"
+            />
+            <SummaryCard
+              icon={<ReceiptText size={14} />}
+              label="Custos encontrados"
+              value={String(lastImportSummary?.costMatchCount ?? 0)}
+              accent="text-[#f59e0b]"
+            />
+            <SummaryCard
+              icon={<Files size={14} />}
+              label="Artefatos V5"
+              value={String(lastImportSummary?.artifactCount ?? artifacts.length)}
+              accent="text-[#a78bfa]"
+            />
+          </div>
+        </div>
+      )}
+
+      <div className="flex gap-4 h-full">
       {/* LEFT — Takeoff items table */}
-      <div className="flex flex-col flex-1 min-w-0 bg-[#0d2040] border border-[#20406a] rounded-xl overflow-hidden">
+        <div className="flex flex-col flex-1 min-w-0 bg-[#0d2040] border border-[#20406a] rounded-xl overflow-hidden">
         <div className="flex items-center justify-between px-4 py-3 border-b border-[#20406a]">
           <h2 className="text-[#f5f5f5] font-semibold text-sm">Itens Extraídos</h2>
           <div className="flex items-center gap-2">
@@ -203,26 +314,52 @@ export function ExtractionView() {
 
       {/* CENTER-RIGHT — V5 Artifacts */}
       {artifacts.length > 0 && (
-        <div className="w-64 shrink-0 flex flex-col bg-[#0d2040] border border-[#20406a] rounded-xl overflow-hidden">
+        <div className="w-80 shrink-0 flex flex-col bg-[#0d2040] border border-[#20406a] rounded-xl overflow-hidden">
           <div className="px-4 py-3 border-b border-[#20406a]">
-            <h2 className="text-[#f5f5f5] font-semibold text-sm">Artefatos V5</h2>
+            <div className="flex items-center justify-between gap-3">
+              <div>
+                <h2 className="text-[#f5f5f5] font-semibold text-sm">Artefatos V5</h2>
+                <p className="mt-1 text-[11px] leading-relaxed text-[#94a3b8]">
+                  Downloads diretos da importacao publicados para uso em BIM, cadastro e planejamento.
+                </p>
+              </div>
+              <span className="rounded-full bg-[#a78bfa]/15 px-2.5 py-1 text-[11px] font-semibold text-[#c4b5fd]">
+                {artifacts.length}
+              </span>
+            </div>
           </div>
-          <div className="flex-1 overflow-y-auto p-3 flex flex-col gap-2">
-            {artifacts.map((art, i) => (
-              <a
-                key={`${art.kind}-${i}`}
-                href={`${API_BASE}${art.download_url}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 bg-[#1a3662] border border-[#20406a] rounded-lg px-3 py-2 text-xs text-[#f5f5f5] hover:border-[#2abfdc] transition-colors"
-              >
-                <Download size={13} className="text-[#2abfdc] shrink-0" />
-                <div className="flex flex-col min-w-0">
-                  <span className="font-medium truncate">{art.label}</span>
-                  <span className="text-[#6b6b6b] truncate">{art.filename}</span>
-                </div>
-              </a>
-            ))}
+          <div className="flex-1 overflow-y-auto p-3 flex flex-col gap-3">
+            {artifacts.map((art, i) => {
+              const meta = artifactMeta(art.kind, art.label, art.filename)
+              return (
+                <a
+                  key={`${art.kind}-${i}`}
+                  href={`${API_BASE}${art.download_url}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group rounded-xl border border-[#20406a] bg-[linear-gradient(180deg,#1a3662,#14294e)] p-3 text-xs text-[#f5f5f5] transition-colors hover:border-[#2abfdc]"
+                >
+                  <div className="mb-2 flex items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <span className={cn('inline-flex rounded-full border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide', meta.tone)}>
+                        {meta.badge}
+                      </span>
+                      <p className="mt-2 truncate text-sm font-semibold">{art.label}</p>
+                    </div>
+                    <Download size={14} className="mt-0.5 shrink-0 text-[#2abfdc] transition-transform group-hover:translate-y-[-1px]" />
+                  </div>
+                  <p className="mb-3 line-clamp-2 text-[11px] leading-relaxed text-[#94a3b8]">
+                    {meta.note}
+                  </p>
+                  <div className="rounded-lg bg-[#0f213f]/80 px-2.5 py-2">
+                    <p className="truncate font-mono text-[11px] text-[#cbd5e1]">{art.filename}</p>
+                    <p className="mt-1 text-[10px] font-semibold uppercase tracking-wide text-[#2abfdc]">
+                      Abrir download
+                    </p>
+                  </div>
+                </a>
+              )
+            })}
           </div>
         </div>
       )}
@@ -278,6 +415,7 @@ export function ExtractionView() {
             )}
           </div>
         )}
+      </div>
       </div>
     </div>
   )

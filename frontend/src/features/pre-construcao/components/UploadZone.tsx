@@ -70,6 +70,7 @@ export function UploadZone() {
     setClauses,
     setStep,
     setArtifacts,
+    setLastImportSummary,
   } = usePreConstrucaoStore(useShallow((s) => ({
     uploadedFiles: s.uploadedFiles,
     addFiles: s.addFiles,
@@ -79,6 +80,7 @@ export function UploadZone() {
     setClauses: s.setClauses,
     setStep: s.setStep,
     setArtifacts: s.setArtifacts,
+    setLastImportSummary: s.setLastImportSummary,
   })))
 
   function processFileList(fileList: FileList | null) {
@@ -215,6 +217,13 @@ export function UploadZone() {
       setTakeoffItems(allItems)
       setCostMatches(allMatches)
       setArtifacts(allArtifacts)
+      setLastImportSummary({
+        nucleo: importedNucleo || 'IMPORTACAO_V5',
+        sourceFiles: uploadedFiles.map((file) => file.name),
+        takeoffCount: allItems.length,
+        costMatchCount: allMatches.length,
+        artifactCount: allArtifacts.length,
+      })
       setClauses(detectClauses(fullText))
       setStep('extraction')
 
