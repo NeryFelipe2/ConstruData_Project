@@ -30,6 +30,7 @@
 - `backend/requirements.txt` was updated to include `matplotlib>=3.8.0` so the Render environment can execute the NS generation path, not just expose the routes.
 - A second public smoke test then failed with `No module named 'geopandas'`. Root cause: `backend/generators/gerar_ns.py` imported `ler_dxf_gdal` at module import time, even when the live request path was LandXML and did not need GDAL/GeoPandas.
 - `backend/generators/gerar_ns.py` now imports `ler_dxf_gdal` only inside `processar_nucleo()`, leaving the LandXML path (`processar_nucleo_from_data`) free of the GeoPandas dependency.
+- `backend/motors/motor_importacao.py` now has a production fallback: if the full NS generator stack still raises during import execution, the motor persists PVs/trechos/NS directly via `importar_pvs_trechos`, schedules the NS, and continues returning `takeoff_items`, `cost_matches`, and `bim_segments`. This keeps the web platform operational even when legacy PDF/map generation dependencies are incomplete on Render.
 
 ## Deploy access discovered in this session
 - `gh auth status` is valid for `NeryFelipe2`.

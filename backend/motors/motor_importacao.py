@@ -246,9 +246,18 @@ def importar_arquivo_projeto(
 
     custos = _enriquecer_trechos_com_custo(pvs, trechos, nucleo_final)
 
-    from generators.gerar_ns import processar_nucleo_from_data
+    try:
+        from generators.gerar_ns import processar_nucleo_from_data
 
-    ns_ok, ns_err = processar_nucleo_from_data(pvs, trechos, nucleo_final, nucleo_dir)
+        ns_ok, ns_err = processar_nucleo_from_data(pvs, trechos, nucleo_final, nucleo_dir)
+        ns_generation_error = None
+    except Exception as exc:
+        from core.database import bootstrap_database, importar_pvs_trechos
+
+        bootstrap_database(force_import=False)
+        ns_ok = importar_pvs_trechos(pvs, trechos, nucleo_final)
+        ns_err = max(0, len(trechos) - ns_ok)
+        ns_generation_error = str(exc)
     _programar_ns(nucleo_final, _coerce_start_date(data_inicio))
 
     plan_dir = nucleo_dir / _slugify(nucleo_final) / "PLANEJAMENTO"
@@ -262,6 +271,8 @@ def importar_arquivo_projeto(
         "campo_dir": str(nucleo_dir / _slugify(nucleo_final) / "CAMPO"),
         "planejamento_dir": str(plan_dir),
     }
+    if ns_generation_error:
+        outputs["ns_generation_warning"] = ns_generation_error
 
     try:
         from generators.gerar_civil3d import gerar_landxml
