@@ -3,6 +3,33 @@
 ## Last update
 2026-03-29 (Claude Code)
 
+## PALANTIR assistant bridge added
+- Added `frontend/src/features/projetos/components/PalantirAssistantPanel.tsx`.
+- The assistant is now embedded in `Projetos > Visao Geral` and consumes live V5 context from:
+  - `useNSStore`
+  - `useBimStore`
+  - `usePlanejamentoStore`
+  - backend AI routes already exposed in `backend/api/routes_ai.py`
+- Main capabilities added:
+  - `Sincronizar V5`: refreshes project, NS, BIM, and planning stores from the live backend
+  - `Resumo executivo`: calls `/api/ai/summary`
+  - free question mode + quick prompts: calls `/api/ai/assistant` with context composed from active project + V5 stores
+  - `Importar para descricao`: writes assistant output into the selected project description
+  - `Salvar em documentos`: stores the assistant output as a text document in the project documents area
+- `frontend/src/features/projetos/components/tabs/TabVisaoGeral.tsx` was restructured to host the assistant as the right-hand rail while keeping the project overview and phase groups on the left.
+- Validation:
+  - `npm run build` - passed
+
+## Next step after assistant bridge
+1. Push the assistant bridge to production.
+2. Smoke test in the public `Projetos` screen:
+  - open a project
+  - verify the assistant rail loads
+  - run `Sincronizar V5`
+  - generate `Resumo executivo`
+  - import answer into description
+  - save answer into documents
+
 ## Upstream architecture anchored
 - Created a local `.upstreams/` layer for canonical sources without inflating the Git repo.
 - `.upstreams/ns_v5_full` is now a junction to `C:\Users\felip\Downloads\NOVA NS Versao 5` and should be treated as the full engineering brain.
