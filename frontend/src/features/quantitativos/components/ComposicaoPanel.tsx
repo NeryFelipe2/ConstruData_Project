@@ -15,6 +15,7 @@ const SOURCE_BADGE: Record<CostBaseSource, string> = {
   sinapi:  'bg-blue-900/50 text-blue-300',
   seinfra: 'bg-teal-900/50 text-teal-300',
   custom:  'bg-violet-900/50 text-violet-300',
+  contrato:'bg-amber-900/50 text-amber-300',
   manual:  'bg-gray-700 text-gray-400',
 }
 

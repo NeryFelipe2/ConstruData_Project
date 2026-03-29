@@ -10,6 +10,7 @@ from typing import Any
 from fastapi import APIRouter, HTTPException, UploadFile, File
 
 from core.config import PROJECT_ROOT, SAIDA_ROOT
+from motors.motor_importacao import importar_arquivo_projeto
 
 router = APIRouter(tags=["import"])
 
@@ -92,7 +93,7 @@ async def api_upload_file(file: UploadFile = File(...)):
 # ---------------------------------------------------------------------------
 @router.post("/api/import/pipeline")
 def api_run_pipeline(payload: dict):
-    """Executa construdata_pipeline no arquivo ja carregado."""
+    """Executa o motor unificado de importacao no arquivo ja carregado."""
     stored_as = payload.get("stored_as")
     if not stored_as:
         raise HTTPException(status_code=400, detail="Campo 'stored_as' obrigatorio")
@@ -102,29 +103,22 @@ def api_run_pipeline(payload: dict):
         raise HTTPException(status_code=404, detail=f"Arquivo nao encontrado: {stored_as}")
 
     try:
-        from importers.construdata_pipeline import executar_pipeline
-    except ImportError:
-        raise HTTPException(
-            status_code=501,
-            detail="Motor construdata_pipeline nao disponivel (dependencias faltando)",
+        resultado = importar_arquivo_projeto(
+            input_path=filepath,
+            nucleo=payload.get("nucleo"),
+            out_dir=_UPLOAD_DIR / f"pipeline_{filepath.stem}",
+            data_inicio=payload.get("data_inicio"),
         )
-
-    try:
-        resultado = executar_pipeline(str(filepath))
     except Exception as exc:
         raise HTTPException(status_code=500, detail=f"Erro no pipeline: {exc}")
 
-    # Retornar contagens
-    if isinstance(resultado, dict):
-        return {
-            "ok": True,
-            "ns_count": resultado.get("ns_count", 0),
-            "pv_count": resultado.get("pv_count", 0),
-            "trecho_count": resultado.get("trecho_count", 0),
-            "resultado": resultado,
-        }
-
-    return {"ok": True, "resultado": str(resultado)}
+    return {
+        "ok": True,
+        "ns_count": resultado.get("ns_count", 0),
+        "pv_count": resultado.get("pvs", 0),
+        "trecho_count": resultado.get("trecho_count", 0),
+        "resultado": resultado,
+    }
 
 
 # ---------------------------------------------------------------------------

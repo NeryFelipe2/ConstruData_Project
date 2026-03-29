@@ -3,15 +3,19 @@ import { nanoid } from 'nanoid'
 import { UploadCloud, FileText, Box, Table2, X, Loader2, FlaskConical } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { useShallow } from 'zustand/react/shallow'
-import { usePreConstrucaoStore } from '@/store/preConstrucaoStore'
+import { importApi } from '@/lib/api'
 import { useAppModeStore } from '@/store/appModeStore'
+import { useBimStore } from '@/store/bimStore'
+import { useMapaInterativoStore } from '@/store/mapaInterativoStore'
+import { useNSStore } from '@/store/nsStore'
+import { usePreConstrucaoStore } from '@/store/preConstrucaoStore'
 import type { UploadedFile } from '@/store/preConstrucaoStore'
-import { extractFromPdf, mockBimExtraction } from '../hooks/usePdfExtraction'
 import { detectClauses } from '../hooks/useClauseDetection'
+import { extractFromPdf, mockBimExtraction } from '../hooks/usePdfExtraction'
 
 const ACCEPTED_EXTS = ['.pdf', '.ifc', '.rvt', '.dwg', '.dxf', '.landxml', '.xml', '.xlsx', '.docx']
-const ACCEPT_ATTR   = ACCEPTED_EXTS.join(',')
-const MAX_FILES     = 10
+const ACCEPT_ATTR = ACCEPTED_EXTS.join(',')
+const MAX_FILES = 10
 
 function getExt(filename: string): string {
   return filename.split('.').pop()?.toLowerCase() ?? ''
@@ -35,6 +39,21 @@ function formatSize(bytes: number): string {
   return `${(bytes / 1024 / 1024).toFixed(1)} MB`
 }
 
+function fallbackItemsFromTrechos(trechos: any[], sourceName: string) {
+  return trechos.map((t, idx) => ({
+    id: nanoid(),
+    nsCode: `NS_${String(idx + 1).padStart(3, '0')}`,
+    description: `Rede ${t.pv_ini || t.montante} -> ${t.pv_fim || t.jusante} DN${t.dn_mm || t.dn || '?'}`,
+    quantity: t.ext_m || t.extensao || 0,
+    unit: 'm',
+    confidence: 100,
+    source: sourceName,
+    unitCost: t.custo_unitario,
+    totalCost: t.custo,
+    normalized: false,
+  }))
+}
+
 export function UploadZone() {
   const inputRef = useRef<HTMLInputElement>(null)
   const [isDragging, setIsDragging] = useState(false)
@@ -42,15 +61,23 @@ export function UploadZone() {
   const isDemoMode = useAppModeStore((s) => s.isDemoMode)
   const loadDemoData = usePreConstrucaoStore((s) => s.loadDemoData)
 
-  const { uploadedFiles, addFiles, removeFile, setTakeoffItems, setClauses, setStep } =
-    usePreConstrucaoStore(useShallow((s) => ({
-      uploadedFiles:   s.uploadedFiles,
-      addFiles:        s.addFiles,
-      removeFile:      s.removeFile,
-      setTakeoffItems: s.setTakeoffItems,
-      setClauses:      s.setClauses,
-      setStep:         s.setStep,
-    })))
+  const {
+    uploadedFiles,
+    addFiles,
+    removeFile,
+    setTakeoffItems,
+    setCostMatches,
+    setClauses,
+    setStep,
+  } = usePreConstrucaoStore(useShallow((s) => ({
+    uploadedFiles: s.uploadedFiles,
+    addFiles: s.addFiles,
+    removeFile: s.removeFile,
+    setTakeoffItems: s.setTakeoffItems,
+    setCostMatches: s.setCostMatches,
+    setClauses: s.setClauses,
+    setStep: s.setStep,
+  })))
 
   function processFileList(fileList: FileList | null) {
     if (!fileList) return
@@ -61,9 +88,9 @@ export function UploadZone() {
       const ext = getExt(file.name)
       if (!ACCEPTED_EXTS.includes(`.${ext}`)) continue
       toAdd.push({
-        name:    file.name,
-        size:    file.size,
-        type:    file.type,
+        name: file.name,
+        size: file.size,
+        type: file.type,
         ext,
         fileRef: file,
       })
@@ -97,96 +124,97 @@ export function UploadZone() {
 
     try {
       const allItems: any[] = []
+      const allMatches: any[] = []
       let fullText = ''
+      let importedNucleo = ''
 
       for (const uf of uploadedFiles) {
         if (uf.ext === 'pdf') {
           const result = await extractFromPdf(uf.fileRef)
           allItems.push(...result.items)
           fullText += '\n' + result.text
-        } else if (['dwg', 'dxf', 'landxml', 'xml'].includes(uf.ext)) {
-          // MOTOR UNIFICADO - CONSTRUDATA PROJECT + NOVA NS V5
-          const formData = new FormData()
-          formData.append('file', uf.fileRef)
-          
-          try {
-             const apiBase = import.meta.env.VITE_API_URL || ''
-             const res = await fetch(`${apiBase}/api/ns/importar`, {
-                method: 'POST',
-                body: formData
-             })
-             if (!res.ok) throw new Error(`Backend retornou ${res.status}`)
-             const importResult = await res.json()
+          continue
+        }
 
-             if (importResult.status === 'success' && importResult.resultado) {
-                const r = importResult.resultado
-                // Priorizar lista detalhada de trechos se disponível
-                if (r.trechos && Array.isArray(r.trechos) && r.trechos.length > 0) {
-                  const items = r.trechos.map((t: any) => ({
+        if (['dwg', 'dxf', 'landxml', 'xml'].includes(uf.ext)) {
+          try {
+            const importResult = await importApi.importNsV5(uf.fileRef)
+            const payload = importResult?.resultado
+
+            if (importResult?.status === 'success' && payload) {
+              importedNucleo = payload.nucleo || importedNucleo
+
+              if (Array.isArray(payload.takeoff_items) && payload.takeoff_items.length > 0) {
+                allItems.push(...payload.takeoff_items)
+              } else if (Array.isArray(payload.trechos) && payload.trechos.length > 0) {
+                allItems.push(...fallbackItemsFromTrechos(payload.trechos, uf.name))
+              } else {
+                if (payload.extensao_m) {
+                  allItems.push({
                     id: nanoid(),
-                    description: `Rede: ${t.pv_ini || t.montante} - ${t.pv_fim || t.jusante} (${t.dn_mm || t.dn}mm)`,
-                    quantity: t.ext_m || t.extensao || 0,
+                    description: `Tubulacoes (Rede: ${payload.nucleo || 'Projeto'})`,
+                    quantity: payload.extensao_m,
                     unit: 'm',
                     confidence: 100,
                     source: uf.name,
-                    normalized: false
-                  }))
-                  allItems.push(...items)
-                } else if (r.extensao_m || r.pvs) {
-                  // Fallback para sumário se não houver lista detalhada
-                  if (r.extensao_m) {
-                    allItems.push({
-                      id: nanoid(),
-                      description: `Tubulações (Rede: ${r.nucleo || 'Projeto'})`,
-                      quantity: r.extensao_m,
-                      unit: 'm',
-                      confidence: 100,
-                      source: uf.name
-                    })
-                  }
-                  if (r.pvs) {
-                    allItems.push({
-                      id: nanoid(),
-                      description: `Poços de Visita (PVs/PIs)`,
-                      quantity: typeof r.pvs === 'number' ? r.pvs : Object.keys(r.pvs).length,
-                      unit: 'un',
-                      confidence: 100,
-                      source: uf.name
-                    })
-                  }
+                  })
                 }
-             } else {
-               if (isDemoMode) {
-                 allItems.push(...mockBimExtraction(uf.name))
-               } else {
-                 throw new Error('Backend não retornou dados válidos para este arquivo.')
-               }
-             }
-          } catch (e) {
-             if (isDemoMode) {
-               console.warn("Motor falhou, usando mock (demo mode):", e)
-               allItems.push(...mockBimExtraction(uf.name))
-             } else {
-               throw e
-             }
+                if (payload.pvs) {
+                  allItems.push({
+                    id: nanoid(),
+                    description: 'Pocos de Visita (PVs/PIs)',
+                    quantity: typeof payload.pvs === 'number' ? payload.pvs : Object.keys(payload.pvs).length,
+                    unit: 'un',
+                    confidence: 100,
+                    source: uf.name,
+                  })
+                }
+              }
+
+              if (Array.isArray(payload.cost_matches) && payload.cost_matches.length > 0) {
+                allMatches.push(...payload.cost_matches)
+              }
+              continue
+            }
+
+            if (isDemoMode) {
+              allItems.push(...mockBimExtraction(uf.name))
+              continue
+            }
+
+            throw new Error('Backend nao retornou dados validos para este arquivo.')
+          } catch (error) {
+            if (isDemoMode) {
+              console.warn('Motor falhou, usando mock (demo mode):', error)
+              allItems.push(...mockBimExtraction(uf.name))
+              continue
+            }
+            throw error
           }
+        }
+
+        if (isDemoMode) {
+          allItems.push(...mockBimExtraction(uf.name))
         } else {
-          if (isDemoMode) {
-            allItems.push(...mockBimExtraction(uf.name))
-          } else {
-            throw new Error(`Formato não suportado pelo motor: ${uf.ext}`)
-          }
+          throw new Error(`Formato nao suportado pelo motor: ${uf.ext}`)
         }
       }
 
-      if (allItems.length > 0) {
-        setTakeoffItems(allItems)
-        const clauses = detectClauses(fullText)
-        setClauses(clauses)
-        setStep('extraction')
-      } else {
-        alert('Nenhum dado pôde ser extraído dos arquivos selecionados.')
+      if (allItems.length === 0) {
+        alert('Nenhum dado pode ser extraido dos arquivos selecionados.')
+        return
       }
+
+      setTakeoffItems(allItems)
+      setCostMatches(allMatches)
+      setClauses(detectClauses(fullText))
+      setStep('extraction')
+
+      await Promise.allSettled([
+        useNSStore.getState().fetchNS(importedNucleo),
+        useBimStore.getState().fetchFromApi(),
+        useMapaInterativoStore.getState().fetchFromApi(),
+      ])
     } catch (err) {
       console.error('Extraction error:', err)
     } finally {
@@ -196,7 +224,6 @@ export function UploadZone() {
 
   return (
     <div className="flex flex-col gap-4 max-w-3xl mx-auto w-full">
-      {/* Drop zone */}
       <div
         className={cn(
           'border-2 border-dashed rounded-xl p-10 flex flex-col items-center gap-3 cursor-pointer transition-colors',
@@ -217,7 +244,7 @@ export function UploadZone() {
           Arraste arquivos aqui ou clique para selecionar
         </p>
         <p className="text-[#6b6b6b] text-xs">
-          Aceito: PDF, IFC, DWG, DXF, LandXML, XLSX, DOCX — máx. {MAX_FILES} arquivos
+          Aceito: PDF, IFC, DWG, DXF, LandXML, XLSX, DOCX - max. {MAX_FILES} arquivos
         </p>
         <input
           ref={inputRef}
@@ -229,7 +256,6 @@ export function UploadZone() {
         />
       </div>
 
-      {/* File list */}
       {uploadedFiles.length > 0 && (
         <div className="flex flex-col gap-2">
           <p className="text-[#6b6b6b] text-xs font-medium uppercase tracking-wide">
@@ -255,18 +281,16 @@ export function UploadZone() {
         </div>
       )}
 
-      {/* Demo shortcut — only shown when demo mode is ON and no files uploaded yet */}
       {isDemoMode && uploadedFiles.length === 0 && (
         <button
           onClick={() => loadDemoData()}
           className="w-full py-2.5 rounded-lg text-sm font-semibold border-2 border-dashed border-[#2abfdc]/50 text-[#2abfdc] hover:bg-[#2abfdc]/5 transition-colors flex items-center justify-center gap-2"
         >
           <FlaskConical size={15} />
-          Carregar Dados de Demonstração
+          Carregar dados de demonstracao
         </button>
       )}
 
-      {/* Action button */}
       <button
         onClick={initAnalysis}
         disabled={uploadedFiles.length === 0 || isLoading}
@@ -283,7 +307,7 @@ export function UploadZone() {
             Analisando arquivos...
           </>
         ) : (
-          'Iniciar Análise'
+          'Iniciar Analise'
         )}
       </button>
     </div>

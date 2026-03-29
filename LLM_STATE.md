@@ -1,7 +1,7 @@
 # LLM_STATE - Coordination register
 
 ## Last update
-2026-03-29 14:00 (Codex)
+2026-03-29 14:40 (Codex)
 
 ## Current production blocker
 - Render public backend is still wrong.
@@ -9,6 +9,44 @@
 - Main platform routes in production remain blocked until Antigravity fixes the Render service and Vercel backend URL.
 
 ## Major action completed in this pass
+The V5 fusion was pushed into the live web pipeline, not just asset import.
+
+### Backend integration
+- Added `backend/motors/motor_importacao.py` as the unified import motor for `.dxf`, `.dwg`, `.xml`, and `.landxml`.
+- The new motor now:
+  - reads the project with the V5 importers
+  - enriches trechos with contract/V5 cost from `motor_custo`
+  - runs `processar_nucleo_from_data()` to generate NS V5 output and persist NS/PV/Trecho into the database
+  - seeds `data_inicio` / `data_fim` on imported NS rows so BIM 4D has usable schedule dates
+  - generates LandXML, NTS 292, BIM LOD500, and MS Project output under the unified pipeline
+  - returns normalized payload for the frontend: `takeoff_items`, `cost_matches`, `notas_servico`, `bim_segments`, `custos`
+- `backend/api/routes_ns.py` now uses `motor_importacao` instead of the old ad-hoc `construdata_pipeline` call.
+- `backend/api/routes_import.py` now routes `/api/import/pipeline` through the same motor instead of the broken `executar_pipeline` import.
+- `backend/api/routes_export.py` now feeds BIM segments from DB-backed NS/Trecho data with:
+  - real `unitCostBRL` / `totalCostBRL` from `custo_previsto`
+  - `constructionDate` from `NS.data_inicio`
+  - `phase` from `NS.status`
+  - `trechoCode` aligned to `NS_###`
+- Hardened `backend/generators/gerar_ns.py` logging so Windows `cp1252` consoles do not crash on Unicode log lines during import runs.
+
+### Frontend integration
+- `frontend/src/lib/api.ts` now exposes `importApi.importNsV5()`.
+- `frontend/src/features/pre-construcao/components/UploadZone.tsx` now:
+  - uses the centralized API client
+  - consumes backend `takeoff_items` and `cost_matches`
+  - loads contract/V5 costs directly into Pre-Construcao
+  - refreshes NS, BIM, and Mapa stores after import
+- `frontend/src/features/pre-construcao/components/CostMatchingView.tsx` now exposes the `Contrato V5` tab when contract matches exist.
+- `frontend/src/store/nsStore.ts` now uses `nsApi`, so NS screens respect `VITE_API_URL`.
+- `frontend/src/store/bimStore.ts` now preserves `constructionDate` and `phase` from `/api/export/bim-segments`.
+- `frontend/src/store/planejamentoStore.ts` now preserves `nsCode` from imported takeoff items so planning codes can stay aligned with BIM/NS.
+- `frontend/src/types/index.ts` now includes:
+  - `CostSource = 'contrato'`
+  - `CostBaseSource = 'contrato'`
+  - `TakeoffItem.nsCode`, `unitCost`, and `totalCost`
+- `frontend/src/features/quantitativos/components/ComposicaoPanel.tsx` now supports badge styling for `contrato`.
+
+## Prior asset-import action
 The V5 import was expanded beyond the first backend/assets pass. `CONSTRUDATAMAX` now contains the missing active V5 platform pieces plus the remaining useful root docs, templates, examples, analytics artifacts, and unique helper scripts from `C:\Users\felip\Downloads\NOVA NS Versao 5`.
 
 ### Imported now
@@ -61,9 +99,19 @@ These were intentionally not copied again because they already exist in the acti
 ## Validation
 - `py_compile` passed for the imported Python set after fixing one inherited syntax bug in `LER_DWG_DIRETO.py`.
 - Remaining warnings are only invalid escape sequences inside usage examples/docstrings.
+- `python -m compileall backend` passed after the import-motor integration.
+- `npm run build` passed in `frontend/`.
+- Runtime smoke test passed with `C:\Users\felip\Downloads\NOVA NS Versao 5\tmp_landxml_test\sample.landxml` through `motor_importacao`:
+  - 1 trecho
+  - 1 NS
+  - 1 takeoff item
+  - 1 contract cost match
+  - 1 BIM segment
+  - NS + BIM + NTS292 + Project outputs generated in `tmp_import_validation/`
 
 ## Next steps
 1. Antigravity: fix Render and Vercel production configuration
-2. Decide whether the imported legacy HTML should be mounted by FastAPI or kept as reference assets
-3. Decide whether `construdata_gui.py` remains standalone or should be bridged to the modular backend
-4. Evaluate whether `ler_dwg_universal.py` and `motor_teteu_esgoto.py` should enter the current web pipeline
+2. Push this backend/frontend import fusion and verify `/api/ns/importar`, `/api/export/bim-segments`, and `/api/parametrico/resumo` on the real Render service
+3. Decide whether the imported legacy HTML should be mounted by FastAPI or kept as reference assets
+4. Decide whether `construdata_gui.py` remains standalone or should be bridged to the modular backend
+5. Evaluate whether `ler_dwg_universal.py` and `motor_teteu_esgoto.py` should enter the current web pipeline

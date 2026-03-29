@@ -202,6 +202,7 @@ export const usePlanejamentoStore = create<PlanejamentoState>((set, get) => ({
       .then(({ usePreConstrucaoStore }) => {
         type TakeoffItem = {
           id: string
+          nsCode?: string
           description: string
           unit: string
           quantity: number
@@ -214,7 +215,7 @@ export const usePlanejamentoStore = create<PlanejamentoState>((set, get) => ({
 
         const newTrechos: PlanTrecho[] = mlItems.map((item, idx) => ({
           id: crypto.randomUUID(),
-          code: `T${String(idx + 1).padStart(2, '0')}`,
+          code: item.nsCode ?? `T${String(idx + 1).padStart(2, '0')}`,
           description: item.description,
           lengthM: Math.max(1, item.quantity),
           depthM: 1.5,

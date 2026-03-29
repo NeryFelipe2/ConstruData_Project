@@ -127,7 +127,11 @@ NUCLEOS_BATCH = [
 def log(msg, nivel="INFO"):
     ts = datetime.now().strftime("%H:%M:%S")
     prefix = {"OK": "[OK]  ", "WARN": "[!]   ", "STEP": ">>> ", "ERR": "[ERR] "}.get(nivel, "      ")
-    print(f"[{ts}] {prefix}{msg}")
+    line = f"[{ts}] {prefix}{msg}"
+    try:
+        print(line)
+    except UnicodeEncodeError:
+        print(line.encode("ascii", errors="replace").decode("ascii"))
 
 
 def calc_manning(dn_mm, decl_mm):

@@ -420,6 +420,8 @@ export const useBimStore = create<BimState>((set, get) => ({
         material:      String(s.material ?? 'PVC'),
         unitCostBRL:   Number(s.unitCostBRL ?? 910),
         totalCostBRL:  Number(s.totalCostBRL ?? 0),
+        constructionDate: typeof s.constructionDate === 'string' ? s.constructionDate : undefined,
+        phase: typeof s.phase === 'string' ? s.phase : undefined,
       }))
 
       const p: BimProject = {

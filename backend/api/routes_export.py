@@ -29,14 +29,13 @@ def api_bim_segments(nucleo: str = ""):
     Alimenta o bimStore do frontend sem necessidade de parsear IFC no browser.
     """
     from core.database import get_session
-    from core.models import Trecho, PV
-    from fastapi import Query as _Q
+    from core.models import NS, PV, Trecho
 
     try:
         with get_session() as session:
-            q = session.query(Trecho)
+            q = session.query(Trecho, NS).outerjoin(NS, Trecho.ns_id == NS.id)
             if nucleo:
-                q = q.join(Trecho.ns).filter_by(nucleo=nucleo)
+                q = q.filter(NS.nucleo == nucleo)
             trechos = q.all()
             pvs_by_name = {p.nome: p for p in session.query(PV).all()}
     except Exception as exc:
@@ -46,9 +45,8 @@ def api_bim_segments(nucleo: str = ""):
         return {"segments": [], "motor_disponivel": True, "count": 0,
                 "mensagem": "Nenhum trecho importado — faça upload de um DXF primeiro"}
 
-    UNIT_COST = 910.0
     segments = []
-    for i, t in enumerate(trechos):
+    for i, (t, ns) in enumerate(trechos):
         pv_i = pvs_by_name.get(t.pv_ini)
         pv_f = pvs_by_name.get(t.pv_fim)
 
@@ -60,22 +58,36 @@ def api_bim_segments(nucleo: str = ""):
         yf = float(pv_f.y or yi) if pv_f else yi
         zf = -abs(float(pv_f.cf or pv_f.ct or 0)) if pv_f else 0.0
 
-        ext  = float(t.ext_m or 10)
-        dn   = int(t.dn_mm or 200)
-        mat  = str(t.material or "PVC")
+        ext = float(t.ext_m or 10)
+        dn = int(t.dn_mm or 200)
+        mat = str(t.material or "PVC")
         depth = (abs(zi) + abs(zf)) / 2
+        total_cost = float(getattr(ns, "custo_previsto", 0.0) or 0.0)
+        unit_cost = round(total_cost / ext, 2) if ext > 0 and total_cost > 0 else 910.0
+        seq = getattr(ns, "seq", None)
+        trecho_code = f"NS_{int(seq):03d}" if seq else f"{t.pv_ini}-{t.pv_fim}"
+        phase = getattr(getattr(ns, "status", None), "value", "PLANEJADA")
+        construction_date = str(ns.data_inicio) if ns and getattr(ns, "data_inicio", None) else None
 
         segments.append({
-            "id":           f"seg-{t.id or i}",
-            "vertices":     [[xi, yi, zi], [xf, yf, zf]],
-            "trechoCode":   f"{t.pv_ini}-{t.pv_fim}",
-            "lengthM":      round(ext, 2),
-            "avgDepthM":    round(depth, 2),
-            "diameter":     dn,
-            "material":     mat,
-            "unitCostBRL":  UNIT_COST,
-            "totalCostBRL": round(ext * UNIT_COST),
-            "attributes":   {"PINI": t.pv_ini, "PFIM": t.pv_fim, "DN": dn},
+            "id": f"seg-{t.id or i}",
+            "vertices": [[xi, yi, zi], [xf, yf, zf]],
+            "trechoCode": trecho_code,
+            "lengthM": round(ext, 2),
+            "avgDepthM": round(depth, 2),
+            "diameter": dn,
+            "material": mat,
+            "unitCostBRL": unit_cost,
+            "totalCostBRL": round(total_cost if total_cost > 0 else ext * unit_cost, 2),
+            "constructionDate": construction_date,
+            "phase": phase,
+            "attributes": {
+                "PINI": t.pv_ini,
+                "PFIM": t.pv_fim,
+                "DN": dn,
+                "NUCLEO": getattr(ns, "nucleo", "") if ns else "",
+                "STATUS": phase,
+            },
         })
 
     return {"segments": segments, "motor_disponivel": True, "count": len(segments)}

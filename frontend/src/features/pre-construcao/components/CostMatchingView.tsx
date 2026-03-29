@@ -316,11 +316,12 @@ function CustomBaseTab({ customBase, onAdd, onRemove }: CustomBaseTabProps) {
 
 // ─── Main component ───────────────────────────────────────────────────────────
 
-type Tab = 'sinapi' | 'seinfra' | 'custom'
+type Tab = 'contrato' | 'sinapi' | 'seinfra' | 'custom'
 
 export function CostMatchingView() {
   const [activeTab, setActiveTab] = useState<Tab>('sinapi')
   const [isRefreshing, setIsRefreshing] = useState(false)
+  const [didPreferContract, setDidPreferContract] = useState(false)
 
   const {
     takeoffItems,
@@ -352,6 +353,8 @@ export function CostMatchingView() {
     uploadedFiles:        s.uploadedFiles,
   })))
 
+  const hasContractMatches = costMatches.some((m) => m.source === 'contrato')
+
   function handleRefreshSinapi() {
     setIsRefreshing(true)
     setTimeout(() => {
@@ -373,6 +376,20 @@ export function CostMatchingView() {
     setCostMatches(allMatches)
   }, [takeoffItems, costMatches.length, setCostMatches])
 
+  useEffect(() => {
+    if (hasContractMatches && !didPreferContract) {
+      setActiveTab('contrato')
+      setDidPreferContract(true)
+      return
+    }
+    if (!hasContractMatches && activeTab === 'contrato') {
+      setActiveTab('sinapi')
+    }
+    if (!hasContractMatches && didPreferContract) {
+      setDidPreferContract(false)
+    }
+  }, [activeTab, didPreferContract, hasContractMatches])
+
   function handleAdvance() {
     // Compute total cost from selected matches
     const selectedMatches = costMatches.filter((m) => m.selected)
@@ -392,6 +409,7 @@ export function CostMatchingView() {
   }
 
   const TABS: { key: Tab; label: string }[] = [
+    ...(hasContractMatches ? [{ key: 'contrato' as Tab, label: 'Contrato V5' }] : []),
     { key: 'sinapi',  label: 'SINAPI' },
     { key: 'seinfra', label: 'SEINFRA' },
     { key: 'custom',  label: 'Base Própria' },
@@ -434,6 +452,15 @@ export function CostMatchingView() {
 
       {/* Tab content */}
       <div className="flex-1 overflow-y-auto">
+        {activeTab === 'contrato' && (
+          <MatchTable
+            items={takeoffItems}
+            matches={costMatches}
+            source="contrato"
+            onToggle={toggleMatch}
+            onOverride={overridePrice}
+          />
+        )}
         {activeTab === 'sinapi' && (
           <MatchTable
             items={takeoffItems}

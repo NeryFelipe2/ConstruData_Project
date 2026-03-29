@@ -298,15 +298,18 @@ export interface MaintenanceOrder {
 
 export type PipelineStep   = 'upload' | 'extraction' | 'normalization' | 'matching' | 'proposal'
 export type ClauseSeverity = 'critical' | 'warning' | 'info'
-export type CostSource     = 'sinapi' | 'seinfra' | 'custom'
+export type CostSource     = 'sinapi' | 'seinfra' | 'custom' | 'contrato'
 
 export interface TakeoffItem {
   id: string
+  nsCode?: string
   description: string
   quantity: number
   unit: string
   confidence: number          // 0–100
   source: string              // filename
+  unitCost?: number
+  totalCost?: number
   normalized?: boolean
   normalizedDescription?: string
   normalizedQuantity?: number
@@ -1207,7 +1210,7 @@ export interface RDO {
 
 // ─── Quantitativos e Orçamento ────────────────────────────────────────────────
 
-export type CostBaseSource = 'sinapi' | 'seinfra' | 'custom' | 'manual'
+export type CostBaseSource = 'sinapi' | 'seinfra' | 'custom' | 'manual' | 'contrato'
 export type QuantTab = 'composicao' | 'resumo' | 'banco' | 'historico'
 
 export interface OrcamentoItem {

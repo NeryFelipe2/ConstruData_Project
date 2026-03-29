@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { nsApi } from '@/lib/api';
 
 export interface NotaServico {
   id: number;
@@ -106,12 +107,7 @@ export const useNSStore = create<NSState>((set, get) => ({
   fetchNS: async (nucleo = '', status = '') => {
     set({ loading: true });
     try {
-      const params = new URLSearchParams();
-      if (nucleo) params.set('nucleo', nucleo);
-      if (status) params.set('status', status);
-      
-      const response = await fetch(`/api/ns?${params.toString()}`);
-      const data = await response.json();
+      const data = await nsApi.list(nucleo, status) as { items?: NotaServico[] };
       set({ notas: data.items || [], loading: false });
     } catch (error) {
       console.error('Erro ao buscar NS:', error);
@@ -122,8 +118,7 @@ export const useNSStore = create<NSState>((set, get) => ({
   fetchNSDetail: async (id: number) => {
     set({ loading: true });
     try {
-      const response = await fetch(`/api/ns/${id}?completo=true`);
-      const data = await response.json();
+      const data = await nsApi.get(id) as NSDetail;
       set({ selectedNS: data, loading: false });
     } catch (error) {
       console.error('Erro ao buscar detalhe da NS:', error);
@@ -140,15 +135,7 @@ export const useNSStore = create<NSState>((set, get) => ({
 
   updateStatus: async (id, status, data_referencia) => {
     try {
-      const response = await fetch(`/api/ns/${id}/status`, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ status, data_referencia }),
-      });
-      
-      if (!response.ok) throw new Error('Erro ao atualizar status');
-      
-      const updated = await response.json();
+      const updated = await nsApi.updateStatus(id, status, data_referencia) as Partial<NotaServico>;
       
       // Atualiza na lista e no detalhe
       set((state) => ({

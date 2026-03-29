@@ -67,6 +67,15 @@ export const importApi = {
     if (!res.ok) throw new Error(`Upload failed: ${res.status}`);
     return res.json();
   },
+  importNsV5: async (file: File, options?: { nucleo?: string; dataInicio?: string }) => {
+    const formData = new FormData();
+    formData.append('file', file);
+    if (options?.nucleo) formData.append('nucleo', options.nucleo);
+    if (options?.dataInicio) formData.append('data_inicio', options.dataInicio);
+    const res = await fetch(`${BASE}/api/ns/importar`, { method: 'POST', body: formData });
+    if (!res.ok) throw new Error(`Import failed: ${res.status}`);
+    return res.json();
+  },
   pipeline: (payload: Record<string, unknown>) =>
     post<unknown>('/api/import/pipeline', payload),
 };
