@@ -296,13 +296,12 @@ export const useLpsStore = create<LpsState>((set, get) => ({
       const lean = raw.relatorio?.lean
       const lps  = raw.relatorio?.lps
 
-      set((s) => ({
+      set({
         ...(backendActivities ? { activities: backendActivities } : {}),
         ...(lean?.takt_metros_dia
           ? { taktTotalDays: Math.max(8, Math.round(960 / lean.takt_metros_dia)) }
           : {}),
-        ...(lps?.restricoes_ativas != null ? {} : {}), // futuro: sincronizar restrições
-      }))
+      })
 
       console.info(
         `[lpsStore] V5 carregado: ${backendActivities?.length ?? 0} atividades, PPC=${lps?.ppc}%, Takt=${lean?.takt_metros_dia}m/dia`,

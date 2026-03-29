@@ -423,16 +423,17 @@ export const useBimStore = create<BimState>((set, get) => ({
       }))
 
       const p: BimProject = {
-        id:         'v5-import',
-        name:       `Rede V5 (${segments.length} trechos)`,
-        type:       'sanitation',
+        id:                  'v5-import',
+        name:                `Rede V5 (${segments.length} trechos)`,
+        type:                'sanitation',
         segments,
-        layers:     [
+        layers:              [
           { id: 'l-pvc',  name: 'PVC',  visible: true, color: '#3b82f6', attribute: 'MATERIAL' },
           { id: 'l-pead', name: 'PEAD', visible: true, color: '#10b981', attribute: 'MATERIAL' },
           { id: 'l-conc', name: 'CONC', visible: true, color: '#6b7280', attribute: 'MATERIAL' },
         ],
-        uploadedAt: new Date().toISOString(),
+        uploadedAt:          new Date().toISOString(),
+        shapefileSourceName: 'v5-backend',
       }
 
       const range = dateRangeFromSegments(segments)

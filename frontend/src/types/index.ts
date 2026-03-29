@@ -182,6 +182,7 @@ export interface Project {
   projectManager?: string   // gerente de projeto
   riskLevel?: 'low' | 'medium' | 'high' | 'critical'
   priority?: 'low' | 'medium' | 'high'
+  severityV5?: 'critical' | 'high' | 'medium' | 'ok'
 }
 
 // ─── Torre de Controle ────────────────────────────────────────────────────────
