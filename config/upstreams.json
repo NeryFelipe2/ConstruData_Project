@@ -1,0 +1,21 @@
+{
+  "brain": {
+    "name": "ns_v5_full",
+    "role": "authoritative_engineering_brain",
+    "path": ".upstreams/ns_v5_full",
+    "source_path": "C:\\Users\\felip\\Downloads\\NOVA NS Versao 5"
+  },
+  "skin": {
+    "name": "palantir",
+    "role": "ui_skin_and_future_assistant",
+    "local_path": ".upstreams/palantir_local",
+    "git_clone_path": ".upstreams/palantir_git",
+    "git_remote": "https://github.com/Joaodesouzanery/CONSTRUDATA---PALANTIR.git",
+    "git_head": "570c45d3f3974cd709e0b753bc2e61def4949101"
+  },
+  "runtime": {
+    "backend": "backend",
+    "frontend": "frontend",
+    "policy": "NS_V5_is_brain__Palantir_is_skin__ConstrudataMax_runtime_stays_modular"
+  }
+}

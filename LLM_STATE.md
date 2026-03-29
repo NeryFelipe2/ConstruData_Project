@@ -3,6 +3,22 @@
 ## Last update
 2026-03-29 (Claude Code)
 
+## Upstream architecture anchored
+- Created a local `.upstreams/` layer for canonical sources without inflating the Git repo.
+- `.upstreams/ns_v5_full` is now a junction to `C:\Users\felip\Downloads\NOVA NS Versao 5` and should be treated as the full engineering brain.
+- `.upstreams/palantir_local` is now a junction to the extracted local PALANTIR package.
+- `.upstreams/palantir_git` is now a real Git clone of `https://github.com/Joaodesouzanery/CONSTRUDATA---PALANTIR.git` at `570c45d3f3974cd709e0b753bc2e61def4949101`.
+- Added versioned bootstrap + manifest files:
+  - `UPSTREAMS_MANIFEST.md`
+  - `config/upstreams.json`
+  - `scripts/bootstrap_upstreams.ps1`
+- `.gitignore` now excludes `.upstreams/` so the 3.2 GB NS V5 source tree stays accessible in the workspace without being committed into the repo history.
+
+## Architecture intent
+- `NOVA NS Versao 5` = brain / source of truth for motors, importers, generators, costs, NS, BIM technical logic.
+- `PALANTIR` = skin / UX source / future assistant layer.
+- `CONSTRUDATAMAX` runtime remains the active modular integration point between both.
+
 ## Visual pass completed on Pre-Construcao
 - Added `lastImportSummary` to `frontend/src/store/preConstrucaoStore.ts` so the extraction step can highlight the active nucleo, source files, counts of extracted items, matched costs, and V5 artifacts.
 - `frontend/src/features/pre-construcao/components/UploadZone.tsx` now saves that summary right after a successful import, using the same V5 import payload already consumed by the pipeline.
