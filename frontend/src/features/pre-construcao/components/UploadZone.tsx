@@ -110,12 +110,14 @@ export function UploadZone() {
           formData.append('file', uf.fileRef)
           
           try {
-             const res = await fetch('/api/ns/importar', {
+             const apiBase = import.meta.env.VITE_API_URL || ''
+             const res = await fetch(`${apiBase}/api/ns/importar`, {
                 method: 'POST',
                 body: formData
              })
+             if (!res.ok) throw new Error(`Backend retornou ${res.status}`)
              const importResult = await res.json()
-             
+
              if (importResult.status === 'success' && importResult.resultado) {
                 const r = importResult.resultado
                 // Priorizar lista detalhada de trechos se disponível
@@ -154,17 +156,26 @@ export function UploadZone() {
                   }
                 }
              } else {
-               const items = mockBimExtraction(uf.name)
-               allItems.push(...items)
+               if (isDemoMode) {
+                 allItems.push(...mockBimExtraction(uf.name))
+               } else {
+                 throw new Error('Backend não retornou dados válidos para este arquivo.')
+               }
              }
           } catch (e) {
-             console.error("Motor de Importação Falhou:", e)
-             const items = mockBimExtraction(uf.name)
-             allItems.push(...items)
+             if (isDemoMode) {
+               console.warn("Motor falhou, usando mock (demo mode):", e)
+               allItems.push(...mockBimExtraction(uf.name))
+             } else {
+               throw e
+             }
           }
         } else {
-          const items = mockBimExtraction(uf.name)
-          allItems.push(...items)
+          if (isDemoMode) {
+            allItems.push(...mockBimExtraction(uf.name))
+          } else {
+            throw new Error(`Formato não suportado pelo motor: ${uf.ext}`)
+          }
         }
       }
 

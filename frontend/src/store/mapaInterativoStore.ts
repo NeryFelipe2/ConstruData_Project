@@ -4,6 +4,7 @@
  */
 import { create } from 'zustand'
 import type { MapNode, MapSegment, MapLayer, MapTool, MapNetworkType } from '@/types'
+import { useAppModeStore } from '@/store/appModeStore'
 
 // ─── Snapshot type for undo ────────────────────────────────────────────────
 
@@ -169,10 +170,11 @@ function pushHistory(history: MapSnapshot[], nodes: MapNode[], segments: MapSegm
 // ─── Store ────────────────────────────────────────────────────────────────
 
 const { nodes: demoNodes, segments: demoSegments } = makeDemoData()
+const _isDemo = useAppModeStore.getState().isDemoMode
 
 export const useMapaInterativoStore = create<MapaInterativoState>((set) => ({
-  nodes: demoNodes,
-  segments: demoSegments,
+  nodes: _isDemo ? demoNodes : [],
+  segments: _isDemo ? demoSegments : [],
   activeTool: 'idle',
   pendingConnectNodeId: null,
   layers: DEFAULT_LAYERS,

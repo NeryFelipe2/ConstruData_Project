@@ -31,6 +31,7 @@ import {
   MOCK_NOTES,
   MOCK_BASE_SCENARIO,
 } from '@/data/mockPlanejamento'
+import { useAppModeStore } from '@/store/appModeStore'
 import { generateSchedule } from '@/features/planejamento/utils/scheduleEngine'
 import {
   computeAbcCurve,
@@ -142,11 +143,11 @@ interface PlanejamentoState {
 export const usePlanejamentoStore = create<PlanejamentoState>((set, get) => ({
   activeTab: 'config',
 
-  trechos:           MOCK_TRECHOS,
-  teams:             MOCK_TEAMS,
-  productivityTable: MOCK_PRODUCTIVITY,
-  scheduleConfig:    MOCK_SCHEDULE_CONFIG,
-  holidays:          MOCK_HOLIDAYS,
+  trechos:           useAppModeStore.getState().isDemoMode ? MOCK_TRECHOS : [],
+  teams:             useAppModeStore.getState().isDemoMode ? MOCK_TEAMS : [],
+  productivityTable: useAppModeStore.getState().isDemoMode ? MOCK_PRODUCTIVITY : { escavacao: 20, assentamento: 30, reaterro: 40, escoramento: 15, pavimentacao: 25 },
+  scheduleConfig:    useAppModeStore.getState().isDemoMode ? MOCK_SCHEDULE_CONFIG : { startDate: new Date().toISOString().slice(0,10), workHoursPerDay: 8, workWeekMode: 'mon_sat' as const },
+  holidays:          useAppModeStore.getState().isDemoMode ? MOCK_HOLIDAYS : [],
 
   ganttRows:       [],
   workDays:        [],

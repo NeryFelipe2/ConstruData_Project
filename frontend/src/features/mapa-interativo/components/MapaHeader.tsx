@@ -96,7 +96,7 @@ export function MapaHeader({
   function handleImportPlanejamento() {
     import('@/store/planejamentoStore').then(({ usePlanejamentoStore }) => {
       const state = usePlanejamentoStore.getState()
-      const trechos = state.scenarios[0]?.trechos ?? []
+      const trechos = state.trechos ?? []
       if (trechos.length === 0) { alert('Nenhum trecho encontrado no módulo Planejamento.'); return }
       const BASE_LAT = -12.9714, BASE_LNG = -38.5014
       const baseLen = useMapaInterativoStore.getState().nodes.length
