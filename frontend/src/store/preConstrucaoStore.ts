@@ -54,6 +54,10 @@ interface PreConstrucaoState {
   // Actions — BDI
   setBDI: (config: Partial<BDIConfig>) => void
 
+  // Actions — artifacts
+  artifacts: ImportArtifact[]
+  setArtifacts: (artifacts: ImportArtifact[]) => void
+
   // Actions — sessions
   saveSession: (fileNames: string[], totalItems: number, totalCost: number) => void
   resetPipeline: () => void
@@ -61,6 +65,13 @@ interface PreConstrucaoState {
   // Demo mode
   loadDemoData: () => void
   clearData: () => void
+}
+
+export interface ImportArtifact {
+  kind: string
+  label: string
+  filename: string
+  download_url: string
 }
 
 export interface UploadedFile {
@@ -89,6 +100,7 @@ export const usePreConstrucaoStore = create<PreConstrucaoState>((set) => ({
   bdiConfig:          DEFAULT_BDI,
   sessions:           [],
   sinapiLastRefresh:  new Date().toISOString().slice(0, 10),
+  artifacts:          [],
 
   setStep: (step) => set({ currentStep: step }),
 
@@ -216,6 +228,8 @@ export const usePreConstrucaoStore = create<PreConstrucaoState>((set) => ({
       ],
     })),
 
+  setArtifacts: (artifacts) => set({ artifacts }),
+
   setSinapiLastRefresh: (date) => set({ sinapiLastRefresh: date }),
 
   resetPipeline: () =>
@@ -225,6 +239,7 @@ export const usePreConstrucaoStore = create<PreConstrucaoState>((set) => ({
       takeoffItems:  [],
       clauses:       [],
       costMatches:   [],
+      artifacts:     [],
     }),
 
   loadDemoData: () => {
@@ -253,6 +268,7 @@ export const usePreConstrucaoStore = create<PreConstrucaoState>((set) => ({
       clauses:       [],
       costMatches:   [],
       sessions:      [],
+      artifacts:     [],
     }),
 }))
 

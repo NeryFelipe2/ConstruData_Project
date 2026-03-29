@@ -3,15 +3,20 @@ from __future__ import annotations
 
 import shutil
 import tempfile
+import uuid
 from pathlib import Path
 
 from fastapi import APIRouter, File, Form, HTTPException, Query, UploadFile
+from fastapi.responses import FileResponse
 
+from core.config import SAIDA_ROOT
 from core.database import atualizar_status_ns, detalhe_ns, detalhe_ns_completo, listar_ns
 from motors.motor_importacao import importar_arquivo_projeto
 
 router = APIRouter(tags=["ns"])
 _MULTIPART_DETAIL = "Upload desabilitado: dependencia python-multipart ausente no backend"
+
+_IMPORTS_PUBLIC = SAIDA_ROOT / "imports_public"
 
 try:
     import multipart  # type: ignore  # noqa: F401
@@ -19,6 +24,40 @@ try:
     _MULTIPART_AVAILABLE = True
 except Exception:
     _MULTIPART_AVAILABLE = False
+
+
+def _build_artifacts(outputs: dict, run_id: str, dest_dir: Path) -> list[dict]:
+    """Copy generated files to a stable public dir and return artifact metadata."""
+    dest_dir.mkdir(parents=True, exist_ok=True)
+    artifacts: list[dict] = []
+
+    kind_map = {
+        "landxml": ("LandXML (Civil 3D)", [".xml"]),
+        "cadastro_nts292": ("Cadastro NTS 292 (DXF)", [".dxf", ".json"]),
+        "bim_lod500": ("BIM LOD 500", [".ifc", ".csv", ".json"]),
+        "cronograma": ("Cronograma MS Project", [".xml", ".json"]),
+    }
+
+    for kind, (label, _exts) in kind_map.items():
+        paths = outputs.get(kind)
+        if not paths:
+            continue
+        if isinstance(paths, str):
+            paths = [paths]
+        for p in paths:
+            src = Path(str(p))
+            if not src.exists():
+                continue
+            dst = dest_dir / src.name
+            shutil.copy2(src, dst)
+            artifacts.append({
+                "kind": kind,
+                "label": label,
+                "filename": src.name,
+                "download_url": f"/api/imports/{run_id}/{src.name}",
+            })
+
+    return artifacts
 
 
 @router.get("/api/ns")
@@ -91,6 +130,19 @@ def api_atualizar_status_ns(ns_id: int, payload: dict):
     return data
 
 
+@router.get("/api/imports/{run_id}/{filename:path}")
+def api_download_artifact(run_id: str, filename: str):
+    """Serve generated import artifacts by run_id."""
+    # Block path traversal
+    safe_name = Path(filename).name
+    if safe_name != filename or ".." in filename:
+        raise HTTPException(status_code=400, detail="Nome de arquivo invalido")
+    file_path = _IMPORTS_PUBLIC / run_id / safe_name
+    if not file_path.exists():
+        raise HTTPException(status_code=404, detail="Artefato nao encontrado")
+    return FileResponse(str(file_path), filename=safe_name)
+
+
 if _MULTIPART_AVAILABLE:
     @router.post("/api/ns/importar")
     async def api_importar_projeto(
@@ -115,6 +167,19 @@ if _MULTIPART_AVAILABLE:
                 out_dir=saida_dir,
                 data_inicio=data_inicio,
             )
+
+            # Persist artifacts with stable download URLs
+            run_id = uuid.uuid4().hex[:12]
+            artifacts: list[dict] = []
+            outputs = resultado.get("outputs", {})
+            if outputs:
+                dest_dir = _IMPORTS_PUBLIC / run_id
+                artifacts = _build_artifacts(outputs, run_id, dest_dir)
+
+            resultado["artifacts"] = artifacts
+            # Remove internal temp paths from response
+            resultado.pop("outputs", None)
+
             return {
                 "status": "success",
                 "message": "Projeto importado e integrado ao motor NS V5 com sucesso",
@@ -122,6 +187,8 @@ if _MULTIPART_AVAILABLE:
             }
         except Exception as exc:
             raise HTTPException(status_code=500, detail=f"Erro no processamento do motor: {exc}")
+        finally:
+            shutil.rmtree(temp_dir, ignore_errors=True)
 else:
     @router.post("/api/ns/importar")
     def api_importar_projeto_indisponivel():

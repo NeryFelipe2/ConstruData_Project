@@ -59,6 +59,7 @@ function haversine(lat1: number, lng1: number, lat2: number, lng2: number): numb
 function FitBoundsOnLoad({ nodes }: { nodes: MapNode[] }) {
   const map = useMap()
   const fitted = useRef(false)
+  const fitRequestToken = useMapaInterativoStore((s) => s.fitRequestToken)
 
   useEffect(() => {
     if (!fitted.current && nodes.length > 0) {
@@ -71,6 +72,18 @@ function FitBoundsOnLoad({ nodes }: { nodes: MapNode[] }) {
       )
     }
   }, [map, nodes])
+
+  // React to manual fit requests (e.g. "Ajustar" button)
+  useEffect(() => {
+    if (fitRequestToken > 0 && nodes.length > 0) {
+      const lats = nodes.map((n) => n.lat)
+      const lngs = nodes.map((n) => n.lng)
+      map.fitBounds(
+        [[Math.min(...lats), Math.min(...lngs)], [Math.max(...lats), Math.max(...lngs)]],
+        { padding: [40, 40] }
+      )
+    }
+  }, [fitRequestToken, map, nodes])
 
   return null
 }

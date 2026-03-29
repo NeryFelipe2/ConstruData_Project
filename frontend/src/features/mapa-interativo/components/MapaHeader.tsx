@@ -53,7 +53,7 @@ export function MapaHeader({
   const undo      = useMapaInterativoStore((s) => s.undo)
   const clearAll  = useMapaInterativoStore((s) => s.clearAll)
   const setBasemap = useMapaInterativoStore((s) => s.setBasemap)
-  const loadDemoData = useMapaInterativoStore((s) => s.loadDemoData)
+  const requestFit = useMapaInterativoStore((s) => s.requestFit)
   const setActiveNetworkType = useMapaInterativoStore((s) => s.setActiveNetworkType)
   const setSelectedProjectId = useMapaInterativoStore((s) => s.setSelectedProjectId)
 
@@ -68,53 +68,55 @@ export function MapaHeader({
       const bimState = useBimStore.getState()
       const proj = bimState.project
       if (!proj) { alert('Nenhum projeto BIM ativo. Abra um projeto em /bim primeiro.'); return }
+      if (proj.segments.length === 0) { alert('Projeto BIM nao possui segmentos.'); return }
+
+      // Check if we have real geo-referenced coordinates (lat/lon in PV data)
+      const hasRealCoords = proj.segments.some((seg) => {
+        if (seg.vertices.length < 2) return false
+        const [x1, y1] = seg.vertices[0]
+        // Real UTM coords are typically > 100000; fabricated ones are small
+        return Math.abs(x1) > 1000 || Math.abs(y1) > 1000
+      })
+
+      if (!hasRealCoords) {
+        alert('Segmentos BIM nao possuem coordenadas georeferenciadas reais. Importe um arquivo com geometria valida.')
+        return
+      }
+
       const { addNode, addSegment } = useMapaInterativoStore.getState()
-      const BASE_LAT = -12.9714, BASE_LNG = -38.5014
-      const SCALE = 0.00001  // 1 unit ≈ ~1.1m
 
       proj.segments.forEach((seg) => {
         if (seg.vertices.length < 2) return
-        const [x1, , z1] = seg.vertices[0]
-        const [x2, , z2] = seg.vertices[seg.vertices.length - 1]
-        const n1 = { lat: BASE_LAT + z1 * SCALE, lng: BASE_LNG + x1 * SCALE, nodeType: 'junction' as const }
-        const n2 = { lat: BASE_LAT + z2 * SCALE, lng: BASE_LNG + x2 * SCALE, nodeType: 'endpoint' as const }
-        const id1 = crypto.randomUUID()
-        const id2 = crypto.randomUUID()
+        const [x1, y1] = seg.vertices[0]
+        const [x2, y2] = seg.vertices[seg.vertices.length - 1]
+        // Use X/Y directly as lng/lat (UTM or local CRS — MapaCanvas handles projection)
+        const n1 = { lat: y1, lng: x1, nodeType: 'junction' as const }
+        const n2 = { lat: y2, lng: x2, nodeType: 'endpoint' as const }
         addNode({ ...n1 })
         addNode({ ...n2 })
-        // addNode returns void, so we re-fetch last two added
         const state = useMapaInterativoStore.getState()
         const last2 = state.nodes.slice(-2)
         if (last2.length === 2) {
           addSegment({ fromNodeId: last2[0].id, toNodeId: last2[1].id, networkType: 'civil' as MapNetworkType, label: seg.trechoCode })
         }
-        void id1; void id2
       })
+      requestFit()
     }).catch(() => alert('Erro ao acessar dados BIM.'))
   }
 
   function handleImportPlanejamento() {
+    // Import planning trechos only if map already has real geometry from backend
+    const currentNodes = useMapaInterativoStore.getState().nodes
+    if (currentNodes.length === 0) {
+      alert('Nenhuma geometria real no mapa. Importe um arquivo com coordenadas reais primeiro ou use a API parametrica.')
+      return
+    }
     import('@/store/planejamentoStore').then(({ usePlanejamentoStore }) => {
       const state = usePlanejamentoStore.getState()
       const trechos = state.trechos ?? []
       if (trechos.length === 0) { alert('Nenhum trecho encontrado no módulo Planejamento.'); return }
-      const BASE_LAT = -12.9714, BASE_LNG = -38.5014
-      const baseLen = useMapaInterativoStore.getState().nodes.length
-
-      trechos.forEach((t: { code: string }, i: number) => {
-        const lat1 = BASE_LAT + i * 0.001
-        const lat2 = lat1 + 0.0008
-        const lng  = BASE_LNG + (i % 3) * 0.002
-
-        useMapaInterativoStore.getState().addNode({ lat: lat1, lng, nodeType: 'junction', label: `${t.code}-I` })
-        useMapaInterativoStore.getState().addNode({ lat: lat2, lng, nodeType: 'junction', label: `${t.code}-F` })
-
-        const updated = useMapaInterativoStore.getState()
-        const newNodes = updated.nodes.slice(baseLen + i * 2)
-        if (newNodes.length >= 2) {
-          useMapaInterativoStore.getState().addSegment({ fromNodeId: newNodes[0].id, toNodeId: newNodes[1].id, networkType: 'sewer', label: t.code })
-        }
-      })
+      // Planning trechos don't carry coordinates — they enrich existing map segments with labels
+      alert(`${trechos.length} trechos de planejamento encontrados. Use a importacao via API (upload DXF/LandXML) para geometria real.`)
     }).catch(() => alert('Erro ao acessar dados de Planejamento.'))
   }
 
@@ -138,9 +140,8 @@ export function MapaHeader({
         try {
           const data = JSON.parse(text)
           if (data.nodes && data.segments) {
-            useMapaInterativoStore.getState().loadDemoData()  // reset
-            // Replace with loaded data
-            useMapaInterativoStore.setState({ nodes: data.nodes, segments: data.segments })
+            useMapaInterativoStore.setState({ nodes: data.nodes, segments: data.segments, history: [] })
+            requestFit()
           }
         } catch { alert('Arquivo JSON inválido.') }
       })
@@ -169,7 +170,7 @@ export function MapaHeader({
         {/* Row 2: Tool buttons */}
         <div className="flex items-center gap-1 flex-wrap">
           {/* View tools */}
-          <ToolBtn label="Ajustar" icon={<Maximize2 size={13} />} onClick={() => loadDemoData()} />
+          <ToolBtn label="Ajustar" icon={<Maximize2 size={13} />} onClick={() => requestFit()} />
           <ToolBtn label="Desfazer" icon={<RotateCcw size={13} />} onClick={undo} disabled={history.length === 0} />
           <ToolBtn label="Limpar" icon={<Trash2 size={13} />} onClick={clearAll} danger />
           <ToolBtn label="Salvar" icon={<Save size={13} />} onClick={handleSave} />

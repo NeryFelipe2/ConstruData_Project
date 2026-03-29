@@ -69,6 +69,7 @@ export function UploadZone() {
     setCostMatches,
     setClauses,
     setStep,
+    setArtifacts,
   } = usePreConstrucaoStore(useShallow((s) => ({
     uploadedFiles: s.uploadedFiles,
     addFiles: s.addFiles,
@@ -77,6 +78,7 @@ export function UploadZone() {
     setCostMatches: s.setCostMatches,
     setClauses: s.setClauses,
     setStep: s.setStep,
+    setArtifacts: s.setArtifacts,
   })))
 
   function processFileList(fileList: FileList | null) {
@@ -127,6 +129,7 @@ export function UploadZone() {
       const allMatches: any[] = []
       let fullText = ''
       let importedNucleo = ''
+      let allArtifacts: any[] = []
 
       for (const uf of uploadedFiles) {
         if (uf.ext === 'pdf') {
@@ -174,6 +177,10 @@ export function UploadZone() {
               if (Array.isArray(payload.cost_matches) && payload.cost_matches.length > 0) {
                 allMatches.push(...payload.cost_matches)
               }
+
+              if (Array.isArray(payload.artifacts) && payload.artifacts.length > 0) {
+                allArtifacts.push(...payload.artifacts)
+              }
               continue
             }
 
@@ -207,6 +214,7 @@ export function UploadZone() {
 
       setTakeoffItems(allItems)
       setCostMatches(allMatches)
+      setArtifacts(allArtifacts)
       setClauses(detectClauses(fullText))
       setStep('extraction')
 

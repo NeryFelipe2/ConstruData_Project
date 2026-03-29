@@ -1,9 +1,14 @@
 import { useState } from 'react'
-import { ChevronDown, ChevronUp, Plus, Trash2, Check, X } from 'lucide-react'
+import { ChevronDown, ChevronUp, Plus, Trash2, Check, X, Download } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { useShallow } from 'zustand/react/shallow'
 import { usePreConstrucaoStore } from '@/store/preConstrucaoStore'
 import type { ClauseSeverity } from '@/types'
+
+const FALLBACK_PROD_API_URL = 'https://construdata-project.onrender.com'
+const API_BASE =
+  (typeof import.meta !== 'undefined' && import.meta.env?.VITE_API_URL) ||
+  (typeof import.meta !== 'undefined' && import.meta.env?.PROD ? FALLBACK_PROD_API_URL : '')
 
 // Inline editable cell (shared with ComposicaoPanel pattern)
 function EditCell({ value, onSave, type = 'text' }: {
@@ -87,10 +92,11 @@ function SeverityBadge({ severity }: { severity: ClauseSeverity }) {
 export function ExtractionView() {
   const [clausesOpen, setClausesOpen] = useState(true)
 
-  const { takeoffItems, clauses, setStep, addTakeoffItem, updateTakeoffItem, removeTakeoffItem } =
+  const { takeoffItems, clauses, artifacts, setStep, addTakeoffItem, updateTakeoffItem, removeTakeoffItem } =
     usePreConstrucaoStore(useShallow((s) => ({
       takeoffItems:      s.takeoffItems,
       clauses:           s.clauses,
+      artifacts:         s.artifacts,
       setStep:           s.setStep,
       addTakeoffItem:    s.addTakeoffItem,
       updateTakeoffItem: s.updateTakeoffItem,
@@ -194,6 +200,32 @@ export function ExtractionView() {
           </button>
         </div>
       </div>
+
+      {/* CENTER-RIGHT — V5 Artifacts */}
+      {artifacts.length > 0 && (
+        <div className="w-64 shrink-0 flex flex-col bg-[#0d2040] border border-[#20406a] rounded-xl overflow-hidden">
+          <div className="px-4 py-3 border-b border-[#20406a]">
+            <h2 className="text-[#f5f5f5] font-semibold text-sm">Artefatos V5</h2>
+          </div>
+          <div className="flex-1 overflow-y-auto p-3 flex flex-col gap-2">
+            {artifacts.map((art, i) => (
+              <a
+                key={`${art.kind}-${i}`}
+                href={`${API_BASE}${art.download_url}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 bg-[#1a3662] border border-[#20406a] rounded-lg px-3 py-2 text-xs text-[#f5f5f5] hover:border-[#2abfdc] transition-colors"
+              >
+                <Download size={13} className="text-[#2abfdc] shrink-0" />
+                <div className="flex flex-col min-w-0">
+                  <span className="font-medium truncate">{art.label}</span>
+                  <span className="text-[#6b6b6b] truncate">{art.filename}</span>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* RIGHT — Contract clauses */}
       <div className="w-80 shrink-0 flex flex-col bg-[#0d2040] border border-[#20406a] rounded-xl overflow-hidden">

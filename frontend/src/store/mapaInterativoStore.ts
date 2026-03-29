@@ -136,8 +136,10 @@ interface MapaInterativoState {
   mapMode: 'saneamento' | 'construcao' | null
   selectedProjectId: string | null
   activeNetworkType: MapNetworkType
+  fitRequestToken: number
 
   // Actions
+  requestFit: () => void
   addNode: (node: Omit<MapNode, 'id'>) => void
   removeNodes: (ids: string[]) => void
   addSegment: (segment: Omit<MapSegment, 'id'>) => void
@@ -185,6 +187,9 @@ export const useMapaInterativoStore = create<MapaInterativoState>((set) => ({
   mapMode: null,
   selectedProjectId: null,
   activeNetworkType: 'sewer',
+  fitRequestToken: 0,
+
+  requestFit: () => set((s) => ({ fitRequestToken: s.fitRequestToken + 1 })),
 
   addNode: (node) =>
     set((s) => ({

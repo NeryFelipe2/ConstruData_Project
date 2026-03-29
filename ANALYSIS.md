@@ -118,6 +118,63 @@ Fresh diagnosis of why the platform still looks unchanged in production.
 6. Identify which service owns `construdata-api.onrender.com`
 7. Compare it against the repo service expected by `render.yaml`
 8. Decide whether `backend/requirements.txt` local diff must be committed before redeploying the real backend
+
+---
+
+## Review update
+### Date
+2026-03-29 16:30 (Codex)
+
+### Scope
+What is still missing for the published platform to match the NS V5 workflow beyond the now-working upload path.
+
+### Findings
+1. Dedicated export routes are still broken or not wired to real imported data.
+   - `backend/api/routes_export.py` still calls:
+     - `gerar_landxml(ns_ids=..., output_dir=...)`
+     - `gerar_project_xml(nucleo=..., output_dir=...)`
+     - `gerar_ifc_lod500({}, [], ...)`
+     - `gerar_cadastro_nts292({}, [], ...)`
+   - Those calls do not match the actual generator signatures in:
+     - `backend/generators/gerar_civil3d.py`
+     - `backend/generators/gerar_project_xml.py`
+     - `backend/generators/gerar_ifc_lod500.py`
+     - `backend/generators/gerar_cadastro_nts292.py`
+   - Public validation on 2026-03-29:
+     - `POST /api/export/landxml` -> `500`
+     - `POST /api/export/msproject` -> `500`
+     - `POST /api/export/ifc` -> `200 {"ok":false}`
+     - `POST /api/export/nts292` -> `200 {"ok":false}`
+
+2. The upload flow generates V5 artifacts on the backend, but the frontend discards them and has nowhere to store them.
+   - `frontend/src/features/pre-construcao/components/UploadZone.tsx` consumes only `takeoff_items` and `cost_matches`.
+   - `frontend/src/store/preConstrucaoStore.ts` has no state for `outputs`, `artifacts`, or downloadable export links.
+   - Result: the user gets quantity/cost continuity, but not the visible V5 deliverables (LandXML, NTS292, BIM files, Project XML) inside the web app.
+
+3. The NS import route leaks internal temp paths and accumulates temp directories.
+   - `backend/api/routes_ns.py` creates `temp_dir = Path(tempfile.mkdtemp())`, writes output there, returns the generated file paths in JSON, and never cleans them up.
+   - Those returned paths are container-local (`/tmp/...`) and not downloadable by the browser.
+   - This means the app currently exposes server filesystem paths while also accumulating upload temp directories over time.
+
+4. The interactive map still contains demo/placeholder behavior in live mode.
+   - `frontend/src/features/mapa-interativo/components/MapaHeader.tsx`
+     - the `Ajustar` button calls `loadDemoData()`
+     - BIM import uses hardcoded `BASE_LAT` / `BASE_LNG` plus scaled X/Z coordinates
+     - Planejamento import also fabricates coordinates from the trecho index
+   - Result: real imported geometry can be replaced or misprojected by placeholder map logic.
+
+5. Planejamento still boots with mock artifacts and does not hydrate from the backend.
+   - `frontend/src/store/planejamentoStore.ts`
+     - initializes `notes` with `MOCK_NOTES`
+     - initializes `scenarios` with `MOCK_BASE_SCENARIO`
+     - `fetchFromApi()` only pings `planningApi.lps()` and `planningApi.statusSummary()` and then marks the schedule dirty
+   - Result: the module still looks partially demo/manual unless the user explicitly imports trechos from Pré-Construção and regenerates the schedule.
+
+### Recommended execution order
+1. Fix `routes_export.py` so export endpoints use persisted NS/PV/Trecho data and real generator signatures
+2. Add artifact persistence/download metadata to the import response model and `preConstrucaoStore`
+3. Replace `MapaHeader` placeholder imports and remove the `loadDemoData()` binding from `Ajustar`
+4. Remove mock defaults from `planejamentoStore` in live mode and hydrate planning inputs from backend/imported NS data
 9. Retest:
    - frontend upload
    - `/api/ns`

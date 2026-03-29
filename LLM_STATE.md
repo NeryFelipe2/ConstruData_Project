@@ -1,7 +1,47 @@
 # LLM_STATE - Coordination register
 
 ## Last update
-2026-03-29 16:13 (Codex)
+2026-03-29 (Claude Code)
+
+## NS V5 closing pass completed
+All four DRAFT_CLAUDE_NS_V5 tasks executed:
+
+### 1. Export endpoints fixed (routes_export.py)
+- Added `_load_network_data(nucleo)` helper that queries DB for real PV/Trecho data.
+- `POST /api/export/landxml` now calls `gerar_landxml(pvs, trechos, nucleo, out_path)` with correct signature.
+- `POST /api/export/msproject` now calls `gerar_project_xml(pvs, trechos, nucleo, out_dir, data_inicio=...)`.
+- `POST /api/export/nts292` now calls `gerar_cadastro_nts292(pvs, trechos, nucleo, out_dir)`.
+- `POST /api/export/ifc` now calls `gerar_ifc_lod500(pvs, trechos, nucleo, out_dir)` and returns .ifc/.csv/.json honestly.
+
+### 2. V5 artifacts persisted with download URLs
+- `routes_ns.py`: import endpoint now generates `run_id`, copies artifacts to `SAIDA_ROOT/imports_public/{run_id}/`, returns `artifacts[]` with `download_url`.
+- Added `GET /api/imports/{run_id}/{filename}` for file serving (path-traversal blocked).
+- Temp dirs cleaned up after import.
+- `preConstrucaoStore.ts`: added `artifacts` state + `setArtifacts()`.
+- `UploadZone.tsx`: captures `payload.artifacts` from import response.
+- `ExtractionView.tsx`: renders "Artefatos V5" panel with download links for LandXML, NTS292, BIM, Cronograma.
+
+### 3. Demo behavior removed from Mapa Interativo
+- "Ajustar" button now calls `requestFit()` (viewport fit-to-bounds) instead of `loadDemoData()`.
+- `mapaInterativoStore.ts`: added `fitRequestToken` + `requestFit()` action.
+- `MapaCanvas.tsx`: reacts to `fitRequestToken` to trigger `fitBounds`.
+- BIM import no longer fabricates fake Salvador coordinates; requires real geo-referenced data.
+- Planejamento import no longer generates fake lat/lng; shows informative alert.
+- `handleLoad` no longer calls `loadDemoData()` as reset.
+
+### 4. Mock boot removed from Planejamento
+- `notes` and `scenarios` now initialize empty in live mode (demo mode still gets MOCK data).
+- `fetchFromApi()` rewritten: calls `nsApi.list()`, maps NS items into `PlanTrecho[]` with code, description, length, diameter, unitCost, dates.
+- Planning module now hydrates automatically from real NS data.
+
+### Validation
+- `python -m compileall backend` — passed.
+- `npm run build` — passed (no errors, only pre-existing chunk-size warnings).
+
+## Next steps
+1. Push to main and trigger Vercel/Render redeploy.
+2. Smoke test: upload sample.landxml through public app, verify artifacts panel, exports, map, planning.
+3. Evaluate if `gerar_ifc_lod500` should be extended to produce real .ifc (currently needs ifcopenshell).
 
 ## Current production status
 - Public upload is operational through `https://construdataplatform.vercel.app/api/ns/importar`.

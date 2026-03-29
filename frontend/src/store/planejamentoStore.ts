@@ -159,8 +159,8 @@ export const usePlanejamentoStore = create<PlanejamentoState>((set, get) => ({
   histogramPoints: [],
   abcItems:        [],
 
-  notes:     MOCK_NOTES,
-  scenarios: [MOCK_BASE_SCENARIO],
+  notes:     useAppModeStore.getState().isDemoMode ? MOCK_NOTES : [],
+  scenarios: useAppModeStore.getState().isDemoMode ? [MOCK_BASE_SCENARIO] : [],
 
   technicalRules: [
     { id: crypto.randomUUID(), name: 'Solo Rochoso — penalidade', condition: "soilType === 'rocky'", productivityMultiplier: 0.6, costMultiplier: 1.4 },
@@ -445,13 +445,34 @@ export const usePlanejamentoStore = create<PlanejamentoState>((set, get) => ({
 
   fetchFromApi: async () => {
     try {
-      const { planningApi } = await import('@/lib/api')
-      const [lps, statusSummary] = await Promise.all([
-        planningApi.lps().catch(() => null),
-        planningApi.statusSummary().catch(() => null),
-      ])
-      if (lps || statusSummary) {
-        set({ isScheduleDirty: true })
+      const { nsApi } = await import('@/lib/api')
+      const data = await nsApi.list().catch(() => null) as { items: any[] } | null
+      if (!data?.items?.length) return
+
+      const newTrechos: PlanTrecho[] = data.items.map((ns: any) => {
+        const extM = Math.max(1, parseFloat(ns.ext_m) || 0)
+        const custoP = parseFloat(ns.custo_previsto) || 0
+        return {
+          id: crypto.randomUUID(),
+          code: ns.codigo || `NS_${String(ns.seq || 0).padStart(3, '0')}`,
+          description: `${ns.pv_ini || '?'} → ${ns.pv_fim || '?'} DN${ns.dn_mm || '?'} ${ns.material || 'PVC'}`,
+          lengthM: extM,
+          depthM: 1.5,
+          diameterMm: ns.dn_mm || 200,
+          soilType: 'normal' as const,
+          requiresShoring: false,
+          unitCostBRL: custoP > 0 && extM > 0 ? Math.round(custoP / extM * 100) / 100 : undefined,
+          plannedStartDate: ns.data_inicio || undefined,
+          plannedEndDate: ns.data_fim || undefined,
+        }
+      })
+
+      if (newTrechos.length > 0) {
+        set({
+          trechos: newTrechos,
+          isScheduleDirty: true,
+        })
+        console.info(`[planejamentoStore] Hydrated ${newTrechos.length} trechos from NS API`)
       }
     } catch (err) {
       console.warn('[planejamentoStore] API indisponivel:', err)
