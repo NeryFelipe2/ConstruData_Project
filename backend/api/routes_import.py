@@ -13,6 +13,14 @@ from core.config import PROJECT_ROOT, SAIDA_ROOT
 from motors.motor_importacao import importar_arquivo_projeto
 
 router = APIRouter(tags=["import"])
+_MULTIPART_DETAIL = "Upload desabilitado: dependencia python-multipart ausente no backend"
+
+try:
+    import multipart  # type: ignore  # noqa: F401
+
+    _MULTIPART_AVAILABLE = True
+except Exception:
+    _MULTIPART_AVAILABLE = False
 
 _ALLOWED_EXTENSIONS = {".dxf", ".dwg", ".landxml", ".xml", ".csv", ".xlsx", ".xls", ".gpkg"}
 _UPLOAD_DIR = SAIDA_ROOT / "uploads"
@@ -26,66 +34,67 @@ def _ensure_upload_dir() -> Path:
 # ---------------------------------------------------------------------------
 # POST /api/import/upload
 # ---------------------------------------------------------------------------
-@router.post("/api/import/upload")
-async def api_upload_file(file: UploadFile = File(...)):
-    """Recebe arquivo (DXF, DWG, LandXML, CSV, XLSX), salva em dir temporario e retorna preview."""
-    if not file.filename:
-        raise HTTPException(status_code=400, detail="Nome do arquivo ausente")
+if _MULTIPART_AVAILABLE:
+    @router.post("/api/import/upload")
+    async def api_upload_file(file: UploadFile = File(...)):
+        """Recebe arquivo (DXF, DWG, LandXML, CSV, XLSX), salva em dir temporario e retorna preview."""
+        if not file.filename:
+            raise HTTPException(status_code=400, detail="Nome do arquivo ausente")
 
-    ext = Path(file.filename).suffix.lower()
-    if ext not in _ALLOWED_EXTENSIONS:
-        raise HTTPException(
-            status_code=400,
-            detail=f"Extensao '{ext}' nao suportada. Aceitas: {sorted(_ALLOWED_EXTENSIONS)}",
-        )
+        ext = Path(file.filename).suffix.lower()
+        if ext not in _ALLOWED_EXTENSIONS:
+            raise HTTPException(
+                status_code=400,
+                detail=f"Extensao '{ext}' nao suportada. Aceitas: {sorted(_ALLOWED_EXTENSIONS)}",
+            )
 
-    upload_dir = _ensure_upload_dir()
-    unique_name = f"{uuid.uuid4().hex[:8]}_{file.filename}"
-    dest = upload_dir / unique_name
+        upload_dir = _ensure_upload_dir()
+        unique_name = f"{uuid.uuid4().hex[:8]}_{file.filename}"
+        dest = upload_dir / unique_name
 
-    with open(dest, "wb") as buf:
-        shutil.copyfileobj(file.file, buf)
+        with open(dest, "wb") as buf:
+            shutil.copyfileobj(file.file, buf)
 
-    size_kb = dest.stat().st_size / 1024.0
+        size_kb = dest.stat().st_size / 1024.0
+        preview: dict[str, Any] = {
+            "filename": file.filename,
+            "stored_as": unique_name,
+            "size_kb": round(size_kb, 1),
+            "extension": ext,
+        }
 
-    # Preview basico
-    preview: dict[str, Any] = {
-        "filename": file.filename,
-        "stored_as": unique_name,
-        "size_kb": round(size_kb, 1),
-        "extension": ext,
-    }
+        if ext == ".dxf":
+            try:
+                import ezdxf
 
-    # Tentar preview DXF via ezdxf
-    if ext == ".dxf":
-        try:
-            import ezdxf
+                doc = ezdxf.readfile(str(dest))
+                msp = doc.modelspace()
+                layer_counts: dict[str, int] = {}
+                for e in msp:
+                    layer_counts[e.dxf.layer] = layer_counts.get(e.dxf.layer, 0) + 1
+                preview["layers"] = dict(sorted(layer_counts.items(), key=lambda x: -x[1])[:30])
+                preview["total_entities"] = sum(layer_counts.values())
+            except Exception:
+                preview["layers"] = None
 
-            doc = ezdxf.readfile(str(dest))
-            msp = doc.modelspace()
-            layer_counts: dict[str, int] = {}
-            for e in msp:
-                layer_counts[e.dxf.layer] = layer_counts.get(e.dxf.layer, 0) + 1
-            preview["layers"] = dict(sorted(layer_counts.items(), key=lambda x: -x[1])[:30])
-            preview["total_entities"] = sum(layer_counts.values())
-        except Exception:
-            preview["layers"] = None
+        if ext in (".csv", ".xlsx", ".xls"):
+            try:
+                import pandas as pd
 
-    # Tentar preview CSV/XLSX
-    if ext in (".csv", ".xlsx", ".xls"):
-        try:
-            import pandas as pd
+                if ext == ".csv":
+                    df = pd.read_csv(str(dest), nrows=5)
+                else:
+                    df = pd.read_excel(str(dest), nrows=5)
+                preview["columns"] = list(df.columns)
+                preview["rows_preview"] = df.fillna("").to_dict(orient="records")
+            except Exception:
+                preview["columns"] = None
 
-            if ext == ".csv":
-                df = pd.read_csv(str(dest), nrows=5)
-            else:
-                df = pd.read_excel(str(dest), nrows=5)
-            preview["columns"] = list(df.columns)
-            preview["rows_preview"] = df.fillna("").to_dict(orient="records")
-        except Exception:
-            preview["columns"] = None
-
-    return {"ok": True, "preview": preview}
+        return {"ok": True, "preview": preview}
+else:
+    @router.post("/api/import/upload")
+    def api_upload_file_indisponivel():
+        raise HTTPException(status_code=503, detail=_MULTIPART_DETAIL)
 
 
 # ---------------------------------------------------------------------------

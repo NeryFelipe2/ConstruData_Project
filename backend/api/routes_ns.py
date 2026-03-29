@@ -11,6 +11,14 @@ from core.database import atualizar_status_ns, detalhe_ns, detalhe_ns_completo, 
 from motors.motor_importacao import importar_arquivo_projeto
 
 router = APIRouter(tags=["ns"])
+_MULTIPART_DETAIL = "Upload desabilitado: dependencia python-multipart ausente no backend"
+
+try:
+    import multipart  # type: ignore  # noqa: F401
+
+    _MULTIPART_AVAILABLE = True
+except Exception:
+    _MULTIPART_AVAILABLE = False
 
 
 @router.get("/api/ns")
@@ -83,33 +91,38 @@ def api_atualizar_status_ns(ns_id: int, payload: dict):
     return data
 
 
-@router.post("/api/ns/importar")
-async def api_importar_projeto(
-    file: UploadFile = File(...),
-    nucleo: str | None = Form(default=None),
-    data_inicio: str | None = Form(default=None),
-):
-    """
-    Recebe arquivo de projeto e executa a importacao V5 unificada.
-    """
-    temp_dir = Path(tempfile.mkdtemp())
-    file_path = temp_dir / (file.filename or "importacao.dxf")
+if _MULTIPART_AVAILABLE:
+    @router.post("/api/ns/importar")
+    async def api_importar_projeto(
+        file: UploadFile = File(...),
+        nucleo: str | None = Form(default=None),
+        data_inicio: str | None = Form(default=None),
+    ):
+        """
+        Recebe arquivo de projeto e executa a importacao V5 unificada.
+        """
+        temp_dir = Path(tempfile.mkdtemp())
+        file_path = temp_dir / (file.filename or "importacao.dxf")
 
-    with open(file_path, "wb") as buffer:
-        shutil.copyfileobj(file.file, buffer)
+        with open(file_path, "wb") as buffer:
+            shutil.copyfileobj(file.file, buffer)
 
-    try:
-        saida_dir = temp_dir / "SAIDA_IMPORTACAO"
-        resultado = importar_arquivo_projeto(
-            input_path=file_path,
-            nucleo=nucleo,
-            out_dir=saida_dir,
-            data_inicio=data_inicio,
-        )
-        return {
-            "status": "success",
-            "message": "Projeto importado e integrado ao motor NS V5 com sucesso",
-            "resultado": resultado,
-        }
-    except Exception as exc:
-        raise HTTPException(status_code=500, detail=f"Erro no processamento do motor: {exc}")
+        try:
+            saida_dir = temp_dir / "SAIDA_IMPORTACAO"
+            resultado = importar_arquivo_projeto(
+                input_path=file_path,
+                nucleo=nucleo,
+                out_dir=saida_dir,
+                data_inicio=data_inicio,
+            )
+            return {
+                "status": "success",
+                "message": "Projeto importado e integrado ao motor NS V5 com sucesso",
+                "resultado": resultado,
+            }
+        except Exception as exc:
+            raise HTTPException(status_code=500, detail=f"Erro no processamento do motor: {exc}")
+else:
+    @router.post("/api/ns/importar")
+    def api_importar_projeto_indisponivel():
+        raise HTTPException(status_code=503, detail=_MULTIPART_DETAIL)

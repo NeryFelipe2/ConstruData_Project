@@ -4,6 +4,26 @@
   "installCommand": "cd frontend && npm install --include=dev",
   "framework": null,
   "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "https://construdata-project.onrender.com/api/$1"
+    },
+    {
+      "source": "/webhook/(.*)",
+      "destination": "https://construdata-project.onrender.com/webhook/$1"
+    },
+    {
+      "source": "/health",
+      "destination": "https://construdata-project.onrender.com/health"
+    },
+    {
+      "source": "/docs",
+      "destination": "https://construdata-project.onrender.com/docs"
+    },
+    {
+      "source": "/openapi.json",
+      "destination": "https://construdata-project.onrender.com/openapi.json"
+    },
     { "source": "/(.*)", "destination": "/" }
   ],
   "headers": [

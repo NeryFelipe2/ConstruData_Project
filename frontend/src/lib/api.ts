@@ -5,7 +5,9 @@
  * Uses VITE_API_URL env var in production (Render), proxied in dev via vite.config.ts.
  */
 
-const BASE = import.meta.env.VITE_API_URL || '';
+const FALLBACK_PROD_API_URL = 'https://construdata-project.onrender.com';
+const BASE =
+  import.meta.env.VITE_API_URL || (import.meta.env.PROD ? FALLBACK_PROD_API_URL : '');
 
 async function request<T>(path: string, options?: RequestInit): Promise<T> {
   const res = await fetch(`${BASE}${path}`, {

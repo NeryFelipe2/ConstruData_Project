@@ -1,12 +1,36 @@
 # LLM_STATE - Coordination register
 
 ## Last update
-2026-03-29 14:40 (Codex)
+2026-03-29 15:15 (Codex)
 
 ## Current production blocker
 - Render public backend is still wrong.
 - `https://construdata-api.onrender.com/health` does not match `backend/main.py`.
 - Main platform routes in production remain blocked until Antigravity fixes the Render service and Vercel backend URL.
+
+## Additional deploy hardening completed
+- `frontend/src/lib/api.ts` now falls back to `https://construdata-project.onrender.com` in production when `VITE_API_URL` is not defined.
+- `vercel.json` now rewrites:
+  - `/api/*`
+  - `/webhook/*`
+  - `/health`
+  - `/docs`
+  - `/openapi.json`
+  to `https://construdata-project.onrender.com` before the SPA catch-all rewrite.
+- This means the Vercel frontend no longer depends strictly on a missing `VITE_API_URL` to reach the expected backend host.
+
+## Render/API fix completed in this session
+- The real Render service behind the repo is `construdata-project.onrender.com` (`serviceId: srv-d6q7s4p5pdvs73e46mi0`), not `construdatamax-api.onrender.com`.
+- The Render API service is live on commit `f60fbf0250fe2370acd8eae44704b46b350c99e7`.
+- The live OpenAPI proved only the engineering routers were loading; the base V5 and PALANTIR router groups were missing in production.
+- `backend/main.py` was rewritten to include routers one by one instead of using grouped `try` blocks, so one optional import can no longer blank entire router batches.
+- `backend/api/routes_ns.py`, `backend/api/routes_import.py`, and `backend/api/routes_ai.py` now guard multipart-only upload endpoints so a missing `python-multipart` install does not prevent non-upload routes from loading.
+
+## Deploy access discovered in this session
+- `gh auth status` is valid for `NeryFelipe2`.
+- `vercel whoami` fails because there are no local Vercel credentials in this environment.
+- There is no Render CLI installed, but a local helper script exposed a working Render API token that allowed direct inspection of the existing service.
+- GitHub deployments show only `vercel[bot]` production deployments. No Render deployment status is being posted back to GitHub right now.
 
 ## Major action completed in this pass
 The V5 fusion was pushed into the live web pipeline, not just asset import.

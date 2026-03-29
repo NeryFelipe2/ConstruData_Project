@@ -7,52 +7,65 @@ from typing import Any
 from fastapi import APIRouter, HTTPException, UploadFile, File, Form
 
 router = APIRouter(tags=["ai"])
+_MULTIPART_DETAIL = "Upload desabilitado: dependencia python-multipart ausente no backend"
+
+try:
+    import multipart  # type: ignore  # noqa: F401
+
+    _MULTIPART_AVAILABLE = True
+except Exception:
+    _MULTIPART_AVAILABLE = False
 
 
 # ---------------------------------------------------------------------------
 # POST /api/ai/analyze-photo
 # ---------------------------------------------------------------------------
-@router.post("/api/ai/analyze-photo")
-async def api_analyze_photo(
-    file: UploadFile = File(...),
-    prompt: str = Form(default="Analise esta foto de obra de saneamento. Identifique: tipo de servico, condicao da vala, tubulacao visivel, EPIs, e eventuais nao-conformidades."),
-):
-    """Analisa foto de campo via Gemini Vision."""
-    try:
-        from motors.motor_gemini import analisar_imagem
-    except ImportError:
-        raise HTTPException(
-            status_code=501,
-            detail="Motor Gemini nao disponivel (instale google-generativeai e configure GEMINI_API_KEY)",
-        )
+if _MULTIPART_AVAILABLE:
+    @router.post("/api/ai/analyze-photo")
+    async def api_analyze_photo(
+        file: UploadFile = File(...),
+        prompt: str = Form(default="Analise esta foto de obra de saneamento. Identifique: tipo de servico, condicao da vala, tubulacao visivel, EPIs, e eventuais nao-conformidades."),
+    ):
+        """Analisa foto de campo via Gemini Vision."""
+        try:
+            from motors.motor_gemini import analisar_imagem
+        except ImportError:
+            raise HTTPException(
+                status_code=501,
+                detail="Motor Gemini nao disponivel (instale google-generativeai e configure GEMINI_API_KEY)",
+            )
 
-    if not file.filename:
-        raise HTTPException(status_code=400, detail="Nenhum arquivo enviado")
+        if not file.filename:
+            raise HTTPException(status_code=400, detail="Nenhum arquivo enviado")
 
-    allowed_types = {"image/jpeg", "image/png", "image/webp", "image/heic"}
-    if file.content_type and file.content_type not in allowed_types:
-        raise HTTPException(
-            status_code=400,
-            detail=f"Tipo '{file.content_type}' nao suportado. Aceitos: {sorted(allowed_types)}",
-        )
+        allowed_types = {"image/jpeg", "image/png", "image/webp", "image/heic"}
+        if file.content_type and file.content_type not in allowed_types:
+            raise HTTPException(
+                status_code=400,
+                detail=f"Tipo '{file.content_type}' nao suportado. Aceitos: {sorted(allowed_types)}",
+            )
 
-    try:
-        image_bytes = await file.read()
-        image_b64 = base64.b64encode(image_bytes).decode("utf-8")
+        try:
+            image_bytes = await file.read()
+            image_b64 = base64.b64encode(image_bytes).decode("utf-8")
 
-        resultado = analisar_imagem(
-            image_data=image_b64,
-            prompt=prompt,
-            mime_type=file.content_type or "image/jpeg",
-        )
-    except Exception as exc:
-        raise HTTPException(status_code=500, detail=f"Erro na analise Gemini: {exc}")
+            resultado = analisar_imagem(
+                image_data=image_b64,
+                prompt=prompt,
+                mime_type=file.content_type or "image/jpeg",
+            )
+        except Exception as exc:
+            raise HTTPException(status_code=500, detail=f"Erro na analise Gemini: {exc}")
 
-    return {
-        "ok": True,
-        "filename": file.filename,
-        "analise": resultado if isinstance(resultado, dict) else {"texto": str(resultado)},
-    }
+        return {
+            "ok": True,
+            "filename": file.filename,
+            "analise": resultado if isinstance(resultado, dict) else {"texto": str(resultado)},
+        }
+else:
+    @router.post("/api/ai/analyze-photo")
+    def api_analyze_photo_indisponivel():
+        raise HTTPException(status_code=503, detail=_MULTIPART_DETAIL)
 
 
 # ---------------------------------------------------------------------------
