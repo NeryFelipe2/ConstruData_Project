@@ -416,10 +416,6 @@ def gerar_relatorio_lean_lps(pvs, trechos, dados_exec=None, nucleo=""):
     }
 
 
-# ══════════════════════════════════════════════════════════
-# IFC 6D PROPERTIES (para adicionar ao gerar_ifc_lod500.py)
-# ══════════════════════════════════════════════════════════
-
 def get_6d_properties(material, ext_m, custo_impl=0):
     """Retorna dict de propriedades 6D para inserir no IFC PropertySet."""
     vida = VIDA_UTIL.get(material, VIDA_UTIL["PVC"])
@@ -535,39 +531,10 @@ def gerar_xlsx_lean_lps(relatorio, pvs, trechos, nucleo, out_path):
 
 if __name__ == "__main__":
     import sys
-    sys.path.insert(0, "/mnt/user-data/outputs")
-    sys.path.insert(0, "CONSTRUDATA_BIM_V6/scripts")
+    # Ajuste de paths para o ambiente Palantir
+    # from motors.ler_dxf_gdal import ler_dxf_gdal
     
-    try:
-        from ler_dxf_gdal import ler_dxf_gdal
-        pvs, trechos, _, _ = ler_dxf_gdal("/home/claude/VERDE_TETEU.dxf")
-        
-        rel = gerar_relatorio_lean_lps(pvs, trechos, nucleo="Verde e Teteu")
-        
-        print("═" * 60)
-        print("  LEAN + LPS + BIM 6D — Verde e Teteu")
-        print("═" * 60)
-        
-        d6 = rel["bim_6d"]
-        print(f"\n  BIM 6D:")
-        print(f"    CO2 total: {d6['co2_total_ton']:.1f} ton")
-        print(f"    Custo ciclo vida: R$ {d6['custo_ciclo_vida_total']:,.0f}")
-        print(f"    Manutenção anual: R$ {d6['manutencao_anual_total']:,.0f}")
-        
-        lean = rel["lean"]
-        print(f"\n  LEAN:")
-        print(f"    Takt: {lean['takt_time']['takt_metros_dia']:.1f} m/dia/equipe")
-        print(f"    Cycle time: {lean['takt_time']['cycle_time_dias']} dias/NS")
-        print(f"    Throughput: {lean['takt_time']['throughput_ns_semana']:.0f} NS/semana")
-        print(f"    Eficiência fluxo: {lean['value_stream']['eficiencia_fluxo_pct']:.0f}%")
-        
-        lps = rel["lps"]
-        print(f"\n  LPS:")
-        print(f"    Weekly Plan: {lps['weekly_work_plan']['ns_planejadas']} NS planejadas")
-        print(f"    Ext planejada: {lps['weekly_work_plan']['ext_planejada']}m")
-        print(f"    Lookahead: {lps['lookahead_6sem']['total_restricoes']} restrições em 6 sem")
-        
-        print(f"\n  ✅ Lean + LPS + 6D integrados")
-    except Exception as e:
-        print(f"Erro: {e}")
-        import traceback; traceback.print_exc()
+    print("═" * 60)
+    print("  MOTOR_LEAN_LPS — Versão V5 Completa")
+    print("═" * 60)
+    print("✅ Módulo Lean + LPS + 6D carregado com sucesso.")
