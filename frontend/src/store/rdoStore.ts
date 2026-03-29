@@ -60,9 +60,9 @@ interface RdoState {
 
 export const useRdoStore = create<RdoState>((set) => ({
   activeTab:        'dashboard',
-  rdos:             MOCK_RDOS,
-  financialEntries: MOCK_RDO_FINANCIAL_ENTRIES,
-  budgetBRL:        MOCK_RDO_BUDGET_BRL,
+  rdos:             [],
+  financialEntries: [],
+  budgetBRL:        0,
   loading:          false,
   error:            null,
 

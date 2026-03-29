@@ -482,8 +482,70 @@ def ns_pode_medir(status: dict, ns_id: str) -> bool:
 
 
 # ---------------------------------------------------------------------------
-# CLI / teste rápido (V5 Engine Local Only)
+# CLI / teste rápido
 # ---------------------------------------------------------------------------
 
 if __name__ == "__main__":
-    print("=== MOTOR_STATUS_NS — Versão V5 Completa carregada ===")
+    import sys
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    print("=== Teste motor_status_ns V5 ===")
+
+    pvs = {
+        "PV001": {"ct": 27.45, "cf": 25.45},
+        "PI054": {"ct": 27.63, "cf": 25.63},
+        "PV003": {"ct": 28.00, "cf": 25.90},
+    }
+    trechos = [
+        {"pv_ini": "PV001", "pv_fim": "PI054", "dn_mm": 200, "ext_m": 45.3, "rua": "R. das Flores"},
+        {"pv_ini": "PI054", "pv_fim": "PV003", "dn_mm": 200, "ext_m": 32.1, "rua": "R. das Flores"},
+    ]
+
+    # 1. Criar status inicial
+    status = criar_status_inicial(pvs, trechos, "TESTE", contrato="CT-TEST")
+    assert len(status["notas"]) == 2
+    assert status["notas"]["NS001"]["status"] == "PLANEJADO"
+    print("✓ criar_status_inicial OK")
+
+    # 2. Transitar para EXECUTADO
+    status = transitar(status, "NS001", "EXECUTADO", "João")
+    assert status["notas"]["NS001"]["status"] == "EXECUTADO"
+    assert len(status["notas"]["NS001"]["status_historico"]) == 1
+    print("✓ transitar PLANEJADO → EXECUTADO OK")
+
+    # 3. Atualizar campo real
+    status = atualizar_campo_real(status, "NS001", ct_ini=27.45, cf_ini=25.45,
+                                   ct_fim=27.63, cf_fim=25.63)
+    assert status["notas"]["NS001"]["campo_real"]["prof_ini_real"] == 2.0
+    print("✓ atualizar_campo_real OK")
+
+    # 4. Transitar para CADASTRADO
+    status = transitar(status, "NS001", "CADASTRADO", "Maria")
+    assert status["notas"]["NS001"]["status"] == "CADASTRADO"
+    print("✓ transitar EXECUTADO → CADASTRADO OK")
+
+    # 5. Atualizar medição
+    status = atualizar_medicao(status, "NS001", bm_numero=1, valor_liberado=12500.50)
+    print("✓ atualizar_medicao OK")
+
+    # 6. Resumo
+    r = resumo(status)
+    assert r["n_executadas"] == 0   # NS001 foi para CADASTRADO
+    assert r["n_cadastradas"] == 1
+    assert r["pct_fisico"] == 50.0  # 1 de 2 trechos executados
+    print(f"✓ resumo OK: {r}")
+
+    # 7. CSV
+    import tempfile
+    with tempfile.NamedTemporaryFile(suffix=".csv", delete=False) as tmp:
+        p = exportar_csv(status, tmp.name)
+    print(f"✓ exportar_csv OK → {p}")
+
+    # 8. Salvar / carregar
+    import tempfile, os
+    tmpdir = tempfile.mkdtemp()
+    saved = salvar(status, "TESTE", tmpdir)
+    loaded = carregar("TESTE", tmpdir)
+    assert loaded["notas"]["NS001"]["status"] == "CADASTRADO"
+    print(f"✓ salvar/carregar OK → {saved}")
+
+    print("\n=== Todos os testes passaram ✓ ===")

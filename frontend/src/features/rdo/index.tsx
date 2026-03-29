@@ -1,6 +1,4 @@
-/**
- * RdoPage — root of the RDO module.
- */
+import { useEffect } from 'react'
 import { useRdoStore } from '@/store/rdoStore'
 import { RdoHeader }      from './components/RdoHeader'
 import { DashboardPanel } from './components/DashboardPanel'
@@ -11,6 +9,11 @@ import { FinanceiroPanel } from './components/FinanceiroPanel'
 
 export function RdoPage() {
   const activeTab = useRdoStore((s) => s.activeTab)
+  const fetchRdos = useRdoStore((s) => s.fetchFromApi)
+
+  useEffect(() => {
+    fetchRdos()
+  }, [fetchRdos])
 
   function renderPanel() {
     switch (activeTab) {

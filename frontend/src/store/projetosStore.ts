@@ -65,8 +65,8 @@ interface ProjetosActions {
 
 export const useProjetosStore = create<ProjetosState & ProjetosActions>((set) => ({
   // ── Initial state ──────────────────────────────────────────────────────────
-  projects: MOCK_PROJETOS,
-  selectedProjectId: MOCK_PROJETOS[0]?.id ?? null,
+  projects: [],
+  selectedProjectId: null,
   activeTab: 0,
   activeDesignView: '3D',
   editingProjectId: null,

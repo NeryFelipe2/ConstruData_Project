@@ -4,8 +4,8 @@
  * Features: inline edit, delete with confirmation, improved Gantt, burn chart, infographic.
  */
 import { useState, useEffect, useCallback } from 'react'
-import { Plus, Clock, AlertTriangle, CalendarDays, DollarSign, Pencil, Trash2, Check, X } from 'lucide-react'
-import { generateSchedule } from '@/features/planejamento/utils/scheduleEngine'
+import { Plus, Clock, AlertTriangle, CalendarDays, DollarSign, Pencil, Trash2, Check, X, Loader2 } from 'lucide-react'
+import { planningApi } from '@/lib/api'
 import type { TrechoDelay, PlanTrecho, GanttRow } from '@/types'
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
@@ -335,6 +335,8 @@ export function SimulacaoAtrasoPanel() {
   const [base, setBase]       = useState<ScheduleSummary | null>(null)
   const [delayed, setDelayed] = useState<ScheduleSummary | null>(null)
 
+  const [isFetching, setIsFetching] = useState(false)
+
   // Add delay form
   const [selCode, setSelCode]     = useState('')
   const [delayDays, setDelayDays] = useState(1)
@@ -353,35 +355,45 @@ export function SimulacaoAtrasoPanel() {
     })
   }, [])
 
-  const runSchedules = useCallback(() => {
-    import('@/store/planejamentoStore').then(({ usePlanejamentoStore }) => {
-      const s = usePlanejamentoStore.getState()
-      if (s.trechos.length === 0 || s.teams.length === 0) return
+  const runSchedules = useCallback(async () => {
+    setIsFetching(true)
+    try {
+      const resp = await planningApi.analytics({ delays }) as {
+        ok: boolean
+        base: any
+        delayed: any
+      }
 
-      const baseResult    = generateSchedule(s.trechos, s.teams, s.productivityTable, s.scheduleConfig, s.holidays)
-      const delayedResult = generateSchedule(s.trechos, s.teams, s.productivityTable, s.scheduleConfig, s.holidays, delays)
+      if (resp.ok && resp.base && resp.delayed) {
+        const allSet = new Set([...resp.base.workDays, ...resp.delayed.workDays])
+        const allDates = Array.from(allSet).sort()
 
-      const allSet   = new Set([...baseResult.workDays, ...delayedResult.workDays])
-      const allDates = Array.from(allSet).sort()
-
-      setBase({
-        endDate:   baseResult.projectEndDate,
-        workDays:  baseResult.workDays.length,
-        totalCost: baseResult.totalCostBRL,
-        ganttRows: baseResult.ganttRows,
-        allDates,
-      })
-      setDelayed({
-        endDate:   delayedResult.projectEndDate,
-        workDays:  delayedResult.workDays.length,
-        totalCost: delayedResult.totalCostBRL,
-        ganttRows: delayedResult.ganttRows,
-        allDates,
-      })
-    })
+        setBase({
+          endDate: resp.base.projectEndDate,
+          workDays: resp.base.workDays.length,
+          totalCost: resp.base.totalCostBRL,
+          ganttRows: resp.base.ganttRows,
+          allDates,
+        })
+        setDelayed({
+          endDate: resp.delayed.projectEndDate,
+          workDays: resp.delayed.workDays.length,
+          totalCost: resp.delayed.totalCostBRL,
+          ganttRows: resp.delayed.ganttRows,
+          allDates,
+        })
+      }
+    } catch (err) {
+      console.error('[SimulacaoAtrasoPanel] Erro ao sincronizar com motor V5:', err)
+    } finally {
+      setIsFetching(false)
+    }
   }, [delays])
 
-  useEffect(() => { runSchedules() }, [runSchedules])
+  useEffect(() => {
+    const timeout = setTimeout(() => runSchedules(), 600)
+    return () => clearTimeout(timeout)
+  }, [runSchedules])
 
   function addDelay() {
     if (!selCode || delayDays < 1) return
@@ -410,7 +422,13 @@ export function SimulacaoAtrasoPanel() {
   const deltaCost = base && delayed ? delayed.totalCost - base.totalCost : 0
 
   return (
-    <div className="flex flex-col gap-5">
+    <div className="flex flex-col gap-5 relative">
+      {isFetching && (
+        <div className="absolute top-0 right-0 z-10 flex items-center gap-2 bg-[#2abfdc]/20 border border-[#2abfdc]/40 px-3 py-1.5 rounded-full text-[#2abfdc] text-xs font-bold animate-pulse">
+          <Loader2 className="w-3 h-3 animate-spin" />
+          IA V5 Processando...
+        </div>
+      )}
       {/* Infographic */}
       <DelaySummaryInfographic deltaDays={deltaDays} deltaCost={deltaCost} baseCost={base?.totalCost ?? 0} />
 

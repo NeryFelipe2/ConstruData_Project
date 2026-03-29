@@ -1,6 +1,4 @@
-/**
- * LpsPage — Last Planner System / Lean Construction module.
- */
+import { useEffect } from 'react'
 import { LpsHeader } from './components/LpsHeader'
 import { SemaforoPanel } from './components/SemaforoPanel'
 import { LookAheadPanel } from './components/LookAheadPanel'
@@ -12,6 +10,11 @@ import { useLpsStore } from '@/store/lpsStore'
 
 export function LpsPage() {
   const activeTab = useLpsStore((s) => s.activeTab)
+  const fetchLps = useLpsStore((s) => s.fetchFromApi)
+
+  useEffect(() => {
+    fetchLps()
+  }, [fetchLps])
 
   return (
     <div className="flex flex-col h-full bg-gray-950 overflow-hidden">

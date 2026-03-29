@@ -198,10 +198,10 @@ interface LpsState {
 
 export const useLpsStore = create<LpsState>((set, get) => ({
   activeTab: 'semaforo',
-  activities: makeMockActivities(),
-  taktZones: makeMockTaktZones(),
+  activities: [],
+  taktZones: [],
   taktTotalDays: 48,
-  restrictions: makeMockRestrictions(),
+  restrictions: [],
 
   setActiveTab: (tab) => set({ activeTab: tab }),
 

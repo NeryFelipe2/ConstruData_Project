@@ -1,4 +1,6 @@
+import { useEffect } from 'react'
 import { useGestao360Store } from '@/store/gestao360Store'
+import { useProjetosStore } from '@/store/projetosStore'
 import { Gestao360Header } from './components/Gestao360Header'
 import { Gestao360MapDashboard } from './components/Gestao360MapDashboard'
 import { JobCostingPanel } from './components/JobCostingPanel'
@@ -8,6 +10,11 @@ import { SimulacaoAtrasoPanel } from './components/SimulacaoAtrasoPanel'
 
 export function Gestao360Page() {
   const activeTab = useGestao360Store((s) => s.activeTab)
+  const fetchProjetos = useProjetosStore((s) => s.fetchFromApi)
+
+  useEffect(() => {
+    fetchProjetos()
+  }, [fetchProjetos])
 
   return (
     <div className="flex flex-col h-full overflow-hidden bg-[#0d2040]">
