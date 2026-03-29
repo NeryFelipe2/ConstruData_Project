@@ -172,10 +172,34 @@ export const useProjetosStore = create<ProjetosState & ProjetosActions>((set) =>
 
   fetchFromApi: async () => {
     try {
-      const { contractsApi } = await import('@/lib/api')
+      const { contractsApi, planningApi, gisApi } = await import('@/lib/api')
       const data = await contractsApi.list()
+      const statusData = await planningApi.statusSummary() as any
+
       const items = (data as { items: Project[] }).items ?? []
-      set({ projects: items, selectedProjectId: items[0]?.id ?? null })
+
+      // Merge severity from V5 if available
+      let merged = items.map(p => {
+        const status = statusData?.items?.find((s: any) => s.code === p.code)
+        return status ? { ...p, severityV5: status.severity } : p
+      })
+
+      // Ponto 1: Sincronização GIS — injeta lat/lng real extraído do pipeline de importação
+      try {
+        const gis = await gisApi.center()
+        merged = merged.map(p =>
+          p.lat == null && p.lng == null
+            ? { ...p, lat: gis.lat, lng: gis.lng }
+            : p
+        )
+      } catch {
+        // GIS opcional — sem rede importada ainda, mantém coordenadas existentes
+      }
+
+      set({
+        projects: merged,
+        selectedProjectId: merged[0]?.id ?? null,
+      })
     } catch (err) {
       console.warn('[projetosStore] API indisponivel, mantendo estado atual:', err)
     }

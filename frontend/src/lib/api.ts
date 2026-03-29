@@ -78,6 +78,7 @@ export const planningApi = {
   scenarios: () => get<unknown>('/api/planning/scenarios'),
   os: (payload: Record<string, unknown>) => post<unknown>('/api/planning/os', payload),
   statusSummary: () => get<unknown>('/api/planning/status-summary'),
+  analytics: (payload: Record<string, unknown> = {}) => post<unknown>('/api/ai/analytics', payload),
 };
 
 // ==================== Cost ====================
@@ -87,6 +88,7 @@ export const costApi = {
   bdi: (payload: Record<string, unknown>) => post<unknown>('/api/cost/bdi', payload),
   sinapi: () => get<unknown>('/api/cost/sinapi'),
   medicao: (payload: Record<string, unknown>) => post<unknown>('/api/cost/medicao', payload),
+  gerarMedicao: (payload: Record<string, unknown>) => post<unknown>('/api/cronograma/medicao', payload),
 };
 
 // ==================== Contracts ====================
@@ -105,10 +107,17 @@ export const exportApi = {
     post<unknown>('/api/export/excel', payload),
   ifc: (payload: Record<string, unknown> = {}) =>
     post<unknown>('/api/export/ifc', payload),
+  // Ponto 3: segmentos BIM como JSON (alimenta o viewer sem parsear IFC no browser)
+  bimSegments: (nucleo = '') =>
+    get<{ segments: unknown[]; count: number; motor_disponivel: boolean }>(
+      `/api/export/bim-segments?nucleo=${nucleo}`,
+    ),
   landxml: (payload: Record<string, unknown> = {}) =>
     post<unknown>('/api/export/landxml', payload),
   msproject: (payload: Record<string, unknown> = {}) =>
     post<unknown>('/api/export/msproject', payload),
+  nts292: (payload: Record<string, unknown> = {}) =>
+    post<unknown>('/api/export/nts292', payload),
 };
 
 // ==================== AI ====================
@@ -181,6 +190,18 @@ export const cronogramaApi = {
   exportCsv: (nucleos: Record<string, unknown>[], data_inicio = '2026-04-01') =>
     post<unknown>('/api/cronograma/macro/export/csv', { nucleos, data_inicio }),
 };
+
+// ==================== GIS (Ponto 1) ====================
+export const gisApi = {
+  center: () =>
+    get<{ lat: number; lng: number; pv_count: number; source: string }>('/api/gis/center'),
+}
+
+// ==================== WhatsApp Closed-Loop (Ponto 4) ====================
+export const whatsappApi = {
+  simular: (from: string, text: string) =>
+    post<{ status: string; ns_id?: string; msg: string }>('/api/whatsapp/simular', { from, text }),
+}
 
 // ==================== Health ====================
 export const healthApi = {

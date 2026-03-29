@@ -74,6 +74,15 @@ app.include_router(perdas_router)
 app.include_router(cronograma_router)
 
 
+# ---------- WhatsApp Closed-Loop (Ponto 4) ----------
+try:
+    from motors.whatsapp_receiver import router as whatsapp_router
+    if whatsapp_router is not None:
+        app.include_router(whatsapp_router)
+except Exception:
+    pass  # módulo opcional — não bloqueia o startup
+
+
 # ---------- Startup ----------
 @app.on_event("startup")
 def on_startup():

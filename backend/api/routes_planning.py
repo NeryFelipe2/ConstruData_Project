@@ -30,12 +30,56 @@ def api_lps(nucleo: str = Query(default="")):
     try:
         from core.database import get_session
         from core.models import NS
+        from datetime import datetime
+
+        STATUS_EXECUTADO = {"EXECUTADO", "CADASTRADO", "MEDIDO"}
+        STATUS_EM_EXEC   = {"EM_EXECUCAO"}
+
+        def _iso_week(d) -> str:
+            if d is None:
+                d = datetime.today().date()
+            import datetime as _dt
+            if isinstance(d, str):
+                try:
+                    d = _dt.date.fromisoformat(d)
+                except ValueError:
+                    d = datetime.today().date()
+            day = d
+            day = _dt.date(day.year, day.month, day.day)
+            day += _dt.timedelta(days=4 - (day.isoweekday() or 7))
+            year_start = _dt.date(day.year, 1, 1)
+            week = (day - year_start).days // 7 + 1
+            return f"{day.year}-W{week:02d}"
+
         with get_session() as session:
             notas = session.query(NS).filter(NS.nucleo == nucleo).all() if nucleo else session.query(NS).all()
-            trechos = [{"ext_m": n.extensao or 0, "material": "PVC"} for n in notas]
-        
-        relatorio = gerar_relatorio_lean_lps(trechos, nucleo=nucleo or "OBRA_ATIVA")
-        return {"relatorio": relatorio, "motor_disponivel": True}
+            trechos_raw = [{"ext_m": n.ext_m or 0, "material": n.material or "PVC"} for n in notas]
+
+            activities = []
+            for n in notas:
+                st = (n.status.value if hasattr(n.status, "value") else str(n.status)).upper()
+                completed = st in STATUS_EXECUTADO
+                ready = "green"
+                if st in STATUS_EM_EXEC:
+                    ready = "yellow"
+                elif not completed and n.data_fim and n.data_fim < datetime.today().date():
+                    ready = "red"
+
+                activities.append({
+                    "id": str(n.id),
+                    "week": _iso_week(n.data_inicio),
+                    "trechoCode": f"{n.pv_ini}-{n.pv_fim}",
+                    "description": n.rua or f"NS {n.id} ({n.pv_ini} → {n.pv_fim})",
+                    "planned": True,
+                    "completed": completed,
+                    "readyStatus": ready,
+                    "responsibleTeam": n.nucleo or "Equipe",
+                    "plannedMeters": n.ext_m or 0,
+                    "executedMeters": n.ext_m if completed else None,
+                })
+
+        relatorio = gerar_relatorio_lean_lps(trechos_raw, nucleo=nucleo or "OBRA_ATIVA")
+        return {"relatorio": relatorio, "activities": activities, "motor_disponivel": True}
     except Exception as exc:
         raise HTTPException(status_code=500, detail=f"Erro no motor LPS: {exc}")
 

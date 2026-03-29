@@ -272,8 +272,41 @@ export const useLpsStore = create<LpsState>((set, get) => ({
   fetchFromApi: async () => {
     try {
       const { planningApi } = await import('@/lib/api')
-      const data = await planningApi.lps().catch(() => null)
-      if (data) console.info('[lpsStore] LPS carregado do backend')
+      const raw = await planningApi.lps().catch(() => null) as any
+      if (!raw?.motor_disponivel) return
+
+      // Ponto 2: Mapear atividades NS do backend → LpsActivity
+      const backendActivities: LpsActivity[] | null =
+        Array.isArray(raw.activities) && raw.activities.length > 0
+          ? (raw.activities as any[]).map((a: any) => ({
+              id:              String(a.id),
+              week:            a.week ?? isoWeek(new Date()),
+              trechoCode:      a.trechoCode ?? `NS${a.id}`,
+              description:     a.description ?? `NS ${a.id}`,
+              planned:         true,
+              completed:       Boolean(a.completed),
+              readyStatus:     (a.readyStatus as LpsActivity['readyStatus']) ?? 'green',
+              responsibleTeam: a.responsibleTeam ?? 'Equipe',
+              plannedMeters:   a.plannedMeters ?? 0,
+              executedMeters:  a.executedMeters ?? undefined,
+            }))
+          : null
+
+      // Atualizar takt a partir do Lean KPI real
+      const lean = raw.relatorio?.lean
+      const lps  = raw.relatorio?.lps
+
+      set((s) => ({
+        ...(backendActivities ? { activities: backendActivities } : {}),
+        ...(lean?.takt_metros_dia
+          ? { taktTotalDays: Math.max(8, Math.round(960 / lean.takt_metros_dia)) }
+          : {}),
+        ...(lps?.restricoes_ativas != null ? {} : {}), // futuro: sincronizar restrições
+      }))
+
+      console.info(
+        `[lpsStore] V5 carregado: ${backendActivities?.length ?? 0} atividades, PPC=${lps?.ppc}%, Takt=${lean?.takt_metros_dia}m/dia`,
+      )
     } catch (err) {
       console.warn('[lpsStore] API indisponivel:', err)
     }

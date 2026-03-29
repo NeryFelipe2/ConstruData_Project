@@ -21,6 +21,67 @@ def _ensure_export_dir() -> Path:
 
 
 # ---------------------------------------------------------------------------
+# GET /api/export/bim-segments  — Ponto 3: BIM LOD 500 (Fiação do Viewer)
+# ---------------------------------------------------------------------------
+@router.get("/api/export/bim-segments")
+def api_bim_segments(nucleo: str = ""):
+    """Retorna segmentos BIM como JSON (vertices 3D + atributos).
+    Alimenta o bimStore do frontend sem necessidade de parsear IFC no browser.
+    """
+    from core.database import get_session
+    from core.models import Trecho, PV
+    from fastapi import Query as _Q
+
+    try:
+        with get_session() as session:
+            q = session.query(Trecho)
+            if nucleo:
+                q = q.join(Trecho.ns).filter_by(nucleo=nucleo)
+            trechos = q.all()
+            pvs_by_name = {p.nome: p for p in session.query(PV).all()}
+    except Exception as exc:
+        raise HTTPException(status_code=503, detail=f"Banco indisponível: {exc}")
+
+    if not trechos:
+        return {"segments": [], "motor_disponivel": True, "count": 0,
+                "mensagem": "Nenhum trecho importado — faça upload de um DXF primeiro"}
+
+    UNIT_COST = 910.0
+    segments = []
+    for i, t in enumerate(trechos):
+        pv_i = pvs_by_name.get(t.pv_ini)
+        pv_f = pvs_by_name.get(t.pv_fim)
+
+        xi = float(pv_i.x or 0) if pv_i else 0.0
+        yi = float(pv_i.y or 0) if pv_i else 0.0
+        zi = -abs(float(pv_i.cf or pv_i.ct or 0)) if pv_i else 0.0
+
+        xf = float(pv_f.x or xi + (t.ext_m or 10)) if pv_f else xi + float(t.ext_m or 10)
+        yf = float(pv_f.y or yi) if pv_f else yi
+        zf = -abs(float(pv_f.cf or pv_f.ct or 0)) if pv_f else 0.0
+
+        ext  = float(t.ext_m or 10)
+        dn   = int(t.dn_mm or 200)
+        mat  = str(t.material or "PVC")
+        depth = (abs(zi) + abs(zf)) / 2
+
+        segments.append({
+            "id":           f"seg-{t.id or i}",
+            "vertices":     [[xi, yi, zi], [xf, yf, zf]],
+            "trechoCode":   f"{t.pv_ini}-{t.pv_fim}",
+            "lengthM":      round(ext, 2),
+            "avgDepthM":    round(depth, 2),
+            "diameter":     dn,
+            "material":     mat,
+            "unitCostBRL":  UNIT_COST,
+            "totalCostBRL": round(ext * UNIT_COST),
+            "attributes":   {"PINI": t.pv_ini, "PFIM": t.pv_fim, "DN": dn},
+        })
+
+    return {"segments": segments, "motor_disponivel": True, "count": len(segments)}
+
+
+# ---------------------------------------------------------------------------
 # POST /api/export/pdf/{tipo}
 # ---------------------------------------------------------------------------
 @router.post("/api/export/pdf/{tipo}")

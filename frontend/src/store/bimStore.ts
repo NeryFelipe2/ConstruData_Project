@@ -398,10 +398,56 @@ export const useBimStore = create<BimState>((set, get) => ({
     try {
       set({ isLoading: true, loadError: null })
       const { exportApi } = await import('@/lib/api')
-      const data = await exportApi.ifc()
-      if (data) {
+
+      // Ponto 3: Carregar segmentos BIM do backend (LOD 500 via IFC → JSON)
+      const raw = await exportApi.bimSegments() as any
+      const apiSegs: unknown[] = raw?.segments ?? []
+
+      if (!apiSegs.length) {
         set({ isLoading: false })
+        console.info('[bimStore] Nenhum segmento BIM no backend — aguardando import DXF.')
+        return
       }
+
+      const segments: BimSegment[] = (apiSegs as any[]).map((s: any) => ({
+        id:            String(s.id ?? crypto.randomUUID()),
+        vertices:      s.vertices as [number, number, number][],
+        attributes:    s.attributes ?? {},
+        trechoCode:    s.trechoCode ?? '',
+        lengthM:       Number(s.lengthM ?? 0),
+        avgDepthM:     Number(s.avgDepthM ?? 0),
+        diameter:      Number(s.diameter ?? 200),
+        material:      String(s.material ?? 'PVC'),
+        unitCostBRL:   Number(s.unitCostBRL ?? 910),
+        totalCostBRL:  Number(s.totalCostBRL ?? 0),
+      }))
+
+      const p: BimProject = {
+        id:         'v5-import',
+        name:       `Rede V5 (${segments.length} trechos)`,
+        type:       'sanitation',
+        segments,
+        layers:     [
+          { id: 'l-pvc',  name: 'PVC',  visible: true, color: '#3b82f6', attribute: 'MATERIAL' },
+          { id: 'l-pead', name: 'PEAD', visible: true, color: '#10b981', attribute: 'MATERIAL' },
+          { id: 'l-conc', name: 'CONC', visible: true, color: '#6b7280', attribute: 'MATERIAL' },
+        ],
+        uploadedAt: new Date().toISOString(),
+      }
+
+      const range = dateRangeFromSegments(segments)
+      set((s) => ({
+        projects:          [...s.projects.filter((x) => x.id !== 'v5-import'), p],
+        activeProjectId:   p.id,
+        project:           p,
+        layers:            p.layers,
+        timelineDateRange: range,
+        activeDate:        range.start,
+        selectedSegmentId: null,
+        isLoading:         false,
+        loadError:         null,
+      }))
+      console.info(`[bimStore] ${segments.length} segmentos V5 carregados do backend.`)
     } catch (err) {
       set({ isLoading: false, loadError: String(err) })
       console.warn('[bimStore] API indisponivel:', err)

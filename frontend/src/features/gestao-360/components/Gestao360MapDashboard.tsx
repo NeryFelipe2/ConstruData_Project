@@ -31,6 +31,8 @@ const SEVERITY_LABEL: Record<Severity, string> = {
 }
 
 function calcSeverity(project: Project): Severity {
+  if (project.severityV5) return project.severityV5
+
   const today = new Date()
   const end   = new Date(project.endDate + 'T00:00:00')
   const delayDays = Math.max(0, Math.floor((today.getTime() - end.getTime()) / 86_400_000))
@@ -575,11 +577,21 @@ type Filter = 'all' | Severity
 
 // ─── Main Dashboard ───────────────────────────────────────────────────────────
 
+const POLL_INTERVAL_MS = 30_000 // 30 s — mapa muda de cor sem F5
+
 export function Gestao360MapDashboard() {
-  const projects = useProjetosStore((s) => s.projects)
+  const projects      = useProjetosStore((s) => s.projects)
+  const fetchFromApi  = useProjetosStore((s) => s.fetchFromApi)
   const [filter, setFilter]         = useState<Filter>('all')
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [basemap, setBasemap]       = useState<Basemap>('voyager')
+
+  // Closed-loop: puxa status V5 ao montar e a cada 30 s
+  useEffect(() => {
+    fetchFromApi()
+    const id = setInterval(fetchFromApi, POLL_INTERVAL_MS)
+    return () => clearInterval(id)
+  }, [fetchFromApi])
 
   const withCoords = projects.filter((p) => p.lat != null && p.lng != null)
   const filtered   = filter === 'all' ? withCoords : withCoords.filter((p) => calcSeverity(p) === filter)
