@@ -289,8 +289,29 @@ export const useMapaInterativoStore = create<MapaInterativoState>((set) => ({
   fetchFromApi: async () => {
     try {
       const { parametricoApi } = await import('@/lib/api')
-      const data = await parametricoApi.resumo().catch(() => null)
-      if (data) console.info('[mapaInterativoStore] Rede carregada do backend')
+      const data = await parametricoApi.resumo().catch(() => null) as any
+      if (!data?.pvs?.length) return
+
+      const nodes: MapNode[] = (data.pvs as any[]).map((pv: any) => ({
+        id:       pv.nome,
+        lat:      pv.lat  ?? pv.y ?? 0,
+        lng:      pv.lon  ?? pv.x ?? 0,
+        label:    pv.nome,
+        nodeType: 'junction' as const,
+        elevation: pv.ct ?? undefined,
+      }))
+
+      const segments: MapSegment[] = (data.trechos as any[]).map((t: any, i: number) => ({
+        id:          `seg-${t.pv_ini}-${t.pv_fim}-${i}`,
+        fromNodeId:  t.pv_ini,
+        toNodeId:    t.pv_fim,
+        networkType: 'sewer' as MapNetworkType,
+        diameter:    t.dn_mm ?? 200,
+        material:    t.material ?? 'PVC',
+      }))
+
+      set({ nodes, segments, history: [], mapMode: 'saneamento' })
+      console.info(`[mapaInterativoStore] V5: ${nodes.length} PVs, ${segments.length} trechos`)
     } catch (err) {
       console.warn('[mapaInterativoStore] API indisponivel:', err)
     }

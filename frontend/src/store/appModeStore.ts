@@ -13,9 +13,10 @@ interface AppModeState {
 
 const STORAGE_KEY = 'cdata-demo'
 
-// Default to demo mode ON so first-time visitors see a populated platform.
+// Default to live mode so the platform connects to V5 motors on first load.
+// Demo mode can be toggled ON manually via the UI toggle.
 const savedRaw = localStorage.getItem(STORAGE_KEY)
-const initialDemo: boolean = savedRaw === null ? true : savedRaw === 'true'
+const initialDemo: boolean = savedRaw === null ? false : savedRaw === 'true'
 
 export const useAppModeStore = create<AppModeState>((set) => ({
   isDemoMode: initialDemo,

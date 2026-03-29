@@ -3,13 +3,14 @@
  * Full Leaflet-based editor for sewer/water/civil networks.
  * Shows a mode selector (Saneamento vs Construção) on first open.
  */
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { Droplets, HardHat, ArrowLeftRight } from 'lucide-react'
 import { MapaHeader }        from './components/MapaHeader'
 import { MapaCanvas }        from './components/MapaCanvas'
 import { MapaLayersPanel }   from './components/MapaLayersPanel'
 import { MapaAnalyticsPanel } from './components/MapaAnalyticsPanel'
 import { useMapaInterativoStore } from '@/store/mapaInterativoStore'
+import { useAppModeStore } from '@/store/appModeStore'
 
 // ─── Mode selector ────────────────────────────────────────────────────────────
 
@@ -70,7 +71,13 @@ function ModeSelectorOverlay() {
 
 export function MapaInterativoPage() {
   const [showAnalytics, setShowAnalytics] = useState(false)
-  const mapMode = useMapaInterativoStore((s) => s.mapMode)
+  const mapMode      = useMapaInterativoStore((s) => s.mapMode)
+  const fetchFromApi = useMapaInterativoStore((s) => s.fetchFromApi)
+  const isDemoMode   = useAppModeStore((s) => s.isDemoMode)
+
+  useEffect(() => {
+    if (!isDemoMode) fetchFromApi()
+  }, [isDemoMode, fetchFromApi])
 
   return (
     <div className="flex flex-col h-full bg-gray-950 overflow-hidden">
