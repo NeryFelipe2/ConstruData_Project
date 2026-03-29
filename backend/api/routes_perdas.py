@@ -12,9 +12,6 @@ from motors.motor_perdas import (
     calcular_uarl,
     calcular_ili,
     calcular_risco_trecho,
-    mapa_risco_nucleo,
-    analise_troca_vs_perda,
-    criar_dma,
     gerar_relatorio_perdas,
 )
 from core.database import get_rede_como_dicts
@@ -80,7 +77,7 @@ def api_mapa_risco(nucleo: str = "", pressao: float = 25):
     trechos = dados["trechos"]
     if not trechos:
         raise HTTPException(status_code=404, detail="Nenhum trecho importado")
-    return mapa_risco_nucleo(pvs, trechos, nucleo, pressao=pressao)
+    raise HTTPException(status_code=501, detail="mapa_risco_nucleo indisponivel no motor V5")
 
 
 # ---------------------------------------------------------------------------
@@ -97,9 +94,7 @@ class TrocaRequest(BaseModel):
 @router.post("/api/perdas/analise-troca")
 def api_analise_troca(req: TrocaRequest):
     """Analise economica: trocar tubo agora vs continuar perdendo."""
-    return analise_troca_vs_perda(
-        req.ext_m, req.material_atual, req.idade_anos,
-        req.pressao_mca, req.material_novo, req.custo_troca_metro)
+    raise HTTPException(status_code=501, detail="analise_troca_vs_perda indisponivel no motor V5")
 
 
 # ---------------------------------------------------------------------------
@@ -113,7 +108,7 @@ def api_dmas(nucleo: str = "", n_setores: int = 4):
     trechos = dados["trechos"]
     if not pvs:
         raise HTTPException(status_code=404, detail="Nenhuma rede importada")
-    return criar_dma(pvs, trechos, n_setores)
+    raise HTTPException(status_code=501, detail="criar_dma indisponivel no motor V5")
 
 
 # ---------------------------------------------------------------------------
