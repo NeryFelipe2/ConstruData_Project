@@ -1,111 +1,147 @@
 # LLM_STATE — Registro de Coordenação
 
-Este arquivo serve como o ponto de verdade para o handoff entre as diferentes IAs operando no ConstruDataMax.
-
-## 🕙 Última Atualização: 2026-03-29 16:00 (Qwen Code)
+**Data:** 2026-03-29 16:30 (Qwen Code)
 
 ---
 
-## 🚨 DIAGNÓSTICO PRINCIPAL
+## 🚨 PROBLEMA CRÍTICO IDENTIFICADO
 
-**Problema**: Plataforma está "do mesmo jeito" porque **backend em produção não serve as rotas da API**.
+**Backend Render está rodando serviço ERRADO!**
 
-| Endpoint | Produção | Esperado |
-|----------|----------|----------|
-| `/health` | ✅ 200 | ✅ 200 |
-| `/` | ❌ 404 | ✅ 200 |
-| `/docs` | ❌ 404 | ✅ 200 |
-| `/api/ns` | ❌ 404 | ✅ 200 |
-| `/api/parametrico/resumo` | ❌ 404 | ✅ 200 |
+| Endpoint | Produção Atual | Esperado (main.py) |
+|----------|----------------|-------------------|
+| `/health` | `{"status":"ok","telegram_bot":"running"}` | `{"ok": True}` |
+| `/` | 404 | `{"app": "CONSTRUDATAMAX", ...}` |
+| `/docs` | 404 | Swagger UI |
+| `/api/ns` | 404 | API NS |
+
+**Conclusão:** O Render está rodando um webhook do WhatsApp antigo, NÃO a API `backend/main.py`.
 
 ---
 
-## 📊 Estado Atual
+## ✅ Estado do Código Local
 
-| Componente | Status | Issue |
-|------------|--------|-------|
-| **Código Local** | ✅ Pronto | Nenhum |
-| **Backend Render** | ❌ Bloqueio | Host `construdata-api.onrender.com` retorna 404 em todas as rotas exceto `/health` |
-| **Frontend Vercel** | ✅ Deploy OK | Aponta para backend errado |
-| **Git** | ⚠️ Pendente | 1 commit local, mudanças pendentes de commit |
+| Componente | Status |
+|------------|--------|
+| `backend/main.py` | ✅ Correto - retorna `{"ok": True}` no /health |
+| Motores V5 | ✅ Restaurados |
+| 16 API Routes | ✅ Registradas |
+| Frontend | ✅ Build OK |
+| Git | ✅ Push realizado (commit `327add9`) |
 
 ---
 
 ## 🔍 Causa Raiz
 
-O endpoint `https://construdata-api.onrender.com` **não está rodando `backend/main.py`**.
+O serviço `construdata-api.onrender.com` no Render **NÃO está vinculado ao repositório/branch correta** ou está usando um start command diferente.
 
-**Possíveis cenários:**
-1. Serviço errado no Render (outro app/webhook)
-2. Branch errada no deploy
-3. Start command incorreto
-4. Build falhou silenciosamente
-
----
-
-## ✅ O Que Está Correto
-
-| Item | Status |
-|------|--------|
-| Motores V5 | ✅ |
-| Routes API (16) | ✅ |
-| Frontend build | ✅ |
-| UploadZone integration | ✅ |
-| Stores demo mode | ✅ |
-| Database URL fix | ✅ |
+**Evidências:**
+1. Resposta do `/health` menciona `telegram_bot` — não existe no `main.py`
+2. Todas as rotas `/`, `/docs`, `/api/*` retornam 404
+3. Código local está correto e testado
 
 ---
 
-## 📋 Próximas Ações
+## 📋 AÇÕES NECESSÁRIAS (Antigravity)
 
-### **Antigravity** (Prioritário)
+### **Ação 1: Acessar Render Dashboard**
+```
+1. https://render.com/dashboard
+2. Localizar serviço `construdata-api.onrender.com`
+3. OU procurar por "construdatamax-api"
+```
 
-1. **Investigar Render Dashboard**
-   - Acessar https://render.com/dashboard
-   - Buscar serviço `construdatamax-api`
-   - Verificar status do último deploy, logs, branch
+### **Ação 2: Verificar Configuração do Serviço**
+```
+- Repository: Deve ser NeryFelipe2/ConstruData_Project
+- Branch: main
+- Root Directory: (vazio ou backend)
+- Build Command: pip install -r backend/requirements.txt
+- Start Command: cd backend && uvicorn main:app --host 0.0.0.0 --port $PORT
+```
 
-2. **Corrigir Deploy Backend**
-   - Validar start command: `cd backend && uvicorn main:app --host 0.0.0.0 --port $PORT`
-   - Recriar serviço se necessário
+### **Ação 3: Corrigir ou Recriar Serviço**
 
-3. **Validar Rotas**
-   ```bash
-   curl https://construdata-api.onrender.com/
-   curl https://construdata-api.onrender.com/docs
-   curl https://construdata-api.onrender.com/api/ns
-   ```
+**Opção A - Corrigir serviço existente:**
+```
+1. Settings > Environment
+2. Verificar Start Command
+3. Manual Deploy da branch main
+```
 
-4. **Atualizar Vercel**
-   - Settings > Environment Variables
-   - VITE_API_URL = URL correta do Render
-   - Redeploy
+**Opção B - Criar novo serviço (recomendado):**
+```
+1. New > Web Service
+2. Connect: NeryFelipe2/ConstruData_Project
+3. Branch: main
+4. Root Directory: (deixar vazio)
+5. Build: pip install -r backend/requirements.txt
+6. Start: cd backend && uvicorn main:app --host 0.0.0.0 --port $PORT
+7. Environment Variables:
+   - DATABASE_URL: (do banco existente)
+   - GEMINI_API_KEY: (do Secrets)
+   - UPLOAD_DIR: /tmp/uploads
+8. Deploy
+```
 
-### **Qwen Code**
-- Aguardar correção do backend
-- Analisar logs de build após deploy
+### **Ação 4: Validar Novo Deploy**
+```bash
+# Testar endpoints
+curl https://NOVO_SERVICO.onrender.com/health
+# Esperado: {"ok": true}
 
-### **Claude Code**
-- Aguardar backend funcional
-- Validar frontend em produção após correção
+curl https://NOVO_SERVICO.onrender.com/
+# Esperado: {"app": "CONSTRUDATAMAX", ...}
+
+curl https://NOVO_SERVICO.onrender.com/docs
+# Esperado: Swagger UI
+```
+
+### **Ação 5: Atualizar Vercel**
+```
+1. https://vercel.com/dashboard
+2. Projeto: construdataplatform
+3. Settings > Environment Variables
+4. Editar VITE_API_URL = https://NOVO_SERVICO.onrender.com
+5. Deploy
+```
 
 ---
 
-## 📝 Memória Recente
+## 🧪 Validação Local (Já Realizada)
 
-- **Antigravity**: Motores V5, fix PostgreSQL, boot blindado
-- **Claude Code**: Demo mode integration, UploadZone
-- **Codex**: Diagnóstico produção (backend 404)
-- **Qwen Code**: Validação build, diagnóstico consolidado
+```bash
+# Backend import OK
+cd backend
+python -c "from main import app; print('OK')"
+# Resultado: OK
 
----
-
-## 📄 Arquivos de Suporte
-
-- `DIAGNOSTICO.md` - Diagnóstico completo com ações
-- `ANALYSIS.md` - Análise técnica Codex
-- `LLM_STATE.md` - Este arquivo (handoff)
+# Rotas presentes
+python -c "from main import app; print([r.path for r in app.routes[:10]])"
+# Resultado: ['/openapi.json', '/docs', '/', '/health', '/api/ns', ...]
+```
 
 ---
 
-*Atualize este arquivo SEMPRE ao finalizar uma intervenção ou handoff.*
+## 📊 Status
+
+| Item | Status | Próximo |
+|------|--------|---------|
+| Código | ✅ Pronto | Nenhum |
+| Git | ✅ Push feito | Nenhum |
+| Backend Render | ❌ Serviço errado | Antigravity |
+| Frontend Vercel | ⏳ Aguardando backend | Após Ação 5 |
+
+---
+
+## 📝 Handoff
+
+**Antigravity:** Executar Ações 1-5 acima para corrigir deploy no Render.
+
+**Claude Code:** Aguardar backend funcional para validar frontend em produção.
+
+**Qwen Code:** Monitorar logs de build após deploy corrigido.
+
+---
+
+*Próxima atualização: Após correção do Render*
