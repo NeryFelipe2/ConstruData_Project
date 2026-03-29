@@ -191,6 +191,27 @@ export const cronogramaApi = {
     post<unknown>('/api/cronograma/macro/export/csv', { nucleos, data_inicio }),
 };
 
+// ==================== OSE / Compras ====================
+export const oseApi = {
+  gerar: (ns_id: number, nucleo: string, cfg?: Record<string, unknown>) =>
+    post<unknown>('/api/export/ose', { ns_id, nucleo, cfg }),
+};
+
+export const comprasApi = {
+  gerar: (nucleo = '', formato: 'json' | 'xlsx' | 'html' = 'json') =>
+    post<unknown>('/api/export/compras', { nucleo, formato }),
+};
+
+// ==================== ML Classificador ====================
+export const mlApi = {
+  classificar: (nucleo = '') =>
+    post<unknown>('/api/ml/classificar-trechos', { nucleo }),
+  treinar: () =>
+    post<unknown>('/api/ml/treinar-modelo', {}),
+  salvarDecisoes: (nucleo: string, checkstates: boolean[]) =>
+    post<unknown>('/api/ml/salvar-decisoes', { nucleo, checkstates }),
+};
+
 // ==================== GIS (Ponto 1) ====================
 export const gisApi = {
   center: () =>

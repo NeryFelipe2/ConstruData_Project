@@ -36,6 +36,8 @@ pandas
 
 # --- AI/ML ---
 google-genai
+xgboost>=2.0.0
+scikit-learn>=1.3.0
 # groq
 # mistralai
 # cohere

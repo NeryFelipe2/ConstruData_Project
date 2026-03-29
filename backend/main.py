@@ -74,6 +74,13 @@ app.include_router(perdas_router)
 app.include_router(cronograma_router)
 
 
+# ---------- OSE / Compras / ML Classificador ----------
+try:
+    from api.routes_ose_compras import router as ose_compras_router
+    app.include_router(ose_compras_router)
+except Exception:
+    pass  # módulo opcional
+
 # ---------- WhatsApp Closed-Loop (Ponto 4) ----------
 try:
     from motors.whatsapp_receiver import router as whatsapp_router
