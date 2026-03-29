@@ -27,8 +27,6 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch
 import numpy as np
-
-from importers.ler_dxf_gdal import ler_dxf_gdal
 try:
     from importers.ler_landxml import ler_landxml
     _HAS_LANDXML = True
@@ -583,6 +581,8 @@ def processar_nucleo(dxf_path, nucleo, out_base):
     if not os.path.exists(dxf_path):
         log(f"  DXF nao encontrado: {dxf_path}", "ERR")
         return 0, 0
+
+    from importers.ler_dxf_gdal import ler_dxf_gdal
 
     pvs, trechos, ruas, meta = ler_dxf_gdal(dxf_path)
     if not trechos:

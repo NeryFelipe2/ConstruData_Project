@@ -28,6 +28,8 @@
 - `backend/motors/motor_importacao.py` now lazy-loads `gerar_ns`, `gerar_civil3d`, `gerar_cadastro_nts292`, `gerar_ifc_lod500`, `gerar_project_xml`, and `motor_custo` inside execution paths instead of at module import time. This prevents missing optional generator dependencies on Render from removing `/api/ns` and `/api/import/*` at startup.
 - Real smoke test on the public host (`sample.landxml` through `https://construdataplatform.vercel.app/api/ns/importar`) reached the import motor but failed with `No module named 'matplotlib'` inside `gerar_ns.py`.
 - `backend/requirements.txt` was updated to include `matplotlib>=3.8.0` so the Render environment can execute the NS generation path, not just expose the routes.
+- A second public smoke test then failed with `No module named 'geopandas'`. Root cause: `backend/generators/gerar_ns.py` imported `ler_dxf_gdal` at module import time, even when the live request path was LandXML and did not need GDAL/GeoPandas.
+- `backend/generators/gerar_ns.py` now imports `ler_dxf_gdal` only inside `processar_nucleo()`, leaving the LandXML path (`processar_nucleo_from_data`) free of the GeoPandas dependency.
 
 ## Deploy access discovered in this session
 - `gh auth status` is valid for `NeryFelipe2`.
