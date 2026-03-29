@@ -26,6 +26,8 @@
 - `backend/main.py` was rewritten to include routers one by one instead of using grouped `try` blocks, so one optional import can no longer blank entire router batches.
 - `backend/api/routes_ns.py`, `backend/api/routes_import.py`, and `backend/api/routes_ai.py` now guard multipart-only upload endpoints so a missing `python-multipart` install does not prevent non-upload routes from loading.
 - `backend/motors/motor_importacao.py` now lazy-loads `gerar_ns`, `gerar_civil3d`, `gerar_cadastro_nts292`, `gerar_ifc_lod500`, `gerar_project_xml`, and `motor_custo` inside execution paths instead of at module import time. This prevents missing optional generator dependencies on Render from removing `/api/ns` and `/api/import/*` at startup.
+- Real smoke test on the public host (`sample.landxml` through `https://construdataplatform.vercel.app/api/ns/importar`) reached the import motor but failed with `No module named 'matplotlib'` inside `gerar_ns.py`.
+- `backend/requirements.txt` was updated to include `matplotlib>=3.8.0` so the Render environment can execute the NS generation path, not just expose the routes.
 
 ## Deploy access discovered in this session
 - `gh auth status` is valid for `NeryFelipe2`.

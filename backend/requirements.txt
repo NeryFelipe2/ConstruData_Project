@@ -32,6 +32,7 @@ numpy
 reportlab>=4.0.0
 openpyxl>=3.1.0
 pandas
+matplotlib>=3.8.0
 
 # --- AI/ML ---
 google-genai
