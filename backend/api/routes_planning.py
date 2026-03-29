@@ -19,9 +19,8 @@ router = APIRouter(tags=["planning"])
 def api_lps(nucleo: str = Query(default="")):
     """Retorna entradas LPS (Last Planner System) para o nucleo."""
     try:
-        from motors.motor_lean_lps import obter_lps
+        from motors.motor_lean_lps import gerar_relatorio_lean_lps
     except ImportError:
-        # Motor nao disponivel — retornar dados placeholder
         return {
             "items": [],
             "motor_disponivel": False,
@@ -29,11 +28,16 @@ def api_lps(nucleo: str = Query(default="")):
         }
 
     try:
-        items = obter_lps(nucleo=nucleo if nucleo else None)
+        from core.database import get_session
+        from core.models import NS
+        with get_session() as session:
+            notas = session.query(NS).filter(NS.nucleo == nucleo).all() if nucleo else session.query(NS).all()
+            trechos = [{"ext_m": n.extensao or 0, "material": "PVC"} for n in notas]
+        
+        relatorio = gerar_relatorio_lean_lps(trechos, nucleo=nucleo or "OBRA_ATIVA")
+        return {"relatorio": relatorio, "motor_disponivel": True}
     except Exception as exc:
         raise HTTPException(status_code=500, detail=f"Erro no motor LPS: {exc}")
-
-    return {"items": items if isinstance(items, list) else [], "motor_disponivel": True}
 
 
 # ---------------------------------------------------------------------------
@@ -126,25 +130,27 @@ def api_gerar_os(payload: dict):
 # GET /api/planning/status-summary
 # ---------------------------------------------------------------------------
 @router.get("/api/planning/status-summary")
-def api_status_summary():
-    """Retorna contagem de NS por status."""
+def api_status_summary(nucleo: str = Query(default="REDE")):
+    """Retorna contagem de NS por status usando motor_status_ns."""
     try:
-        from motors.motor_status_ns import resumo_status
-    except ImportError:
-        # Fallback: consultar direto no banco
+        from motors.motor_status_ns import carregar_status_ns, resumo_status
+        from core.config import PROJECT_ROOT
+        
+        # Tenta carregar do JSON de status (verdade central da V5)
+        out_root = str(PROJECT_ROOT / "backend" / "SAIDA_HYDRONETWORK")
+        status_data = carregar_status_ns(nucleo, out_root)
+        
+        if status_data:
+            summary = resumo_status(status_data)
+            return {"summary": summary, "origem": "motor_v5", "motor_disponivel": True}
+    except Exception:
         pass
-    else:
-        try:
-            return {"summary": resumo_status(), "motor_disponivel": True}
-        except Exception:
-            pass
 
-    # Fallback via SQLAlchemy direto
+    # Fallback via SQLAlchemy se o motor V5 nao tiver o arquivo
     with get_session() as session:
         from core.models import NS
         from sqlalchemy import func
-
         rows = session.query(NS.status, func.count(NS.id)).group_by(NS.status).all()
         summary = {status or "sem_status": count for status, count in rows}
 
-    return {"summary": summary, "motor_disponivel": False}
+    return {"summary": summary, "origem": "banco_dados", "motor_disponivel": False}

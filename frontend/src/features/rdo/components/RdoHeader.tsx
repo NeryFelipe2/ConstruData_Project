@@ -2,9 +2,11 @@
  * RdoHeader — top navigation and action bar for the RDO module.
  * Accent color: #0ea5e9 (sky-500)
  */
-import { FileText, Plus, Download } from 'lucide-react'
+import { FileText, Plus, Download, MessageCircle } from 'lucide-react'
+import { useState } from 'react'
 import { useRdoStore } from '@/store/rdoStore'
 import type { RdoTab } from '@/types'
+import { WhatsAppConfigModal } from './WhatsAppConfigModal'
 
 const TABS: { key: RdoTab; label: string }[] = [
   { key: 'dashboard',  label: 'Dashboard'         },
@@ -24,6 +26,7 @@ function escapeCell(value: string | number | null | undefined): string {
 
 export function RdoHeader() {
   const { activeTab, setActiveTab, rdos } = useRdoStore()
+  const [waModalOpen, setWaModalOpen] = useState(false)
 
   function handleExportCsv() {
     const BOM = '\uFEFF'
@@ -82,6 +85,13 @@ export function RdoHeader() {
             Novo RDO
           </button>
           <button
+            onClick={() => setWaModalOpen(true)}
+            className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium bg-green-700 hover:bg-green-600 text-white transition-colors"
+          >
+            <MessageCircle size={15} />
+            Configurar WhatsApp
+          </button>
+          <button
             onClick={handleExportCsv}
             className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium bg-gray-700 text-gray-200 hover:bg-gray-600 transition-colors"
           >
@@ -90,6 +100,8 @@ export function RdoHeader() {
           </button>
         </div>
       </div>
+
+      {waModalOpen && <WhatsAppConfigModal onClose={() => setWaModalOpen(false)} />}
 
       {/* Tab bar */}
       <div className="overflow-x-auto scrollbar-hide">

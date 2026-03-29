@@ -19,9 +19,9 @@ lxml
 scipy
 numpy
 
-# --- GIS (opcional - para geopandas/GDAL) ---
-# geopandas>=0.12.0
-# GDAL>=3.6.0
+# --- GIS (para geopandas/GDAL - usado no ler_dxf_gdal) ---
+geopandas>=0.12.0
+GDAL>=3.6.0
 
 # --- BIM/CAD Generation ---
 # ifcopenshell>=0.7.0

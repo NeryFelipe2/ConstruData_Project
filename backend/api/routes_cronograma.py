@@ -107,3 +107,32 @@ def api_export_csv(req: CronogramaMacroRequest):
     exportar_openproject_csv(wbs, str(tmp))
     return FileResponse(str(tmp), media_type="text/csv",
                         filename="CRONOGRAMA_MACRO.csv")
+# ---------------------------------------------------------------------------
+# POST /api/cronograma/medicao
+# ---------------------------------------------------------------------------
+class MedicaoRequest(BaseModel):
+    nucleo: str
+    data_inicio: str = "2026-04-01"
+    equipes: int = 4
+    prod_m_dia: float = 6.0
+
+@router.post("/api/cronograma/medicao")
+def api_cronograma_medicao(req: MedicaoRequest):
+    """Gera medição mensal, Curva S e Diário de Obras."""
+    try:
+        from generators.gerar_medicao_curva_s import gerar_medicao_curva_s
+        from core.config import PROJECT_ROOT
+        
+        out_root = PROJECT_ROOT / "backend" / "SAIDA_HYDRONETWORK"
+        out_dir = str(out_root / req.nucleo.upper() / "MEDICAO")
+        
+        # Simulamos dados de trechos para o motor (integrar com DB no futuro)
+        # ...
+        
+        resultado = gerar_medicao_curva_s({}, [], req.nucleo, out_dir,
+                                           data_inicio=req.data_inicio,
+                                           equipes=req.equipes,
+                                           prod_m_dia=req.prod_m_dia)
+        return {"ok": True, "resultado": resultado}
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=f"Erro na medicao/Curva S: {exc}")

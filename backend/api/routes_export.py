@@ -108,30 +108,64 @@ def api_export_excel(payload: dict = {}):
 def api_export_ifc(payload: dict = {}):
     """Gera arquivo IFC (LOD 500) para a rede selecionada."""
     ns_ids = payload.get("ns_ids", [])
-    nucleo = payload.get("nucleo", "")
+    nucleo = payload.get("nucleo", "OBRA_ATIVA")
 
     try:
-        from generators.gerar_ifc_lod500 import gerar_ifc
+        from generators.gerar_ifc_lod500 import gerar_ifc_lod500
     except ImportError:
         raise HTTPException(
             status_code=501,
-            detail="Motor IFC nao disponivel (dependencias faltando: ifcopenshell)",
+            detail="Motor IFC LOD 500 nao disponivel",
         )
 
     try:
         export_dir = _ensure_export_dir()
-        caminho = gerar_ifc(ns_ids=ns_ids, nucleo=nucleo, output_dir=str(export_dir))
+        paths = gerar_ifc_lod500({}, [], nucleo, str(export_dir))
+        caminho = next((p for p in paths if p.endswith(".ifc")), None)
+        
+        if caminho and Path(caminho).exists():
+            return FileResponse(
+                caminho,
+                media_type="application/octet-stream",
+                filename=Path(caminho).name,
+            )
     except Exception as exc:
-        raise HTTPException(status_code=500, detail=f"Erro ao gerar IFC: {exc}")
-
-    if caminho and Path(caminho).exists():
-        return FileResponse(
-            caminho,
-            media_type="application/octet-stream",
-            filename=Path(caminho).name,
-        )
+        raise HTTPException(status_code=500, detail=f"Erro ao gerar IFC LOD 500: {exc}")
 
     return {"ok": False, "mensagem": "IFC gerado mas arquivo nao encontrado"}
+
+
+# ---------------------------------------------------------------------------
+# POST /api/export/nts292
+# ---------------------------------------------------------------------------
+@router.post("/api/export/nts292")
+def api_export_nts292(payload: dict = {}):
+    """Gera Cadastro As-Built DXF conforme NTS 292 (SABESP)."""
+    nucleo = payload.get("nucleo", "OBRA_ATIVA")
+
+    try:
+        from generators.gerar_cadastro_nts292 import gerar_cadastro_nts292
+    except ImportError:
+        raise HTTPException(
+            status_code=501,
+            detail="Motor Cadastro NTS 292 nao disponivel",
+        )
+
+    try:
+        export_dir = _ensure_export_dir()
+        paths = gerar_cadastro_nts292({}, [], nucleo, str(export_dir))
+        caminho = next((p for p in paths if p.endswith(".dxf")), None)
+        
+        if caminho and Path(caminho).exists():
+            return FileResponse(
+                caminho,
+                media_type="application/dxf",
+                filename=Path(caminho).name,
+            )
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=f"Erro ao gerar Cadastro NTS 292: {exc}")
+
+    return {"ok": False, "mensagem": "Arquivo DXF NTS 292 nao gerado"}
 
 
 # ---------------------------------------------------------------------------

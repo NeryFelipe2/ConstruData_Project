@@ -58,3 +58,41 @@ def api_rdo_do_dia(data_ref: str, nucleo: str = Query(default="")):
     if row is None:
         raise HTTPException(status_code=404, detail="RDO nao encontrado para a data informada")
     return row
+
+@router.post("/api/rdo/whatsapp-config")
+def api_config_whatsapp_encarregado(payload: dict):
+    """
+    Configura o numero de WhatsApp do Encarregado para determinado Projeto/Nucleo.
+    Se a sessao nao existe associada a este nucleo, ela recria com o novo telefone.
+    """
+    from core.database import get_session
+    from core.models import WhatsAppSession
+    from sqlalchemy import select
+    from datetime import datetime
+    
+    nucleo = payload.get("nucleo")
+    telefone = payload.get("telefone")
+    
+    if not nucleo or not telefone:
+        raise HTTPException(status_code=400, detail="nucleo e telefone obrigatorios")
+        
+    with get_session() as session:
+        # Busca a sessão que já está associada ao nucleo ou o telefone
+        wa_session = session.execute(
+            select(WhatsAppSession).where(WhatsAppSession.nucleo == nucleo)
+        ).scalar_one_or_none()
+        
+        if wa_session:
+            wa_session.telefone = telefone
+            wa_session.atualizado_em = datetime.now()
+        else:
+            nova_sessao = WhatsAppSession(
+                telefone=telefone,
+                nucleo=nucleo,
+                estado="IDLE"
+            )
+            session.add(nova_sessao)
+            
+        session.commit()
+        return {"status": "success", "message": "WhatsApp do Encarregado configurado!"}
+

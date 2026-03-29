@@ -82,8 +82,25 @@ def run_pipeline(input_path, nucleo=None, out_dir=None, data_inicio=None):
         pvs, trechos, meta = ler_dwg_aec(str(input_path))
         ruas = []  # ler_dwg_aec retorna apenas 3 valores
     elif ext == ".dxf":
-        from ler_dxf_gdal import ler_dxf_gdal
-        pvs, trechos, ruas, meta = ler_dxf_gdal(str(input_path))
+        try:
+            print("  ▶ Iniciando motor ProSaneamento (Stream/Handles)...")
+            from importers.dxf_stream_parser import parse_dxf_stream
+            gen = parse_dxf_stream(file_path=str(input_path))
+            pvs, trechos, ruas, meta = None, None, None, None
+            for prog, result in gen:
+                if result:
+                    pvs, trechos, ruas, meta = result
+                    break
+            
+            # Se não pegou nada com Handles, tenta o motor espacial (GDAL v2)
+            if not trechos or len(trechos) < 2:
+                print("  ⚠ Sem dados XDATA/Handles. Tentando motor de proximidade (GDAL v2)...")
+                from importers.ler_dxf_gdal import ler_dxf_gdal
+                pvs, trechos, ruas, meta = ler_dxf_gdal(str(input_path))
+        except Exception as e:
+            print(f"  ⚠ Erro no motor Stream: {e}. Tentando GDAL v2...")
+            from importers.ler_dxf_gdal import ler_dxf_gdal
+            pvs, trechos, ruas, meta = ler_dxf_gdal(str(input_path))
     else:
         raise ValueError(f"Formato não suportado: {ext}")
     

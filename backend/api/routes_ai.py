@@ -177,3 +177,25 @@ def api_summary(payload: dict = {}):
         "dados": dados_resumo,
         "motor_disponivel": False,
     }
+# ---------------------------------------------------------------------------
+# POST /api/ai/analytics
+# ---------------------------------------------------------------------------
+@router.post("/api/ai/analytics")
+def api_ai_analytics(payload: dict = {}):
+    """Executa motor de Analytics Meta (XGBoost) migrado da V5."""
+    nucleo = payload.get("nucleo", "OBRA_ATIVA")
+    
+    try:
+        from motors.construdata_analytics import processar_analytics
+        from core.config import PROJECT_ROOT
+        
+        # Simula caminho de arquivo de execucao (verdade central da V5)
+        out_root = PROJECT_ROOT / "backend" / "SAIDA_HYDRONETWORK"
+        exec_json = str(out_root / nucleo.upper() / "PLANEJAMENTO" / "EXECUCAO_DIARIA.json")
+        out_dir = str(out_root / nucleo.upper() / "ANALYTICS")
+        
+        # Se nao existe arquivo real, o motor lida ou retornamos status
+        resultado = processar_analytics(exec_json, out_dir)
+        return {"ok": True, "resultado": resultado}
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=f"Erro no Analytics: {exc}")

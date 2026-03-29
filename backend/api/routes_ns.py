@@ -1,7 +1,11 @@
 """Rotas REST relacionadas a Notas de Servico."""
 from __future__ import annotations
 
-from fastapi import APIRouter, HTTPException, Query
+from fastapi import APIRouter, HTTPException, Query, UploadFile, File, BackgroundTasks
+import shutil
+import tempfile
+import os
+from pathlib import Path
 
 from core.database import detalhe_ns, listar_ns, atualizar_status_ns, detalhe_ns_completo
 
@@ -82,3 +86,43 @@ def api_atualizar_status_ns(ns_id: int, payload: dict):
     if data is None:
         raise HTTPException(status_code=404, detail="NS nao encontrada")
     return data
+
+@router.post("/api/ns/importar")
+async def api_importar_projeto(file: UploadFile = File(...)):
+    """
+    Recebe arquivo de projeto (DXF, DWG, XML), processa atraves do Super Motor unificado 
+    e gera as Notas de Servico, Cronogramas, e modelos BIM automaticamente.
+    """
+    # Cria diretorio temporario para receber o upload
+    temp_dir = Path(tempfile.mkdtemp())
+    file_path = temp_dir / file.filename
+    
+    with open(file_path, "wb") as buffer:
+        shutil.copyfileobj(file.file, buffer)
+        
+    try:
+        # Import dynamic
+        import sys
+        
+        script_dir = Path(__file__).parent.parent / "importers"
+        if str(script_dir) not in sys.path:
+            sys.path.insert(0, str(script_dir))
+            
+        gen_dir = Path(__file__).parent.parent / "generators"
+        if str(gen_dir) not in sys.path:
+            sys.path.insert(0, str(gen_dir))
+            
+        from importers.construdata_pipeline import run_pipeline
+        
+        # O Motor unificado já orquestra leitura (AEC / GDAL) e gera de acordo com a NOVA NS Versao 5 e ConstruData_Project
+        saida_dir = temp_dir / "SAIDA_IMPORTACAO"
+        resultado = run_pipeline(input_path=str(file_path), out_dir=str(saida_dir))
+        
+        return {
+            "status": "success",
+            "message": "Projeto importado e Notas de Serviço geradas com sucesso",
+            "resultado": resultado
+        }
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Erro no processamento do motor: {str(e)}")
+

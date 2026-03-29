@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import { nanoid } from 'nanoid'
 import { UploadCloud, FileText, Box, Table2, X, Loader2, FlaskConical } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { useShallow } from 'zustand/react/shallow'
@@ -8,7 +9,7 @@ import type { UploadedFile } from '@/store/preConstrucaoStore'
 import { extractFromPdf, mockBimExtraction } from '../hooks/usePdfExtraction'
 import { detectClauses } from '../hooks/useClauseDetection'
 
-const ACCEPTED_EXTS = ['.pdf', '.ifc', '.rvt', '.dwg', '.xlsx', '.docx']
+const ACCEPTED_EXTS = ['.pdf', '.ifc', '.rvt', '.dwg', '.dxf', '.landxml', '.xml', '.xlsx', '.docx']
 const ACCEPT_ATTR   = ACCEPTED_EXTS.join(',')
 const MAX_FILES     = 10
 
@@ -93,10 +94,9 @@ export function UploadZone() {
   async function initAnalysis() {
     if (uploadedFiles.length === 0) return
     setIsLoading(true)
-    setStep('extraction')
 
     try {
-      const allItems: ReturnType<typeof mockBimExtraction> = []
+      const allItems: any[] = []
       let fullText = ''
 
       for (const uf of uploadedFiles) {
@@ -104,15 +104,78 @@ export function UploadZone() {
           const result = await extractFromPdf(uf.fileRef)
           allItems.push(...result.items)
           fullText += '\n' + result.text
+        } else if (['dwg', 'dxf', 'landxml', 'xml'].includes(uf.ext)) {
+          // MOTOR UNIFICADO - CONSTRUDATA PROJECT + NOVA NS V5
+          const formData = new FormData()
+          formData.append('file', uf.fileRef)
+          
+          try {
+             const res = await fetch('/api/ns/importar', {
+                method: 'POST',
+                body: formData
+             })
+             const importResult = await res.json()
+             
+             if (importResult.status === 'success' && importResult.resultado) {
+                const r = importResult.resultado
+                // Priorizar lista detalhada de trechos se disponível
+                if (r.trechos && Array.isArray(r.trechos) && r.trechos.length > 0) {
+                  const items = r.trechos.map((t: any) => ({
+                    id: nanoid(),
+                    description: `Rede: ${t.pv_ini || t.montante} - ${t.pv_fim || t.jusante} (${t.dn_mm || t.dn}mm)`,
+                    quantity: t.ext_m || t.extensao || 0,
+                    unit: 'm',
+                    confidence: 100,
+                    source: uf.name,
+                    normalized: false
+                  }))
+                  allItems.push(...items)
+                } else if (r.extensao_m || r.pvs) {
+                  // Fallback para sumário se não houver lista detalhada
+                  if (r.extensao_m) {
+                    allItems.push({
+                      id: nanoid(),
+                      description: `Tubulações (Rede: ${r.nucleo || 'Projeto'})`,
+                      quantity: r.extensao_m,
+                      unit: 'm',
+                      confidence: 100,
+                      source: uf.name
+                    })
+                  }
+                  if (r.pvs) {
+                    allItems.push({
+                      id: nanoid(),
+                      description: `Poços de Visita (PVs/PIs)`,
+                      quantity: typeof r.pvs === 'number' ? r.pvs : Object.keys(r.pvs).length,
+                      unit: 'un',
+                      confidence: 100,
+                      source: uf.name
+                    })
+                  }
+                }
+             } else {
+               const items = mockBimExtraction(uf.name)
+               allItems.push(...items)
+             }
+          } catch (e) {
+             console.error("Motor de Importação Falhou:", e)
+             const items = mockBimExtraction(uf.name)
+             allItems.push(...items)
+          }
         } else {
           const items = mockBimExtraction(uf.name)
           allItems.push(...items)
         }
       }
 
-      setTakeoffItems(allItems)
-      const clauses = detectClauses(fullText)
-      setClauses(clauses)
+      if (allItems.length > 0) {
+        setTakeoffItems(allItems)
+        const clauses = detectClauses(fullText)
+        setClauses(clauses)
+        setStep('extraction')
+      } else {
+        alert('Nenhum dado pôde ser extraído dos arquivos selecionados.')
+      }
     } catch (err) {
       console.error('Extraction error:', err)
     } finally {
@@ -143,7 +206,7 @@ export function UploadZone() {
           Arraste arquivos aqui ou clique para selecionar
         </p>
         <p className="text-[#6b6b6b] text-xs">
-          Aceito: PDF, IFC, RVT, DWG, XLSX, DOCX — máx. {MAX_FILES} arquivos
+          Aceito: PDF, IFC, DWG, DXF, LandXML, XLSX, DOCX — máx. {MAX_FILES} arquivos
         </p>
         <input
           ref={inputRef}

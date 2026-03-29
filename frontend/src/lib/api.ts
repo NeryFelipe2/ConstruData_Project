@@ -45,6 +45,8 @@ export const rdoApi = {
   list: (nucleo = '') => get<{ items: unknown[] }>(`/api/rdo?nucleo=${nucleo}`),
   create: (payload: Record<string, unknown>) => post<unknown>('/api/rdo', payload),
   close: (id: number) => patch<unknown>(`/api/rdo/${id}/fechar`),
+  whatsappConfig: (payload: Record<string, unknown>) =>
+    post<unknown>('/api/rdo/whatsapp-config', payload),
   pdf: (id: number) => `${BASE}/api/rdo/${id}/pdf`,
 };
 
