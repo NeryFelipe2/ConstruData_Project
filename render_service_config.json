@@ -1,0 +1,23 @@
+# Render Service Configuration
+# Este arquivo será usado pelo Render MCP Server para criar o serviço
+
+{
+  "name": "construdatamax-api-v2",
+  "repo": {
+    "url": "https://github.com/NeryFelipe2/ConstruData_Project",
+    "branch": "main"
+  },
+  "rootDir": "",
+  "buildCommand": "pip install -r backend/requirements.txt",
+  "startCommand": "cd backend && uvicorn main:app --host 0.0.0.0 --port $PORT",
+  "plan": "starter",
+  "region": "oregon",
+  "autoDeploy": true,
+  "healthCheckPath": "/health",
+  "envVars": [
+    {"key": "PYTHON_VERSION", "value": "3.11"},
+    {"key": "UPLOAD_DIR", "value": "/tmp/uploads"},
+    {"key": "GEMINI_API_KEY", "sync": true},
+    {"key": "DATABASE_URL", "fromDatabase": "construdatamax-db"}
+  ]
+}
