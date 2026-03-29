@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import base64
+import json
 from typing import Any
 
 from fastapi import APIRouter, HTTPException, UploadFile, File, Form
@@ -80,46 +81,66 @@ def api_assistant(payload: dict):
     if not pergunta:
         raise HTTPException(status_code=400, detail="Campo 'pergunta' obrigatorio")
 
+    respostas_faq: dict[str, str] = {
+        "declividade": "Declividade minima para esgoto DN150: 0.005 m/m (NTS181 SABESP). Para DN200: 0.003 m/m.",
+        "profundidade": "Profundidade minima de rede coletora: 0.90m em passeio, 1.00m em via publica (NTS025).",
+        "manning": "Coeficiente de Manning para esgoto PVC: n=0.013 (NTS025 SABESP).",
+        "vala": "Largura minima de vala: DN + 0.30m em cada lado. Para DN150: 0.60m. Lastro de brita: 0.15m.",
+        "bdi": "BDI padrao contrato SLNR: 1.25 (25%). Conforme LST_VALA.DEF ProSaneamento.",
+    }
+
+    gateway_error: str | None = None
     try:
-        from motors.motor_llm import perguntar
+        from motors.motor_ai_gateway import gateway_disponivel, perguntar as perguntar_gateway
     except ImportError:
-        # Fallback: respostas pre-definidas para perguntas comuns
-        respostas_faq: dict[str, str] = {
-            "declividade": "Declividade minima para esgoto DN150: 0.005 m/m (NTS181 SABESP). Para DN200: 0.003 m/m.",
-            "profundidade": "Profundidade minima de rede coletora: 0.90m em passeio, 1.00m em via publica (NTS025).",
-            "manning": "Coeficiente de Manning para esgoto PVC: n=0.013 (NTS025 SABESP).",
-            "vala": "Largura minima de vala: DN + 0.30m em cada lado. Para DN150: 0.60m. Lastro de brita: 0.15m.",
-            "bdi": "BDI padrao contrato SLNR: 1.25 (25%). Conforme LST_VALA.DEF ProSaneamento.",
-        }
+        gateway_disponivel = lambda: False
+        perguntar_gateway = None
 
-        resposta = None
-        pergunta_lower = pergunta.lower()
-        for chave, resp in respostas_faq.items():
-            if chave in pergunta_lower:
-                resposta = resp
-                break
-
-        if resposta is None:
-            resposta = (
-                "Motor LLM nao disponivel. Configure OPENAI_API_KEY ou GEMINI_API_KEY. "
-                "Para duvidas sobre normas SABESP, consulte NTS025, NTS181, NTS292."
-            )
-
-        return {
-            "resposta": resposta,
-            "motor_disponivel": False,
-            "fonte": "FAQ interno",
-        }
+    if perguntar_gateway is not None and gateway_disponivel():
+        try:
+            resposta = perguntar_gateway(pergunta=pergunta, contexto=contexto)
+            return {
+                "resposta": resposta if isinstance(resposta, str) else str(resposta),
+                "motor_disponivel": True,
+                "fonte": "Vercel AI Gateway",
+            }
+        except Exception as exc:
+            gateway_error = str(exc)
 
     try:
-        resposta = perguntar(pergunta=pergunta, contexto=contexto)
-    except Exception as exc:
-        raise HTTPException(status_code=500, detail=f"Erro no assistente IA: {exc}")
+        from motors.motor_llm import consultar as perguntar_legado
+    except ImportError:
+        perguntar_legado = None
+
+    if perguntar_legado is not None:
+        try:
+            resposta = perguntar_legado(pergunta=pergunta, contexto_dados=contexto)
+            return {
+                "resposta": resposta if isinstance(resposta, str) else str(resposta),
+                "motor_disponivel": True,
+                "fonte": "LLM legado" if gateway_error is None else "LLM legado (fallback apos gateway)",
+            }
+        except Exception as exc:
+            if gateway_error is None:
+                gateway_error = str(exc)
+
+    resposta = None
+    pergunta_lower = pergunta.lower()
+    for chave, resp in respostas_faq.items():
+        if chave in pergunta_lower:
+            resposta = resp
+            break
+
+    if resposta is None:
+        resposta = (
+            "Motor LLM nao disponivel. Configure AI_GATEWAY_API_KEY no backend "
+            "ou uma chave direta de LLM. Para duvidas sobre normas SABESP, consulte NTS025, NTS181, NTS292."
+        )
 
     return {
-        "resposta": resposta if isinstance(resposta, str) else str(resposta),
-        "motor_disponivel": True,
-        "fonte": "LLM",
+        "resposta": resposta,
+        "motor_disponivel": False,
+        "fonte": "FAQ interno" if gateway_error is None else "FAQ interno (fallback)",
     }
 
 
@@ -156,13 +177,14 @@ def api_summary(payload: dict = {}):
         "por_status": status_counts,
     }
 
-    # Tentar resumo via LLM
+    # Tentar resumo via AI Gateway
     try:
-        from motors.motor_llm import gerar_resumo_executivo
+        from motors.motor_ai_gateway import gateway_disponivel, gerar_resumo_executivo
     except ImportError:
+        gateway_disponivel = lambda: False
         gerar_resumo_executivo = None
 
-    if gerar_resumo_executivo is not None:
+    if gerar_resumo_executivo is not None and gateway_disponivel():
         try:
             texto = gerar_resumo_executivo(dados=dados_resumo)
             return {
@@ -170,6 +192,26 @@ def api_summary(payload: dict = {}):
                 "resumo_texto": texto,
                 "dados": dados_resumo,
                 "motor_disponivel": True,
+                "fonte": "Vercel AI Gateway",
+            }
+        except Exception:
+            pass
+
+    # Fallback via motor legado
+    try:
+        from motors.motor_llm import resumo_executivo
+    except ImportError:
+        resumo_executivo = None
+
+    if resumo_executivo is not None:
+        try:
+            texto = resumo_executivo(json.dumps(dados_resumo, ensure_ascii=False, indent=2))
+            return {
+                "ok": True,
+                "resumo_texto": texto,
+                "dados": dados_resumo,
+                "motor_disponivel": True,
+                "fonte": "LLM legado",
             }
         except Exception:
             pass

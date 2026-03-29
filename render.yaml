@@ -1,27 +1,20 @@
 services:
   - type: web
-    name: construdatamax-api
+    name: construmax-api
     runtime: python
-    region: oregon
-    plan: starter
-    buildCommand: pip install -r backend/requirements.txt
-    startCommand: cd backend && uvicorn main:app --host 0.0.0.0 --port $PORT
+    region: singapore
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    rootDir: backend
     envVars:
-      - key: PYTHON_VERSION
-        value: "3.11"
-      - key: DATABASE_URL
-        fromDatabase:
-          name: construdatamax-db
-          property: connectionString
+      - key: AI_GATEWAY_API_KEY
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
       - key: UPLOAD_DIR
         value: /tmp/uploads
-      - key: GEMINI_API_KEY
-        sync: false
     autoDeploy: true
     healthCheckPath: /health
-
-databases:
-  - name: construdatamax-db
-    plan: starter
-    databaseName: construdatamax
-    postgresMajorVersion: 16
