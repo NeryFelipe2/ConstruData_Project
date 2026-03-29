@@ -1,82 +1,70 @@
 # LLM_STATE — Registro de Coordenação
 
-**Data:** 2026-03-29 17:00 (Qwen Code)
+**Data:** 2026-03-29 17:15 (Qwen Code)
 
 ---
 
-## 🚨 DIAGNÓSTICO ATUALIZADO
+## 🚨 PROBLEMA CRÍTICO
 
-### Problema Confirmado
-**Backend Render está servindo BOT TELEGRAM, não a API ConstruDataMax.**
+**Backend Render (`construdata-api.onrender.com`) está servindo BOT TELEGRAM, não a API ConstruDataMax.**
 
 | Endpoint | Produção | Esperado |
 |----------|----------|----------|
 | `/health` | `{"status":"ok","telegram_bot":"running"}` | `{"ok": true}` |
-| `/` | 404 | `{"app": "CONSTRUDATAMAX"}` |
-| `/docs` | 404 | Swagger UI |
-| `/api/ns` | 404 | API NS |
+| `/`, `/docs`, `/api/*` | 404 | Funcional |
 
 ---
 
-## ✅ Estado do Código
+## ✅ SOLUÇÃO IDENTIFICADA
 
-| Item | Status |
-|------|--------|
-| Git | ✅ Sync (commit `da5e10d`) |
-| Backend local | ✅ 86 routes, health=`{"ok": true}` |
-| Frontend build | ✅ OK |
-| Requirements | ✅ geopandas/GDAL removidos |
+**Render MCP Server** pode automatizar o deploy correto!
 
----
+### O Que É
+- Servidor MCP oficial do Render
+- Permite criar/gerenciar serviços via API
+- Comandos: `create_web_service`, `list_services`, `list_deploys`, `list_logs`
 
-## 🔍 Causa Raiz
-
-**Serviço `construdata-api.onrender.com` NÃO é o serviço definido em `render.yaml`.**
-
-Provável cenário:
-- Serviço antigo criado manualmente para bot Telegram
-- Deploy automático do render.yaml pode estar em outro serviço
-- URL pública aponta para o serviço errado
+### Como Funciona
+1. Obter Render API Key: https://app.render.com/u/settings#api-keys
+2. Configurar MCP Server no projeto
+3. Executar `create_web_service` com config correta
+4. Aguardar deploy (5-10 min)
+5. Validar endpoints
+6. Atualizar Vercel
 
 ---
 
-## 📋 Ações Realizadas (Qwen Code)
+## 📊 Estado Atual
 
-1. ✅ Diagnóstico completo dos endpoints
-2. ✅ Validação backend local (86 routes OK)
-3. ✅ Fix requirements.txt (remove geopandas/GDAL)
-4. ✅ Git push realizado (3 commits)
-5. ✅ Documentação criada:
-   - `DIAGNOSTICO_COMPLETO.md`
-   - `URGENTE_RENDER.md`
-   - `LLM_STATE.md`
+| Componente | Status |
+|------------|--------|
+| Código Local | ✅ OK |
+| Git | ✅ Push feito |
+| Backend Render | ❌ Bot Telegram |
+| Solução | ✅ MCP Server identificado |
 
 ---
 
-## 🎯 Próxima Ação (Antigravity)
+## 📋 Próximas Ações
 
-**Intervenção MANUAL obrigatória no Render:**
+### Antigravity
+1. Obter Render API Key em https://app.render.com/u/settings#api-keys
+2. Configurar Render MCP Server
+3. Executar deploy via `create_web_service`
 
-1. Acessar https://render.com/dashboard
-2. Identificar TODOS os serviços (procurar por `construdata*`, `telegram`, `bot`, `webhook`)
-3. Verificar qual serviço está em `construdata-api.onrender.com`
-4. Corrigir ou criar novo serviço `construdatamax-api`
-5. Validar endpoints após deploy
-6. Atualizar VITE_API_URL no Vercel
-
-**Guia completo:** `URGENTE_RENDER.md`
-
----
-
-## 📊 Status
-
-| Componente | Status | Bloqueio |
-|------------|--------|----------|
-| Código | ✅ Pronto | Nenhum |
-| Git | ✅ Push feito | Nenhum |
-| Backend Render | ❌ Serviço errado | **INTERVENÇÃO MANUAL** |
-| Frontend Vercel | ⏳ Online | Aguardando backend |
+### Qwen Code
+- Aguardar API Key
+- Executar comandos MCP para deploy
+- Validar endpoints após deploy
 
 ---
 
-*Próxima atualização: Após intervenção manual no Render*
+## 📄 Documentação
+
+- `DEPLOY_MCP_RENDER.md` - Guia completo de deploy com MCP
+- `DIAGNOSTICO_COMPLETO.md` - Diagnóstico técnico
+- `URGENTE_RENDER.md` - Guia manual alternativo
+
+---
+
+*Próxima atualização: Após obtenção da Render API Key*
